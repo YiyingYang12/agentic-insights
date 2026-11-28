@@ -35277,5 +35277,107 @@
       "status": "pending",
       "checkedAt": "2026-11-28T14:20:10.492735+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2609.24974",
+    "url": "https://arxiv.org/abs/2609.24974v2",
+    "id": "paper-harness-zero-2609-24974",
+    "title": "代表方法 · Harness-Zero：先把纠正变成学生动作，再撤专用harness",
+    "summary": "9月首发、11月修订的代表方法：GPT-5.6 Sol在执行前纠正Qwen3.5-9B动作，经SFT后撤专用harness。三个分域模型宏平均23.3%→44.3%，单个混训35.8%；AppWorld发布实现仍保留教学示例，不能说撤掉所有Hint。",
+    "insight": "把强教师经验翻译成学生能执行、能观察结果的下一步，比直接搬教师轨迹更可检验。应分开统计分域与混训、辅助保留与撤除，并核对实际框架中的公共示例；采集成功率高不保证训练后能迁移。",
+    "limits": "未复现。44.3%为分域宏平均，混训35.8%；AppWorld仍留示例，非无提示裸模型。离线SFT非严格on-policy，无Opus5.5/Fable5.2实证。仅表格域补测训练seed，成本未计教师与进化。9/21首发、11/18修订的代表作。",
+    "dateLabel": "2026-09-21首发 · 11-18 v2修订 · 代表方法补读",
+    "evidence": "原论文方法、实验、附录及作者公开资料核验；未独立复现实验",
+    "originalTitle": "Harness-Zero: Harness Distillation via Agent-as-Harness",
+    "date": "2026-09-21",
+    "checkedAt": "2026-11-28T20:29:14.921490+00:00",
+    "originalDate": "2026-09-21",
+    "paperOriginalDate": "2026-09-21T17:55:20Z",
+    "firstSeenAt": "2026-11-28T20:32:01.168906+00:00",
+    "tags": [
+      "Hint",
+      "动作纠正",
+      "harness蒸馏",
+      "撤辅助迁移",
+      "代表方法"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "此前候选核验来源",
+        "url": "https://arxiv.org/abs/2609.24974v2"
+      },
+      {
+        "label": "arXiv原始日期与修订记录",
+        "url": "https://arxiv.org/abs/2609.24974"
+      },
+      {
+        "label": "v2全文：方法、实验及附录A–G",
+        "url": "https://arxiv.org/html/2609.24974v2"
+      },
+      {
+        "label": "作者公开代码与发布说明",
+        "url": "https://github.com/metaevo-ai/harness-zero"
+      },
+      {
+        "label": "固定版本：AppWorld保留的教学上下文",
+        "url": "https://github.com/metaevo-ai/harness-zero/blob/2ebbfea7f52ccbfd7b11ef787935cbc5691ebf0f/envs/appworld/README.md"
+      },
+      {
+        "label": "作者Spreadsheet分域模型卡",
+        "url": "https://huggingface.co/metaevo-ai/ahd-9b-ssb"
+      },
+      {
+        "label": "作者AppWorld分域模型卡",
+        "url": "https://huggingface.co/metaevo-ai/ahd-9b-appworld"
+      },
+      {
+        "label": "作者USPTO分域适配器卡",
+        "url": "https://huggingface.co/metaevo-ai/ahd-9b-uspto"
+      },
+      {
+        "label": "HF论文页与作者摘要",
+        "url": "https://huggingface.co/papers/2609.24974"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "教师先将学生动作改成目标框架可执行的版本，再SFT并撤专用harness。Qwen9B三个分域模型宏平均23.3%→44.3%；单个混训为35.8%。",
+      "motivation": "直接模仿强教师或专用工具轨迹，学生可能学会调用部署时不存在的接口。论文把纠正落在学生当前状态与原生动作空间，检验撤掉专用辅助后能否保留行为。",
+      "novelty": "作者主张：将专用harness的行为转换成学生接口上的逐步纠正，蒸馏后撤除。本站判断：比仅删Hint更关注状态与动作兼容；但教师替换行动并改变后续状态，离线SFT并非严格on-policy，且分域与混训结果必须分开。",
+      "evidenceScope": "已读v2§3–5及附录A–G，核arXiv提交历史：2026-09-21首发，2026-11-18 v2修订；本轮是代表方法补读，不把11月检查日当新论文。固定学生Qwen3.5-9B，蒸馏采集审阅者GPT-5.6 Sol，领域harness由Kimi K3在Kimi Code中演化。训练失败经三轮分析改工具/中间件/技能/记忆，已解任务退出后续进化轮次，不能视作每轮都在原可解集做回归保护。参考库只给审阅者，不能直接访问学生沙箱、隐藏答案或验证器反馈；采集阶段的新事实须经目标框架动作执行后成为学生可见观察。教师有每轨迹5/3/1次替换预算设置（表格/AppWorld）、USPTO固定5次；每次需完整且连贯的学生原生响应，私有审阅及被拒提案不进被接受历史。提示称on-policy，是沿现场学生交互纠正的宽口径；纠正改变执行状态，训练又是离线SFT，不能称原学生策略分布上的严格on-policy。目标框架有单execute Bash工具，环境还支持最多4个并发、不可再委派的单层子代理；不是没有harness。重要实现边界：论文附E称除任务外仅固定system提示，但公开commit 2ebbfea的AppWorld README与agent.py/common_context.py明确专用环境在首轮构造23条官方ReAct改编教学消息，加system共24条，含公共应用说明/用户身份和当前任务标记；代码说明只给system+instruction的通用agent会得到无效分数。因此撤的是演化库与教师，不是撤掉所有示例上下文；未重跑确认代码与历史评测的完全对应关系。三域训练/测试分别为表格300/100，AppWorld147/168任务（测试按56个三任务场景算SGC），USPTO500/100；表格/USPTO报单次pass@1，宏平均混合三个基准指标，不是按全部任务加权成功率。表9采集700/441/500次，保留487/282/500条，覆盖264/300、133/147、500/500训练题；前两域要求验证奖励1且无执行异常，USPTO全留。教师写token占49.5/13.4/94.1%，故尤其USPTO不能称学生主导轨迹；替换1539/794/1749轮，共4082。私人路径等泄漏检测与审阅口吻规则为启发式；335个替换推理片段仅遮loss，工具调用仍训练，不等于语义无泄漏的全面证明。LoRA rank/alpha32、batch8、最长65536、两epoch，学习率2e-4峰值至1e-6、5% warmup；主seed42。表2原模型目标框架31.0/26.8/12.0%，带专用harness39.0/48.2/38.0%，三个分域模型撤辅助44.0/58.9/30.0%，宏平均23.3→44.3%；USPTO仍低于带harness的38.0%。单一1269条混训模型47.0/39.3/21.0%，宏平均35.8%，表格高于分域但其余两域低，不能把44.3写成联合模型。只有表格补训seed43/44得43.0/49.0（主42为44.0），其他域未见多seed区间；基座经OpenRouter、微调模型A100部署且用provider默认解码，非完全同推理服务控制。USPTO表4各用同500题/两epoch：教师直出52%采集成功→学生12%，教师带专用工具62%→3%，给教师oracle答案98.6%→15%，本法59.4%→30%；不能仅按生成轨迹成功率筛选蒸馏价值。表格不按奖励过滤691条得43%，成功过滤487条44%，但AppWorld没有相同未过滤对照。RFT更大采样对照表格/AppWorld/USPTO为1800/882/1000次；源文统一称2倍，但表格相对表9的700并非2倍，故只列次数，不声称精确等预算。审阅调用和演化成本也不在这项采样倍数中。82.3%行为恢复是28个模式各自支持集的平均：先选原模型带库有、无库没有且至少10支持题的模式，base为0是选择定义，不是全测试能力从0恢复82.3%；模式多为程序检测，未独立审计。弱审阅者也会误伤：Qwen3.6-35B-A3B在USPTO空库审阅12%低于不审16%，带库审阅36%低于代码harness48%。表3分域部署输入token 516.0k→222.1k、339.8k→249.5k、118.1k→15.4k，输出17.4k→9.8k、5.0k→3.5k、9.5k→2.3k；都是对带专用harness基座的推理比较，未摊销进化、逐步教师和SFT。附F USPTO审阅平均237.2秒/题对无审100.1秒，约2.4倍。已核公开仓库说明、固定AppWorld实现片段与三张HF卡；表格/AppWorld提供模型使用页，USPTO为LoRA且需折入输出头delta，未下载或执行权重，不把服务参数max-lora-rank128误当训练rank32改变。无Opus5.5/Fable5.2直接实验。",
+      "limits": "未复现。44.3%为分域宏平均，混训35.8%；AppWorld仍留示例，非无提示裸模型。离线SFT非严格on-policy，无Opus5.5/Fable5.2实证。仅表格域补测训练seed，成本未计教师与进化。9/21首发、11/18修订的代表作。",
+      "method": [
+        "Kimi K3在训练失败上演化三轮领域harness，再把工具、守卫、技能和记忆改为教师可读的纠正规则与动作配方。",
+        "Qwen3.5-9B提案执行前，由GPT-5.6 Sol逐轮放行或替换；教师不能私查学生沙箱/隐藏答案，新增证据须用学生动作取得。",
+        "只将被接受响应及执行观察留下：表格/AppWorld保留成功轨迹，USPTO保留全部；审阅者口吻的推理片段只遮训练损失，动作仍训。",
+        "对接受的学生和教师响应做两轮LoRA SFT；部署撤教师和专用harness，保留固定目标框架。AppWorld公开实现另保留教学示例。"
+      ],
+      "inspirations": [
+        "把Hint改成“触发条件—下一步原生动作”，需要额外证据时让学生实际执行检查；记录原提案、替换及后续观察以审计纠正。",
+        "同时测带辅助、撤专用辅助和进一步撤公共示例；固定动作接口，分原可解/被救回任务统计，并评估跨域混训的保留与退化。",
+        "比较全轨迹、成功过滤及只训替换片段，匹配学生采样与教师审阅总token；另保留已解任务回归集，避免只追剩余失败。"
+      ],
+      "reviewedAt": "2026-11-28T20:29:14.921490+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2609.24974",
+        "https://arxiv.org/html/2609.24974v2",
+        "https://github.com/metaevo-ai/harness-zero",
+        "https://github.com/metaevo-ai/harness-zero/blob/2ebbfea7f52ccbfd7b11ef787935cbc5691ebf0f/envs/appworld/README.md",
+        "https://huggingface.co/metaevo-ai/ahd-9b-ssb",
+        "https://huggingface.co/metaevo-ai/ahd-9b-appworld",
+        "https://huggingface.co/metaevo-ai/ahd-9b-uspto",
+        "https://huggingface.co/papers/2609.24974"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2609.24974",
+      "status": "pending",
+      "checkedAt": "2026-11-28T20:27:20.737Z"
+    }
   }
 ]
