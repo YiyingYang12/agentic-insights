@@ -29711,7 +29711,7 @@
     "dateLabel": "2026-11-23 · 官方指南",
     "evidence": "官方全文与公开任务/结果文件核验；未复现实验",
     "date": "2026-11-23",
-    "checkedAt": "2026-11-23T16:24:13.563013+00:00",
+    "checkedAt": "2026-11-29T14:35:08.390481+00:00",
     "firstSeenAt": "2026-11-23T16:00:01Z",
     "lastSeenAt": "2026-11-23T16:00:01Z",
     "tags": [
@@ -29751,13 +29751,45 @@
       {
         "label": "固定任务：环境与时限",
         "url": "https://huggingface.co/datasets/burtenshaw/raman-lab/raw/1d914f8473013fa038d9d83b47986c87d7925922/graphene-s01/task.toml"
+      },
+      {
+        "label": "作者任务集与元数据",
+        "url": "https://huggingface.co/datasets/burtenshaw/raman-lab"
+      },
+      {
+        "label": "作者公开运行记录数据卡",
+        "url": "https://huggingface.co/datasets/burtenshaw/raman-lab-runs"
+      },
+      {
+        "label": "固定作者文件：scripts/build_dataset.py",
+        "url": "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/scripts/build_dataset.py"
+      },
+      {
+        "label": "固定作者文件：scripts/analyze.py",
+        "url": "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/scripts/analyze.py"
+      },
+      {
+        "label": "固定作者文件：results/summary.csv",
+        "url": "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/results/summary.csv"
+      },
+      {
+        "label": "固定作者文件：results/trials.csv",
+        "url": "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/results/trials.csv"
+      },
+      {
+        "label": "固定作者文件：scripts/local_check.py",
+        "url": "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/scripts/local_check.py"
+      },
+      {
+        "label": "固定作者文件：scripts/naive_peak_heights.sh",
+        "url": "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/scripts/naive_peak_heights.sh"
       }
     ],
     "projectBrief": {
       "tldr": "先验证评分器，再读轨迹和报分。8个合成Raman开发任务展示：至少一次成功与每次成功不同；任务、环境和provider必须随分数记录。",
       "motivation": "Agent分数由任务、工具循环、环境和评分共同决定。只看总分，会把提前结束、缺依赖、解析问题和拟合错误混为模型能力。",
       "novelty": "作者主张：把开放评测建设和持续纠错落实到可运行示例及组件发布清单。本站判断：价值是让评分器也接受反例检查，并把结果与运行条件绑定；不是新模型、通用能力榜或安全保证。",
-      "evidenceScope": "已读取官方博文完整正文、方法与附录A八步；交叉读取作者仓库固定提交19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8的README、summary.csv及trials.csv，并静态核对公开任务固定修订1d914f8473013fa038d9d83b47986c87d7925922的instruction.md、score.py及task.toml。公开HF任务/轨迹元数据分别列68/1783个文件，private=false、gated=false；只据此确认这些公开文件可读，未逐条下载或审查全部轨迹。对171行公开CSV做分组计数：六模型各24次适配任务与3次原任务，另有9次oracle；此为作者结果表复核，不是实验复现。博文默认路由11/24和复跑10/24来自作者叙述；固定provider的11月18日结果表gpt-oss-120b为13/24、pass@3=6/8、pass^3=2/8，与前一组7/8、1/8分开。没有执行仓库命令、调用付费推理或运行交互图。",
+      "evidenceScope": "已读取官方博文完整正文、方法与附录A八步；交叉读取作者仓库固定提交19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8的README、summary.csv及trials.csv，并静态核对公开任务固定修订1d914f8473013fa038d9d83b47986c87d7925922的instruction.md、score.py及task.toml。公开HF任务/轨迹元数据分别列68/1783个文件，private=false、gated=false；只据此确认这些公开文件可读，未逐条下载或审查全部轨迹。对171行公开CSV做分组计数：六模型各24次适配任务与3次原任务，另有9次oracle；此为作者结果表复核，不是实验复现。博文默认路由11/24和复跑10/24来自作者叙述；固定provider的11月18日结果表gpt-oss-120b为13/24、pass@3=6/8、pass^3=2/8，与前一组7/8、1/8分开。没有执行仓库命令、调用付费推理或运行交互图。\n\n2026-11-29补充核验：另静态核读同一作者固定提交的任务生成、聚合分析、local_check与故意跳过拟合脚本，重算171行公开CSV，不执行作者代码、验证器或模型。固定DeepInfra的gpt-oss-120b在8个适配题的22/24次响应中首轮声明完成，其中12次仍通过；该行为不是失败充分条件。参考解只有每题1次，不把它写成pass@3。生成器元数据分4个dev和4个test，HF表格显示test分片，但指南用全部8题开发评测，不能据标签认定独立留出；现有正文仍称开发示例。新增核验源码明确列在来源中。没有Hint训练或Opus5.5/Fable5.2直接实验。",
       "limits": "仅8个合成开发任务、每任务3次；未复跑Agent。默认路由11/24与固定DeepInfra另一轮13/24不可直接归因于provider。三模型24/24已饱和，不能排优劣；固定窗口拟合与容差仍需领域专家审查。 作者默认路由运行中11/24通过、pass@3=7/8、pass^3=1/8、均值0.46±约0.11聚类标准误；这些不是固定DeepInfra表的13/24、6/8与2/8。静态评分器对三个固定窗口要求RMSE不超过参考解1.10倍，并核D/G比值容差；抽查instruction并未列出这三个窗口和10%阈值，仓库也提示部分失败可能需审查评分器是否过严。只抽查一个任务评分文件，未将固定表分组核对夸为轨迹或实验复现。合成谱拟合不能代表整份实验报告审核或真实实验室部署；六模型单次比较、不同provider亦不能直接成为通用模型排名。",
       "method": [
         "先把能力声明限为峰拟合与D/G比值；复用Harbor任务格式和Terminus-2，以参考解及未改任务建立起点。",
@@ -29779,7 +29811,15 @@
         "https://huggingface.co/datasets/burtenshaw/raman-lab-runs/raw/main/README.md",
         "https://huggingface.co/datasets/burtenshaw/raman-lab/raw/1d914f8473013fa038d9d83b47986c87d7925922/graphene-s01/tests/score.py",
         "https://huggingface.co/datasets/burtenshaw/raman-lab/raw/1d914f8473013fa038d9d83b47986c87d7925922/graphene-s01/instruction.md",
-        "https://huggingface.co/datasets/burtenshaw/raman-lab/raw/1d914f8473013fa038d9d83b47986c87d7925922/graphene-s01/task.toml"
+        "https://huggingface.co/datasets/burtenshaw/raman-lab/raw/1d914f8473013fa038d9d83b47986c87d7925922/graphene-s01/task.toml",
+        "https://huggingface.co/datasets/burtenshaw/raman-lab",
+        "https://huggingface.co/datasets/burtenshaw/raman-lab-runs",
+        "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/scripts/build_dataset.py",
+        "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/scripts/analyze.py",
+        "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/results/summary.csv",
+        "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/results/trials.csv",
+        "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/scripts/local_check.py",
+        "https://github.com/burtenshaw/raman-lab-evals/blob/19cb7d4e89d7e4c6b9d9ce7f23d997d3116d56f8/scripts/naive_peak_heights.sh"
       ]
     }
   },
@@ -35728,6 +35768,115 @@
       "url": "https://hjfy.top/arxiv/2610.36082",
       "status": "pending",
       "checkedAt": "2026-11-29T08:27:45.985313+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2607.18955",
+    "url": "https://arxiv.org/abs/2607.18955",
+    "id": "paper-h2sd-2607-18955",
+    "title": "H²SD：成功响应调学习力度，失败响应用Hint纠正（代表方法）",
+    "summary": "H²SD将成功与失败响应分路：成功项用回看评分调节奖励学习力度，失败项才向带已验证参考解答的教师分布做reverse-KL。两Qwen3、四任务家族的无参考Hint评估宏平均为43.33%，高于GRPO31.90%；这不表示所有基准都改善，也不是旧可解题不退化证明。",
+    "insight": "最值得借鉴的是Hint与损失的交互：相同rephrase指令在H²SD略增益，却让Reverse-KL Only在两谜题家族下降5.25/13.83点。先把成败分路、提示内容和目标损失拆开控制，再谈统一改写或撤Hint迁移。",
+    "limits": "未复现；仅单轮谜题/数学、两Qwen3，非工具Agent，无Opus5.5/Fable5.2实证。保留优势符号不等于旧可解题不退化；单seed、同验证集选最佳，训练步数与采样预算不齐。7/21首发、10/11修订代表作。",
+    "dateLabel": "代表方法｜7月21日首发，10月11日v5修订；本轮补读",
+    "evidence": "v5完整方法、实验、附录与固定公开实现核验；未独立复现；无目标闭源型号实验",
+    "originalTitle": "H²SD: Hybrid Hindsight Self-Distillation",
+    "date": "2026-07-21",
+    "checkedAt": "2026-11-29T14:33:52.187400+00:00",
+    "originalDate": "2026-07-21",
+    "paperOriginalDate": "2026-07-21T10:47:27Z",
+    "paperUpdatedAt": "2026-10-11T13:49:22Z",
+    "updatedAt": "2026-10-11T13:49:22Z",
+    "firstSeenAt": "2026-11-29T14:35:55.512202+00:00",
+    "tags": [
+      "Hint",
+      "成功响应保留",
+      "失败纠正",
+      "Self-distillation",
+      "代表方法"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与v5修订日期",
+        "url": "https://arxiv.org/abs/2607.18955"
+      },
+      {
+        "label": "此前候选核验来源",
+        "url": "https://huggingface.co/papers/2607.18955"
+      },
+      {
+        "label": "v5完整方法、实验及附录A–E",
+        "url": "https://arxiv.org/html/2607.18955v5"
+      },
+      {
+        "label": "固定作者代码说明与数据划分",
+        "url": "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/README.md"
+      },
+      {
+        "label": "固定成功重加权及失败KL实现",
+        "url": "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/verl/trainer/ppo/core_algos.py"
+      },
+      {
+        "label": "固定教师输入与响应截断实现",
+        "url": "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/verl/trainer/ppo/rlsd_teacher_helper.py"
+      },
+      {
+        "label": "固定冻结教师、训练与验证流程",
+        "url": "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/verl/trainer/ppo/ray_trainer.py"
+      },
+      {
+        "label": "固定公共训练入口及数学特例",
+        "url": "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/scripts/train_h2sd.sh"
+      },
+      {
+        "label": "固定公共默认上下文和训练预算",
+        "url": "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/configs/h2sd/common.yaml"
+      },
+      {
+        "label": "固定成功轨迹重述指令",
+        "url": "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/h2sd/prompts/rephrase/sudoku6x6_system.txt"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "H²SD让成功响应只调整奖励学习力度，失败响应才拟合Hint教师；无Hint评估的两模型×四家族宏平均43.33%，比GRPO高11.43点，仍有单项退化。",
+      "motivation": "把成功和失败响应都拉向Hint教师，可能改坏已有正确解法。本文尝试保留成功响应的更新方向，把纠正集中到失败响应，但是否保住旧可解题仍需单独测。",
+      "novelty": "作者主张按成败同时分配教师上下文与损失，成功调幅、失败纠正。本站判断：分路消融有价值，但局部优势符号不变不等于参数更新或旧可解任务无退化。",
+      "evidenceScope": "已核arXiv v5全文§2–5与附录A–E、提交历史，以及作者公开代码固定commit 1f66b907841f2fd818589d12e9d8e571687799c1的README、训练/评估入口、核心优势/损失、冻结教师/验证流程、教师上下文与mask、默认配置和重述模板。未运行作者代码、下载权重或复现实验。本文2026-07-21首发、2026-10-11修订，本轮是补读代表方法，不是11月新发布。verified仅指来源核验。\n\n教师与特权信息：学生是Qwen3-30B-A3B-Instruct-2507和Qwen3-14B；实际训练评分教师是各自初始参数θ0的冻结副本，不是EMA，也不是Kimi。Kimi-K2.6离线生成参考Hint，包含推理步骤和通过任务校验的最终答案；temperature=0.1，生成上限65,536 tokens，每题最多尝试5次（含首次），仅保留验证通过者。论文未列完整Hint生成总成本、失败/缺失比例。当前公开准备流程默认要求选中问题均有合法Hint，否则停止；允许部分数据需显式选项。这种有解答信息的Hint不等于无答案、通用行动提醒。\n\n训练不是生成教师改写轨迹再做SFT。学生不看Hint，每题采8个响应，先由验证器给0/1结果并计算全组相对优势，再按成功/失败分路。成功响应：冻结教师看到题目、这条已验证成功响应和rephrase指令，但仍对学生原token逐位置打分，不真的采样新改写；detached评分差只给奖励优势乘有界正权重。λ=1、εw=0.2时系数在[0.8,1.2]，保留局部优势符号。失败响应：教师读取离线参考解答，在同一学生原前缀下提供分布，学生拟合reverse-KL；失败的policy-gradient项mask为零，保留独立蒸馏损失。实现使用学生top-100 token加尾部概率近似，而非逐全词表精确KL。逻辑任务γ=1；当前数学入口按模型设为30B的0.5、14B的1。全对组相对优势为零，成功分支并不继续保证有更新；全错组仍可有失败KL，但这不保证梯度有益。\n\non-policy与保留边界：训练样本来自学生当时的rollout策略，成功权重实现以teacher_log_probs与old_log_probs之差计算；参数更新仍含旧策略比率/裁剪，当前数学入口另开token级rollout重要性校正并使用未标准化组优势。不应将其称为无版本差异的严格on-policy过程。附录C的符号论证只约束局部token surrogate、且有上下文可用等假设；聚合参数梯度、优化器更新及旧可解任务的最终表现均无不退化保证。没有把初始可解/仅Hint救回题分别做留出保留评测。纯失败KL、成功重加权和联合方法是不同更新，不宜用RFT/SFT名称替代采样条件。\n\n数据与分母：每个逻辑家族独立训练，训练集各1,500题；验证Sudoku800、Calcudoku600、Arrow Maze1,000题，混合不同尺寸/难度。数学用DAPO-Math-17k，评估AIME2025、AIME2026、Minerva Math；当前README注明30+30+272=332题并对训练题去重，未独立审计数据文件。逻辑每题1响应，数学每题16响应，指标为所有响应的平均验证接受率，不是至少一次成功的pass@16。正文先在家族内对尺寸/基准等权平均，再对四家族、两模型等权；43.33%是八个模型×家族单元的宏平均，非单模型或pooled题目成功率。评估只给学生题目及常规格式指令，无训练用参考Hint/成功完整响应特权上下文；这是单轮逻辑/数学推理，不含工具调用或交互Agent。\n\n主表1：30B的H²SD四家族平均为62.50/44.00/24.20/69.87%，总体50.14%；GRPO总体36.60%，相差13.54点。14B分别31.75/20.00/22.00/72.30%，总体36.51%；GRPO27.21%，相差9.30点。两模型总体宏平均43.33%，高于GRPO31.90%约11.43点；直接按已印四家族分数独算差11.42625点，舍入一致。并非各项都提升：14B Calcudoku平均20.00%低于GRPO20.33%，其5×5为36.67%低于38.67%；30B AIME2025为73.75%低于75.63%，14B AIME2025为81.04%低于83.96%。30B Calcudoku6×6也未超过所有比较方法。\n\n条件与成本：所有训练seed=42，未报告多训练seed置信区间；运行至验证表现平台并选该验证集贪心准确率最高checkpoint报告，不能视作完全独立最终测试。VERL 0.7.0.dev0、SGLang 0.5.2，论文用8节点×8 H200 140GB，称典型任务训练约48 GPU小时，但方法/任务不一；H²SD在Sudoku与Arrow Maze跑得更久，不是等步数/等总算力。OPSD每题1 rollout，其他主要方法每题8个；LR、warmup和裁剪等配方也有差异。RLSD/SRPO是作者在相同离线Hint资源下改造的比较，SRPO含EMA更新；不构成只改一个开关的全主表因果对照。离线Kimi生成、教师评分和训练全成本不可从学生输出token推算。\n\n关键消融均为30B单seed。表2在Sudoku/Calcudoku/Arrow上，交换成功失败所用损失后为13.38/2.83/6.40%，都低于base的19.25/35.17/15.60%；成功仅GRPO、失败仍KL为60.75/40.00/20.20%，加成功重加权后为62.50/44.00/24.20%。这支持该设定下分路的价值，但未做固定均值权重或位置打乱以分离整条轨迹缩放与关键token定位。表3固定成功分支，失败反馈分别用程序化验证、最终答案、成功兄弟响应、Kimi Hint：Kimi为62.50/44.00/24.20%；仅答案20.88/41.33/16.40%；验证反馈Arrow为12.00%低于base15.60%；兄弟响应Calc为22.67%低于base35.17%，且没有成功兄弟时回退GRPO。未报告通用、无关或安慰剂Hint对照。\n\n表4在其他条件不变时加rephrase：H²SD的Sudoku61.50→62.50、Calc43.17→44.00%，但Reverse-KL Only从47.75→42.50、42.50→28.67%，分别下降5.25和13.83点。Magnitude Only则27.50→55.00、41.83→43.17%。所以同一重述指令与损失形式存在交互，不是“重述必然更好”。表17另比较无rephrase的成功教师上下文：外部Hint61.00/41.33，自己的成功响应61.50/43.17%；不能把这一上下文替换和加rephrase当同一实验。\n\n机制与长度证据：附D在32条成功Sudoku6×6响应、188,062 tokens上测教师评分变化，top 0.1%占绝对log-prob差52.9%，top 1%占98%。这是完整成功响应回看条件下的评分集中度，不是关键步骤的因果贡献或参数梯度分解；复制、格式、词汇可预测性仍可能解释，作者未做权重置乱。附E用另一批存档贪心响应重新tokenize长度，再配主表准确率作图；30B Sudoku H²SD平均8,470 tokens、GRPO14,552，但不是同批配对计算/墙钟对照，也没给正确/错误响应条件长度及重复检查次数，不能证明收益源自减少重复检查。\n\n本轮固定公开实现的额外范围：默认1节点×8 GPU、15 epochs，和论文64 H200及平台停止描述不同，未断言论文实际使用当前默认。学生上下文32,768；教师prompt与response各16,384，prompt按右侧截断，teacher响应只评分原响应前16,384 token，后续teacher mask为零且参与训练响应mask限制。因此“以完整成功响应作教师上下文”是算法叙述，不意味着当前实现始终无损读取/训练全部长轨迹。冻结教师teacher_sync_steps=0，未更新；数学评估16次temp=1，验证选点为1次贪心。公开README和源码可读，但数据、离线Hints与模型需另行准备；本轮没有验证训练复现或权重产物。",
+      "limits": "未复现；仅单轮谜题/数学、两Qwen3，非工具Agent，无Opus5.5/Fable5.2实证。保留优势符号不等于旧可解题不退化；单seed、同验证集选最佳，训练步数与采样预算不齐。7/21首发、10/11修订代表作。",
+      "method": [
+        "Kimi-K2.6离线生成带步骤与答案的参考Hint，每题最多验证5次；训练教师则冻结为学生初始副本，不用EMA。",
+        "学生无Hint采8条响应。成功项让教师回看原响应并按重述指令评分，仍训练原token；只把奖励优势乘0.8–1.2的正权重。",
+        "失败项让教师看已验证参考Hint，在学生原前缀上做reverse-KL；用top-100加尾部近似，不生成新教师改写轨迹。",
+        "单独用学生无参考Hint评估。逻辑每题1次、数学16次取平均接受率；按同一验证集选最好checkpoint，非独立最终测试。"
+      ],
+      "inspirations": [
+        "固定学生响应做“成败×损失”对照，并分别报告原可解、Hint可救及新题；加无关Hint和重述开关，测救回与误伤。",
+        "成功权重增加同均值常数、token位置打乱两项对照，区分只是提高整条响应权重，还是识别了真正有用的步骤。",
+        "同时对齐学生采样token、教师评分及Hint构造预算；把成功与失败响应的长度分开统计，再判断是否真正少走弯路。"
+      ],
+      "reviewedAt": "2026-11-29T14:33:52.187400+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2607.18955",
+        "https://arxiv.org/html/2607.18955v5",
+        "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/README.md",
+        "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/verl/trainer/ppo/core_algos.py",
+        "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/verl/trainer/ppo/rlsd_teacher_helper.py",
+        "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/verl/trainer/ppo/ray_trainer.py",
+        "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/scripts/train_h2sd.sh",
+        "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/configs/h2sd/common.yaml",
+        "https://github.com/kle1n2/H2SD/blob/1f66b907841f2fd818589d12e9d8e571687799c1/h2sd/prompts/rephrase/sudoku6x6_system.txt"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2607.18955",
+      "status": "pending",
+      "checkedAt": "2026-11-29T14:34:33.518798+00:00"
     }
   }
 ]
