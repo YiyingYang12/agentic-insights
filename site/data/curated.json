@@ -35379,5 +35379,125 @@
       "status": "pending",
       "checkedAt": "2026-11-28T20:27:20.737Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.33943",
+    "url": "https://arxiv.org/abs/2611.33943",
+    "id": "paper-skillsbench-lift-audit-2611-33943",
+    "title": "SkillsBench审计：行动Hint的开关收益，需独立试次与完整超时分母",
+    "summary": "作者最新仓库口径将无评分超时计0，审计8,769次公开运行。按基线开关技能，日志收益+2.65点，留出仅+0.02点且无显著增益；负收益组留出仍−6.9点且区间为负，不能据此声称Hint全无伤害。",
+    "insight": "用同一批no-skill结果判定原可解、训练门控并作为回退成绩，会把幸运成功重复计入收益。行动Hint评测应分开决策和评分试次，固定可见提示及超时口径，并同时报告救回与误伤；这是评测方法启发，不是目标模型训练效果。",
+    "limits": "未复现；6月历史快照、每条件≤3次。门控留出无显著增益，负组仍显著退化，不能认定Hint无害。门槛事后选定；无Opus5.5/Fable5.2、训练或撤Hint迁移实验。新版将无评分超时计0，勿混用arXiv v1数值。",
+    "dateLabel": "2026-11-25首发 · 核验11-27标记的仓库修订分析",
+    "evidence": "原arXiv全文与作者固定仓库修订稿、公开结果和数据表核验；未独立复现实验",
+    "originalTitle": "What Does Skill Lift Actually Measure? A Source-Code-Level Audit and Noise-Aware Reanalysis of SkillsBench",
+    "date": "2026-11-25",
+    "checkedAt": "2026-11-29T02:30:37.414855+00:00",
+    "originalDate": "2026-11-25",
+    "paperOriginalDate": "2026-11-25T08:02:04Z",
+    "paperUpdatedAt": "2026-11-25T08:02:04Z",
+    "updatedAt": "2026-11-25T08:02:04Z",
+    "firstSeenAt": "2026-11-26T04:00:01Z",
+    "lastSeenAt": "2026-11-28T22:00:01Z",
+    "tags": [
+      "Hint",
+      "行动指导",
+      "技能评测",
+      "选择偏差",
+      "误伤与救回",
+      "来源修订"
+    ],
+    "authors": [
+      "Haozhe Zhang",
+      "Zhen Long"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发日期：2026-11-25，当前仍为v1",
+        "url": "https://arxiv.org/abs/2611.33943"
+      },
+      {
+        "label": "arXiv v1原全文：旧计数口径",
+        "url": "https://arxiv.org/html/2611.33943v1"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2611.33943v1"
+      },
+      {
+        "label": "作者固定版本全文：超时计0后的分析",
+        "url": "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/paper/main_full.tex"
+      },
+      {
+        "label": "作者固定版本README：分析及外部依赖范围",
+        "url": "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/README.md"
+      },
+      {
+        "label": "固定分析清单：版本4、日期标为11月27日",
+        "url": "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/reanalysis/MANIFEST.json"
+      },
+      {
+        "label": "固定总体结果与超时分母",
+        "url": "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/reanalysis/results/base.json"
+      },
+      {
+        "label": "固定留出试次与负收益组结果",
+        "url": "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/reanalysis/results/split.json"
+      },
+      {
+        "label": "固定三项评分契约审计",
+        "url": "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/reanalysis/results/section3_revision.json"
+      },
+      {
+        "label": "固定公开配对单元表",
+        "url": "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/data/provenance_tables/S02/paired_cells.csv"
+      },
+      {
+        "label": "固定统计程序：只读核验，未运行",
+        "url": "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/reanalysis/skillgate_checks.py"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "作者仓库修订分析中，按基线决定是否加载技能，回放收益+2.65点，留出试次仅+0.02点且区间跨0；但负收益组留出仍−6.9点，不能把伤害全归噪声。",
+      "motivation": "行动Hint或技能看似救回难题、误伤易题时，如何排除少量试次的偶然成功、隐藏评分规则和不同框架自带提示，避免按同一批结果选开关又给开关打分？",
+      "novelty": "作者主张：评分契约差异与共享基线噪声会扭曲技能收益及开关评测。本站判断：最可迁移的是独立决策/评分和超时分母审计；这不证明所有Hint无害，也未证明撤提示后的学习迁移。",
+      "evidenceScope": "阅读范围与版本：已读arXiv v1全文II–IX，以及作者仓库固定commit d2899e556c420a96af7c3d86074676d1a900c24d的完整main_full.tex、README、MANIFEST、base/split/tasks/section3_revision结果、配对表及门控程序相关实现。arXiv首发2026-11-25T08:02:04Z，目前只列v1；仓库MANIFEST标记2026-11-27、analysis_version=4，称主数据口径为v3。这里主要数值采用固定仓库修订稿，不把仓库日期冒充arXiv修订日期；revisedAt为null。仅核公开来源并对表格做简单计数与均值校验，未运行作者统计程序、模型或评分器。\n\n数据与模型角色：原始9,420行来自6月历史导出；早期2,830行已上游筛为每条件最早3个非超时、有限评分且留日志的run，后期6,590行包含超时。新版对审计任务中1,029个无评分超时记0，其中1,013个进入配对单元；另外574行未配对、77行任务不在库，得到8,769试次、1,531个配置×任务单元、28配置、83/87任务。1,272单元每臂3次，83单元至少一臂仅1次。固定表中模型包括Claude Code Haiku/Opus/Sonnet 4.5、Opus4.6、Codex GPT-5.2、Gemini CLI 3 Flash/Pro及后期Opus4.7、GPT-5.5等；不存在Opus5.5/Fable5.2直接结果。不是teacher/student训练实验：语言模型权重没有在此重训，技能是推理时可按需读取的目录、指导与脚本；无on-policy训练或训练后撤Hint迁移实验。\n\n总量与评分边界：按单元等权平均，无/有技能26.48%/44.07%，差17.59百分点；并非所有试次简单pool或每任务等权。598单元正、727平、206负；921/1,531基线为0的单元算术上不能下降。10万次单元内标签置换，83任务用BH控制FDR10%，30任务显著正、无任务显著负；低功效和条件内相关干扰仍可能掩盖伤害。两项评分器受控对照针对地震距离的指定投影、Excel公式缓存；洪水阈值约定仅源代码证据。三任务66单元平均+68.4点，约占累计lift的17%，去掉后总体17.6→15.3点；这不是17%收益由隐藏规则造成的因果分解，作者尚未用补齐题面的新代理运行验证。4个任务有占位目录也不等于已证实有害。\n\n门控结果：相对始终加载技能，r0<0.8才加载的门槛在日志回放+2.65点[1.85,3.53]，标签置换后仍+3.5点，留出仅+0.02点[-0.85,0.90]。最大收益/避险随机森林回放+2.79/+1.72，置换+6.1/+5.5，留出−0.13[-1.04,0.79]/−0.89[-1.98,0.22]。只有基线与框架特征的森林留出−1.43[-2.68,-0.17]；选决策试次赢家的Best-of-two为−1.65[-2.99,-0.29]，均出现负区间。核心问题是同一r0同时进入门控特征、目标差值和拒绝加载后的回退得分；只跨cell交叉验证不能消除单元内部耦合。固定代码中Best-of-two仅在差值>0时加载，决策平局会跳过技能。\n\n负效应没有消失：每次决策试次负收益的约163单元，决策差−55.6点，留出仍−6.9点，95%区间[-12.9,-0.7]；这支持该选中组平均负效应仍在，而不能定位哪条技能有害或区分技能作用与条件内系统干扰。按高基线选中的约271单元则−20.8→留出−0.1[-4.9,4.7]。不能用前后比值计算真实伤害占比。范围也不是目标模型的外推结论。\n\n留出与预算：只有每臂至少2次的1,448单元可留出，83个被排除；每次每臂只留1次评分。森林60次随机划分、无模型规则2,000次，任务bootstrap10,000次；重复划分复用相同记录，不是新增实验，bootstrap内未重训森林。阈值/超参曾在全数据可见时选定，故只是事后固定策略的鲁棒性检查，不是完全未触碰数据上的前瞻检验。森林17特征、25棵深度5树与仅基线/框架20棵深度4树不同，不能独立归因静态技能特征。正基线子集AUC按cell切折约0.62，按任务切折约0.55；不能把全体高AUC当伤害识别成功。\n\n超时与可见提示：新版后期有/无技能超时720/3,049与714/2,960，23.6%/24.1%，比0.98[0.88,1.09]；未证明整体超时差异，更未核工具或token总成本。arXiv v1原先删除无评分超时，得到7,554试次/1,421单元、门槛留出+0.12点、负组−9.9点及超时比1.26；不应混用两套分母或继续把1.26当新版结论。维护者抽取的190条OpenHands首轮提示中，155/184有技能与4/6无技能运行都列48条内置技能；这是小范围导出审计，不证明全部运行如此，更不能因果归咎于目录稀释。未重新抽取原始全轨迹，原始导出和任务树仍有外部依赖。",
+      "limits": "未复现；6月历史快照、每条件≤3次。门控留出无显著增益，负组仍显著退化，不能认定Hint无害。门槛事后选定；无Opus5.5/Fable5.2、训练或撤Hint迁移实验。新版将无评分超时计0，勿混用arXiv v1数值。",
+      "method": [
+        "先固定公开历史日志；新版把无评分超时计0，保留1,531个配置×任务配对单元，每条件最多3次；比较有无推理时技能，未训练语言模型。",
+        "对照题面、参考解、评分器和技能文件：两项以受控评分器运行验证遗漏要求，一项仅源代码核验；不把全部收益归因于泄漏。",
+        "在单元内置换有无技能标签，做任务级检验及多重校正；另对决策时的高基线组、负收益组，用留出试次重新计分。",
+        "将门控决策与评分试次分离，每条件留1次；对固定门槛和随机森林比较原日志回放、标签置换与留出收益，并按任务切折检查泛化。"
+      ],
+      "inspirations": [
+        "用独立探针决定是否给行动Hint，再以全新配对试次评分；按任务或家族划分训练验证，先冻结门槛，并用标签置换检查虚假收益。",
+        "分别报告原可解题的误伤、救回题的收益及区间；把超时计入统一分母，同时核对两臂实际可见的系统提示、技能目录和评分契约。",
+        "补做同题面明确评分规则的对照，并固定工具/时间预算、记录token和工具次数；这些是建议，本文未完成新代理实验或成本归因。"
+      ],
+      "reviewedAt": "2026-11-29T02:30:37.414855+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.33943",
+        "https://arxiv.org/html/2611.33943v1",
+        "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/paper/main_full.tex",
+        "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/README.md",
+        "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/reanalysis/MANIFEST.json",
+        "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/reanalysis/results/base.json",
+        "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/reanalysis/results/split.json",
+        "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/reanalysis/results/section3_revision.json",
+        "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/data/provenance_tables/S02/paired_cells.csv",
+        "https://github.com/rrrrr4788/skillsbench-lift-reanalysis/blob/d2899e556c420a96af7c3d86074676d1a900c24d/reanalysis/skillgate_checks.py"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.33943",
+      "status": "pending",
+      "checkedAt": "2026-11-29T02:31:07.714409+00:00"
+    }
   }
 ]
