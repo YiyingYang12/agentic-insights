@@ -35499,5 +35499,235 @@
       "status": "pending",
       "checkedAt": "2026-11-29T02:31:07.714409+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2605.17873",
+    "url": "https://arxiv.org/abs/2605.17873",
+    "id": "paper-hint-sd-2605-17873",
+    "title": "HINT-SD：先定位失败行动，再把局部Hint蒸馏给无Hint学生（代表方法）",
+    "summary": "HINT-SD只在失败相关行动上做反馈自蒸馏。Qwen3-4B无额外回看Hint测试，BFCL Avg@4由25.94到41.88、AppWorld由5.98到18.46；但未报告原可解组误伤，Single的BFCL Best@4仍低于密集反馈基线。",
+    "insight": "将反馈文本、干预位置和损失范围拆开验证，比单看加Hint成功率更能判断迁移。这里教师重评原学生动作，测试不额外提供回看Hint；成功样本mask为0却没有保持约束，不能据此认为旧能力不退化。",
+    "limits": "未复现；5/18首发、10/2修订代表作。无Opus5.5/Fable5.2实证。测试不加回看Hint，但未单列原可解题误伤；成功轨迹零损失不保证保留能力。位置干预仍带Hint，未做通用/无关Hint对照；2.26倍仅训练步耗时。",
+    "dateLabel": "2026-05-18首发 · 10-02 v3修订 · 代表方法补读",
+    "evidence": "v3方法、实验、附录与固定公开实现核验；未独立复现实验",
+    "originalTitle": "HINT-SD: Targeted Hindsight Self-Distillation for Long-Horizon Agents",
+    "date": "2026-05-18",
+    "checkedAt": "2026-11-29T08:24:06.253928+00:00",
+    "originalDate": "2026-05-18",
+    "paperOriginalDate": "2026-05-18T05:34:03Z",
+    "paperUpdatedAt": "2026-10-02T15:21:59Z",
+    "updatedAt": "2026-10-02T15:21:59Z",
+    "firstSeenAt": "2026-11-29T08:31:57.035350+00:00",
+    "tags": [
+      "Hint",
+      "行动指导",
+      "局部蒸馏",
+      "EMA教师",
+      "无Hint评估",
+      "代表方法"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发及v3修订日期",
+        "url": "https://arxiv.org/abs/2605.17873"
+      },
+      {
+        "label": "HF作者摘要与说明：指标摘要版本较旧",
+        "url": "https://huggingface.co/papers/2605.17873"
+      },
+      {
+        "label": "v3方法、实验及附录A–C",
+        "url": "https://arxiv.org/html/2605.17873v3"
+      },
+      {
+        "label": "作者公开代码说明（固定版本）",
+        "url": "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/README.md"
+      },
+      {
+        "label": "固定训练实现：EMA、原动作token与成功轨迹mask",
+        "url": "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/train/trainer.py"
+      },
+      {
+        "label": "固定reverse-KL与top-k近似实现",
+        "url": "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/train/self_distillation.py"
+      },
+      {
+        "label": "固定训练默认参数",
+        "url": "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/train/arguments.py"
+      },
+      {
+        "label": "固定评估入口与预算",
+        "url": "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/eval/eval.py"
+      },
+      {
+        "label": "固定交互评估：不调用回看反馈",
+        "url": "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/eval/interactive_eval.py"
+      },
+      {
+        "label": "固定AppWorld数据划分映射",
+        "url": "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/scripts/setup_appworld.sh"
+      },
+      {
+        "label": "固定反馈视野与截断实现",
+        "url": "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/train/appworld_feedback.py"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "HINT-SD回看学生失败轨迹，最多挑3个行动，将带反馈教师的分布蒸馏到无反馈学生的原动作token；测试不加回看Hint。增益可见，但未证明原可解题不受损。",
+      "motivation": "长任务的报错常在错误决策之后出现；给整段轨迹或每轮都写Hint，可能把监督放在后续症状上。应区分“纠正内容好不好”和“在哪个行动上训练”。",
+      "novelty": "作者主张：全轨迹回看与稀疏行动监督比密集局部反馈有效。本站判断：可迁移的是监督位置和token范围；未有随机位置、通用/无关Hint及原可解组保持对照，不能宣称已分离各因素。",
+      "evidenceScope": "来源与时间：完整读arXiv v3方法、全部主表和附录A–C，并只读作者公开commit bc95b44192b06328a88773dbf3b345fa1c499093中的训练、损失、反馈与评估相关实现。论文首发2026-05-18T05:34:03Z，v3修订2026-10-02T15:21:59Z；本轮为代表方法补读，不是近7/30天新发布。HF旧摘要仍写18.80 percent，v3写最多13.60个百分点，本文使用v3各表的具体指标。verified仅指来源核验，没有运行作者代码、模型、环境或复现实验。\n\n模型与信息可见性：主模型Qwen3-4B-Instruct-2507，另有Qwen2.5-3B/7B；没有Opus5.5或Fable5.2直接实证。学生用原任务和交互历史采样当前策略轨迹，失败结果用于筛选；正文用同policy记号表示回看教师，附录及代码明确教师LoRA从学生初始化并作EMA，旧权重0.999、新学生0.001。它既生成定位反馈，也在原学生动作前缀上给出带反馈的词分布。不是把教师重roll的完整新轨迹去Hint后拿来SFT。代码每个global step向vLLM同步相应学生/教师adapter；属于当前学生采样上的反馈自蒸馏，但EMA教师及生成/训练引擎不同，不宣称逐token分布严格无偏一致。\n\n损失与保持边界：每条失败轨迹最多定位3步，Single只取首个失败相关步骤，Multi多目标；教师看到原历史和对应反馈，学生不见反馈；对原动作token做D_KL(student||teacher)，teacher stop-gradient。代码将成功轨迹、未找到目标及无有效token的样本mask置0，仅以选中token归一化；没有同时对成功轨迹施加正向保持损失。默认学生top100词加tail桶近似，并非实际全词表精确KL。原动作的后续历史继续保留其真实失败状态，没有假设纠正后会自动得到另一条世界状态。代码默认回看轨迹最多保留末12,000字符，早期部分可能被裁掉，故论文“全轨迹”理念不等于每次实现都完整保留所有历史。\n\n训练与测试：所有rollout优化方法每题4条、15epochs，单H200；LoRA仅q/v投影，rank32/alpha64/dropout0.05，AdamW学习率BFCL5e-6、AppWorld3e-6，前5%warmup，按eval最高reward选checkpoint。BFCL仅Base和Long Context多轮类别，train/eval/test按5:1:4。当前AppWorld setup把train/dev/test_normal映射到train/eval/test文件。论文未列各测试集精确任务数与切分seed，本轮固定代码引用的BFCL split-ID文件URL返回404，未推测分母。测试每题4次报Avg@4和Best@4；后者不能当pass@1。公开评估入口默认不生成/插入回看Hint，仍保留常规任务、API和环境上下文；默认温度0.6、每动作上限1024token、上下文24576token、BFCL20/AppWorld40步，enable_thinking=False；这些是当前代码默认值，未核原论文逐次运行配置。\n\n主表与两面结果：BFCL初始Avg@4/Best@4为25.94/36.25，Multi为41.88/48.75；AppWorld初始5.98/13.85，Multi18.46/31.11。各指标最强基线分别为BFCL Avg GRPO31.56、Best OpenClaw45.00，AppWorld SDPO9.74/19.32；对应提升10.32/3.75及8.72/11.79点，不应把13.60点说成所有最强基线平均增益（13.60是BFCL Avg相对OpenClaw28.28）。Single为36.25/43.13和16.54/29.40；其BFCL Best43.13低于OpenClaw45.00。SFT用GPT-5.4-mini每训练任务最多10条候选，成功则选成功否则选最高reward，非全部都成功；本方法与其教师采样预算不相等。没有按训练前原可解/不可解题分别报告迁移和退化，不能据总体提升或成功样本不更新推出无遗忘。\n\n位置干预与反馈质量：同一失败base轨迹生成一条Hint和目标轮，Start放进全新rollout开头，Target回放失败前缀后在原目标行动前放入；两臂各对各自无反馈rollout，反馈在后续一直可见。BFCL相对各自对照+2.68/+8.67点，差5.99；AppWorld+0.44/+2.16，差1.72。这是带Hint推理干预，且有新rollout/固定失败前缀的条件差异，不是固定同状态的纯位置因果对照，也不等于去Hint后的提升。未报告随机位置、通用共享Hint、长度匹配安慰Hint或无关Hint实验；环境原始反馈对照不等同这些消融。\n\n教师源与测量：环境反馈Multi的Avg为36.25/15.90，固定初始教师37.50/14.40，EMA教师41.88/18.46；更大GPT-5.4-mini反馈48.59/20.81。主方法无需该外部模型，但SFT、较强反馈变体和质量评估使用了它。631条失败BFCL轨迹挑765步，GPT-5.4-mini将90.7%判为相关（58.2%显式执行、32.5%推理/状态），并作为silver reference做另一次定位；精确重合85.4%/57.4%，±1轮重合92.6%/85.1%。这是同模型自动标注的参考，非人工金标准或反事实根因证明。\n\n成本与复测：论文报告dense per-turn OpenClaw对比训练步耗时84.76→37.45秒、首epoch峰值显存126→85GB；约2.26倍/1.48倍，不是总训练、教师外部API或最终推理成本降低的证明，固定rollout数也不是等算力。附B重复运行Multi Avg为BFCL42.32±0.71、AppWorld18.39±0.79；论文没有写重复次数、具体seed或置信区间。3B/7B BFCL Avg17.34±0.76/38.23±0.59，相比GRPO10.32/26.05；不把不同骨干、表1单点与复测均值混用。",
+      "limits": "未复现；5/18首发、10/2修订代表作。无Opus5.5/Fable5.2实证。测试不加回看Hint，但未单列原可解题误伤；成功轨迹零损失不保证保留能力。位置干预仍带Hint，未做通用/无关Hint对照；2.26倍仅训练步耗时。",
+      "method": [
+        "学生先无额外Hint执行；EMA同模型回看失败轨迹，定位1至3个失败相关步骤，并给每步短纠正。成功轨迹跳过该蒸馏损失。",
+        "教师看到原历史加局部反馈，学生只看原历史；二者对同一原动作token计算分布，不采教师新轨迹作为训练答案。",
+        "仅目标动作片段做学生到教师的reverse-KL，教师停梯度；公开实现用学生top-100词加剩余概率桶近似，LoRA更新学生。",
+        "在BFCL两类多轮任务与AppWorld训练后，不加回看Hint评估；另用同条Hint比较开局新rollout与失败前缀回放后的插入位置。"
+      ],
+      "inspirations": [
+        "将Hint内容、插入位置和训练token范围分别消融：固定反馈文本及预算，增加随机位置、通用Hint与无关Hint，避免把定位和额外监督混为一个变量。",
+        "训练后无Hint测试分别统计原可解题误伤、失败题救回；再比较成功轨迹保持损失或回放。只给失败轨迹零/非零mask不能保证旧能力不退化。",
+        "为长轨迹记录实际进入分析器的上下文和被截掉的步骤；同步报告教师反馈token、工具次数、总训练时间及推理预算，避免只比较单步计时。"
+      ],
+      "reviewedAt": "2026-11-29T08:24:06.253928+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2605.17873",
+        "https://arxiv.org/html/2605.17873v3",
+        "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/README.md",
+        "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/train/trainer.py",
+        "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/train/self_distillation.py",
+        "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/train/arguments.py",
+        "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/eval/eval.py",
+        "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/eval/interactive_eval.py",
+        "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/scripts/setup_appworld.sh",
+        "https://github.com/wgcyeo/HINT-SD/blob/bc95b44192b06328a88773dbf3b345fa1c499093/src/train/appworld_feedback.py",
+        "https://huggingface.co/papers/2605.17873"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2605.17873",
+      "status": "pending",
+      "checkedAt": "2026-11-29T08:27:45.985313+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2610.36082",
+    "url": "https://arxiv.org/abs/2610.36082",
+    "id": "paper-fin-sd-2610-36082",
+    "title": "Fin-SD：具体Hint换成通用提醒后，增益还剩多少？（代表方法）",
+    "summary": "Fin-SD只在首个概念错误前缀后，对无Hint学生新采样片段做反馈自蒸馏。20B学生金融测试69.16到72.19；保留错误定位的通用提醒达72.52。近似结果并不证明具体Hint与通用Hint等效，也未分离位置贡献。",
+    "insight": "最值得迁移的是把Hint内容与错误位置拆成实验变量。该论文的通用提醒仍享有答案辅助定位，所以需要内容×位置交叉消融；总体提升之外，还应单列原可解组误伤，不能把未训练成功轨迹当成保留能力的证据。",
+    "limits": "未复现；10/26代表方法。仅20B，无Opus5.5/Fable5.2实证。通用与具体Hint差异小不证明等效；仍用答案定位。22/238测试题共享训练公式；未单列原可解题误伤，成本仅评估token。公开默认实现与论文定义有差异，未核原始run配置。",
+    "dateLabel": "2026-10-26首发 · v1 · 代表方法补读",
+    "evidence": "v1完整主文及作者固定关键实现只读核验；未核原始run配置或独立复现",
+    "originalTitle": "How Much Does the Hint Matter? Scope Conditions for Hindsight Self-Distillation in Financial Reasoning",
+    "date": "2026-10-26",
+    "checkedAt": "2026-11-29T08:26:57.087428+00:00",
+    "originalDate": "2026-10-26",
+    "paperOriginalDate": "2026-10-26T18:07:20Z",
+    "firstSeenAt": "2026-11-29T08:31:57.035350+00:00",
+    "tags": [
+      "Hint",
+      "通用提醒",
+      "错误定位",
+      "无Hint评估",
+      "局部自蒸馏",
+      "代表方法"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始日期及摘要",
+        "url": "https://arxiv.org/abs/2610.36082"
+      },
+      {
+        "label": "v1完整方法、实验与局限",
+        "url": "https://arxiv.org/html/2610.36082v1"
+      },
+      {
+        "label": "作者公开代码说明",
+        "url": "https://github.com/johnnyhyu/fin-sd"
+      },
+      {
+        "label": "固定作者说明：论文代码映射及逐seed归档边界",
+        "url": "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/docs/PAPER-MAP.md"
+      },
+      {
+        "label": "固定默认教师与采样配置",
+        "url": "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/pipeline/config.py"
+      },
+      {
+        "label": "固定局部采样及带Hint目标实现",
+        "url": "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/pipeline/probing_script.py"
+      },
+      {
+        "label": "固定全词表KL实现",
+        "url": "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/pipeline/loss_script.py"
+      },
+      {
+        "label": "固定OPSD前向KL基线实现",
+        "url": "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/opsd/train.py"
+      },
+      {
+        "label": "固定论文与通用Hint预设",
+        "url": "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/configs/finsd.env"
+      },
+      {
+        "label": "固定通用Hint内容开关",
+        "url": "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/configs/placebo.env"
+      },
+      {
+        "label": "固定数据卡及公式重叠/许可边界",
+        "url": "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/data/DATASHEET.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "Fin-SD先定位首个概念错误，再用带Hint教师重评无Hint学生新采样的100个token。金融测试提升约3点；通用提醒与具体Hint接近，但定位和失败筛选没有被移除。",
+      "motivation": "Hint收益可能来自具体纠错内容，也可能来自指出何时出错。只比较有无Hint会混合内容、定位与采样范围，需在保留相同训练过程时替换反馈内容。",
+      "novelty": "作者主张：反馈自蒸馏能迁移到金融推理，错误位置可能比细致内容更重要。本站判断：通用提醒是有用对照，但位置仍由答案辅助确定，未交叉随机位置，不能把收益因果归为定位。",
+      "evidenceScope": "阅读范围：核读arXiv v1完整主文，重点§3–7方法、表2–5及限制；独立复核另只读作者公开commit f6f268f33af9162a04b0374cada20eaa09b07fd1的README、PAPER-MAP、ARCHITECTURE、DATASHEET、finsd/placebo预设及config、probing、loss、OPSD训练的相关代码段。没有运行作者代码、模型或复现实验，不称全仓审计；未取得论文原始run配置或逐seed产物。论文首发2026-10-26T18:07:20Z，本轮未见修订；这是较早代表方法补读，不作为近7/30天新发布。verified仅为来源核验；下面分别说明论文定义与当前公开默认实现，后者不能倒推原论文运行配置。\n\n信息流与模型（论文定义）：学生是GPT-OSS-20B、medium reasoning effort；提示教师是每个epoch开始时冻结的上一轮学生副本，不是EMA。Hint writer同为该冻结模型，强教师消融换GPT-OSS-120B写反馈；训练时重评token的教师仍是冻结副本。学生生成完整尝试后，用真实答案判定对错；Hint writer同时见题、失败轨迹及答案，输出首个错误片段的逐字引用、短评和算术/概念分类。按引用的字符位置截断，不能假定精确token定位或此前每一步一定正确。纯算术错误不反传，但评估仍计错；正确及超预算未完成的训练题也不用于该更新，因此不代表全部失败分布。\n\n无Hint学生的局部自蒸馏：在错误前的原学生前缀上，当前学生不看Hint重新采样100个token；带Hint冻结教师对同一token序列评分，最小化全词表D_KL(student||teacher)。原前缀mask掉，只更新新采样片段。这里是当前学生重采样的局部动作/推理分布对齐，不是拿教师完整新轨迹删除Hint后直接SFT；反馈仍间接含真实答案提供的定位和纠错信息。训练10轮，每轮重新挖失败并刷新冻结教师；训练后测试不给Hint或答案。\n\n数据与优化：从FinanceReasoning的3,133个公式库条目筛选295个公式，构造并人工核验220道唯一答案题，80/20训练/验证。GPT-OSS-120B用于难度筛选、DeepSeek-V4-Flash用于可行性检查，GPT-5.5生成候选题；论文所写Claude Fable 5用于数据批评，不能改写成Fable5.2，亦非该方法实验证明的Hint教师。主实验仅20B学生，没有Opus5.5/Fable5.2直接实验。每轮约60个预算内失败，约35个算术错误排除，剩约25个训练样本。总20个optimizer steps中15步warmup；所有线性层LoRA，attention rank64/alpha128，expert rank8，AdamW 2e-5、有效batch16；推理上限8192token。按域内验证选择最佳epoch，与OPSD和SFT相同选择口径；调参范围有限。\n\n实现与实验可复核边界：固定config.py默认FROZEN_TEACHER=False；probing_script.py的带Hint目标默认由正在训练的HF模型在no_grad下计算，并非整个epoch固定权重的教师。打开该开关则禁用LoRA adapter、使用基座目标，也不能直接等同论文每轮重冻上一轮学生的定义。vLLM采样权重在epoch边界合并刷新，代码明确epoch内可能相对当前HF学生陈旧，所以不将当前代码所有更新称为严格on-policy。以上为当前公开默认路径的静态核验，未核其是否与报告实验使用同一配置。PAPER-MAP另注明逐seed输出被覆盖、没有保留归档，均值/标准差/区间在仓库外汇总；本轮未独立重算这些统计。\n\n主结果与成本口径：FinanceReasoning-Hard统一238题，Fin-SD、消融和OPSD各5个训练seed，SFT 3个seed；基线5次独立推理。T=0不等于运行完全确定，论文注明推理与LLM判卷仍可能产生差异。Fin-SD准确率72.19±1.79，95%CI 70.0–74.4；基线69.16±1.85，约+3.03个百分点；OPSD70.42±1.64，SFT62.46±3.50。完成率依次92.19、91.18、89.75、99.02；更高完成率并不直接对应更高准确率。Fin-SD 508.5k、基线525.8k、OPSD562.1k、SFT228.9k都是238题评估的累计token；相对OPSD少9.5%、基线少3.3%，不是每题token，更不是含教师反馈、重采样及训练的全流程成本。均值或区间重叠不能替代显著性或等效检验。固定OPSD实现opsd/train.py调用run_loss，实际为D_KL(teacher||student)的forward-KL；Fin-SD预设使用reverse-KL，和局部定位、提示长度等同时变化，因此对OPSD的差异不能单独归因于短Hint优于完整参考解。此实现差别不替代论文的KL方向受控消融。\n\n通用Hint消融：将具体纠错换为固定“Your mistake is conceptual”，准确率72.52，对具体Hint72.19差+0.33点，在seed波动内；作者称无显著差异，但没有给正式统计等效证据。失败筛选、答案辅助定位、错误前缀和训练窗口都保留，故它不是无Hint基线，也不是无需定位。没有将位置随机/偏移与内容替换交叉，不能证明全部增益仅由错误位置造成。换120B写Hint时reverse-KL同为72.19；forward-KL为71.26对20B写Hint的70.93。reverse-KL对forward-KL的20B writer结果为72.19对70.93；100token对8192token采样为72.19对71.09。短片段的反传内存讨论不是端到端训练耗时测量。与HINT-SD较小学生和行动任务上强反馈改善不同，这里仅是条件相关结果；学生能力、任务知识或教师差距等解释尚非因果证明。\n\n泛化和保留能力：17/295公式与22/238评估题解重合，结果应理解为同域迁移，不能声称严格新公式OOD。MMLU-Pro去掉经济/商业约10k题只做单次评估，整体68.91到68.34，化学下降5.47点；FinTrust七维14指标同为单次，部分指标退化，不能据此保证普遍无遗忘或合规。没有按训练前原可解题/不可解题报告误伤和救回；正确训练轨迹未更新也不等于保持约束。错误类型48/50人工抽检正确仅是小样本分类审计，不等于定位准确率或反事实根因核验。\n\n仓库补充范围：README给出finsd、placebo、hint120b、forwardKL、rollout8192、opsd、sft预设；裸配置默认120B，但论文finsd预设20B，不能把默认模型当论文学生。length-penalty及tuned预设明确不属论文报告实验。README标代码Apache-2.0、语料CC-BY-4.0；数据卡将语料许可与代码许可分开；未下载语料、启动训练或调用模型。",
+      "limits": "未复现；10/26代表方法。仅20B，无Opus5.5/Fable5.2实证。通用与具体Hint差异小不证明等效；仍用答案定位。22/238测试题共享训练公式；未单列原可解题误伤，成本仅评估token。公开默认实现与论文定义有差异，未核原始run配置。",
+      "method": [
+        "按论文定义，当前学生解题并按标准答案筛失败；冻结教师找首个概念错误、给出原文定位和短Hint。正确、纯算术错误及超预算未完成样本不用于该更新。",
+        "在错误前截断轨迹；学生只见题目和前缀，不见Hint，重新采样100个token。教师见同一前缀及Hint，对这些相同token给出分布。",
+        "只对新采样片段做全词表reverse-KL，教师停梯度，LoRA更新学生。每轮结束将学生复制为下轮冻结教师，再挖掘当前失败。",
+        "训练后不加Hint评估；保持定位和训练流程，把具体Hint换成固定“Your mistake is conceptual”，另比较强Hint writer、KL方向与采样长度。"
+      ],
+      "inspirations": [
+        "做内容×位置交叉对照：具体、通用、无关Hint分别配正确、随机或偏移位置；固定失败题、前缀与采样预算，区分内容增益和定位增益。",
+        "强Hint writer有无优势要按学生已有能力与失败类型分层；同时单列原可解题误伤、失败题救回，并在训练后统一撤去Hint测试。",
+        "同时记录失败筛选、定位、教师重评、训练与评估token；加入未完成和算术失败，避免因排除难例或只报告评估成本而误判效率。"
+      ],
+      "reviewedAt": "2026-11-29T08:26:57.087428+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2610.36082",
+        "https://arxiv.org/html/2610.36082v1",
+        "https://github.com/johnnyhyu/fin-sd",
+        "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/docs/PAPER-MAP.md",
+        "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/pipeline/config.py",
+        "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/pipeline/probing_script.py",
+        "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/pipeline/loss_script.py",
+        "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/opsd/train.py",
+        "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/configs/finsd.env",
+        "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/configs/placebo.env",
+        "https://github.com/johnnyhyu/fin-sd/blob/f6f268f33af9162a04b0374cada20eaa09b07fd1/data/DATASHEET.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2610.36082",
+      "status": "pending",
+      "checkedAt": "2026-11-29T08:27:45.985313+00:00"
+    }
   }
 ]
