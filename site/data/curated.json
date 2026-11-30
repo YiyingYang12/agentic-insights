@@ -35878,5 +35878,84 @@
       "status": "pending",
       "checkedAt": "2026-11-29T14:34:33.518798+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2610.11291",
+    "url": "https://arxiv.org/abs/2610.11291",
+    "id": "paper-semi-opd-2610-11291",
+    "title": "Semi-OPD：先固定学生轨迹，再判断是否需要持续重采样（代表方法）",
+    "summary": "Semi-OPD把初始学生响应与教师评分固定下来，但每步重算学生优势。同训练长度上限的17对比较中，14对的曲线平均优于持续重采样OPD；它提示离线轨迹是否有用，要同时看学生能力、教师兼容性及损失。",
+    "insight": "对Hint研究，可先拆开轨迹来源、提示条件、刷新频率与教师信号，再比较无Hint留出表现。本文没有提示删除试验；摘要最高13.6点来自不同训练cap的主表平均，不能当成等预算因果提升。",
+    "limits": "未复现；数学蒸馏、仅一对模型测代码迁移，无工具Agent或Opus5.5/Fable5.2验证。未研究撤Hint或旧可解题保留；兼容性相关不等于因果阈值。主表与17对曲线的长度预算不同，最高加速不含评估。10月8日代表作。",
+    "dateLabel": "代表方法｜10月8日v1首发；本轮补读，非本周新论文",
+    "evidence": "完整方法、实验及附录来源核验，关键PDF图目视复核；未复现，无目标闭源型号Hint实证",
+    "originalTitle": "When Do We Need On-Policy Distillation? Distilling on Offline Student Rollouts Is Often Better",
+    "date": "2026-10-08",
+    "checkedAt": "2026-11-30T02:30:25.749701+00:00",
+    "originalDate": "2026-10-08",
+    "paperOriginalDate": "2026-10-08T05:54:03Z",
+    "firstSeenAt": "2026-11-30T02:33:11.955860+00:00",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "Semi-OPD",
+      "师生兼容性",
+      "离线学生轨迹",
+      "代表方法"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与唯一v1提交历史",
+        "url": "https://arxiv.org/abs/2610.11291"
+      },
+      {
+        "label": "v1完整方法、实验、附录A–E与模型链接",
+        "url": "https://arxiv.org/html/2610.11291v1"
+      },
+      {
+        "label": "原始PDF及图表",
+        "url": "https://arxiv.org/pdf/2610.11291v1"
+      },
+      {
+        "label": "Hugging Face作者提交页与收录日期",
+        "url": "https://huggingface.co/papers/2610.11291"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "Semi-OPD固定初始学生响应和教师评分，每步重算学生优势。17对同cap比较中，14对的训练曲线平均优于OPD；并非教师越强或轨迹越新就越好。",
+      "motivation": "持续重采样能贴近当前学生，却可能把前缀推到教师不擅长指导的位置。本文检验冻结初始学生轨迹，能否在分布匹配、完整推理覆盖和采样成本间取得更好结果。",
+      "novelty": "作者主张初始师生兼容性决定何时需要OPD，固定初始学生响应可更准、更省。本站判断：同cap的17对比较有说服力，但overlap相关不是通用因果阈值，base学生反例也限制了适用范围。",
+      "evidenceScope": "已读arXiv v1方法§2–5、附录A–E与提交历史，并目视核对原PDF关键图；未运行代码或复现实验。首发2026-10-08，HF作者提交于10-12，本轮补读不作为新发布。未找到可核作者实现仓库。verified仅指来源核验。\n\n方法条件：固定初始学生响应与冻结教师的token评分，每步重算当前学生log-prob及停止梯度的优势。缓存相对初始学生同分布，但相对后续学生会陈旧；“teacher on-policyness”指分布接近，并非从教师采样。DAPO-Math去重14,116题，每步128题、每题一响应，双方题序、教师和优化设置相同。17对涵盖Qwen3、DeepSeek-R1-Distill及Nemotron-Cascade-2；精确checkpoint见原文Table3，无Opus5.5/Fable5.2。\n\n主比较双方训练cap相同：non-thinking 4K、thinking 16K。四项数学基准以avg@32平均正确率衡量，非pass@32，评估cap32K（Nemotron40K）。Table3的曲线平均增益为14正3负，最大7.57个百分点；初始top-64 overlap与增益r=-0.73只是17对相关。3seed证据限三对模型的AIME24/25曲线，不能外推所有实验。\n\n摘要13.6点来自Table1：Qwen3-1.7B←Qwen3-4B-Instruct-2507，39.8对26.2，是step60/80/100及四基准的avg@32平均；此处OPD16K、Semi-OPD4K，非同cap最终收益。最高11.4倍对应Table4的100步H100 GPU-hours（56.8对5.0），已含初始采样、教师评分和优化，不含评估，且同样cap不同；不是等准确率或闭源API成本。\n\n适用边界：完整缓存覆盖消融对齐总训练token，但改变轨迹数量；base学生反例表明初始响应质量是前提。代码迁移仅一对模型的HumanEval/Plus，未测多轮工具Agent、撤Hint或原可解题保留。缓存长度固定不证明训练后推理更短；自纠正词密度只是风格代理，不是成功纠错。本文可启发轨迹来源与刷新策略对照，本站建议尚未运行。",
+      "limits": "未复现；数学蒸馏、仅一对模型测代码迁移，无工具Agent或Opus5.5/Fable5.2验证。未研究撤Hint或旧可解题保留；兼容性相关不等于因果阈值。主表与17对曲线的长度预算不同，最高加速不含评估。10月8日代表作。",
+      "method": [
+        "初始学生对14,116条去重数学题各采一条响应；保留生成cap与模板，之后不刷新缓存。",
+        "冻结教师只给这些学生前缀评分一次，缓存token log-prob；不先做教师响应SFT，也不生成教师改写。",
+        "每个优化步重算当前学生log-prob及教师减学生的优势，停止优势梯度后训练采样token，不能直接缓存旧优势。",
+        "在相同题序与设置下对比持续重采样OPD；再看top-64兼容性、轨迹来源/覆盖消融和无额外提示的数学及代码评估。"
+      ],
+      "inspirations": [
+        "把固定初始学生缓存、定期刷新、持续刷新作同题对照；固定教师、损失、生成cap和总token，另报含采样/评分的总成本。",
+        "对Hint保留、删除、删除后改写、重新无Hint采样分别记行为策略与输入条件；按原可解、提示可救和新留出题分层测救回与退化。",
+        "有logits时先测前缀兼容性与正/负监督比例；拿不到时改测可见行动的成功率、重复工具调用和成本，勿用CoT词密度替代纠错。"
+      ],
+      "reviewedAt": "2026-11-30T02:30:25.749701+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2610.11291",
+        "https://arxiv.org/html/2610.11291v1",
+        "https://arxiv.org/pdf/2610.11291v1",
+        "https://huggingface.co/papers/2610.11291"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2610.11291",
+      "status": "pending",
+      "checkedAt": "2026-11-29T20:22:37.284738+00:00"
+    }
   }
 ]
