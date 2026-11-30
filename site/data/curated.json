@@ -36237,5 +36237,380 @@
       "status": "pending",
       "checkedAt": "2026-11-30T08:30:12.765039+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.37670",
+    "url": "https://arxiv.org/abs/2611.37670",
+    "id": "paper-skillace-2611-37670",
+    "title": "SkillACE：按失败类型持续修订共享行动指导",
+    "summary": "SkillACE把每类失败持续绑定到一份可修订Skill，用局部与全局验收控制更新。全Qwen设置下四项指标均值由61.8升至73.3；模型权重不变，测试仍读取Skill，收益属于外部指导的复用。",
+    "insight": "共享Hint可按具体失败组织，并让后续同类失败修订原规则。关键对照是分类粒度、单题回归和实际载入预算；“迁移到另一模型使用”与“撤掉Hint后仍会做”需要分别验证。",
+    "limits": "测试始终保留Skill，未验证删Hint迁移或Opus5.5/Fable5.2。表格任务演化与验证集重用；正文与附录局部验收描述不完全一致，不能保证逐题不退化。上下文统计不是端到端成本；未复现。",
+    "dateLabel": "11月27日v1首发｜本轮完成方法与证据解读",
+    "evidence": "已读v1方法、实验与相关附录；verified仅指来源核验，未复现；没有Opus5.5/Fable5.2 Hint实证",
+    "originalTitle": "SkillACE: Fine-Grained Agent Skill Evolution via an Adaptive Error Taxonomy",
+    "date": "2026-11-27",
+    "checkedAt": "2026-11-30T20:34:34.453093+00:00",
+    "originalDate": "2026-11-27",
+    "paperOriginalDate": "2026-11-27T16:06:37Z",
+    "paperUpdatedAt": "2026-11-27T16:06:37Z",
+    "updatedAt": "2026-11-27T16:06:37Z",
+    "firstSeenAt": "2026-11-30T10:00:01Z",
+    "lastSeenAt": "2026-11-30T16:00:00Z",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "错误分类",
+      "共享Hint",
+      "Skill演化",
+      "能力保留"
+    ],
+    "authors": [
+      "Kangcheng Luo",
+      "Weijia Zhang",
+      "Jue Zhang",
+      "Yiming Jia",
+      "Zhe Li",
+      "Xuzheng Chen",
+      "Chenglei Shen",
+      "Shuheng Cao",
+      "Hongyi Du",
+      "Yijie Lu",
+      "Xingyuan Lu",
+      "Zhenwei An",
+      "Kun Xu",
+      "Yansong Feng"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与v1提交历史",
+        "url": "https://arxiv.org/abs/2611.37670"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2611.37670v1"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2611.37670v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "失败分类持续绑定共享Skill，后续错误修订同一条指导。测试仍需读取Skill；四项指标均值61.8→73.3说明辅助执行改善，不代表删Hint后参数能力提升。",
+      "motivation": "把不同失败混进一份指导，容易让修正互相干扰；不断新建相似Skill也会冲突。作者研究怎样围绕具体错误积累、复用和验收行动经验。",
+      "novelty": "作者主张用自适应错误分类、持续类别—Skill绑定与双重验收减少修订干扰。本站判断：适合共享行动Hint设计；其证据是外部记忆复用，不是去Hint训练迁移。",
+      "evidenceScope": "已读v1方法§3、实验§4–5及附录A–I相关协议与案例，核对提交历史；未运行模型或代码。来源核验不等于实验复现。\n\n执行器Qwen3.6-35B-A3B；反思与演化器为同款Qwen，或GPT-5.5（gpt-5.5-2026-04-24）。跨模型复用测试Qwen3.5-9B和Gemma-4-12B-it。各阶段关闭thinking；Solver每轮最多2048生成token；模型权重全程冻结，测试继续提供Skill目录与按需正文。反思器可见执行轨迹和结果反馈；没有撤提示后的权重训练。\n\n演化/验证/测试数量：ScienceWorld 3592/768/1000；ALFWorld 3072/621/134；WebShop 4096/512/500；Spreadsheet 120/120/280。Spreadsheet同120题兼作演化与全局验证，与正文三集disjoint概述有例外。测试报告为三次完整执行均值，不能当成三次独立训练；附录任务顺序扰动只测Spreadsheet且固定其余随机性。\n\n全Qwen设置均值61.8→73.3混合ScienceWorld任务分与其余成功率，不是汇总成功率。GPT演化器的Spreadsheet组织消融：单全局Skill75.48%、混合失败77.86%、持续分类绑定82.26%。Skill上下文平均2.5k token只计目录及载入正文；不包括全部执行、演化和工具成本，且ALFWorld的3.0k高于两个单Skill对照2.8k/2.2k。\n\n正文§3.4写有成功题局部回归检查，附录C强调目标类提升至少0.05及目标Skill被载入，二者验收描述不完全一致。全局均值门槛也不保证每个原可解任务保留。两层分类含任务场景，案例包含领域规则；没有证明领域无关共享Hint、无Hint迁移或目标闭源型号有效。",
+      "limits": "测试始终保留Skill，未验证删Hint迁移或Opus5.5/Fable5.2。表格任务演化与验证集重用；正文与附录局部验收描述不完全一致，不能保证逐题不退化。上下文统计不是端到端成本；未复现。",
+      "method": [
+        "冻结模型权重，执行一批任务；反思器结合轨迹与结果，在“场景—错误类型”两层分类中为每次失败指定一个主要错误。",
+        "动态增加、合并或删除分类，并把每类持续绑定一份Skill；每批最多选3类，单类最多尝试3次修订，仅使用该类失败。",
+        "局部检查目标类是否改善，再以全局验证均值决定接纳；正文还描述成功题回归检查，附录局部验收口径并不完全一致。",
+        "测试时冻结Skill库，执行器先看目录，再用read_skill载入相关正文；可读多份Skill，跨模型实验复用同一库而不重做演化。"
+      ],
+      "inspirations": [
+        "用相同失败集合比较按任务族、按失败方式及两层分类；另审共享指导残留的领域细节，避免把同族任务收益当成跨领域泛化。",
+        "固定候选和实际载入token预算，配对统计目标类新增成功与原可解题退化；全局均值不降也应保留逐题损失清单。",
+        "先分清测试保留指导、只在训练提供指导和全程无指导三种条件，再研究撤提示后的参数迁移，不能用跨模型复用替代。"
+      ],
+      "reviewedAt": "2026-11-30T20:34:34.453093+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.37670",
+        "https://arxiv.org/html/2611.37670v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.37670",
+      "status": "pending",
+      "checkedAt": "2026-11-30T20:29:40.469097+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.37849",
+    "url": "https://arxiv.org/abs/2611.37849",
+    "id": "paper-adept-apprentice-2611-37849",
+    "title": "ADEPT / Apprentice：把专家指导放在动作监督与评分里",
+    "summary": "Apprentice用可读游戏内部状态的程序专家采集并评判动作；离线解释作为辅助训练目标，推理只解码动作。动作优先SFT成功率43.3%，加入专家指导在线学习后57.8%；留出仅为同游戏的新种子。",
+    "insight": "教师指导可以用于动作标签、样本权重与候选评分，不必一直写在学生输入中。应分别审查特权信息、辅助目标及学生实际访问的状态；本研究没有做删Hint后改写轨迹的对照。",
+    "limits": "只测同9款游戏45任务的新种子；未验证新游戏、通用能力保留、删Hint训练或Opus5.5/Fable5.2。专家有内部状态，离线解释看动作后截图。部分游戏训练后退化；暂停游戏的设置不能证明实时速度；未复现。",
+    "dateLabel": "11月27日v1首发｜本轮完成方法与证据解读",
+    "evidence": "已读v1方法、实验与相关附录；verified仅指来源核验，未复现；没有Opus5.5/Fable5.2 Hint实证",
+    "originalTitle": "ADEPT: Expert-Guided Policy Learning for Visual Game Agents via Action-Focused Step-Level Supervision",
+    "date": "2026-11-27",
+    "checkedAt": "2026-11-30T20:34:34.453093+00:00",
+    "originalDate": "2026-11-27",
+    "paperOriginalDate": "2026-11-27T18:10:08Z",
+    "paperUpdatedAt": "2026-11-27T18:10:08Z",
+    "updatedAt": "2026-11-27T18:10:08Z",
+    "firstSeenAt": "2026-11-30T10:00:01Z",
+    "lastSeenAt": "2026-11-30T16:00:00Z",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "行动监督",
+      "特权教师",
+      "On-policy",
+      "辅助解释"
+    ],
+    "authors": [
+      "Zhuotong Zhou",
+      "Qian Zeng",
+      "Zijun Liu",
+      "Wentao Liu",
+      "Biao Yuan",
+      "Siyu Song",
+      "Jingying Zhou",
+      "Youjia Li",
+      "Xiaokun Wang",
+      "Min Ji",
+      "Ji Wan"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与v1提交历史",
+        "url": "https://arxiv.org/abs/2611.37849"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2611.37849v1"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2611.37849v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "程序专家在训练时提供动作与评分，事后解释作辅助目标；学生推理只输出动作。同游戏新种子成功率43.3%→57.8%，但未证明通用删Hint迁移。",
+      "motivation": "长游戏轨迹的终局奖励稀疏，冗长解释与大量等待动作还会稀释关键动作监督。作者把专家示范、动作优先训练和学生访问状态上的专家反馈结合。",
+      "novelty": "作者主张动作优先监督与专家驱动在线更新能改善视觉游戏控制。本站判断：启发在指导进入标签、权重和评分的位置；辅助解释是后见标注，并非已验证的因果CoT迁移。",
+      "evidenceScope": "已读v1方法§3–4、主实验§5和附录B部分及C–E相关训练/评测协议，核验摘要与提交历史；未复现。论文标题ADEPT，正文框架名称Apprentice。\n\n学生Qwen3.5-4B；离线标注器Qwen3.5-397B-A17B。程序专家读取内部游戏状态，仅在训练阶段生成示范和逐步标签。标注器知道已执行动作、前后截图与近期历史，属于后见辅助监督；expected_outcome不进训练目标。学生执行输入为任务、截图、设备状态与最近1步历史，不含专家内部状态或离线解释；推理到动作字段即停止。\n\n9游戏×5任务，专家每任务25条成功轨迹，共1125条、598.7k标注步骤，等待占93.2%；SFT训练3轮。在线阶段每任务20回合，在当前学生访问状态模仿专家；候选评分主要按是否匹配专家输入设备效果，不是直接测每个候选的最终成功，可能压低有效替代动作。每状态8候选、每64步更新，另有关键性模拟开销。\n\n测试同45任务、每任务8个回合，共360回合；测试种子与训练及采集严格分离，但没有留出新游戏。动作-only、推理优先、动作优先SFT成功率分别23.1%、33.1%、43.3%；完整在线方案57.8%。与未针对这些任务微调的最大VLM对照18.1%相比为39.7个百分点，不是相对增长39.7%，也不是训练预算匹配对照。\n\n平均提升仍伴随局部回退：Cubefield由SFT的95%降至82.5%，Temple Run 2由20%降至17.5%。每步游戏在模型推理时暂停、动作后推进50ms，不能推成墙钟20Hz实时控制。数据采集token统计未涵盖全部专家编写、模拟和训练成本。没有无Hint轨迹改写/删除消融、通用原能力审计或目标闭源型号实证。",
+      "limits": "只测同9款游戏45任务的新种子；未验证新游戏、通用能力保留、删Hint训练或Opus5.5/Fable5.2。专家有内部状态，离线解释看动作后截图。部分游戏训练后退化；暂停游戏的设置不能证明实时速度；未复现。",
+      "method": [
+        "程序专家读取内部游戏状态，收集成功轨迹；Qwen3.5-397B-A17B根据执行动作及前后截图，离线生成解释和目标。",
+        "以Qwen3.5-4B做SFT：先动作、后解释与目标，各字段按token均值归一；降低重复等待权重。推理在动作字段结束后停止。",
+        "当前学生贪心执行截断轨迹，专家对学生实际访问状态给动作标签；复制状态模拟错误动作后能否恢复，形成关键性权重。",
+        "每状态采8个候选，以是否匹配专家输入效果及格式合法性评分；联合专家动作模仿与组内策略优化，每64步更新后继续。"
+      ],
+      "inspirations": [
+        "在同一状态与采样预算下，比较提示给执行器、只给动作标签、只给候选评分；分别报告有辅助信息采样和无辅助信息留出表现。",
+        "动作与解释分字段计损失并单独做动作-only对照；同时核对教师是否看到动作后结果，避免把后见解释当成学生原有推理。",
+        "逐任务族测新增成功、原可解题退化、调用次数和真实墙钟时间；对专家不同但同样有效的替代动作另设验证。"
+      ],
+      "reviewedAt": "2026-11-30T20:34:34.453093+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.37849",
+        "https://arxiv.org/html/2611.37849v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.37849",
+      "status": "pending",
+      "checkedAt": "2026-11-30T20:29:40.469097+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.36565",
+    "url": "https://arxiv.org/abs/2611.36565",
+    "id": "research-reelcodebench-261136565",
+    "title": "ReelCodeBench：重建的视频能否继续改，先分清漏改、误改与遗留错误",
+    "summary": "ReelCodeBench让模型先把参考视频重建成HTML程序，再按要求修改自己的代码。420个案例拆出改动完成、保留内容和视觉质量；其Keep Rate参照原始视频，会混入重建遗留错误，不能直接解释为编辑误改率。",
+    "insight": "可把行动Hint对准对象、时间窗、保留项与核验帧，再做同代码、同预算配对实验。另加“编辑前自己的渲染”作为保留基线，才能区分Hint是否减少新增损伤；论文没有验证这种Hint或训练迁移。",
+    "limits": "未复现。Keep Rate参照原始视频，混合重建遗留错误与编辑损伤；不是Hint或训练迁移实证。论文1 fps与固定数据卡2 fps/最多60判分帧不一致；渲染/评测代码仍待发布。分数不是pass率。",
+    "dateLabel": "2026-11-26 · v1；本轮读方法与评估附录",
+    "evidence": "原论文方法与实验、固定代码说明及固定数据JSONL已核验；未复现",
+    "originalTitle": "ReelCodeBench: Can Frontier LLMs Edit What They Rebuild?",
+    "date": "2026-11-26",
+    "checkedAt": "2026-11-30T20:32:53.849634Z",
+    "originalDate": "2026-11-26",
+    "paperOriginalDate": "2026-11-26T18:59:13Z",
+    "paperUpdatedAt": "2026-11-26T18:59:13Z",
+    "updatedAt": "2026-11-26T18:59:13Z",
+    "firstSeenAt": "2026-11-30T10:00:01Z",
+    "lastSeenAt": "2026-11-30T16:00:00Z",
+    "tags": [
+      "视频重建",
+      "可编辑代码",
+      "时间编辑",
+      "执行失败",
+      "评估口径"
+    ],
+    "authors": [
+      "Hohin Kwan",
+      "Hongyu Li",
+      "Hao Yu",
+      "Chi Hsu Tsai",
+      "Pei Yang",
+      "Houyuan Chen",
+      "Si Liu",
+      "Anyi Rao"
+    ],
+    "topics": [
+      "code2motion",
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv 论文",
+        "url": "https://arxiv.org/abs/2611.36565"
+      },
+      {
+        "label": "Hugging Face · Daily Papers",
+        "url": "https://huggingface.co/papers/2611.36565"
+      },
+      {
+        "label": "Project",
+        "url": "https://mrakas.github.io/reelcode/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/mrakas/reelcode"
+      },
+      {
+        "label": "arXiv · Code2Video",
+        "url": "https://arxiv.org/abs/2611.36565v1"
+      },
+      {
+        "label": "v1方法与评估全文",
+        "url": "https://arxiv.org/html/2611.36565v1"
+      },
+      {
+        "label": "固定代码仓库说明",
+        "url": "https://github.com/Mrakas/reelcode/blob/5eab0a282215e8f8597a655a4e301b9e83d5d7b4/README.md"
+      },
+      {
+        "label": "固定数据集说明",
+        "url": "https://huggingface.co/datasets/marcuskwan/ReelCodeBench/blob/2a427b9ab2c8897084f8d56fad8224eca9dd72ee/README.md"
+      },
+      {
+        "label": "固定重建元数据",
+        "url": "https://huggingface.co/datasets/marcuskwan/ReelCodeBench/resolve/2a427b9ab2c8897084f8d56fad8224eca9dd72ee/data/reconstruction.jsonl"
+      },
+      {
+        "label": "固定编辑元数据",
+        "url": "https://huggingface.co/datasets/marcuskwan/ReelCodeBench/resolve/2a427b9ab2c8897084f8d56fad8224eca9dd72ee/data/edit.jsonl"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "把“看视频写代码”接上“继续改自己的代码”：420个案例分别检查改动完成、必须保留内容与画面质量；关键是不能把重建遗留错误误算成这次编辑造成的损伤。",
+      "motivation": "代码让动效具有可编辑入口，但重建相似并不保证后续只改对的对象和时段。单看最终像不像，会混淆漏改、误改、执行失败和上一步没有还原好的部分，需要把重建与局部编辑连起来测。",
+      "novelty": "作者主张：将从视频重建程序与编辑自身程序组成连续任务，并用带时窗的细粒度检查评价可编辑性。本站判断：最有价值的是将漏改、保留与质量拆开；但现有K指标仍混入前一步重建偏差，需要额外的编辑前后对照才能精确归因，不能直接宣称它隔离了新引入的损伤。",
+      "evidenceScope": "已读arXiv 2611.36565v1主文第2–3节构建/评分、第4节实验、附录B/C/E/F的来源、采样、人评和提示协议；附录D只核部分结果及图注，没有观看样例视频或执行程序。原始发表时间为2026-11-26T18:59:13Z；11月30日HF收录及本次检查时间均不当作论文发布日期。\n\n范围：420视频、420编辑任务、844项要求（Where 301/When 311/How 232），视频时长2.9–179.3秒、中位20秒；来源含162个Lottie、74个React/Remotion、60个网页代码、87个YouTube等视频与37个X片段。这里的X数量是作者数据来源统计，本轮没有读取这些X原帖。固定HF revision 2a427b9ab2c8897084f8d56fad8224eca9dd72ee的两份JSONL实际各420行、要求总数844，已本地解析核数，但未下载媒体。\n\n论文v1表中Opus5.5重建/编辑综合分为63.0/59.5，执行失败率3.3%/4.0%；综合分不是pass@1。16个代码模型普遍在运动重建和时间编辑上较弱；论文顶分70.7/61.2也不能外推为一般模型排名。扩散基线直接编辑原始参考，代码路线编辑自己的重建，起点质量不同。人评为500个模型—视频对、三名标注者，相关系数约0.81–0.87，不是全样本人工评分或正确率证明。\n\n版本边界：论文附录C写参考/评价1 fps、长边768；固定HF数据卡写solver参考2 fps、judge最多60帧。本地JSONL核到最大judge帧数60，383个片段首帧间隔0.5秒，其余37个间隔不一，不据卡片声称每个片段都严格2 fps。当前项目README新闻包含新增模型榜单，不能混入v1表；固定GitHub commit 5eab0a282215e8f8597a655a4e301b9e83d5d7b4仍将渲染/求解/评判代码标为coming soon。已读协议未给出完整模型API版本、推理预算和多种子置信区间。本站只核来源；没有验证Hint有效、Fable5.2表现或任何训练迁移。",
+      "limits": "未复现。Keep Rate参照原始视频，混合重建遗留错误与编辑损伤；不是Hint或训练迁移实证。论文1 fps与固定数据卡2 fps/最多60判分帧不一致；渲染/评测代码仍待发布。分数不是pass率。",
+      "method": [
+        "筛选420个参考视频，每段配1–3项编辑要求，共844项Where/When/How改动；冻结重建rubric、改动检查和保留项，求解模型看不到评分清单与原始源码。",
+        "先只给参考帧，让模型生成一个自包含HTML程序，可用SVG、Canvas、WebGL等；在固定时钟和随机种子的浏览器环境中按参考尺寸、帧率和时长渲染，执行无效、空白或超时样例保留在总分母并计零。",
+        "再给参考帧、模型自己的重建代码与渲染帧，加自然语言编辑要求，让它修改自己的程序；按修改时窗及全局采样帧分别核对改动与保留内容。",
+        "重建按维度内所有检查项全通过计算rubric分，再结合整体观感；编辑用改动完成C、保留K、质量Q合成100×sqrt(C×(0.5K+0.5Q))。K比较编辑结果与原始参考视频，并非与模型自己的编辑前结果比较。",
+        "作者用GPT-6.1 Sol和Claude Sonnet 5.5两名视觉评判取均值，比较16个代码模型与2个视频扩散基线；另抽500个模型—视频对，由三名标注者验证评分相关性。"
+      ],
+      "inspirations": [
+        "把行动Hint写成“目标对象、时间窗、允许变化、必须保留、核验帧”五项，在相同初始代码和工具预算下配对比较无Hint与有Hint；隐藏正式评分清单，单独看When要求是否改善。这是建议实验，原文没有做Hint试验。",
+        "同时保存两套保留分：对原始参考视频衡量总还原程度，对编辑前自有渲染衡量新增损伤；再联合执行成功率和Where/When/How完成率，避免把模型原本没画出的部分算成这次误改。",
+        "在改动起止点前后加密采样并抽看连续播放，同时记录token、工具轮数和时长预算；按样例配对报告收益与代价，不把稀疏静态帧的高分当成完整运动正确性。"
+      ],
+      "reviewedAt": "2026-11-30T20:32:53.849634Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.36565",
+        "https://arxiv.org/html/2611.36565v1",
+        "https://mrakas.github.io/reelcode/",
+        "https://github.com/Mrakas/reelcode/blob/5eab0a282215e8f8597a655a4e301b9e83d5d7b4/README.md",
+        "https://huggingface.co/datasets/marcuskwan/ReelCodeBench/blob/2a427b9ab2c8897084f8d56fad8224eca9dd72ee/README.md",
+        "https://huggingface.co/datasets/marcuskwan/ReelCodeBench/resolve/2a427b9ab2c8897084f8d56fad8224eca9dd72ee/data/reconstruction.jsonl",
+        "https://huggingface.co/datasets/marcuskwan/ReelCodeBench/resolve/2a427b9ab2c8897084f8d56fad8224eca9dd72ee/data/edit.jsonl"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.36565",
+      "status": "pending",
+      "checkedAt": "2026-11-30T20:32:02.751846+00:00"
+    }
+  },
+  {
+    "sourceType": "official",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://mistral.ai/news/mistral-multimodal-embed/",
+    "url": "https://mistral.ai/news/mistral-multimodal-embed/",
+    "id": "model-mistral-multimodal-embed-20261130",
+    "title": "Clipstral：把图像、短视频与多语文本放入同一检索空间",
+    "summary": "Mistral于11月30日发布1.24B的Clipstral双编码器，统一图像、短视频和多语文本的1024维表示。作者37基准汇总中图像/视频检索R@1为80.2/64.0；分数取各数据集最佳输入配置，不能直接代表生产检索效果。",
+    "insight": "可把它作为素材检索与数据筛选的候选组件：固定分辨率和帧数，检验同一素材不同描述、近重复片段和易混淆动作的检索质量。再单独测检索改善能否让下游Agent少走弯路；向量接近既不等于事实正确，也不等于行动成功。",
+    "limits": "只核官方技术博客、固定模型卡、许可证及文件元数据；未读技术报告全文、未下载权重、未运行代码或复现实验。37基准为各模型逐数据集取最佳分辨率/变换，不能直接当固定生产配置或等延迟比较。主要视频训练/评估用16帧、训练片段最长约一分钟；长视频需另验分段聚合。文档/OCR密集内容/代码不在范围内；模型不执行工具或编辑视频，未证明Agent任务成功率、Hint迁移或训练收益。",
+    "organization": "Mistral AI",
+    "dateLabel": "2026-11-30 · 官方发布；未提供确切发布时间",
+    "evidence": "已读官方技术博客及固定模型卡，核对公开权重文件元数据与许可证；未复现",
+    "originalTitle": "Introducing Mistral Multimodal Embed",
+    "date": "2026-11-30",
+    "checkedAt": "2026-11-30T20:29:50Z",
+    "originalDate": "2026-11-30",
+    "firstSeenAt": "2026-11-30T20:37:01.667829+00:00",
+    "tags": [
+      "多模态检索",
+      "数据筛选",
+      "素材检索",
+      "开源权重",
+      "评估口径"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "Mistral官方发布与评估口径",
+        "url": "https://mistral.ai/news/mistral-multimodal-embed/"
+      },
+      {
+        "label": "固定模型卡：架构、分数、范围和示例",
+        "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/blob/4d0e936674cff0439f1727058fcf98fc15066090/README.md"
+      },
+      {
+        "label": "公开模型元数据及文件清单",
+        "url": "https://huggingface.co/api/models/mistralai/Mistral-Multimodal-Embed-1B"
+      },
+      {
+        "label": "固定Apache 2.0许可证",
+        "url": "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/blob/4d0e936674cff0439f1727058fcf98fc15066090/LICENSE"
+      }
+    ],
+    "projectBrief": {
+      "tldr": "用一个开源双编码器给图像、短视频和多语文本建立共同检索空间；适合作为检索/筛选组件评估，不能把编码器成绩当Agent端到端收益。",
+      "motivation": "媒体库的尺寸、画幅、语言和描述长度不同，单一文本或图像检索器难覆盖。统一表示能让文本找片、以图找片和近重复筛选共享索引，但真实工作流仍要处理遗漏、细粒度动作与错误匹配。",
+      "novelty": "作者主张：以紧凑的原生画幅图像塔、轻量视频塔和长上下文多语文本塔兼顾检索质量与效率。本站判断：值得借鉴的是把媒体理解压缩成可复用索引，同时把最佳基准配置与线上固定配置分开；这是检索基础组件，未展示自主规划或时间线编辑。",
+      "evidenceScope": "已读2026-11-30官方博客全文和HF固定commit 4d0e936674cff0439f1727058fcf98fc15066090模型卡；核对同commit Apache 2.0 LICENSE，以及HF API的private=false、gated=false、model.safetensors及tokenizer/processor/custom-code文件清单。API参数总计约1.24B；只核元数据，没有下载或执行。模型仓库createdAt为11月18日、lastModified为11月30日13:59:18Z，均不当成公告发布时间。\n\n评估口径：37基准为6图像检索、18图像分类、5视频检索、8视频分类。比较13个不超过4B的开放权重编码器，另以8.14B Qwen3-VL-Embedding作大模型参考；各模型试224/336/672/1036px及三种变换，逐数据集取最佳。检索为双向R@1平均，分类为top-1；Clipstral分别80.2/79.2/64.0/57.0。8B参考检索82.7/66.2更高；PE-Core-G图像分类81.6、Qwen2B视频分类57.8也更高，不能概括为所有指标或所有规模第一。Qwen与EmbeddingGemma基线用了任务调优指令。\n\n范围：视频训练和评估16帧，训练片段最长约一分钟；文本塔无固定上下文上限不等于无限长度已验证。单输入独立编码，图像加文本需后融合。自然图像/视频是目标，文档/OCR密集内容/代码排除。检索及分类是作者自报零样本结果，不是素材编辑、Agent闭环或训练后泛化证据。原文技术报告链接未阅读全文，因此本条为官方项目解读，不制造canonical arXiv ID或论文全文解读。",
+      "limits": "只核官方技术博客、固定模型卡、许可证及文件元数据；未读技术报告全文、未下载权重、未运行代码或复现实验。37基准为各模型逐数据集取最佳分辨率/变换，不能直接当固定生产配置或等延迟比较。主要视频训练/评估用16帧、训练片段最长约一分钟；长视频需另验分段聚合。文档/OCR密集内容/代码不在范围内；模型不执行工具或编辑视频，未证明Agent任务成功率、Hint迁移或训练收益。",
+      "method": [
+        "先对图像与文本做对比训练；视频阶段对齐新建时空编码器，再用图像/视频混合样本微调整体模型，这是官方技术文说明，本站未审训练实现。",
+        "每帧由409M ViT编码，使用2D RoPE、patch合并和全局最大池化；视频增加约50M、4层3D RoPE编码器，联合处理帧间patch。",
+        "783M因果文本塔用多语词表并取末token表示；三类输入分别编码成L2归一化1024维向量，以点积比较相似度，不联合编码图像加文字。",
+        "作者在37项零样本基准中测试4种分辨率与3种变换，各模型逐数据集取最佳分数；另在单H200、bfloat16、torch.compile、448px下比较编码延迟。"
+      ],
+      "inspirations": [
+        "为视频素材库建立含近重复、同主体不同动作、同动作不同主体的困难负例；固定16帧与输入尺寸，分别报告R@1、召回漏检和每库索引成本。",
+        "对比全文字幕、分段视频向量与二者后融合；长视频分段、聚合及时间定位单独验收，避免从短片检索推断长视频理解。",
+        "在同一Agent和工具预算下替换检索器，记录错误证据进入下游的比例及最终任务成功率；同时抽查去重/筛选是否误删稀有样本。"
+      ],
+      "reviewedAt": "2026-11-30T20:29:50Z",
+      "sourceUrls": [
+        "https://mistral.ai/news/mistral-multimodal-embed/",
+        "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/blob/4d0e936674cff0439f1727058fcf98fc15066090/README.md",
+        "https://huggingface.co/api/models/mistralai/Mistral-Multimodal-Embed-1B",
+        "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/blob/4d0e936674cff0439f1727058fcf98fc15066090/LICENSE"
+      ]
+    }
   }
 ]
