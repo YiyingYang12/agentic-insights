@@ -35957,5 +35957,285 @@
       "status": "pending",
       "checkedAt": "2026-11-29T20:22:37.284738+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.35765",
+    "url": "https://arxiv.org/abs/2611.35765",
+    "id": "paper-deal-sre-2611-35765",
+    "title": "DEAL / SRE：让反馈指导评分，不直接写进重采样提示",
+    "summary": "SRE把一次交付反馈转成共享评分规则，再从隔离快照扩采7条未见反馈的轨迹，只训练这些内部候选。作者在研究与工作区任务流中观察到学习收益，同时报告额外开销；Hint可以指导评分，不必直接成为执行输入。",
+    "insight": "应把“Hint帮当前题做对”和“反馈经评分迁移到无Hint模型”拆开比较。本文提供执行输入、评分输入和训练组分离的设计；其通用均值接近基座，仍伴随部分数学指标下降，不能据此断言旧能力保留。",
+    "limits": "未复现；单次用户反馈由31B模型模拟。未测Opus5.5/Fable5.2、撤Hint迁移或逐题旧能力保留。共享评分仍有错误；扩采和评分有成本，通用平均分接近不代表各能力均保留。",
+    "dateLabel": "11月26日v1首发｜本轮完成方法与证据解读",
+    "evidence": "已读方法、实验及附录A–E/G，核验作者固定commit README；未复现，无Opus5.5/Fable5.2 Hint实证",
+    "originalTitle": "Agent Learning from Single-Feedback Deployment Experience",
+    "date": "2026-11-26",
+    "checkedAt": "2026-11-30T08:27:23.873081+00:00",
+    "originalDate": "2026-11-26",
+    "paperOriginalDate": "2026-11-26T08:39:46Z",
+    "paperUpdatedAt": "2026-11-26T08:39:46Z",
+    "updatedAt": "2026-11-26T08:39:46Z",
+    "firstSeenAt": "2026-11-30T04:00:02Z",
+    "lastSeenAt": "2026-11-30T04:00:02Z",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "单次反馈",
+      "自奖励",
+      "在线学习",
+      "能力保留"
+    ],
+    "authors": [
+      "Rong-Xi Tan",
+      "Yizhuo Li",
+      "Wenjie Wang",
+      "Xiaoye Qu",
+      "Qiwei Chen",
+      "Tong Zhu",
+      "Yun Luo",
+      "Zhi Wang",
+      "Chao Qian",
+      "Yu Cheng",
+      "Yang Yang",
+      "Yafu Li"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与v1提交历史",
+        "url": "https://arxiv.org/abs/2611.35765"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2611.35765v1"
+      },
+      {
+        "label": "Hugging Face论文收录页",
+        "url": "https://huggingface.co/papers/2611.35765"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/trxcc/SRE"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2611.35765v1"
+      },
+      {
+        "label": "作者仓库README（固定commit）",
+        "url": "https://github.com/trxcc/SRE/blob/16cfbb27b387728f11b2c6c9aceeba207b5caf5a/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "SRE把一次反馈变成共享评分规则，再训练7条未见反馈的内部尝试；执行模型不直接读Hint。研究任务留出分高于单轨RL，但成本与单项能力退化仍需单独看。",
+      "motivation": "部署后用户通常只评价一次交付，单条已评价轨迹可能没有探索到更好的做法。作者研究如何在不再索取用户反馈的前提下，扩展探索并更新小模型参数。",
+      "novelty": "作者主张单次反馈可锚定自评分，把额外探索转化为参数学习。本站判断：亮点是执行输入、评分输入与更新组分离；它提供Hint研究的另一条方法线索，并未验证删除Hint的训练收益。",
+      "evidenceScope": "已读arXiv v1方法§2–5及附录A–E/G，核对作者固定commit README与提交历史；未运行代码、模型或复现。首发2026-11-26，verified仅指来源核验。\n\n执行模型为Gemma4-E4B-IT或Qwen3.5-9B；rubric生成与评分均用各自冻结初始模型，外部用户模拟器为Gemma4-31B-IT并可见隐藏GT rubric。执行候选不见反馈，评分器只经共享rubric间接获得反馈；研究任务可查轨迹与产物，工作区任务只查源文件及交付物。live轨迹及外部分数不进入内部GRPO组，不能等同于删Hint后改写轨迹。\n\nTable2的Gemma研究任务留出utility为41.22，单轨REINFORCE++为36.95，均为0–100量表分数而非成功率。Table9加倍梯度更新的GPU-hour匹配基线为38.40；这不是所有采样、外部评分成本均匹配的证明。主研究训练报告24.06小时/192.5 GPU小时，对照18.02小时/144.2 GPU小时；仓库另用HTTP评分端点，服务端全部成本核算范围不明。\n\n负面边界：Gemma工作区训练后通用均值52.87对基座52.91，但AIME为45.83对48.33、MATH为64.95对66.50；没有逐题原可解保留审计。第二seed仅覆盖Gemma研究任务且同时改变任务顺序；反馈扰动仅短程320任务、改文字而保留标量分。未测目标闭源型号或撤提示迁移。本文支持方法设计线索，不能视为这些实验已验证。",
+      "limits": "未复现；单次用户反馈由31B模型模拟。未测Opus5.5/Fable5.2、撤Hint迁移或逐题旧能力保留。共享评分仍有错误；扩采和评分有成本，通用平均分接近不代表各能力均保留。",
+      "method": [
+        "每个任务先执行并交付一次，保存初始环境快照；模拟用户给出一个分数和一段反馈，不用内部候选替换已交付结果。",
+        "恢复隔离快照，由当前执行模型再采7条轨迹；输入仍是原任务、初始环境与既有harness状态，不加入本次反馈。",
+        "冻结初始模型读取已交付尝试及反馈，生成共享rubric；同一冻结模型另起评分会话，只依rubric评分，不直接读原反馈。",
+        "每候选最多汇总3次评分，缺失与有效零分分开处理；仅7条内部轨迹参与组内GRPO，排除live轨迹token及其外部分数。",
+        "异步更新模型用于后续任务；在不继续学习的留出任务、外部分布及通用基准上分别评估，核对探索与评分成本。"
+      ],
+      "inspirations": [
+        "固定任务、候选数和总预算，比较Hint直接给执行模型、仅用于评分、完全不用Hint三组；分别测带提示成功与无提示留出迁移。",
+        "同一候选池检查评分排序和优势符号翻转，分开外部反馈与自评分的更新组；不能把更像教师的措辞直接当作更可靠奖励。",
+        "保留逐题原可解清单，记录新增解决、原题退化与工具成本；通用平均分之外，单报数学、代码及不同任务族的负向变化。"
+      ],
+      "reviewedAt": "2026-11-30T08:27:23.873081+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.35765",
+        "https://arxiv.org/html/2611.35765v1",
+        "https://github.com/trxcc/SRE/blob/16cfbb27b387728f11b2c6c9aceeba207b5caf5a/README.md",
+        "https://huggingface.co/papers/2611.35765"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.35765",
+      "status": "pending",
+      "checkedAt": "2026-11-30T08:30:12.765039+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "data",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.35375",
+    "url": "https://arxiv.org/abs/2611.35375",
+    "id": "paper-videocos-2611-35375",
+    "title": "VideoCoS：把视频写成可编辑状态，几何控制收益与画质退化分开看",
+    "summary": "VideoCoS先把视频重建成Blender程序，再只用场景工具回答或改写。GPT视角推理40.6→62.5，但历史排序、非刚体和手部物理真实感仍退化；可执行、状态正确与画质需要分开验收。",
+    "insight": "把反馈落到可检查的状态分量：相机、对象、轨迹分别改写，并锁住任务不允许变化的内容。验收应同时看程序执行、状态契约、任务完成与视觉质量；单看渲染成功或整体均分会掩盖退化。",
+    "limits": "未复现。可执行与提交契约通过不等于状态正确；历史排序和物理真实感仍会退化。没有实测素材剪辑或时间线编辑。API省费仅3场景90问的外推，排除建场景GPU费；作者仓库不含评估脚本。",
+    "dateLabel": "2026-11-26 v1首发",
+    "evidence": "v1主文方法、实验与相关附录及作者固定README核验；未独立复现",
+    "originalTitle": "VideoCoS: When Do Executable World States Help Video Reasoning and Generation?",
+    "date": "2026-11-26",
+    "checkedAt": "2026-11-30T08:28:28.771222+00:00",
+    "originalDate": "2026-11-26",
+    "paperOriginalDate": "2026-11-26T00:51:31Z",
+    "paperUpdatedAt": "2026-11-26T00:51:31Z",
+    "updatedAt": "2026-11-26T00:51:31Z",
+    "firstSeenAt": "2026-11-30T04:00:02Z",
+    "lastSeenAt": "2026-11-30T04:00:02Z",
+    "tags": [
+      "Blender",
+      "可执行状态",
+      "场景复用",
+      "可编辑视频",
+      "几何核验"
+    ],
+    "authors": [
+      "Shoubin Yu",
+      "Daeun Lee",
+      "Zun Wang",
+      "Han Lin",
+      "Yue Zhang",
+      "Mohit Bansal"
+    ],
+    "topics": [
+      "code2-3d",
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发及版本",
+        "url": "https://arxiv.org/abs/2611.35375"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2611.35375v1"
+      },
+      {
+        "label": "HF论文原页及作者代码入口",
+        "url": "https://huggingface.co/papers/2611.35375"
+      },
+      {
+        "label": "作者公开项目页",
+        "url": "https://videocos.github.io/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/Yui010206/VideoCoS-code"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2611.35375v1"
+      },
+      {
+        "label": "固定公开README：模块、数据与未含评估脚本的边界",
+        "url": "https://github.com/Yui010206/VideoCoS-code/blob/91e105d6c9637030207d31c249937960ebd35507/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "先重建可复用的Blender状态，再用工具读取或改写：几何推理和刚体控制受益，但可执行不保证历史判断、物理真实感和最终画质。",
+      "motivation": "逐题重建场景既贵又容易前后矛盾；像素视频也难直接检查对象、相机与运动。研究要问的是哪些任务真正受益于显式状态，而非只展示一个好看的渲染样例。",
+      "novelty": "作者主张：将视频理解和生成统一为持久程序状态的读写，并诊断何时有效。本站判断：价值在构建与下游推理解耦、显式编辑契约和负结果；它不是通用剪辑Agent，也未证明代码状态全面优于原视频。",
+      "evidenceScope": "已完整读arXiv v1主文§3–4、附录A–B和E及主表2–5/附表14–15；其余可视化未逐帧验收。arXiv首发2026-11-26T00:51:31Z，当前仅v1。交叉核验作者项目页、HF原页和公开仓库固定commit 91e105d6c9637030207d31c249937960ebd35507的README。verified仅指来源核验；未安装、执行代码或复现实验。仓库给出构建/推理/渲染入口和demo说明，但明确评估脚本未随仓库发布，不能称全部评估已可复现。\n\n方法与可编辑性：Depth Anything 3、SAM 3、Qwen3.8-27B及SAM 3D生成只读几何证据；Codex CLI/GPT-6.1 Terra以Blender 4.5写scene.py，构建、检查、修复成scene.blend。房间最多30分钟/16次构建，写任务35分钟/12次；检查包含执行、物体ID、碰撞/悬浮等，仍不保证重建正确。独立推理器只看场景和工具文本，不见原帧；读任务6轮/18工具调用，写任务新视角4轮/6调用、规划与未来预测24轮/40调用。Python改写对象/相机/关键帧/物理参数，提交时核固定分量；这些是输出契约，并非任务成功标签。归code2-3d/code2video，不把重渲染说成对原素材的剪辑或时间线操作。\n\n实验分母与收益：读取用274个室内场景的2,362问，数值题MRA、选项题精确匹配，Avg为8子任务均值；写入用Kubric-4D 100场景×3目标视角、Ego2Act 110例及Physics-IQ 66场景单选相机。表2 GPT-5.6 Luna视角类40.6→62.5、Gemini 3.8 Flash 63.2→80.7；但Qwen整体58.6→57.6，不能概括为全部推理提升。表3的128度新视角，Blender mIoU 0.224，三扩散基线0.001–0.004；同评估器对真实视频也仅0.618，不能把0.224视作接近完美或画质分。\n\n负结果与质量边界：Gemini历史排序77.7→64.5。Ego2Act作者MLLM评判中，纯Blender任务分68.2高于H3 54.3，但物理分50.0低于79.2；加H3重渲染后任务/物理63.5/69.4，综合60.1仍低于H3原始62.7。Physics-IQ混合方案38.6→51.9但仍低于Cosmos3-Super 59.3；纯代码非刚体ADE 9.9较差。状态误差与QA的关系来自自然误差分组/相关分析，不是同样本受控误差干预。感知消融只有10个样例的单次pilot；建场景与写任务各依赖单一模型，不能推出所有模型或户外/人物/长视频有效。\n\n成本与迁移：3场景90问实测均值外推API费1.52+0.033N，对SpatialClaw 0.180N从第11问交叉；直接视频仍仅0.011N。曲线排除GPU费，建场景另用2.17 GPU小时；65.3/66.4准确率是成本子集，不能与全量65.5混用，也不是视频生成成本。研究启发限于显式状态、可验证行动反馈和分层评估；没有提示蒸馏、删Hint训练或指定目标模型的对照实证。",
+      "limits": "未复现。可执行与提交契约通过不等于状态正确；历史排序和物理真实感仍会退化。没有实测素材剪辑或时间线编辑。API省费仅3场景90问的外推，排除建场景GPU费；作者仓库不含评估脚本。",
+      "method": [
+        "从原视频提取深度、相机、分割与对象证据，证据只读；建场景时不提供评测问题，目标规划与未来预测仅使用公开任务条件。",
+        "编码Agent写Blender程序，循环构建、渲染、检查碰撞与缺失，再修复；保存可执行scene.py/scene.blend供多任务复用。",
+        "独立推理Agent只读场景与工具文本，以对象查询、测距、视角变换和相机历史回答，不访问原视频帧。",
+        "写任务通过Python只改允许的相机或对象轨迹，保留其余分量；新视角、目标规划和未来预测分别核提交契约，再渲染视频。",
+        "分别评价状态与视频；规划/预测另把Blender视频作为MiniMax-H3参考，检查神经重渲染能否改善外观并保留控制。"
+      ],
+      "inspirations": [
+        "将行动反馈写成“改哪个状态分量、保持哪些分量、用什么量测验收”；分别记录执行错误、契约失败和结果错误，避免三类信号混在一个reward里。",
+        "做相同场景的原视频、原始感知JSON、可执行状态三路对照；按计数、几何、顺序分别报收益和退化，并为不可靠状态保留回看原帧的路径。",
+        "对代码加神经渲染方案同时报告任务完成、物理合理性、对象保持和画质；成本计入建场景及GPU，并按复用次数计算何时真正回本。"
+      ],
+      "reviewedAt": "2026-11-30T08:28:28.771222+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.35375",
+        "https://arxiv.org/html/2611.35375v1",
+        "https://huggingface.co/papers/2611.35375",
+        "https://videocos.github.io/",
+        "https://github.com/Yui010206/VideoCoS-code/blob/91e105d6c9637030207d31c249937960ebd35507/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.35375",
+      "status": "pending",
+      "checkedAt": "2026-11-30T08:26:40.153358+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.36826",
+    "url": "https://arxiv.org/abs/2611.36826",
+    "id": "paper-privileged-opd-reliability-2611-36826",
+    "title": "Privileged OPD：教师知道更多，为什么学生反而学得更差？",
+    "summary": "教师多看金标准证据，并不保证学生学得更好：HotpotQA三种子完整开发集F1下降2.05点。关键要查正确答案是否进入轨迹、被提取，并得到方向一致的token监督。",
+    "insight": "把教师正确率、轨迹中的答案覆盖、被评分序列和更新方向拆开检验。对Hint学习尤其有用的是：更丰富的指导不自动等于更可学的监督，但本文并未实验验证撤Hint迁移。",
+    "limits": "未复现；主实验是Qwen3-14B短答案RAG的采样token蒸馏，无Opus5.5/Fable5.2、工具Agent或撤Hint迁移实证。ASA含参考答案回退，并非原OPD的无偏估计；教师排序、投影与门控收益均随数据及设置变化。",
+    "dateLabel": "11月27日v1首发｜本轮核读方法与消融",
+    "evidence": "全文方法、实验与附录来源核验；未复现，非目标闭源型号Hint实证",
+    "originalTitle": "More Informed Teachers, Less Reliable Supervision: An Empirical Analysis of Privileged On-Policy Distillation for Retrieval-Augmented Generation",
+    "date": "2026-11-27",
+    "checkedAt": "2026-11-30T08:24:52.905854+00:00",
+    "originalDate": "2026-11-27",
+    "paperOriginalDate": "2026-11-27T02:56:44Z",
+    "firstSeenAt": "2026-11-30T08:33:07.239701+00:00",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "特权信息",
+      "On-policy distillation",
+      "监督兼容性",
+      "负结果"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与v1首发历史",
+        "url": "https://arxiv.org/abs/2611.36826"
+      },
+      {
+        "label": "v1全文方法、实验及附录A–E",
+        "url": "https://arxiv.org/html/2611.36826v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "教师多看金标准证据，并不保证学生学得更好：HotpotQA三种子完整开发集F1下降2.05点。关键要查正确答案是否进入轨迹、被提取，并得到方向一致的token监督。",
+      "motivation": "教师能选对答案，仍可能给学生答案token负权重。本文固定学生检索上下文与预算，区分教师掌握的信息、被训练的序列和真正支持答案的更新。",
+      "novelty": "作者主张监督有效性受可达性、投影和兼容性共同约束。本站判断：配对条件及负结果能帮助定位失败，但ASA是机制干预，不能作为普遍更优的训练方案。",
+      "evidenceScope": "已读arXiv v1全文HTML方法§2–5及附录A–E，并核对提交历史；首发2026-11-27T02:56:44Z，无修订记录。来源核验不代表实验复现。\n\n主设置：Qwen3-14B加LoRA；同模型教师仅多看训练期参考答案或支持证据。通常5k训练池、200步、四路数据并行每步4例，共消耗800个抽样训练实例；训练池大小不是实际更新样本数。主采样上限32token，另有长度消融。外部教师控制为Qwen3-32B，跨家族Llama-3.2-3B只做单训练种子，bootstrap衡量评估样本不确定性。\n\nHotpotQA完整开发集三种子：仅答案教师69.33±0.33 F1，证据加答案教师67.28±0.29，差2.05个百分点；2Wiki为+0.13、MuSiQue为-2.72，均指增加证据相对仅答案的变化。不能概括成证据总有害：QASC闭合答案集及部分超参、跨家族设置教师排序不同。各消融panel独立训练，不能跨panel拼接增益。\n\n机制诊断：782条匹配训练轨迹中，教师挑对响应比例60.36%，随机56.14%；在472条所选正确响应中，57.63%的答案片段在最终学生checkpoint重评分时获负净权重。这是末checkpoint诊断，不是每个历史训练步都发生的比例。共同答案序列使梯度coherence差距缩小93.8–99.3%，但长度本身也能缩小标量差距，coherence不是最终F1预测器。\n\nASA提取器不看金标准；提取失败时才用规范化参考答案，回退占训练样本21.5–32.3%。投影改变token前缀，因此只是由on-policy采样派生的投影蒸馏；回退分支属于监督训练。相同候选与更新量的门控控制中，ASA优于随机门控3/4数据集，QASC反而低1.65点。它在HotpotQA和2Wiki仍低于自由响应的完整证据OPD，故不能宣称普遍提升。\n\n本文未测试长工具轨迹、删除Hint、原可解题保留、Opus5.5或Fable5.2。本站启发是待验证的实验设计，不能把短答案RAG结论直接归因到其他模型或内部实验。X精确题名与论文ID两次索引查询均未返回结果，未读作者原帖。",
+      "limits": "未复现；主实验是Qwen3-14B短答案RAG的采样token蒸馏，无Opus5.5/Fable5.2、工具Agent或撤Hint迁移实证。ASA含参考答案回退，并非原OPD的无偏估计；教师排序、投影与门控收益均随数据及设置变化。",
+      "method": [
+        "固定学生问题、检索文档和训练设置，比较仅看参考答案与同时看证据和答案的教师；教师额外信息只在训练时可见。",
+        "学生自行生成，教师对学生已采样token打分；以停止梯度的教师减学生log-prob作为带符号权重，更新学生。",
+        "依次测答案覆盖、短答案提取、答案token正负权重；再把SFT与OPD放到同一答案序列，分离长度和内容的影响。",
+        "ASA将响应投影为短答案，提取失败时训练阶段回退参考答案；仅保留两种教师都支持的token，并设等保留率随机门控对照。"
+      ],
+      "inspirations": [
+        "把教师选中正确响应与学生得到正确方向的监督分开统计；有logits时检查答案或行动片段的正负权重，别只看教师准确率。",
+        "为Hint迁移设计固定样本、固定预算的投影与门控消融；单独报告参考答案回退占比，并在无额外信息的留出任务上评估。",
+        "拿不到闭源模型logits时，只能另做可见行动与结果的对照，不能声称复现token兼容性诊断；长轨迹还要分开计覆盖、成功和成本。"
+      ],
+      "reviewedAt": "2026-11-30T08:24:52.905854+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.36826",
+        "https://arxiv.org/html/2611.36826v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.36826",
+      "status": "pending",
+      "checkedAt": "2026-11-30T08:30:12.765039+00:00"
+    }
   }
 ]
