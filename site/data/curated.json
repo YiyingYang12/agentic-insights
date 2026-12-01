@@ -37423,5 +37423,272 @@
       "status": "pending",
       "checkedAt": "2026-12-01T14:46:05.852209+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2603.04528",
+    "url": "https://arxiv.org/abs/2603.04528",
+    "id": "paper-mathworld-fable-hint-2603-04528",
+    "title": "MathWorld：Fable5.2强Hint的10/10，要连同单任务与统计矛盾看",
+    "summary": "在同一个拓扑概念识别任务上，Fable5.2在强指向形状不变量的p7提示下获10/10；较弱提示组主表写12/60，附表合计却为14/60。结果显示提示方向敏感，未证明无Hint学习迁移。",
+    "insight": "模型能拟合数字规律，未必能选对解释框架。Hint评测应分开“找到公式”“解释概念”和“迁移到新数据”，并把单任务多采样、强领域暗示及潜在论文记忆与通用能力区分。",
+    "limits": "单一概念识别任务；弱提示主表12/60与附表14/60不一致。人工判分、未报盲审一致性；较新模型有论文记忆风险。缺请求级快照、等总预算及完整调用轨迹；Hint全程测试时可见，无撤Hint训练迁移，未测Opus5.5；未复现。",
+    "dateLabel": "3月4日首发｜11月27日v3修订｜本轮核读Fable5.2 Hint对照",
+    "evidence": "已读v3完整方法、实验、附录与作者公开提示/回答；verified指来源核验，未复现。精确Fable5.2测试时Hint证据，非Opus5.5实证或无Hint训练迁移。",
+    "originalTitle": "Discovering mathematical concepts through a multi-agent system",
+    "date": "2026-11-27",
+    "checkedAt": "2026-12-01T20:22:07Z",
+    "originalDate": "2026-03-04",
+    "paperOriginalDate": "2026-03-04T19:13:36Z",
+    "firstSeenAt": "2026-12-01T20:26:49.715994+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "Fable5.2",
+      "概念识别",
+      "提示方向",
+      "单任务多采样"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv版本历史：3月首发、11月27日v3",
+        "url": "https://arxiv.org/abs/2603.04528"
+      },
+      {
+        "label": "历史公开PDF镜像线索（非作者主页，未用于本文结论）",
+        "url": "https://borowiecki.dev/pdf/2603.04528"
+      },
+      {
+        "label": "v3全文方法、LLM结果与附录A–C",
+        "url": "https://arxiv.org/html/2603.04528v3"
+      },
+      {
+        "label": "作者公开代码与发布说明",
+        "url": "https://github.com/daattavya98/MathWorld-learning-homology"
+      },
+      {
+        "label": "Fable5.2强Hint原提示与10次回答",
+        "url": "https://github.com/daattavya98/MathWorld-learning-homology/blob/6a1253b690f00742b5c33571b97f506e378335eb/llm-baseline/fable5.2/prompt_p7.md"
+      },
+      {
+        "label": "各模型七组提示与公开回答目录",
+        "url": "https://github.com/daattavya98/MathWorld-learning-homology/tree/6a1253b690f00742b5c33571b97f506e378335eb/llm-baseline"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "强领域Hint让Fable5.2在同一数据任务的10次采样均识别出拓扑解释；较弱提示结果存在主附表矛盾。这是测试时概念唤起证据，未验证撤Hint迁移。",
+      "motivation": "数学解题强并不代表能从数据中选出有意义的概念。作者用已知的同调发现问题，分别检验猜想—反例—证明反馈系统，以及现成LLM对不同提示的反应。",
+      "novelty": "作者主张：把猜想、数据分布变化与证明反馈组成多代理学习系统；Hint测试是外部对照。本站判断：p7提供了精确Fable5.2的表示方向线索，但单题与统计冲突不支持通用提示配方或模型排名。",
+      "evidenceScope": "已读arXiv v3的系统方法§1.8–1.14、实验§2、讨论及附录A–C，并核作者仓库README、七组Fable提示、p7十次公开回答和相关预算标注；未运行代码、API或复现实验。首发2026-03-04，v3重大修订2026-11-27；不能把旧ID当12月新首发。仅使用arXiv和论文直接链接的作者GitHub，未采用上轮来源归属未明的PDF镜像。仓库固定commit为6a1253b690f00742b5c33571b97f506e378335eb。\n\n主方法与Hint对照是两条实验。MathWorld的猜想代理用PySR两层回归控制特征/逻辑组合，怀疑代理调样本权重；Lean环境在手工提供的线性代数前提下返回可证性，既可用Lean Copilot，也可用grind/ring等预写证明而完全不用LLM。MADDPG训练两代理，单episode最多50步，每设置评测15个episode，以episode聚类bootstrap。D0完整系统有410条评测命题，纯回归有750条，不能把相关命题数当独立任务数。符号词表、矩阵表示及证明前提有较强人工结构，不是从零发现数学。其训练与证明反馈没有用来微调Fable或其他受测LLM。\n\nLLM对照只使用D0球面/环面数据的同一个概念识别问题。公开回答反复称输入为400行、8个未标名数值列，但当前llm-baseline目录不含可逐请求核对的原始输入文件，本轮不据模型自述确认数据资产完整性。模型名为Opus4.6、Opus4.8、Fable5.2、GPT-5.2 Pro、GPT-6.2-Astra；没有Opus5.5。论文/发布摘要未给请求级模型快照、reasoning effort、temperature或完整采样seed，未核服务端请求。没有训练教师/学生对，也没有跨题示例；Hint由研究者写入测试任务。p7要求考虑列间代数关系编码的形状不变量，强烈指向拓扑，但没有直接给出Euler/Betti公式。\n\n每模型7提示×10次=70次回答；每提示分A无工具5次、B文件+Python5次，五模型共350次。A/B同时改变数据呈现与工具可用性，不是纯工具开关；七提示也不是同一条逐级累加且等信息量的Hint。p1一般要求有数学趣味的公式，p4删去趣味要求，p5改非平凡；p2提示行分组，p3加线性映射，p6特指奇偶列分组，p7指向形状不变量。p1–p6不能统一标成无Hint。十次也不是十道独立题，没有跨数据集或撤Hint后的测试。\n\np7的Fable完整成功10/10在主表2、附表B1一致：A5/5、B5/5。p1–p6则存在未解决的原文冲突：主表与正文为12/60；附表B1排除星号部分满足后，逐提示为3、3、3、0、3、2次，合计14/60。本轮明确保留两值，不替作者修正，也不计算“从20%升到100%”或倍率。公开仓库给出问题和回答文本，但没有逐条人工标签来解释此差异。p7的GPT-6.2-Astra仅1/10完整成功、另6次部分满足；Opus4.6为3/10、Opus4.8为1/10、GPT-5.2 Pro为0/10。这些是单任务、有限采样、非等实际算力结果，不能据此作普适能力排名。\n\n判定由作者读回答，看是否解释链复形及Euler特征/Betti概念；仅提相关术语的星号项不算完整成功。未报告盲评、多评者一致性、自动逐条正确性证明或Hint效果置信区间。找到符合数值的关系仍可能不满足其概念解释标准，不能将所有未达标输出称为数学错误。公开p7回答有正确方向的解释，但本轮没有独立执行其中Python或Lean来重判。\n\n成本方面，作者回答摘要注明Python最多40次；Fable p7的10次output tokens标注为2777–3587，B的5次均标3次工具调用。它们不是已核API账单，也未说明是否完整包含内部思考、输入、缓存与工具费用。仓库README的MacBook Pro M3训练/评测各约8–10小时指MathWorld系统，不能用于Fable调用成本。35份公开Markdown的350个full trace相对链接未出现在该commit的git树中，故不能声称请求/工具全过程已公开核验。\n\n污染边界尤其重要：虽然推理沙箱不联网，作者脚注34说较后训练的模型在沙箱中大多能说出此前论文细节，但未逐模型给泄漏测试结果。离线运行不能排除训练记忆，因此强Hint可能帮助唤起已有概念/论文，不能当作全新知识发现的证据。此文提供精确Fable5.2测试时领域Hint线索，不提供无Hint训练迁移、跨任务Agent行动改进或可靠的普适成功率。",
+      "limits": "单一概念识别任务；弱提示主表12/60与附表14/60不一致。人工判分、未报盲审一致性；较新模型有论文记忆风险。缺请求级快照、等总预算及完整调用轨迹；Hint全程测试时可见，无撤Hint训练迁移，未测Opus5.5；未复现。",
+      "method": [
+        "主系统先把球面、环面等三角剖分转为矩阵的维数、秩与零度；猜想代理控制两层符号回归，先找局部原子公式，再组合成整体逻辑命题。",
+        "怀疑代理调整数据权重，让猜想遇到不同样本；环境将命题手工规则翻译成Lean，以秩—零度等前提判断可证性，再用MADDPG训练两代理，并移除证明反馈或怀疑代理做消融。",
+        "另设LLM概念识别实验：只给同一球面/环面D0数值数据及七种提示，从一般数学规律、行分组、线性映射到p7的形状不变量暗示；不把同调答案或训练教师输出作为示例。",
+        "每模型每提示采10次：5次把数据直接放入上下文且无工具，5次给文件并允许最多40次Python调用；沙箱不联网，Hint在作答时始终可见，不更新LLM权重。",
+        "人工判断回答是否把数据解释为链复形，并连到Euler特征或Betti数；只提名词算部分满足。分别统计完整成功、部分满足与工具条件，核对主表和附表分母。"
+      ],
+      "inspirations": [
+        "把Hint设计成不同信息层级：一般目标、数据分组、线性关系、领域不变量；保留同样长度的无关领域对照，避免把新增知识量归因于措辞。",
+        "将数值拟合、概念解释和形式验证分别判分；公布逐条判分与盲审规则，让提到Euler或Betti的回答不自动算完整成功。",
+        "先在同一任务重复采样，再换独立生成的数据、列置换和其他概念任务；若做训练，应另设撤Hint留出，并审计论文/答案记忆及实际token与工具预算。"
+      ],
+      "reviewedAt": "2026-12-01T20:22:07Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2603.04528",
+        "https://arxiv.org/html/2603.04528v3",
+        "https://github.com/daattavya98/MathWorld-learning-homology",
+        "https://github.com/daattavya98/MathWorld-learning-homology/blob/6a1253b690f00742b5c33571b97f506e378335eb/llm-baseline/fable5.2/prompt_p7.md",
+        "https://github.com/daattavya98/MathWorld-learning-homology/tree/6a1253b690f00742b5c33571b97f506e378335eb/llm-baseline"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2603.04528",
+      "status": "pending",
+      "checkedAt": "2026-12-01T20:25:38.386635+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.40749v1",
+    "url": "https://arxiv.org/abs/2611.40749",
+    "id": "research-code2rsi-261140749",
+    "title": "Code2RSI：把世界程序修复经验留成技能，均分提升仍须单验物理",
+    "summary": "Code2RSI固定模型权重，把场景修复经验变成可复用说明和检查代码。4个源任务转移到1个新任务后综合分64.51→70.01，但总分提高不保证物理正确。",
+    "insight": "运行时文字指导与可执行检查可以拆开比较；外观、完成度和物理约束也必须分开验收。四源一目标的技能迁移不等于删Hint训练内化。",
+    "limits": "未复现；只改运行时说明/技能，不做权重训练或删Hint内化。转移仅4源题→1目标，动态/柔体分母与独立重复未完整报告；均分门控不保证物理正确。构建成本非总研发成本，公开代码不完整；未测Opus5.5/Fable5.2。",
+    "dateLabel": "2026-11-30 · arXiv v1；公开组件尚不完整",
+    "evidence": "已核全文方法、实验、附录与固定公开仓库范围；来源核验，未复现",
+    "originalTitle": "Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models",
+    "date": "2026-11-30",
+    "checkedAt": "2026-12-01T20:24:12.255690Z",
+    "originalDate": "2026-11-30",
+    "paperOriginalDate": "2026-11-30T09:19:33Z",
+    "paperUpdatedAt": "2026-11-30T09:19:33Z",
+    "updatedAt": "2026-11-30T09:19:33Z",
+    "firstSeenAt": "2026-12-01T10:00:00Z",
+    "lastSeenAt": "2026-12-01T16:00:02Z",
+    "tags": [
+      "Agent systems",
+      "可执行世界",
+      "技能复用",
+      "物理检查",
+      "无权重更新"
+    ],
+    "authors": [
+      "Jingyu Hu",
+      "Haoxuan Cao",
+      "Zeyu Zhang",
+      "Mingju Gao",
+      "Hao Tang"
+    ],
+    "topics": [
+      "code2-3d",
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv发表历史",
+        "url": "https://arxiv.org/abs/2611.40749"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2611.40749v1"
+      },
+      {
+        "label": "v1框架、实验及附录",
+        "url": "https://arxiv.org/html/2611.40749v1"
+      },
+      {
+        "label": "作者项目页",
+        "url": "https://aigeeksgroup.github.io/Code2RSI/"
+      },
+      {
+        "label": "作者仓库固定提交与发布范围",
+        "url": "https://github.com/AIGeeksGroup/Code2RSI/tree/f2bac37af2acba3a89acf641e54abf7eaa0e9b83"
+      },
+      {
+        "label": "Isaac组件说明与重放边界",
+        "url": "https://github.com/AIGeeksGroup/Code2RSI/blob/f2bac37af2acba3a89acf641e54abf7eaa0e9b83/isaac_sim/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "Code2RSI固定模型权重，把场景修复经验变成可复用说明和检查代码。4个源任务转移到1个新任务后综合分64.51→70.01，但总分提高不保证物理正确。",
+      "motivation": "场景看起来相似、程序能执行或任务最后完成，都可能掩盖错误动力学；单次修复若不留下可复用经验，下一次仍会重犯。",
+      "novelty": "作者主张将世界程序修复与持久harness更新连接。本站判断：可复用说明和可执行检查的拆分有价值；它是运行时技能转移，非模型权重自改进，训练均分也不是不可补偿的物理门槛。",
+      "evidenceScope": "已读arXiv v1 §3完整框架、§4实验、附录A.1–A.5与B.1–B.2.3，核发表历史、作者项目页、公开仓库固定提交README/目录及Isaac说明；未执行第三方代码、训练、仿真或下载/观看演示视频。来源verified表示核验，非复现。v1原发表2026-11-30T09:19:33Z；本轮checkedAt不作发表或修订日期。\n\n方法：模型权重始终固定，内层修改当前世界程序，外层只修改建模guidance和skills。§3.3说候选在同任务同预算比较；附录A.1明确使用训练均分接纳，并在同任务类型held-out测试，测试仍有内层修复，最多两次拒绝后重试。动态学习曲线可退化，不是每个测试指标单调改善。物理检查是可演进的技能诊断，最终评估verifier固定；平均分提高即可接受，并非逐项硬约束门控。\n\n主实验五个backbone是GPT-6-Astra、GPT-6 Luna、DeepSeek-V4.1-Flash、GLM-5.3-Flash、Qwen3.8-27B；没有Opus5.5/Fable5.2，未报告请求级服务快照。固定Harness基线也保留内层修复；每次100Agent轮次，轮次不等于工具次数。论文未完整列出动态/柔体主表的任务分母、随机种子及独立重复方差，不能宣称大样本或统计显著。未核更细评测名单。\n\n动态重建：GPT-6-Astra的Dynamic IoU由0.355到r2的0.584，Trajectory DTW分由0.734到0.901，但r1的DTW是0.908，已有非单调。GLM第二轮DINOv3从首轮0.846回落到0.414，低于基线0.429；GPT-6 Luna/Qwen外观大增仍只得0.071/0.033动态IoU。DINOv3是映射到0–1的图像特征余弦，动态IoU为运动物体投影掩码且排除边界带；三项3D度量先经trimmed ICP相似变换对齐、按参考表面半径归一化。DTW报告1减距离，Overall为DINOv3、DynIoU、Scene3D、TrajDTW、EMD五项均值乘100，均不是任务成功率。软体SS为生成backbone自身作VIGA verifier的0–10评分，无独立人类真值保证；Qwen软体外观和IoU均可能退化。\n\n跨题消融：§4.3为4个源任务得到指导，再测试1个未见目标（倒水案例）。基础综合分64.51、指导68.82、指导加技能但关物理检查67.78、全配置70.01；后者93轮/95工具，基础95轮/121工具。物理检查的2.23点是70.01−67.78，不是成功率百分点。只支持该小规模迁移对照，不支持跨所有任务族或闭源模型普适。对同一目标加普通修复预算到200轮可达71.26/164工具；再增至250/300轮反而降分。\n\n机器人：7类7原始场景，DeepSeek的TC从4/7(57.1%)到5/7(71.4%)，PS从0.619到0.782；扩展21场景仅测DeepSeek，早期RSI也可能更好。TC仅最终目标是否完成，PS允许失败部分得分，不能单独证明过程物理有效。补充服装实验5任务：DeepSeek/GPT的TC仍100%/80%，物理违规帧率45.1→38.92及42.7→35.38，碰撞检查失败率2.94→0.35及0.34→0；不能据此说完全符合物理。\n\n扩展：Minecraft有12测试任务6类型，构建期Python解释支持的命令子集，最终游戏执行用Minecraft1.20.1服务器与Mineflayer；同一DeepSeek承担搭建及玩家，TC0.417→0.750不能归为单独几何收益。文本视频有28个PhyGenBench任务，Blender4.4输出保存场景与灰模视频，另读9帧检查，GPT-image-2润色首帧再由OmniWeaving生成最终视频。该程序链支撑code2video归属；不把普通视频扩散本身归入代码创作。作者自述聚合视频指标不明确：质量0.647→0.668，主体一致/运动平滑变化小；颜色改动只是保持灰模、换参考图的展示。\n\n成本只按各backbone/round累计动态场景构建：工具1080→633/687，输入79.8M→33.9M/46.8M、输出1046k→544k/667k。论文另记DeepSeek两个超时重启257工具未产有效分数。未充分分摊外层提案、验证与失败搜索总成本，故不宣传总研发节省或等总算力胜出。\n\n公开范围：固定仓库提交f2bac37af2acba3a89acf641e54abf7eaa0e9b83的完整tree未截断，只有README、图片、许可证和isaac_sim组件；环境安装节为空，评测说明TODO，未见完整RSI训练/测试任务及Agent演进管线。Isaac说明明确USD replay只读既有动画、不重算物理；服装仿真另需未包含的任务/trace数据，离线测试不启动渲染/物理引擎。公开部分代码不等于整篇可复现；示例场景可编程/可保存不等于人工易编辑性已量化。",
+      "limits": "未复现；只改运行时说明/技能，不做权重训练或删Hint内化。转移仅4源题→1目标，动态/柔体分母与独立重复未完整报告；均分门控不保证物理正确。构建成本非总研发成本，公开代码不完整；未测Opus5.5/Fable5.2。",
+      "method": [
+        "根据参考视频或任务要求写可执行世界程序：动态场景用Blender脚本，机器人用PyBullet控制函数；保留程序与执行记录作为可继续修改的产物。",
+        "内层执行程序，读取渲染、几何、轨迹或任务状态，反馈给同一模型修复；主实验每次最多100个Agent轮次，一个轮次可以调用多个工具。",
+        "外层从构建记录诊断失败，每轮只提一个候选，修改建模说明和技能，可加入可执行物理诊断；模型权重、执行后端及最终评估器固定。",
+        "在相同训练任务和内层预算下比较候选与当前配置，仅训练均分提高才保留；否则恢复旧配置，至多重试两次。随后在同类型留出题测试，测试仍允许内层修复。",
+        "分别报告外观/几何/运动、任务完成与物理违规；动态综合分是五项归一化指标均值，机器人完成率与部分进展分分开，不能用总分代替物理验收。"
+      ],
+      "inspirations": [
+        "把行动Hint拆成文字指导与可执行检查，分别测试两者及组合；保留同一失败集、相同内层预算和未参与生成的目标题，检查技能是否真的跨题可用。",
+        "候选接纳同时看动态误差、物理违规及原可解任务退化；可试“关键约束不退化”的门槛，防止外观分上升掩盖动力学错误。这是待测改进，原文采用均分门控。",
+        "单列外层提案与拒绝成本，再报新任务构建开销；对比同预算的更长普通修复。另设撤去指导或参数内化实验，不能由运行时技能复用推断删Hint仍有效。"
+      ],
+      "reviewedAt": "2026-12-01T20:24:12.255690Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.40749",
+        "https://arxiv.org/html/2611.40749v1",
+        "https://aigeeksgroup.github.io/Code2RSI/",
+        "https://github.com/AIGeeksGroup/Code2RSI/tree/f2bac37af2acba3a89acf641e54abf7eaa0e9b83",
+        "https://github.com/AIGeeksGroup/Code2RSI/blob/f2bac37af2acba3a89acf641e54abf7eaa0e9b83/isaac_sim/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.40749",
+      "status": "pending",
+      "checkedAt": "2026-12-01T20:30:36.911833+00:00"
+    }
+  },
+  {
+    "sourceType": "huggingface",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+    "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+    "id": "update-ibm-cuga-vakra-20261201",
+    "title": "CUGA × VAKRA：把行动约束做进工具调用与交付配置",
+    "summary": "IBM新公布同GPT-OSS-120B的VAKRA配置实验：逐步工具调用、工具短名单与最终答案管道组合后，多跳任务终表52.8%，同模型ReAct为27.9%。这是新实验博文，代码此前已合并。",
+    "insight": "行动Hint可与执行约束分开检验：同样要求先看工具结果，一组只写提示，一组限制每步调用数；固定预算再比较有效工具调用、交付完成率和总成本，区分语言提醒与harness的贡献。",
+    "limits": "单轮、缺样本分母；初始分数及贡献拆分有估计，未做逐项消融；正文与终表基线不一致。配置早已合并，默认lite指令入口不同。未复现，非Opus/Fable或Hint训练迁移证据。",
+    "organization": "IBM Research / CUGA",
+    "dateLabel": "2026-12-01 · 官方实验博文，非代码首次发布",
+    "evidence": "核验官方实验博文、已合并PR与当前配置；未复现实验",
+    "date": "2026-12-01",
+    "checkedAt": "2026-12-01T20:25:46.256505Z",
+    "firstSeenAt": "2026-12-01T20:26:49.715994+00:00",
+    "tags": [
+      "CUGA",
+      "VAKRA",
+      "行动约束",
+      "工具调用",
+      "Harness",
+      "官方实验"
+    ],
+    "topics": [],
+    "featured": false,
+    "sources": [
+      {
+        "label": "IBM作者12月1日VAKRA实验博文",
+        "url": "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra"
+      },
+      {
+        "label": "原生工具调用与单步纪律PR #777（10月已合并）",
+        "url": "https://github.com/cuga-project/cuga-agent/pull/777"
+      },
+      {
+        "label": "可插拔短名单PR #664（8月已合并）",
+        "url": "https://github.com/cuga-project/cuga-agent/pull/664"
+      },
+      {
+        "label": "最终答案管道PR #707（9月已合并）",
+        "url": "https://github.com/cuga-project/cuga-agent/pull/707"
+      },
+      {
+        "label": "当前配置说明（只读核验）",
+        "url": "https://github.com/cuga-project/cuga-agent/blob/main/src/cuga/settings.toml"
+      }
+    ],
+    "projectBrief": {
+      "tldr": "固定GPT-OSS-120B，作者通过工具短名单、逐步执行和答案规范改善VAKRA表现。多跳终表为52.8%对27.9%；没有证据将组合收益归因于某条Hint或迁移到其他模型。",
+      "motivation": "大量近似API容易诱发选错工具，多跳脚本可能在读到中间结果前就承诺后续调用，正确取数也可能败在最终格式。该项目把这些失败转成可部署的配置，而不是只改模型。",
+      "novelty": "作者主张可复用配置能改善固定开放模型的企业任务表现。本站判断：把行动提醒变成可执行、可记录的接口值得研究；12月1日新增的是VAKRA实验披露，非三项配置首次发布，单项因果贡献未证实。",
+      "evidenceScope": "完整读取IBM/HF作者博文的方法、终表、限制与评分说明；核对3项GitHub公开PR正文/合并元数据及当前settings.toml，只读未执行代码。最终测试表按BI、Tool Selection、Multihop、多源带policy顺序：CUGA47.2/67.9/52.8/33.4%，同GPT-OSS-120B ReAct41.9/50.4/27.9/18.7%，差值5.3/17.5/24.9/14.7个百分点。GPT-5.5 ReAct前三项50.3/72.2/54.7均更高，第四项28.8较低；不能据此称开放模型全面超过前沿模型。初次样本实验12%/19%与终表不是已证明同样本配对比较，原始HTML的sample of tasks处缺数字；初始BI约20%、policy约16%及45/30/20/5贡献比例均明确为估计，无逐项消融。正文参照Tool Selection50.5%、Multihop25.1%，与终表50.4%、27.9%不一致，本条只按明确终表引用，保留该冲突。每项仅单次运行，未给置信区间、方差及各能力分母；并非精确同token/延迟/成本控制。VAKRA回放工具后，以参考所需数据或GPT-OSS-120B温度0裁判判断答案正确，再判断工具证据支撑；policy任务另有规则检查，不是纯确定性成功率。PR #664于8月19日、#707于9月9日、#777于10月18日合并，12月1日是新实验博文日期。#777描述原生调用转成内部块后走原sandbox，单步限制为独立可选项且也适用CodeAct；#707与当前配置说明明确final_answer.instructions只作用FinalAnswerAgent composer，默认lite用special_instructions（SDK字符串形式自动转），清理函数失败会回退未格式化交付。本条不是论文解读；不替代既有11月3日CUGA跨harness记录，后者来源和实验不同。未测试Opus5.5/Fable5.2，也未做Hint轨迹训练或无Hint迁移。",
+      "limits": "单轮、缺样本分母；初始分数及贡献拆分有估计，未做逐项消融；正文与终表基线不一致。配置早已合并，默认lite指令入口不同。未复现，非Opus/Fable或Hint训练迁移证据。",
+      "method": [
+        "先按工具选择、依赖执行和答案交付定位失败；固定GPT-OSS-120B，以同模型LangGraph ReAct为参照。",
+        "启用原生function calling并配置one_tool_per_step，让模型读完本步结果再继续；调用仍经既有sandbox、审批和预算通道。",
+        "工具短名单支持llm、embedding和hybrid；博文实验示意选择embedding、top_k=128，不向模型直接塞入所有近似工具。",
+        "最终答案经过指令约束与确定性清理；默认lite的指令入口须用special_instructions或SDK字符串，不能直接照搬composer配置。",
+        "在VAKRA四类测试任务上报告单次运行；正确性与工具证据支撑由回放/裁判检查，带policy任务另检查工具使用规则。"
+      ],
+      "inspirations": [
+        "将“先核对中间返回值”拆成文本Hint、单步调用约束、二者组合三臂；记录无效参数率、成功率与同预算完成率，避免把额外工具轮次算成模型变强。",
+        "工具短名单分别测目标工具召回与最终执行成功；答案清理同时保存原文和变换后结果，核验分数提升是否只来自格式适配。",
+        "跨模型复用前先测真实指令入口和执行日志；特别检查lite/composer差异，再做未见任务上的留出评估，不能从VAKRA单轮推出训练迁移。"
+      ],
+      "reviewedAt": "2026-12-01T20:25:46.256505Z",
+      "sourceUrls": [
+        "https://huggingface.co/blog/ibm-research/cuga-lessons-from-vakra",
+        "https://github.com/cuga-project/cuga-agent/pull/777",
+        "https://github.com/cuga-project/cuga-agent/pull/664",
+        "https://github.com/cuga-project/cuga-agent/pull/707",
+        "https://github.com/cuga-project/cuga-agent/blob/main/src/cuga/settings.toml"
+      ]
+    }
   }
 ]
