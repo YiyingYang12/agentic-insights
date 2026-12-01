@@ -36861,5 +36861,274 @@
       "status": "pending",
       "checkedAt": "2026-12-01T02:26:54.284527+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.36670",
+    "url": "https://arxiv.org/abs/2611.36670",
+    "id": "paper-leaf-feedback-ladder-2611-36670",
+    "title": "LEAF：给Opus5.5什么失败反馈，才能帮助它改变行动？",
+    "summary": "在Opus5.5同15个首轮失败实例、各重复2轮的对照中，仅报失败救回13/30次；累计给误差与隐藏原因救回28/30次。结果支持细分诊断与执行瓶颈，不能直接外推通用Hint效果。",
+    "insight": "把失败提醒、测量误差、原因和具体修复逐级比较，比只看加Hint后的总分更有信息。还要以同一初始失败为起点，区分重采样、保留历史和真正改变关键行动的贡献。",
+    "limits": "Hint对照仅8个代表任务中Opus的15个失败实例×2轮；原因与修复反馈递增累加，不是独立等信息量对照。全程仿真、Hint测试时可见，未测删Hint训练迁移；未核请求级模型快照，项目代码标soon；未复现。",
+    "dateLabel": "11月26日v1首发｜本轮完成方法与证据解读",
+    "evidence": "已读v1方法、实验与相关补充材料；verified指来源核验，未复现；辅助执行和无Hint迁移分别界定",
+    "originalTitle": "LEAF: Do Agent-as-Policy Robots Notice and Fix Their Own Failures?",
+    "date": "2026-11-26",
+    "checkedAt": "2026-12-01T08:29:18Z",
+    "originalDate": "2026-11-26",
+    "paperOriginalDate": "2026-11-26T21:48:33Z",
+    "firstSeenAt": "2026-12-01T08:36:04.014981+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "Opus5.5",
+      "行动指导",
+      "原因诊断",
+      "失败恢复"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与提交历史",
+        "url": "https://arxiv.org/abs/2611.36670"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2611.36670v1"
+      },
+      {
+        "label": "作者项目页（代码仍标soon）",
+        "url": "https://peter-cuhk.github.io/LEAF/"
+      },
+      {
+        "label": "作者公开回放数据卡",
+        "url": "https://huggingface.co/datasets/COCOMatrix/LEAF-Bench"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "同批Opus失败实例上，逐级补误差与原因后恢复明显提高；追加具体修复未必继续涨分。这是有提示的仿真重试证据，尚未证明删Hint后的学习迁移。",
+      "motivation": "重复尝试成功可能只是重新采样；遇到失败还可能分不清没看出原因、不会执行修复或忘了检查旧子目标。作者将这些环节分开评估。",
+      "novelty": "作者主张用隐藏陷阱、事件指标及无记忆对照拆开失败恢复机制。本站判断：对Hint最有价值的是配对反馈阶梯与分母；不能将条件性恢复率当作全面成功率或权重迁移。",
+      "evidenceScope": "已读v1§3–4、附录B反馈与历史消融、C提示与接口、D统计边界及相关数据说明，并核验作者项目页和HF数据卡；未运行仿真或复现。项目页本轮HTTP直读成功，web读取失败；页面Code标soon，不能按摘要的release措辞声称代码已可用。数据卡列3303轨迹、6451686控制步，未下载全量资产核验。\n\nAgent-as-Policy主评测40任务×3实例=120；Opus5.5在Claude Code以high reasoning effort运行。所读材料明确模型名与运行器，本轮未核请求级模型快照ID。每次尝试的工具调用与模拟运动时间由服务器限额管理；未把模拟时间或总token折算为真实费用。模型权重不更新，反馈和历史在测试时可见，没有Fable5.2或撤Hint训练实验。\n\n反馈阶梯选8个代表性可重置L4/L5任务，按每个模型自己的首轮失败记录配对。Opus为15个失败实例，每条件2轮，共30次单次重试；F1只报失败13/30=43.3%，F2加量化误差16/30=53.3%，H+再加隐藏原因28/30=93.3%，Fix再加仿真验证的具体修复25/30=83.3%。各级累加信息；30次不是30个独立任务，H+与Fix的差异不足以证明原因Hint普遍胜过行动Hint。Sonnet与GPT各有不同失败集，不能直接比较恢复率作为模型排名。\n\n历史消融是另一分母：34个重置任务共102实例，Opus共享首轮失败57例。无历史两次追加尝试救回14/57，完整历史36/57；整体三尝试成功率为59/102与81/102。完整历史含命令、推理、工具回复、图像及工作区笔记，不等于只多一段CoT。主120实例结果和此102实例消融不能混算。\n\nLEAF-Lite的52.5%首次成功、90.0%三尝试成功与3.5M平均总token，来自GPT-6.1-Sol/Codex，不是Opus。总token包含缓存输入和输出，直接基线为5.0M；没有独立新任务族验证这套从本基准归纳的规则。相对RPent的5.8个百分点优势仅有未校正、未计任务内相关性的实例检验。证据局限于可控制的仿真陷阱、配对恢复与测试时提示。",
+      "limits": "Hint对照仅8个代表任务中Opus的15个失败实例×2轮；原因与修复反馈递增累加，不是独立等信息量对照。全程仿真、Hint测试时可见，未测删Hint训练迁移；未核请求级模型快照，项目代码标soon；未复现。",
+      "method": [
+        "构造40个含隐藏陷阱的仿真任务，每任务3实例；脚本分别验证实例可解与常规策略会触发陷阱，Agent只经MCP操作。",
+        "最多执行3次尝试，记录首次直接成功、轮内修复、跨轮恢复及失败；34个任务重置场景，6个扰动任务保留现场。",
+        "在8个代表性可重置任务上，按各模型自己的首轮失败集配对重试，逐级添加失败、量化误差、隐藏原因和已验证修复。",
+        "另以共享首轮失败比较保留历史与无记忆重试，并把主动探测、子目标复查和改变关键选择写成测试时的LEAF-Lite规则。"
+      ],
+      "inspirations": [
+        "在相同失败实例与重试预算下，分开比较提醒、可测误差、原因和行动建议；同时标注各级新增了多少信息，避免只归因于措辞。",
+        "给建议后检查模型是否改变对象、顺序或关键操作，并用中间观测检验调整；把教师原因错误及正确建议执行失败也纳入审计。",
+        "将原失败续跑、无历史重采样、保留历史及训练后无Hint留出分开报告；对原可解子目标单独统计被破坏与恢复的次数。"
+      ],
+      "reviewedAt": "2026-12-01T08:29:18Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.36670",
+        "https://arxiv.org/html/2611.36670v1",
+        "https://peter-cuhk.github.io/LEAF/",
+        "https://huggingface.co/datasets/COCOMatrix/LEAF-Bench"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.36670",
+      "status": "pending",
+      "checkedAt": "2026-12-01T08:35:58.204330+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.38946",
+    "url": "https://arxiv.org/abs/2611.38946",
+    "id": "paper-tra-thinking-switches-2611-38946",
+    "title": "TRA：Hint蒸馏涨分之前，先拆开提示知识、损失方向与思考长度",
+    "summary": "TRA构造反向教师目标，优先强化学生相对特权教师更偏好的token。Qwen3-4B最佳检查点七项Avg@16均值由OPSD的51.7升至74.7，但输出明显变长；强反向训练后期因截断归零。",
+    "insight": "同样叫特权教师蒸馏，裁剪粒度、教师是否更新和停止行为都可能改变收益来源。异题解答也带来增益，值得加入内容无关对照；这不证明所有Hint都只是长度开关。",
+    "limits": "固定教师、单seed，反复评估AIME24后选最佳检查点；未明确独立选点集。输出长度为基线3.75–5.58倍，非等实际预算。仅Qwen推理任务，部分Pass@16退化；不能推所有Hint无知识价值，未测Opus5.5/Fable5.2；未复现。",
+    "dateLabel": "11月28日v1首发｜本轮完成方法与证据解读",
+    "evidence": "已读v1方法、实验与相关补充材料；verified指来源核验，未复现；辅助执行和无Hint迁移分别界定",
+    "originalTitle": "Privileged Teachers Were Never About Teaching Knowledge:They Were Thinking Switches All Along",
+    "date": "2026-11-28",
+    "checkedAt": "2026-12-01T08:29:18Z",
+    "originalDate": "2026-11-28",
+    "paperOriginalDate": "2026-11-28T16:13:26Z",
+    "firstSeenAt": "2026-12-01T08:36:04.014981+00:00",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "特权上下文",
+      "自蒸馏",
+      "思考长度",
+      "预算与截断"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与提交历史",
+        "url": "https://arxiv.org/abs/2611.38946"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2611.38946v1"
+      },
+      {
+        "label": "作者TRA实现与实验说明",
+        "url": "https://github.com/qiangqiang-he/thinking-switches"
+      },
+      {
+        "label": "HF论文页（12月1日入选，11月28日首发）",
+        "url": "https://huggingface.co/papers/2611.38946"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "反向利用特权教师分布可让Qwen学生写更长并涨分，异题解答也有类似现象；但强反向会跑满预算。先审目标与长度，再判断Hint是否提供了知识。",
+      "motivation": "带参考解答的教师让学生进步，未必等于传入新知识；前向KL裁剪可能改变实际优化方向，额外思考量也可能解释部分提升。",
+      "novelty": "作者主张特权教师主要调控思考而非传递知识。本站判断：裁剪目标分析和无关解答对照值得复用；单模型族、选点与实际长度差异不支持把标题结论推广到所有Hint。",
+      "evidenceScope": "已读v1§3–6的方法、训练动态、相关/异题解答与answer-only对照、七项评测，核验arXiv历史和作者公开README；未运行代码或复现。HF页面12月1日提交收录，但arXiv首发为11月28日，两种日期分别保留。\n\n主实验Qwen3-1.7B/4B/8B，同底座教师固定不随学生更新，与当前权重不断更新的自教师设置不同。数学训练集取OpenThoughts-114k子集；LoRA rank64/alpha128，100步，每批32题×8采样，train/eval seed均42。训练上限8192 token，评测32768；学生、教师和评测均non-thinking，显式模式未开启不等于不输出推理。学生自采样和测试均不读特权解答。\n\n直接前向KL、逐词表项上限1e-7的Clip-OPSD及TRA对比。TRA目标与p×(p/q)^n成正比，目标停止梯度；裁剪的局部梯度等价分析不是所有状态上远离教师的普适保证。n=1在约60步所有模型达到100%截断、Avg@16归零；n=0.1减缓增长但仍产生很长回答。异题完整解答对照也涨分；answer-only的匹配指与学生生成答案相同，与正确性不同，匹配/不匹配可产生相反停止行为。\n\n训练动态每10步在30题AIME24上各采16答；§6选择best-performing检查点，未明确独立开发集选点规则，有选择偏差风险。最终七项含AMC23、AIME24/25/26、MATH-500、SciBench、LogiQA2.0；超过200例的基准随机抽200。Avg@16是采样回答平均准确率，Pass@16为至少一答正确，七项均值不是汇总题目准确率。\n\n表4中Qwen3-4B的Base/OPSD/TRA七项Avg@16均值为47.6/51.7/74.7；只用同表对照，避免将动态峰值与最终重评或不一致的初值混算。作者报告三种学生实际推理长度达基础模型的5.58/3.75/3.80倍，因此相同上限不等于相同实际推理预算。LogiQA2.0的4B/8B Pass@16仍比Base低1.0/1.5个百分点，不能称全面能力保留。\n\n额外固定强教师Qwen3-4B-Instruct-2507教1.7B、前向KL的实验，带特权解答七项均值53.6→51.2，六项下降但AIME25提高；不能说特权在每项都伤害。代码与README公开可读，未复核完整训练输入或运行日志；没有工具调用、Opus5.5/Fable5.2、Hint删除改写轨迹或跨任务行动迁移实验。",
+      "limits": "固定教师、单seed，反复评估AIME24后选最佳检查点；未明确独立选点集。输出长度为基线3.75–5.58倍，非等实际预算。仅Qwen推理任务，部分Pass@16退化；不能推所有Hint无知识价值，未测Opus5.5/Fable5.2；未复现。",
+      "method": [
+        "在Qwen3的1.7B/4B/8B上做LoRA训练；学生只看问题，固定教师额外看参考解答，训练与评测均关闭显式thinking模式。",
+        "对比直接前向KL及逐词表项裁剪，分析裁剪后实际目标；TRA按学生/教师概率比构造反向目标，再用前向KL更新学生。",
+        "比较反向强度1与0.1、相关和异题完整解答，以及与学生答案相同或不同的answer-only提示，追踪准确率、长度和截断。",
+        "每10步在AIME24采16次评估，随后选最佳检查点测七项推理基准；评测仅给问题，不再提供教师特权解答。"
+      ],
+      "inspirations": [
+        "用正确同题、异题完整解答、仅答案和无特权四组，记录具体拼接格式；固定thinking模板后再区分内容信息与停止信号。",
+        "同时核损失梯度方向、实际输出token、答案出现率和截断率；用相同实际推理预算重评，并在独立验证集选择训练轮次。",
+        "除均值外检查原可解题和各任务的失败变化；增加工具行动与无Hint留出，避免把数学上写得更长当成Agent行为已迁移。"
+      ],
+      "reviewedAt": "2026-12-01T08:29:18Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.38946",
+        "https://arxiv.org/html/2611.38946v1",
+        "https://github.com/qiangqiang-he/thinking-switches",
+        "https://huggingface.co/papers/2611.38946"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.38946",
+      "status": "pending",
+      "checkedAt": "2026-12-01T08:29:37.701383+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.39988v1",
+    "url": "https://arxiv.org/abs/2611.39988",
+    "id": "research-frontiervideo-261139988",
+    "title": "FrontierVideo：执行可编辑工程，逐对象检验专业视频制作",
+    "summary": "FrontierVideo用100题覆盖五类代码视频制作，执行源码后按对象验需求；Opus5.5系统总分60.9，动效联动最高26.4，当前仅8套完整开发题公开。",
+    "insight": "可将行动指导落到对象、时序和验收条件，再分项验证。相机控制实验表明总分高也能取景失真；结果衡量需求完成度，不等于艺术质量或Hint收益。",
+    "limits": "未复现；单次6小时，模型与harness混合比较。仅8套可运行开发题；剪辑不含视频切段，人评及裁判校准待做。总分可掩盖取景缺陷，可执行不保证易改，非Hint实证。",
+    "dateLabel": "2026-11-29 · arXiv v1；11月30日另发布8题开发集",
+    "evidence": "核读方法、实验与附录，交叉核固定仓库发布范围；来源核验，未复现",
+    "originalTitle": "FrontierVideo: Benchmarking Coding Agents for Professional Video Production",
+    "date": "2026-11-29",
+    "checkedAt": "2026-12-01T08:32:23.964968Z",
+    "originalDate": "2026-11-29",
+    "paperOriginalDate": "2026-11-29T19:07:56Z",
+    "firstSeenAt": "2026-12-01T08:32:23.964968Z",
+    "tags": [
+      "Evaluation",
+      "对象级验收",
+      "可编辑工程",
+      "代码视频",
+      "测量边界"
+    ],
+    "authors": [
+      "FrontierVideo Bench Team"
+    ],
+    "topics": [
+      "code2-3d",
+      "code2motion",
+      "code2video",
+      "video-editing"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv发表历史",
+        "url": "https://arxiv.org/abs/2611.39988"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2611.39988v1"
+      },
+      {
+        "label": "v1方法、实验和附录",
+        "url": "https://arxiv.org/html/2611.39988v1"
+      },
+      {
+        "label": "作者项目与结果页",
+        "url": "https://frontiervideo.github.io/"
+      },
+      {
+        "label": "作者公开代码仓库",
+        "url": "https://github.com/FrontierVideo/FrontierVideo"
+      },
+      {
+        "label": "固定提交README",
+        "url": "https://github.com/FrontierVideo/FrontierVideo/blob/83940625f77300111bb2ca70ef7d32a0e3cb52a1/README.md"
+      },
+      {
+        "label": "固定提交发布范围",
+        "url": "https://github.com/FrontierVideo/FrontierVideo/blob/83940625f77300111bb2ca70ef7d32a0e3cb52a1/docs/RELEASE_SCOPE.md"
+      },
+      {
+        "label": "公开开发集媒体数据卡",
+        "url": "https://huggingface.co/datasets/FrontierVideo/frontiervideo-media-public"
+      },
+      {
+        "label": "Hugging Face论文发现页",
+        "url": "https://huggingface.co/papers/2611.39988"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "FrontierVideo用100题评专业代码视频制作：先执行可编辑工程，再按对象核需求；Opus5.5系统总分60.9，动效协调最高仅26.4。",
+      "motivation": "整片相似度或单一VLM分数可能漏掉对象缺失、错时、取景和联动错误，需要能追溯到实际执行对象的验收。",
+      "novelty": "作者主张：以公开对象契约对齐不同代码实现、执行后逐属性验收。本站判断：适合定位动作与证据缺口；单一总分仍会掩盖取景问题，尚不能替代人评或证明可编辑性收益。",
+      "evidenceScope": "已读 arXiv 2611.39988v1 主文第3–6节、表1–2、附录A–E，包括任务定义、执行/观测/评分协议、构建、主实验、诊断、旧版控制与公开范围；另核作者项目页、GitHub固定提交83940625f77300111bb2ca70ef7d32a0e3cb52a1的README、RELEASE_SCOPE、DEVELOPMENT_SET与Hugging Face媒体数据卡。没有下载样例视频、运行第三方代码、试验裁判或复现任务。verified仅指来源核验。arXiv v1原发2026-11-29T19:07:56Z，无修订；README另记11月27日alphaXiv报告、11月30日开发集发布，均不与本轮checkedAt混淆。\n\n任务和可编辑性：100任务，Visual Recreation、Footage Editing、Motion Fusion、3D Camerawork、Script Realization各20。前四项为给参考影片的Reconstruction，最后一项给剧本允许不同视觉解法；提交可编辑工程和视频。实现具体为Remotion、three.js场景描述与Blender相机程序，明确可归四创作专题，但code2-3d范围是程序场景/相机而非任意文本生成3D。Footage目前只编排静图、矢量图和字体，不覆盖已有视频片段裁切；3D Camerawork固定场景/主体，只编相机。禁止图像/视频生成模型，参考影片/帧不能作为产出素材，素材manifest区分允许复用与仅观察文件。\n\n执行观测：每题Harbor封装固定环境和入口；Reconstruction运行被测及参考工程读取对象状态/事件/轨迹，默认无需导出整段影片，用户提交视频只作诊断。Creation则独立渲染并抽连续片段。公开对象JSON给稳定ID、必要代码名/部件/资产及部分边界mask；候选把ID绑定到实际画出的DOM/SVG/canvas或three.js节点，名字/静态源码公式本身不算证据。属性字典固定单位、坐标系、时钟和采样网格；观察器绑定源码/运行时/资产hash。未知观测不能猜测，必要接口损坏算无效；相机代码门限制逐帧硬编码和关键帧数量。\n\n评分：预冻结计划按Appearance、Spatial、Timing、Dynamics分组，数值比较采用距离、log比例、旋转测地角、差值，另有规范化离散相等和一对一有序事件。每项按full/zero阈值线性给0–100信用；阈值为协议参数，非已验证的感知阈值。确认缺失的对象其相关项记0且分母不变；观测或对应关系无法解决则不报该任务分数，不能等同确认缺失。无效提交记0并保留聚合，所有任务已解决才报均值。Reconstruction要求权重默认1，核心或难为2，两者兼具为3，子判据均分；Creation四属性组等权。各20题均值后五类等权，Overall含80%重建/20%创作，并非pass率。帧相似度诊断不进重建总分，音频/原创性/修订便利性不计分。\n\nCreation证据：gemini-4-argon按镜头和rubric方面看原速24fps连续片段，每段≤12秒、交叠0.5秒，回答二元判据，每系统1867问；输出限4096token。按剧本时标取证、必要时看邻近视频区分错时和缺失；排除十任务中的234个音频问题。20题Script来自原六系统研究中的四个系统和后三系统同题补跑，同题同问但并非同一天一次新实验。人类裁判一致性、误判率、重复裁判稳定性，以及整片Expressive Quality的人评均写在未来工作中，尚无完成结果。\n\n构建与公开：五阶段是规格设计、可执行参考构建、verifier开发、任务封装、质量验证。对空白/冻结、定向故障、合法替代方案、模型试跑和重复执行验检查；参考自评在同源GT时仅一致性检查。论文称20题公开/80保留，但本轮固定仓库仅发布8套完整可运行development任务（4 Motion Fusion + 4 Camera），其答案和评估数据公开、从不作held-out；其余包括全部Visual/Footage/Script整包仍不分发。必须区分论文公开口径/网站案例预览与当前可下载开发集，不能写成100或20套已完整开源。HF数据卡只覆盖这8题大文件，代码/自有数据与第三方资产各自许可；本轮只读卡和文档，没有下载约2.4GB媒体。部分gallery是历史未计分输出，不能与排行榜一一对应。\n\n实验：7套固定模型+harness+工具+反馈配置，每题单次6小时规划/写码/渲染/检查；Sol在Codex，其余Claude Code，不隔离纯模型影响。普通4CPU/8GB无GPU，相机题双倍；模型endpoint之外断网/禁搜索，verifier另有6小时预算。主表Opus5.5/Claude Code Overall60.9，Sol/Codex51.4，Motion Fusion最高26.4；相机Sol62.5、Opus60.7。Reconstruction是档案输出按记录协议离线重评，非本站重跑。10000次bootstrap仅在四重建类内重采题、固定Script成绩，不能估计随机重复运行方差。首三位在这些draw中稳定，末四位区间交叠。\n\n诊断与测量边界：属性拆分只覆盖543/560重建run，requirement层分析510/560，不能暗示全部细粒度日志齐全。Footage与Motion中全部要求均零分目标分别贡献80%/52%损失，含提交门归零案例，不等于80%/52%对象视觉上完全缺失。低排系统Camera Spatial0.2–1.2而Dynamics44–49，提示会动却没取到主体。Apollo11控制固定世界及次视图、把主视图半视角正切翻倍，总分100→95.46但取景子集100→21.94，说明加权总分能稀释严重问题；此子集未经过人类校准。旧版diffusion题源码分100而帧分56.5（低于starter61.5），旧版claim冻结物体仍99.37，均是历史协议控制，不纳入主榜，也不能说当前全协议已消除所有漏洞。部分当前计划不计背景或偏重静态关系。模型可能见过公开参考项目，80题保留并不排除训练污染。\n\n研究相关性：这里有Opus5.5完整系统表现，但没有Fable5.2，也没有Hint有无、删除Hint或训练迁移实验。可借鉴可执行验收、分组错误诊断和验收器负控制；任何关于Hint收益的建议都须另做配对实验。",
+      "limits": "未复现；单次6小时，模型与harness混合比较。仅8套可运行开发题；剪辑不含视频切段，人评及裁判校准待做。总分可掩盖取景缺陷，可执行不保证易改，非Hint实证。",
+      "method": [
+        "将100题分为五类各20题：画面重建、素材编排、动效联动、3D摄影和剧本创作；交付Remotion、three.js或Blender可编辑工程及视频。",
+        "预先公开对象ID、必要部件和可用素材；冻结私有观测定义、阈值与权重，执行工程读取真实对象属性，不凭代码名称判定完成。",
+        "重建按外观、空间、时间、运动逐项给分；确认缺失保留分母记零，无法观测则不报分。创作由VLM对连续片段回答剧本二元问题。",
+        "任务经规格、参考、验收器、封装、验证五阶段，用空白/冻结、定向故障及合法替代实现检查验收器；五类均分组成总分。",
+        "七套完整Agent配置各题单次6小时；联合看类别分、对象损失及取景负控制，并把艺术质量、人类裁判校准和重复运行稳定性留作未完成项。"
+      ],
+      "inspirations": [
+        "把行动Hint写成“目标对象—应有行为—观察证据—验收条件”，在相同预算下比较有/无Hint；逐类看漏对象、错时与空间误差。此为建议，论文未测Hint。",
+        "每个可执行验收器加入冻结运动、缺失部件、错相机及合法替代实现对照；总分之外保留关键要求的最低分，防止大量静态正确抵消一次关键错误。",
+        "先用公开8题做方法调试，再另建不可见测试；分别报告可运行、要求满足、编辑后保留和人类视觉质量，不能把公开答案集成绩当泛化。"
+      ],
+      "reviewedAt": "2026-12-01T08:32:23.964968Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.39988",
+        "https://arxiv.org/html/2611.39988v1",
+        "https://frontiervideo.github.io/",
+        "https://github.com/FrontierVideo/FrontierVideo",
+        "https://github.com/FrontierVideo/FrontierVideo/blob/83940625f77300111bb2ca70ef7d32a0e3cb52a1/README.md",
+        "https://github.com/FrontierVideo/FrontierVideo/blob/83940625f77300111bb2ca70ef7d32a0e3cb52a1/docs/RELEASE_SCOPE.md",
+        "https://huggingface.co/datasets/FrontierVideo/frontiervideo-media-public",
+        "https://huggingface.co/papers/2611.39988"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.39988",
+      "status": "pending",
+      "checkedAt": "2026-12-01T08:31:00.661902+00:00"
+    }
   }
 ]
