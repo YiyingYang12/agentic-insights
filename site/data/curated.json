@@ -36612,5 +36612,254 @@
         "https://huggingface.co/mistralai/Mistral-Multimodal-Embed-1B/blob/4d0e936674cff0439f1727058fcf98fc15066090/LICENSE"
       ]
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.35936",
+    "url": "https://arxiv.org/abs/2611.35936",
+    "id": "paper-opsd-unverified-privileged-2611-35936",
+    "title": "OPSD：错误专家轨迹作为指导上下文，何时仍有训练价值？",
+    "summary": "学生无提示自采样，同权重教师额外读取专家轨迹，逐token提供蒸馏目标。正确和错误轨迹在文本数学上均提升1.95个百分点；但错误轨迹只取自专家对同题既答对又答错的筛选池。",
+    "insight": "关键是把指导放在教师上下文，而不是让学生直接模仿整条专家轨迹。研究支持同题错误轨迹可提供局部学习信号；不能推出删Hint改写等价、无需筛选，或旧能力不会损失。",
+    "limits": "错误轨迹来自专家同题有对有错的筛选池，不代表无需验证。文本训练/测试thinking与长度不一致，探针段报告69% rollout未及答案即截断。部分旧可解题退化；仅数学任务，未测Opus5.5/Fable5.2或工具成本；未复现。",
+    "dateLabel": "11月26日v1首发｜本轮完成方法与证据解读",
+    "evidence": "已读v1方法、实验与相关附录；verified仅指来源核验，未复现；没有Opus5.5/Fable5.2 Hint训练实证",
+    "originalTitle": "On-Policy Self-Distillation Does Not Require Verified Privileged Information",
+    "date": "2026-11-26",
+    "checkedAt": "2026-12-01T02:27:03Z",
+    "originalDate": "2026-11-26",
+    "paperOriginalDate": "2026-11-26T11:26:43Z",
+    "firstSeenAt": "2026-12-01T02:29:16.768056+00:00",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "特权上下文",
+      "On-policy",
+      "自蒸馏",
+      "能力保留"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与v1提交历史",
+        "url": "https://arxiv.org/abs/2611.35936"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2611.35936v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "学生无Hint自采样，再由读取专家轨迹的同权重教师给目标。错误轨迹也有收益，但只测按最终答案筛选的同题对错配对池，不能据此取消验证。",
+      "motivation": "成功专家轨迹难获取；作者考察轨迹最终答案错误时，作为教师上下文是否仍能帮助学生，以及这种用法为何不同于直接SFT模仿。",
+      "novelty": "作者主张OPSD对特权轨迹最终正确性不敏感。本站判断：有价值的是区分“教师条件”与“学生模仿目标”；验证筛选、短rollout和thinking模板限制了无需验证的外推。",
+      "evidenceScope": "已读v1方法§2、实验§3及附录A–D，核验摘要与提交历史；未执行代码或复现。外部专家Qwen3.6-35B-A3B只生成上下文，蒸馏教师是学生当前权重的停止梯度副本，并非直接调用外部专家的logits。\n\n学生为文本Qwen3-4B及视觉Qwen3-VL-4B-Instruct；LoRA训练，视觉编码器冻结。DeepScaler与MathInstruct分别作文本和视觉训练数据。每题3条专家轨迹，由Qwen3.6-35B-A3B判最终答案；只纳入至少一对一错的题，各条件同N题一轮，但可读正文未给出筛选后N。正确性不等于整段推理正确；没有完全不筛选的专家轨迹实验。\n\n文本训练学生关闭thinking、教师使用thinking模板，rollout最多1024 token，KL逐点截断0.05；测试开启thinking、最多38912 token。§3.3探针分析段报告69% rollout达1024上限时尚未给出答案；未细列模态分母，也未明确可外推全训练的统计分母。视觉Instruct模型没有相同thinking模板切换或KL截断。初始教师信号探针只用500题，不能当作整个训练过程的因果解释。\n\n文本AIME24/AIME25/HMMT Feb2025按avg@12，视觉MathVerse/MathVision/MathVista/WeMath/DynaMath按avg@3；表1另注明结果为三次运行均值。文本基线均值61.10，正确/错误专家上下文OPSD均+1.95个百分点；视觉基线62.38，分别+3.69/+2.98。SFT文本正确轨迹-5.65、错误+0.56，视觉则+2.06/+0.93，因此摘要所述“错误SFT更差”并非所有条件都成立。\n\n视觉分组按基础模型和专家各一次采样定义，再对基线重采样评估。双方均可解的8761题变化为0/-0.4个百分点；仅基础模型可解、专家不可解的906题基线69.9，正确/错误上下文OPSD为-1.5/-3.1个百分点。平均能力保留不能替代逐组回退审计。学生测试不读特权信息，但没有带Hint重采样后删Hint改写的实验，也无工具Agent、多轮RFT、Opus5.5/Fable5.2或端到端成本验证。",
+      "limits": "错误轨迹来自专家同题有对有错的筛选池，不代表无需验证。文本训练/测试thinking与长度不一致，探针段报告69% rollout未及答案即截断。部分旧可解题退化；仅数学任务，未测Opus5.5/Fable5.2或工具成本；未复现。",
+      "method": [
+        "专家对每题采3条轨迹，按最终答案判对错；只保留至少一对一错的题，使正确/错误条件在同一题集各训练一轮。",
+        "学生仅看题目自行生成；同权重、停止梯度的教师额外读取专家轨迹，沿学生前缀预测下一token分布。",
+        "用教师到学生的前向KL更新LoRA；SFT对照把同一专家轨迹直接当目标。推理仅给题目，不提供特权轨迹。",
+        "按基础模型和专家的初始解题组合分组审计，再以同题正确、错误、改答案及异题上下文探测初始教师更新方向。"
+      ],
+      "inspirations": [
+        "同题配对比较正确、同题错误、异题及无上下文；同时固定thinking模板和rollout长度，拆开内容、格式与计算预算带来的收益。",
+        "对照学生无Hint自采样蒸馏与带Hint轨迹直接模仿；分别报告辅助采样成功率、无Hint留出表现和答案段/推理段损失。",
+        "保留原模型可解、专家不可解的独立组，统计新增成功与旧题损失；检查长轨迹、终止率和工具调用后再外推到Agent。"
+      ],
+      "reviewedAt": "2026-12-01T02:27:03Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.35936",
+        "https://arxiv.org/html/2611.35936v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.35936",
+      "status": "pending",
+      "checkedAt": "2026-12-01T02:26:54.284527+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.36802",
+    "url": "https://arxiv.org/abs/2611.36802",
+    "id": "paper-self-regression-test-2611-36802",
+    "title": "Self-Regression-Test：修订行动指导时，持续核验旧行为",
+    "summary": "SRT为每份Skill保存由历史行为生成的测试，候选更新先验收、再修复或拒绝。Lifelong AgentBench×SkillRL旧任务准确率47.6%→59.0%，新任务62.4%→60.9%，展示保留与适应的权衡。",
+    "insight": "共享Hint或Skill每次修订，都应对照已接受版本的历史行为，且修复期间固定验收标准。论文提供外部指导库的更新控制方案；模型权重冻结，不能把收益解释成撤掉Hint后的内化。",
+    "limits": "模型权重冻结，测试仍使用Skill，未验证无Hint迁移或Opus5.5/Fable5.2。新Skill无历史时直接准入；契约漏检和误拒仍存在。预算匹配对照测试数不同；精确模型快照及公开复现包未核得；未复现。",
+    "dateLabel": "11月27日v1首发｜本轮完成方法与证据解读",
+    "evidence": "已读v1方法、实验与相关附录；verified仅指来源核验，未复现；没有Opus5.5/Fable5.2 Hint训练实证",
+    "originalTitle": "Self-Regression-Test: Persistent Behavioral Contracts for Skill-Evolving Agents",
+    "date": "2026-11-27",
+    "checkedAt": "2026-12-01T02:27:03Z",
+    "originalDate": "2026-11-27",
+    "paperOriginalDate": "2026-11-27T02:18:40Z",
+    "paperUpdatedAt": "2026-11-27T02:18:40Z",
+    "updatedAt": "2026-11-27T02:18:40Z",
+    "firstSeenAt": "2026-11-30T10:00:01Z",
+    "lastSeenAt": "2026-11-30T22:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "共享Hint",
+      "Skill演化",
+      "回归测试",
+      "能力保留"
+    ],
+    "authors": [
+      "Xinjian Yi",
+      "Rui Qian",
+      "Xutao Mao",
+      "Yingbo Zhou",
+      "Boxue Yang",
+      "Junming Liu",
+      "Jiulin Cai",
+      "Zhisheng Chen",
+      "Jingyu Sun",
+      "Yu Li",
+      "Yuhe Wu"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与v1提交历史",
+        "url": "https://arxiv.org/abs/2611.36802"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2611.36802v1"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2611.36802v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "把历史成功和失败沉淀成持续测试，Skill更新通过后才接纳。旧任务保留改善伴随新任务小幅下降；这是外部Skill验收，不是无Hint训练迁移。",
+      "motivation": "持续修订Skill虽能处理新任务，却可能悄悄破坏旧行为。一次性自检会随候选重写标准；作者研究可复用、修复期间不变的行为契约。",
+      "novelty": "作者主张用持续行为契约控制Skill的编辑、合并和删除。本站判断：适合补充Hint修订验收；优势包括复用检查成本，不能据有限测试保证所有旧任务不退化。",
+      "evidenceScope": "已读v1方法§3–4、主实验§5及附录B、C、F–K、S–V等相关预算、留出、误判与复现协议；核验摘要与提交历史，未复现。策略模型默认GPT-5.1、合成器Claude Opus 4.7；语义裁决默认2票GPT-5.1、2票Claude Opus 4.7、1票Llama3.1-405B。可读材料列出模型家族，未核得可下载的公开复现包与精确快照ID。\n\n策略权重全程冻结，测试仍使用演化后的外部Skill库。SRT是EvoSkill/CoEvoSkills、SkillRL、SkillOS、ALITA-G/SkillFoundry等上游提案后的准入控制，不训练学生权重。每Skill最多64条轨迹，8个测试；严重失败按关键失败数占全部测试比例超过0.5判定，其余最多修复3次。修复期间套件冻结，跨轮每50轮刷新；不是永久冻结。新建Skill无历史时绕过本轮契约验收。\n\nLifelong AgentBench/SealQA/OfficeQA Pro的旧任务池分别4120/1480/2050，新任务1030/620/680，留出旧任务500/400/400，演化轮次1000/600/600。默认超参数另用400个Lifelong旧任务验证选定。主实验三种子；归因实验五种子固定候选流及模型采样日志，估计的是给定候选下控制器效果，不能等同完整闭环演化收益。\n\nLifelong×SkillRL旧任务准确率47.6%→59.0%，新任务62.4%→60.9%；十二设置旧任务提升8.3–11.4个百分点、新任务下降0.8–1.5个百分点。默认额外验证墙钟为14.0%，十二设置为11.4%–16.4%，不是API费用或通用总成本。预算匹配的重生成+修复每更新合成4个测试，持续方案复用8个；不限制预算、每次重生成8个的结果相近但开销23.1%。\n\n每行为簇1个暴露改写、3个隐藏改写及10个旧任务不供合成或修复；隐藏通过率90.3%，仅反馈谓词、不供期望答案的修复为88.6%。600个构造更新审计F1为0.90，150个自然更新审计降至0.85；均不能保证无漏检。结果/轨迹检查有语义裁决误差，多Skill组合、未覆盖行为、状态变化与不可逆动作仍可能失效；拒绝版本也不能撤销已经发生的外部动作。没有撤掉外部指导或目标Opus5.5/Fable5.2实证。",
+      "limits": "模型权重冻结，测试仍使用Skill，未验证无Hint迁移或Opus5.5/Fable5.2。新Skill无历史时直接准入；契约漏检和误拒仍存在。预算匹配对照测试数不同；精确模型快照及公开复现包未核得；未复现。",
+      "method": [
+        "每份Skill最多保存64条历史轨迹，从成功结果、操作顺序及失败禁忌合成8个改写测试；明确结果用程序判断，其余用5票语义裁决。",
+        "候选更新先运行当前固定测试集；全过才接纳，严重失败直接拒绝，其余把失败输入、期望行为与实际违反项交回提案器。",
+        "最多修复3次，期间不重抽测试；合并取测试并集，删除须由剩余库通过对应契约。没有历史的新Skill直接准入。",
+        "每50轮刷新测试，另留旧任务与隐藏改写验收；比较持续测试、重新生成及修复开关，统计保留、适应、误拒与漏检。"
+      ],
+      "inspirations": [
+        "从已接受版本建立成功结果、关键操作和禁忌三类检查，候选修复期间固定它们；对错误旧规则设计独立纠正和退役机制。",
+        "同时画旧题保留与新题适应曲线，记录拒绝、修复、接纳及误判；比较相同总预算时，还要披露每个候选实际测试数。",
+        "让隐藏改写、原可解题和多Skill组合任务独立于合成及修复；额外测新Skill无历史、状态变化与不可逆操作的漏检。"
+      ],
+      "reviewedAt": "2026-12-01T02:27:03Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.36802",
+        "https://arxiv.org/html/2611.36802v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.36802",
+      "status": "pending",
+      "checkedAt": "2026-12-01T02:26:54.284527+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.36998v1",
+    "url": "https://arxiv.org/abs/2611.36998",
+    "id": "research-instructmontage-261136998",
+    "title": "InstructMontage：把叙事阶段放进训练奖励，直接学习三轨剪辑时间线",
+    "summary": "InstructMontage用广告数据学习视频、字幕和花字三轨时间线，先SFT再按叙事阶段与顺序做GRPO；28视频测试中MTS为0.2050，任务限定每镜头全长使用。",
+    "insight": "启发是把参考编辑的结构只用于训练奖励，并分开核镜头顺序、文字对齐与执行成功；完整奖励消融同时变动多项，不能把收益都归于beat或外推为Hint有效。",
+    "limits": "未复现；仅28测试视频/82任务，镜头须恰一次全长，非自由剪裁。完整奖励还加入文字与其他排序项，不能单归因beat；压缩比非实测加速，MTS非成功率，也非Hint迁移实证。",
+    "dateLabel": "2026-11-27 · v1；本轮补齐方法与实验解读",
+    "evidence": "核读原论文方法、实验和训练/数据附录；来源核验，未复现",
+    "originalTitle": "InstructMontage: Beat-Aware Learning for Instruction-Guided Multi-Track Video Editing",
+    "date": "2026-11-27",
+    "checkedAt": "2026-12-01T02:26:39.735790Z",
+    "originalDate": "2026-11-27",
+    "paperOriginalDate": "2026-11-27T07:01:53Z",
+    "paperUpdatedAt": "2026-11-27T07:01:53Z",
+    "updatedAt": "2026-11-27T07:01:53Z",
+    "firstSeenAt": "2026-11-30T10:00:01Z",
+    "lastSeenAt": "2026-11-30T22:00:01Z",
+    "tags": [
+      "Distillation",
+      "多轨时间线",
+      "叙事奖励",
+      "GRPO",
+      "注意力蒸馏",
+      "证据边界"
+    ],
+    "authors": [
+      "Zhengtong Zhu",
+      "Wenjie Dong",
+      "Zhi Xu",
+      "He Wang",
+      "Yudong Zhu",
+      "Xin Ouyang",
+      "Chen Zhu",
+      "Jiaqing Fan",
+      "Liwei Qian",
+      "Xin Pei"
+    ],
+    "topics": [
+      "video-editing"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv 论文及发表历史",
+        "url": "https://arxiv.org/abs/2611.36998"
+      },
+      {
+        "label": "arXiv · 视频剪辑",
+        "url": "https://arxiv.org/abs/2611.36998v1"
+      },
+      {
+        "label": "v1方法、实验与附录全文",
+        "url": "https://arxiv.org/html/2611.36998v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "把广告剪辑变成视频、字幕、花字的可执行时间线：先SFT，再用训练期叙事分组奖励做GRPO；测试MTS从0.1718到0.2050。",
+      "motivation": "精确镜头位置对局部叙事进步不敏感；多镜头又消耗视觉token。需要同时学会镜头组织、文字时空位置，并明确哪些参考信息只用于训练。",
+      "novelty": "作者主张：用训练期beat分组与组内次序缓解精确位置奖励不足，并蒸馏指令相关token选择器。本站判断：可借鉴训练专用辅助信号和可执行时间线；现有完整奖励消融不能单独证明beat贡献。",
+      "evidenceScope": "已读arXiv 2611.36998v1摘要、主文第3–5节任务/方法/实验、表1–7、附录A训练与奖励参数、B数据构建/提示协议、C GRPO和E排序奖励定义；附录D只读两例图注与解释，没有播放样例、运行模型或验证渲染。来源核验不等于实验复现。v1原发2026-11-27T07:01:53Z，本轮是补齐待解读，不将检查时间当新发布日期。\n\n数据与可编辑性：MTVE-Bench从E-VAds商品广告构建279个源视频、4497镜头、2.38小时；按源视频251训练/28测试，同源衍生镜头和任务不跨split，测试共82任务实例。清理ASR，以PP-OCRv5和VLM辅助恢复文字事件；先遮后期叠字、保留包装等场景文字，再做镜头切分，配人工校正/复核。旁白任务输出视频、字幕、花字三轨JSON，视频对象有asset及source/timeline毫秒区间，花字含0–1000坐标框，字幕可跨镜头。每个给定镜头恰一次、全时长使用，无裁剪、筛选、变速、复用；因此支持可执行结构化时间线，不代表广义自由剪辑成功。中文任务提示的英文版见附录B。\n\n方法：Qwen3.5-4B的视觉编码器/Merger及基座冻结，SFT用timeline CE训练语言LoRA，同时以冻结基座（关闭LoRA）处理单镜头后接指令的instruction→visual注意力作KL目标，训练两个LayerNorm–linear投影头的IASC选择器。硬Top-K保留原生token向量、shot边界和M-RoPE位置；按temporal block分配预算，1 fps、每镜头最多64帧/32视觉token，长边384px。选择器不接CE梯度、GRPO阶段冻结；注意力teacher只在SFT用，推理仍需要冻结文本编码与选择器，视觉编码并未跳过。\n\nBAHR的pseudo beats由参考编辑导出：intent版用参考视频/意图/镜头描述分组，narration版按字幕/花字时间锚对齐无损句段，按最大区间交叠给镜头分组。它们不进入模型输入或输出，仅用于训练reward。视频奖励含精确位置SMS、beat槽位命中、同beat成对次序、全局成对次序、邻接与位移；权重依次0.25/0.20/0.15/0.25/0.10/0.05，缺失有效项重归一。文字reward将文字相似/时间IoU/空间IoU加权相加，评估则相乘，这两个分数不可混用。三轨权重0.50/0.25/0.25；截断/JSON不可解析/非法镜头排列总reward为-1。整条计划完成后统一得分，G=16组内归一优势、对初始SFT参考KL、只更新LoRA；不是逐步过程奖励或推理时Hint。\n\n结果：主表压缩SFT→1 epoch RL，旁白MTS 0.1718→0.2050，SMS 0.0827→0.0932，字幕Soft-F1 0.1636→0.2236、花字0.2692→0.2983；意图排序SMS 0.1573→0.1816。MTS是SMS/字幕Soft-F1/花字Soft-F1均值，不是任务pass率或完整视觉质量。双空文字轨记1、单空记0；准备/生成/解析失败留在分母记0，已解析部分可独立得分而不要求整条timeline有效。论文说另报JSON/timeline合法性，但已读表未给端到端执行成功率；不以可执行格式推断全部样例可成功渲染。\n\n消融：全token SFT旁白MTS0.1824，IASC后0.1718、token压缩5.6×；意图SMS0.1608→0.1573、压缩4.2×。SMS-only GRPO对应0.1802/0.1674，完整奖励0.2050/0.1816；完整奖励同时加入beat、其他排序项和文字奖励，不能把差值单归因beat。无IASC的BAHR旁白0.1923、意图0.1892，说明压缩并非各任务都更好。离线reward分辨分析仅25个含至少两种合法排列的训练query：分辨率38.2%→91.9%，是固定候选得分区分能力，非泛化成功率。压缩比统计原始/保留视觉token，未提供端到端latency或显存加速结论。\n\nVSPD ordering-only给打乱的ground-truth shots，SMS0.5043，低于表中Gemini-3.7-flash0.5593；retrieval+ordering用完整test gallery及目标时长，IoU0.380/SMS0.236，与RATV/SKALD已发表分数比较，不是本站统一重跑。API模型由供应商采帧、本地自行采帧，输入预算并非完全一致。未见多seed置信区间、完整API版本和公开下载代码/数据链接；本轮未核到作者仓库，不声称已开源。该论文不测试Opus5.5、Fable5.2或Hint删除后的训练迁移。",
+      "limits": "未复现；仅28测试视频/82任务，镜头须恰一次全长，非自由剪裁。完整奖励还加入文字与其他排序项，不能单归因beat；压缩比非实测加速，MTS非成功率，也非Hint迁移实证。",
+      "method": [
+        "将279个广告拆为遮去后期叠字的镜头及三轨标注，按源视频251/28划分；每镜头恰一次全长使用，目标为带时间、文字与坐标的JSON。",
+        "冻结Qwen3.5-4B基座和视觉模块，SFT训练语言LoRA；以基座的指令对视觉注意力蒸馏IASC选择器，保留原生token及位置。",
+        "从参考编辑形成只用于训练的pseudo beats，将镜头所在叙事阶段、同组次序与精确位置等组合计分；文字内容、时间和位置另给奖励。",
+        "冻结选择器，以每题16条完整计划做GRPO和SFT参考KL约束，只更新LoRA；推理输入指令与素材，不输入参考beats。",
+        "在28视频的82任务上分别核镜头位置与文字Soft-F1，并组合MTS；保留失败分母，另看VSPD、压缩和奖励消融，不以综合分代替执行成功率。"
+      ],
+      "inspirations": [
+        "将行动指导拆成训练用的“阶段归属、局部顺序、最终验收”奖励，推理不暴露参考信息；对比只改奖励与显式Hint，分清训练监督和推理辅助。此为建议，论文未测Hint。",
+        "单独做SMS+beat与SMS+非beat排序+文字奖励的对照，固定数据、模型和预算；避免把文字奖励的提升归到叙事分组。",
+        "针对时间线同时报告解析成功、完整可渲染、镜头顺序、字幕/花字对齐与视觉质量，并记录编码和生成耗时；token减少不直接换算速度收益。"
+      ],
+      "reviewedAt": "2026-12-01T02:26:39.735790Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.36998",
+        "https://arxiv.org/html/2611.36998v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.36998",
+      "status": "pending",
+      "checkedAt": "2026-12-01T02:26:54.284527+00:00"
+    }
   }
 ]
