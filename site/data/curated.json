@@ -37130,5 +37130,298 @@
       "status": "pending",
       "checkedAt": "2026-12-01T08:31:00.661902+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.40408",
+    "url": "https://arxiv.org/abs/2611.40408",
+    "id": "paper-frontiersd-local-rule-2611-40408",
+    "title": "FrontierSD：在当前难点生成短规则，再把指导蒸馏进无Hint策略",
+    "summary": "FrontierSD先定位动作支持不足的位置，再让同一模型根据后续经验写规则并局部自蒸馏。Qwen3-4B无Hint评测的ALFWorld seen成功率93.6%，unseen为91.8%；收益包含外部规则SFT与GRPO。",
+    "insight": "Hint不仅要决定写什么，还要决定从哪里开始、影响多久。可把规则条件教师与无规则学生放在同一原始上下文比较，并单独检验撤Hint后的留出表现；分布变化大不等于指导正确。",
+    "limits": "含GLM-5.3规则SFT初始化；三seed是固定检查点评测，非三次训练。定位是偏好代理，首步消融同时改变后视范围；未做等总算力对照，MiniHack评测N未明。仅小型开放模型，未测Opus5.5/Fable5.2；未复现。",
+    "dateLabel": "11月30日v1首发｜本轮完成方法与证据解读",
+    "evidence": "已读v1完整方法、实验与协议附录，并核作者公开仓库；verified指来源核验，未复现；属于可迁移方法线索，未测Opus5.5/Fable5.2",
+    "originalTitle": "Pushing the Error Frontier: Recursive Self-Improvement of Long-Horizon Agents via Frontier-Aligned Self-Distillation",
+    "date": "2026-11-30",
+    "checkedAt": "2026-12-01T14:42:04Z",
+    "originalDate": "2026-11-30",
+    "paperOriginalDate": "2026-11-30T04:23:32Z",
+    "firstSeenAt": "2026-12-01T10:00:00Z",
+    "lastSeenAt": "2026-12-01T10:00:00Z",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "局部自蒸馏",
+      "后视规则",
+      "无Hint评测",
+      "训练预算"
+    ],
+    "authors": [
+      "Yuyang Hu",
+      "Yashu Liu",
+      "Tong Zhao",
+      "Xuanyu Zhou",
+      "Hongjin Qian",
+      "Jiajie Jin",
+      "Ling Huang",
+      "Zhicheng Dou"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与提交历史",
+        "url": "https://arxiv.org/abs/2611.40408"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://huggingface.co/papers/2611.40408"
+      },
+      {
+        "label": "Project",
+        "url": "https://namespace-eri.github.io/FrontierSD/"
+      },
+      {
+        "label": "作者公开代码与方法说明",
+        "url": "https://github.com/namespace-ERI/FrontierSD"
+      },
+      {
+        "label": "v1完整方法、实验与附录",
+        "url": "https://arxiv.org/html/2611.40408v1"
+      },
+      {
+        "label": "作者基准协议与评测分母",
+        "url": "https://github.com/namespace-ERI/FrontierSD/blob/main/docs/BENCHMARKS.md"
+      },
+      {
+        "label": "作者源代码发布验证范围",
+        "url": "https://github.com/namespace-ERI/FrontierSD/blob/main/docs/VALIDATION.md"
+      },
+      {
+        "label": "作者模型卡",
+        "url": "https://huggingface.co/namespace-ERI/frontiersd-model"
+      },
+      {
+        "label": "作者训练数据卡",
+        "url": "https://huggingface.co/datasets/namespace-ERI/frontiersd-data"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "先找当前策略最不支持的决策，再用后视短规则局部自蒸馏；测试时不提供规则。证据支持学习后的独立表现，尚不能把增益全归于Hint定位。",
+      "motivation": "整条轨迹统一蒸馏可能反复教已会的步骤；一条后视规则沿用太久也可能干扰后续行动。作者希望让教学起点、强度和终点随当前瓶颈变化。",
+      "novelty": "作者主张把失败边界定位、后视规则和影响控制的局部蒸馏组成递归自改进。本站判断：价值在同状态、有限范围的规则内化；“边界后移”只是策略支持与轨迹统计，未证明真实因果错误点。",
+      "evidenceScope": "已读v1§3–5、附录A–C，核arXiv提交历史、作者项目页、GitHub README/基准与验证说明及HF模型/数据卡；未运行训练、仿真或下载权重。项目页web工具读取失败，但标准公开HTTP返回200。作者仓库公开源代码；VALIDATION.md明确本次源代码发布只做静态与合成检查，没有新做真实模型/GPU训练或四基准端到端验收。HF卡宣称提供四环境Qwen3-4B检查点，本轮只核卡，未下载校验。\n\n学生为Qwen3-1.7B/4B，显式thinking模板关闭。GLM-5.3用于一次性离线规则标签，所读材料没有更细服务快照；每基准180任务×8源轨迹，按任务162/18分SFT训练/验证，3个全参epoch。随后当前同一策略负责行动、候选采样、写规则及带/不带规则评分；教师共享当前参数且停梯度，每minibatch重算，不是固定强教师。冻结SFT模型只作RL的KL参考。规则只进入训练中的教师评分，学生rollout与测试均无规则。\n\nHint来源为训练轨迹后视：完整压缩前缀、选点起最多4个已记录决策、结局及可选同题成功轨迹。ALFWorld规则提取允许读训练标签及PDDL成功条件，不读隐藏初始状态或walkthrough；WebShop排除隐藏目标/ASIN元数据，其他两环境限可见任务和记录经验。局部定位不执行候选动作；5处×8样本最多40次额外生成，票数分母固定8（含无效样本），替代动作至少3票且票差为正才选点。JS表示规则对概率的影响，不能保证规则正确。\n\n150次RL更新，每次16任务×8轨迹=128条基础rollout，另有定位、单次最多512token规则生成和成对评分；没有在线环境分支不等于没有额外计算。WebShop/ALFWorld/MiniHack/ScienceWorld动作上限15/50/30/30；前两者行动上下文只保留最近两轮，后两者完整历史。4B WebShop及MiniHack响应上限2048，ALFWorld/ScienceWorld为512。论文学习曲线按基础rollout更新次数比较，不是等总token或等墙钟证明。\n\n主表为固定检查点上3个评测seed的均值±标准差，不是3次独立训练。4B ALFWorld/WebShop用第150次更新；ALFWorld seen每次140任务，93.6±1.2%，对表中OCSD 82.8±0.7%为+10.8个百分点。另对134个unseen任务完整单次评估（temperature0.4、seed0），4B为91.8%；不可把这两种协议混成三seed留出结论。作者BENCHMARKS.md补充WebShop测试goal 0–499共500个、1000商品目录，ScienceWorld测试128任务，MiniHack须外供test seed manifest且未列N。训练池2120/3553/1000/3194是训练任务数，不能作评测分母。\n\nWebShop 4B成功78.0±1.2%，表中OCSD73.7±1.6%；ScienceWorld 4B score最高33.4，但success45.3低于SDAR46.4，不能称全面最好。1.7B去局部OPD在seen/unseen按140/134加权的Overall由69.0降至59.5；此消融GRPO配置不同于主表GRPO。首步定位对照读完整后缀、随机定位读4步，未完全隔离位置；去影响加权仍保留自适应停止。15题引言诊断从84题筛选，后段剩余预算更少，拆半下降区间跨零，不能把它当边界定位已获因果验证。只支持所测环境中的无规则策略收益，未测Opus5.5/Fable5.2或通用跨任务族迁移。",
+      "limits": "含GLM-5.3规则SFT初始化；三seed是固定检查点评测，非三次训练。定位是偏好代理，首步消融同时改变后视范围；未做等总算力对照，MiniHack评测N未明。仅小型开放模型，未测Opus5.5/Fable5.2；未复现。",
+      "method": [
+        "先用每基准180个训练任务各8条原始Qwen轨迹，分162/18任务做规则SFT训练/验证；GLM-5.3标注规则，只对规则补全文本计算交叉熵，但更新全部参数。",
+        "每轮同一当前策略无Hint采样，每任务8轨迹；挑动作token熵最高5处，每处再采8个不执行的候选响应，选替代动作支持票差最大的合格位置；无合格位置则跳过局部蒸馏。",
+        "当前模型读取任务、原始决策输入、完整压缩前缀、当前位置起最多4步后续和结局，可加同题成功轨迹，生成一条条件—决策规则。",
+        "在完全相同的原始历史及响应前缀上，以加规则的同权重分支作停梯度教师、不加规则分支作学生；前向KL监督完整响应，动作JS影响量调权，连续两步相对影响低于0.1后停止。",
+        "局部蒸馏与全轨迹GRPO联合更新，下一轮重新收集经验并生成规则；评测时移除规则与教师，分别报告seen和unseen成功率。"
+      ],
+      "inspirations": [
+        "把“Hint内容”“注入位置”“作用区间”分开消融，并保持相同后视材料；固定首步与随机位置不能同时更换可见未来范围。",
+        "保留规则教师、有Hint执行、训练后无Hint三条证据链；先比较同一SFT初始化，再审原可解任务是否退化及留出实例是否保持收益。",
+        "把JS当影响指标而非正确性指标，另审规则事实和环境约束；同时记录每轨迹最多40次定位生成、规则生成及双分支评分开销。"
+      ],
+      "reviewedAt": "2026-12-01T14:42:04Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.40408",
+        "https://arxiv.org/html/2611.40408v1",
+        "https://github.com/namespace-ERI/FrontierSD",
+        "https://github.com/namespace-ERI/FrontierSD/blob/main/docs/BENCHMARKS.md",
+        "https://github.com/namespace-ERI/FrontierSD/blob/main/docs/VALIDATION.md",
+        "https://huggingface.co/namespace-ERI/frontiersd-model",
+        "https://huggingface.co/datasets/namespace-ERI/frontiersd-data"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.40408",
+      "status": "pending",
+      "checkedAt": "2026-12-01T14:46:05.852209+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.38242",
+    "url": "https://arxiv.org/abs/2611.38242",
+    "id": "paper-lookaheadopd-progress-2611-38242",
+    "title": "LookAheadOPD：教师与学生意见不同，先看后续进展再决定教多重",
+    "summary": "LookAheadOPD在动作分歧处复用学生后续5步、另跑教师5步，再按双方进展调蒸馏权重。Qwen3-4B在134个ALFWorld OOD任务×4次评测中由普通OPD的38.1%升至47.4%；弱学生在ScienceWorld仍有局限。",
+    "insight": "教师能指出不同动作，并不意味着其后续方案更好。先检查教师是否推进、学生是否只是走另一条有效路径，再分配监督；教师自己续跑的有效性也不能直接当成学生收到Hint后能执行。",
+    "limits": "需可恢复环境和额外教师分支；近似匹配墙钟非等调用量。教师同时判自己，86.4%对照未列样本N；未报告独立训练seed方差。1.7B在ScienceWorld落后部分基线；无Opus5.5/Fable5.2实证，未复现。",
+    "dateLabel": "11月27日v1首发｜本轮完成方法与证据解读",
+    "evidence": "已读v1完整方法、实验与协议附录，并核作者公开仓库；verified指来源核验，未复现；属于可迁移方法线索，未测Opus5.5/Fable5.2",
+    "originalTitle": "LookAheadOPD: Progress-Guided On-Policy Distillation for Agentic Tasks",
+    "date": "2026-11-27",
+    "checkedAt": "2026-12-01T14:42:04Z",
+    "originalDate": "2026-11-27",
+    "paperOriginalDate": "2026-11-27T19:59:54Z",
+    "paperUpdatedAt": "2026-11-27T19:59:54Z",
+    "updatedAt": "2026-11-27T19:59:54Z",
+    "firstSeenAt": "2026-12-01T04:00:01Z",
+    "lastSeenAt": "2026-12-01T04:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "教师可靠性",
+      "动作分歧",
+      "短程进展",
+      "Agent蒸馏"
+    ],
+    "authors": [
+      "Haojun Shi",
+      "Arman Cohan"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与提交历史",
+        "url": "https://arxiv.org/abs/2611.38242"
+      },
+      {
+        "label": "v1完整方法、实验与协议附录",
+        "url": "https://arxiv.org/html/2611.38242v1"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2611.38242v1"
+      },
+      {
+        "label": "作者实现、硬件与评测说明",
+        "url": "https://github.com/stonehj05/LookAheadOPD"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "先比较教师和学生从同一分歧处的短程进展，再决定蒸馏强度；有时应保留学生的另一条有效路线。它是监督选择方法，非已验证的自然语言Hint方案。",
+      "motivation": "多轮任务中token差异未必代表行动错误，教师偏好的动作也可能带入坏路径；只给教师建议后让弱学生续跑，又会混入学生执行不出的因素。",
+      "novelty": "作者主张用动作分歧与双侧短程进展分配OPD监督。本站判断：价值是审教师建议的下游效用；教师分支成功不等于学生能接住建议，二者需要独立验证。",
+      "evidenceScope": "已读v1§3完整方法、§4实验与§6训练/评测/提示/门控统计附录，核arXiv提交历史和作者公开README；未运行训练或环境。代码公开且README列六组Qwen配置与TPU实现，本轮未审所有代码或核实际运行日志。\n\n主教师/学生为固定Qwen3-30B-A3B→Qwen3-4B和Qwen3-8B→Qwen3-1.7B；另在ALFWorld测Gemma4-26B→Gemma4-E2B。所读论文给模型家族/规模，未给更细权重commit。教师既判断动作分歧、评学生进展，也评自己的分支，因此存在相关判断偏差。H=5来自训练集pilot：30B教师相对Gemini 3.8 Flash判断的准确率86.4%，未交代该pilot样本N、人工真值或置信区间；不是客观进展正确率。alpha固定0.7。\n\n这是训练期选择教师监督的方法，没有外部自然语言Hint注入学生。教师监督分布读取学生原始历史/响应token前缀；额外未来窗口只供进展judge决定权重。学生lookahead复用既有轨迹；教师lookahead需要恢复同一环境并独立执行最多5步，不能写成两侧都无新增rollout。原学生轨迹仍是训练载体，教师分支没有直接作为成功轨迹喂给学生。测试无需教师或lookahead。\n\n评测分母：ALFWorld 134个OOD任务、WebShop 100个任务、ScienceWorld1308个任务，每题4次rollout；avg@4是平均单次表现，不是四次中至少一次成功。主表Qwen3-4B的ALFWorld SR为普通OPD38.1、教师39.7、LookAhead47.4；WebShop22.2和ScienceWorld26.2亦超过该配置基线。Gemma在ALFWorld由普通OPD26.3到34.0，但仍低于教师39.2。Qwen3-1.7B ScienceWorld SR10.0低于TCOD11.8、UOPD11.7、DASH10.1，score30.7也落后若干基线；重复look around动作仍50.5%（普通OPD80.8%，教师20.2%）。未报告多次独立训练seed方差或显著性检验，四次评测不能代替训练复现。\n\n去掉双侧lookahead、只留分歧过滤时，4B ALFWorld42.0、WebShop17.8、ScienceWorld20.3，支持lookahead在这些设置有增量；没有单独拆开教师侧与学生侧，也未用随机等比例门控隔离选择效果。不同方法沿用各自提示模板，统一的时间比较并未隔离所有实现差异。双方都无进展仍有0.3权重，不能写成只学习经验证成功的教师。\n\n训练池WebShop4096/ALFWorld3553/ScienceWorld2294，分别100/200/250更新，rollout/update batch16/64；显式thinking关闭，每轮最多512新token、训练上下文10240。最大交互步15/30/30；评测temperature0.4，每轮最多4096新token、上下文40960，超上下文保留较新历史。“disabled truncation”指top-p=1/top-k=-1/min-p=0，不代表无限输出或不截历史。8B→1.7B的ALFWorld/WebShop用8颗TPUv4，其余16颗；论文称同配置同硬件近似匹配训练墙钟，新增教师调用和分支提高每步成本，没有等调用/token/美元证据。WebShop README使用118万商品目录及测试session4096–4195；与FrontierSD的1000商品/500目标协议不同，成绩不可跨论文并表排名。没有Opus5.5/Fable5.2、自然语言Hint撤除对照或真实网站不可逆操作实验。",
+      "limits": "需可恢复环境和额外教师分支；近似匹配墙钟非等调用量。教师同时判自己，86.4%对照未列样本N；未报告独立训练seed方差。1.7B在ScienceWorld落后部分基线；无Opus5.5/Fable5.2实证，未复现。",
+      "method": [
+        "学生先独立采完整交互轨迹；固定教师读取相同历史并判断是否会选同一环境动作，一致则该轮蒸馏权重为0。",
+        "对分歧轮复用原学生轨迹从当前动作开始的最多5步，让教师判是否推进；窗口到任务末尾时直接使用最终成功与否。",
+        "把环境恢复到同一分歧状态，由教师独立连续执行最多5步并评自己的进展；若窗口内终止，则用真实任务成功/失败。",
+        "以w=D×[0.7×教师进展+0.3×学生停滞]给该轮reverse KL加权：教师进步/学生停滞为1，双方进步为0.7，双方停滞为0.3，只有学生进步为0。",
+        "仍在学生原有响应token与前缀上蒸馏固定教师分布；教师后续只决定训练权重，不作为测试时Hint或纠错轨迹注入。训练后学生独立按每题4次rollout评测。"
+      ],
+      "inspirations": [
+        "在同一状态同时审教师建议和学生现有路径，避免将不同但有效的方案纠成教师习惯；保留“双方都无进展”作为单独的监督风险组。",
+        "把教师自己续跑、教师一步修复后学生续跑、学生收到自然语言Hint三种条件分开；前者能检验建议路线，后两者才检验学生执行与提示可用性。",
+        "公开进展judge样本分母、混淆矩阵与独立人工复核，连同恢复环境和额外调用成本报告；对弱模型检查重复观察等安全动作是否被过度强化。"
+      ],
+      "reviewedAt": "2026-12-01T14:42:04Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.38242",
+        "https://arxiv.org/html/2611.38242v1",
+        "https://github.com/stonehj05/LookAheadOPD"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.38242",
+      "status": "pending",
+      "checkedAt": "2026-12-01T14:47:20.846982+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.41298v1",
+    "url": "https://arxiv.org/abs/2611.41298",
+    "id": "research-avcodeedit-261141298",
+    "title": "AVCodeEdit：改对指令之外，还要保住未改的声音与画面",
+    "summary": "AVCodeEdit收集1026道音视频重建式编辑题，固定205题评13配置；Opus5.5指令检查83.20%、保留检查57.43%。禁复用源素材，代码/数据仍待发布。",
+    "insight": "把编辑完成和未改内容保留分开，再按视觉、声音、同步细查；仅重建对照能帮助判断失败来自重建还是编辑，执行成功不代表语义正确。",
+    "limits": "未复现；主榜仅205题，模型与harness混评；禁复用源素材，含重建难度。IF/FP为检查项比例非成功率；裁判验证仅9模型，代码/数据仍Coming soon，非Hint实证。",
+    "dateLabel": "2026-11-30 · arXiv v1；当前代码/数据尚待发布",
+    "evidence": "已核方法、实验、裁判核验及项目发布状态；来源核验，未复现",
+    "originalTitle": "AVCodeEdit: Benchmarking Coding Agents on Audio-Video Editing",
+    "date": "2026-11-30",
+    "checkedAt": "2026-12-01T14:41:22.196253Z",
+    "originalDate": "2026-11-30",
+    "paperOriginalDate": "2026-11-30T14:38:36Z",
+    "paperUpdatedAt": "2026-11-30T14:38:36Z",
+    "updatedAt": "2026-11-30T14:38:36Z",
+    "firstSeenAt": "2026-12-01T10:00:00Z",
+    "lastSeenAt": "2026-12-01T10:00:00Z",
+    "tags": [
+      "Evaluation",
+      "音视频编辑",
+      "程序化重建",
+      "内容保留",
+      "裁判核验"
+    ],
+    "authors": [
+      "Zhenghan Chen",
+      "Zekai Shao",
+      "Leting Cheng",
+      "Xin Lin",
+      "Siming Chen"
+    ],
+    "topics": [
+      "code2-3d",
+      "code2motion",
+      "code2video",
+      "video-editing"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv发表历史",
+        "url": "https://arxiv.org/abs/2611.41298"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2611.41298v1"
+      },
+      {
+        "label": "v1方法、实验与裁判核验",
+        "url": "https://arxiv.org/html/2611.41298v1"
+      },
+      {
+        "label": "作者项目与发布状态",
+        "url": "https://avcodeedit.github.io/"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "AVCodeEdit要求用代码重建音画并编辑，禁复用原素材。205题上Opus5.5的指令检查83.20%、保留检查57.43%，能改对不等于保得住。",
+      "motivation": "代码视频评测常只看视觉生成或短片修改，缺少同时检验声音、画面、时间关系与未改内容的任务；能运行或音画漂亮也不等于编辑完成。",
+      "novelty": "作者主张把程序化音视频重建、多目标编辑和双层评测统一。本站判断：将改动与保留分开、再拆音画模态很有用；重建瓶颈与裁判误差仍在，不能直接代表普通源素材剪辑。",
+      "evidenceScope": "已读arXiv 2611.41298v1主文§3.1–3.4、§4.1–4.2、§5.1–5.6、表1–4及Impact/AI Disclosure；核作者项目页的统计、榜单说明和发布按钮。未下载案例视频、运行模型或评测代码；verified仅指来源核验，未复现。arXiv v1原发2026-11-30T14:38:36Z，无修订；本轮checkedAt不是发表日期。\n\n任务边界和可编辑性：每题给带原声源视频与可兼容的多个编辑目标，交付可执行程序和完整音视频。§3.1.1明确视觉、非语音音频均须程序化生成，禁止源媒体复用，允许TTS。因此是重建式编辑，不等同于直接复用源片段做传统剪辑。环境安装Blender、Manim、Three.js、Remotion、FFmpeg、Piper TTS；§5.4实际有效产物包含Blender、raster 2D和Web 3D，支持程序场景/动画归类，而非仅靠名称推断。可执行并不直接证明后续人工易编辑。\n\n构建：426079条来源记录由描述初筛、非静音可解码与URL/ID/hash去重至2205；Gemini3.8 Flash四维质量评分>18/20筛到1380，再按相似嵌入>=0.8人工审查相近视频及完整声画，得到1026源视频/任务。三位共作者参加筛选、标注与指令复核；模型生成候选后人工选修。共3024目标、38种操作（联合12、视觉16、非语音5、语音5），11类别28子类；目标数分别946/1256/115/707。35048二元问题中9619为IF、25429为FP。源视频验证要求FP本应满足而编辑IF本应未满足，不符处由人工修订。重建五维、编辑三维复杂度分别标注；不能把模型辅助构建与模型裁判的相关性忽略。\n\n评分：客观10项含VOR、DOVER++技术质量、审美、AMT运动平滑、DINOv3邻帧稳定、Audiobox的制作质量/内容用途、UTMOSv2语音自然度、ImageBind声画语义与SyncReward Stage2同步。跨镜头切点排除邻帧稳定/平滑比较。缺失预期语音时SQ为零，全部任务需声音；静音的音频/跨模态质量记零，非法输出全指标零。主裁判Gemini4 Argon逐条二元评分，IF/FP先算每题满足比例再做任务平均；按VQA/AQA/AVQA只取有对应问题的任务。FP对照原源内容（含已改对象的不变属性），不是只相对模型重建结果。Overall是VP/SI/DQ/AQ/AVT五项1–5评分的等权均值，不含IF/FP，亦非成功率。\n\n主实验：仅固定205题，不是跑完整1026题；比较13模型配置、8套各厂harness，默认reasoning，每题90分钟代码生成/修订、不限工具调用，作者称计算资源一致但没有在正文给出所有资源/请求级快照。子集与余集九项统计比较经Holm校正不显著，不能当无偏或所有维度等价证明。Opus5.5的VOR1.000、IF83.20、FP57.43、Overall2.96；GPT6 Astra为IF83.22、FP58.60、Overall2.99；最高IF来自Gemini4 Argon86.73。各指标冠军不同，不能拼成一套系统收益。Source Baseline是205条未编辑原视频参考，不是跑过编辑的模型基线，其IF0.05/FP99.83显示裁判也有误判；正文称人工确认其FP错误来自裁判。声画联合IF/FP一般低于单视觉，客观高分不保证编辑或保留质量。\n\n三轮分析：另抽50道含三目标题，仅用GPT6.1 Sol、DeepSeek-V4.1-Flash、Qwen3.8-Flash；同session同代码每轮加一目标。已通过编辑检查保留>92%，初始通过FP到第三轮87.93–92.21%，不等于全体任务成功率，也不是Opus实验。同FP清单的仅重建对照本身也较差，说明重建与编辑难度混合。其因果归因仍受多轮预算与任务子集影响。\n\n裁判核验：三位人类盲评9模型的205对/410视频，Argon对410视频各打三次分；不是对13模型全体输出做全量人工审查。非平局配对人判一致率IF/FP/Overall为0.976/0.960/0.980；模型排名Spearman为0.917/0.933/0.850；稳定度ICC(A,3)针对三次均值，不是单次调用稳定度。跨裁判另比较Argon、Flash与MiMo，相关高不等于每条判断正确；采样帧率/全部逐项误差和请求快照未在所读正文完整披露。\n\n发布实测：论文摘要说code/dataset released，但本轮作者项目页Code与Dataset仍Coming soon（arXiv按钮也仍Coming soon，Paper按钮指站内PDF），只验证论文与项目内容可读，未确认评测代码和可下载标注发布。Impact Statement说明计划发布源视频链接及任务标注，源视频留原宿主，不复制其媒体。HF论文页本轮404，不作为已可读来源。没有Hint训练或删Hint迁移实验，Opus分数仅是该音视频评测配置结果。",
+      "limits": "未复现；主榜仅205题，模型与harness混评；禁复用源素材，含重建难度。IF/FP为检查项比例非成功率；裁判验证仅9模型，代码/数据仍Coming soon，非Hint实证。",
+      "method": [
+        "输入带原声视频与多目标指令，输出可执行程序及完整音视频；视觉和非语音音频必须程序化重建，禁止复用源素材，允许TTS语音。",
+        "经模型初筛和人工复核构建1026题、3024编辑目标与35048条检查；覆盖38操作，并分别标注重建与编辑复杂度。",
+        "以10项客观指标检验合法输出、音画质量与同步；非法输出全指标记零，静音输出的音频和跨模态质量记零。",
+        "以原源视频为保留参照，将编辑达成IF与不应修改内容FP分开；检查项二元判定，先算每题比例再平均，另报视觉、音频与联合要求。",
+        "主榜固定205题、13配置及8套harness，每题90分钟且不限工具调用；另以9模型的205对视频做3人盲审，核验MLLM裁判。"
+      ],
+      "inspirations": [
+        "给行动Hint配两张清单：该改的对象、声音与时间，以及必须保留的属性；固定失败题与预算比较提醒前后，同时记录IF和FP。此为待测方案，论文未测Hint。",
+        "多轮改动后重验此前通过的保留项；同时跑仅重建对照，区分原本没重建好与新编辑破坏。不要用可运行率代替语义、声音和同步验收。",
+        "对裁判按视觉、音频、跨模态分别抽查，加入原源视频负对照与人类配对比较；报告平局和不同模型/harness，不将单一综合分当通用质量。"
+      ],
+      "reviewedAt": "2026-12-01T14:41:22.196253Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.41298",
+        "https://arxiv.org/html/2611.41298v1",
+        "https://avcodeedit.github.io/"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.41298",
+      "status": "pending",
+      "checkedAt": "2026-12-01T14:46:05.852209+00:00"
+    }
   }
 ]
