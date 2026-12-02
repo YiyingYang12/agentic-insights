@@ -38258,5 +38258,294 @@
       "status": "pending",
       "checkedAt": "2026-12-02T08:33:31.971321+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.02313v1",
+    "url": "https://arxiv.org/abs/2612.02313",
+    "id": "paper-feedback-iterative-refinement-2612-02313",
+    "title": "反馈何时有效：正确Hint在难题上也可能不如重新采样",
+    "summary": "在40道竞赛题中，gpt-oss-120b得到正确解题策略Hint后，中题测试通过率52.9%→93.3%；难题只增5.3个百分点，生成测试反馈增20.4个百分点。难题上，用评测测试集选优的十次并行采样仍高于各反馈循环。",
+    "insight": "先判断Hint是在教新能力，还是修复一次差的初始输出。比较同一失败起点的行动建议、策略Hint和短反例，并加入等调用数的并行采样；再单独对齐总Token、反馈生成成本及选择器权限。",
+    "limits": "仅40道竞赛题，参数固定；非Opus/Fable或训练撤Hint实验。BoN靠评测测试集选优；预算只等目标模型调用，未等总Token及反馈成本；同一测试集参与反馈和评分，无留出测试。",
+    "dateLabel": "12月1日v1首发｜本轮核读方法与附录",
+    "evidence": "已核验arXiv版本历史及v1方法、实验和相关附录；verified仅指公开来源核验，非实验复现。",
+    "originalTitle": "When Does Feedback Help? Evaluating Feedback for Iterative Refinement in Coding Agents",
+    "date": "2026-12-01",
+    "checkedAt": "2026-12-02T20:31:17.626508Z",
+    "originalDate": "2026-12-01",
+    "paperOriginalDate": "2026-12-01T17:48:46Z",
+    "paperUpdatedAt": "2026-12-01T17:48:46Z",
+    "updatedAt": "2026-12-01T17:48:46Z",
+    "firstSeenAt": "2026-12-02T16:00:01Z",
+    "lastSeenAt": "2026-12-02T16:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "运行期反馈",
+      "难度分层",
+      "并行采样",
+      "负结果"
+    ],
+    "authors": [
+      "Amin Banayeeanzade",
+      "Mengxuan Hu",
+      "Qingchuan Yang",
+      "Faisal Hamman",
+      "Zhiqi Huang",
+      "Sai Praneeth Karimireddy",
+      "Alfy Samuel"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与版本历史",
+        "url": "https://arxiv.org/abs/2612.02313"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.02313v1"
+      },
+      {
+        "label": "v1方法、结果与附录",
+        "url": "https://arxiv.org/html/2612.02313v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "正确Hint也受学生执行能力限制：中题收益大，难题收益小。本文提供运行期反馈的负结果和并行采样对照，不能解释为删Hint训练无效。",
+      "motivation": "更详细的反馈不必然带来更强的解题能力。需要分清信息质量、问题难度、额外推理预算与重复采样本身的贡献，才能判断教师提示真正帮到了哪里。",
+      "novelty": "作者主张：难题的串行改进主要恢复独立采样已可达到的能力，形成“顺序改进幻觉”。本站判断：同起点、六类反馈及难度分层是有用的诊断框架；40题和oracle选优不足以证明所有Agent无法从反馈学到新策略，嵌入相近也不是能力边界的因果证明。",
+      "evidenceScope": "阅读范围：v1 §3方法、§4实验、§5结论、附录A全部提示模板、B1模型补充和B2最好中间解分析；另核arXiv v1首发2026-12-01T17:48:46Z。未执行论文代码或复现。\n干预与权限：所有反馈条件共用初始程序，参数不更新；每轮是原题+上一版代码+当前反馈，不是保留全部历史的长期Agent。人工Hint来自官方题解，包含正确算法策略但不直接给完整实现。外部审查与测试生成用目标模型的独立新上下文实例；审查不见执行结果。测试生成每题采20次并让模型自行算期望输出，未见另设正确性校验/过滤的说明。详细执行反馈可见预定义测试输入、期望与实际输出；所有条件最终都在同一预定义集评分，作者明确不另留测试集。\n模型与分母：主模型gpt-oss-120b，附录另测gpt-oss-20b、gpt-5.4-nano、gemma-4-E4B-it及gemma-4-31B；不是Opus5.5/Fable5.2直接实验。40道Codeforces/LiveCodeBench-Pro题，15易/15中/10难，按测试能装入上下文筛选；每题每反馈重复10次。gpt-oss用medium reasoning；各模型默认采样，除nano外通过vLLM未量化部署。Python 3且放宽原C++题时空限制，外推真实仓库和工具任务需另测。\n指标：主分数是每程序通过测试用例的比例，最终轮均分而非全题pass@1。中题官方Hint从52.9%到93.3%，差40.4个百分点；生成测试差24.1个百分点。难题Hint差5.3个百分点，生成测试差20.4个百分点，均为作者报告相对共享起点的百分点增益，非相对百分比。图3误差条是跨题与重复的SEM，未据此宣称配对显著性。详细执行反馈的难题轨迹77%到第10轮仍未全通过；两道难题延长50轮仅为局部诊断。\n预算与选择：N=10包括初始程序和后续修订，BoN同为10次目标调用，解码一致；合成测试另有20次生成，审查也有独立调用，未对齐全链路Token、延迟或反馈费用。BoN用评测集最高分选择，属于oracle，不是部署时已有可靠选择器。主结果取最终循环解；附B2给予循环同样的完整评测oracle，取曾出现的最好解后，难题最佳反馈变成详细执行报告，但BoN仍高于反馈循环。不能把最终轮中“生成测试最好”说成所有选优规则都成立。\n结论范围：t-SNE/代码嵌入和增益相关关系支持作者的诊断解释，不是证明新能力不可能产生。无训练、撤Hint数据构造或训练后无Hint迁移实验。本文/abs未提供可核验作者实验仓库与逐题原始轨迹链接；不把有提示模板写成完整代码已开源。",
+      "limits": "仅40道竞赛题，参数固定；非Opus/Fable或训练撤Hint实验。BoN靠评测测试集选优；预算只等目标模型调用，未等总Token及反馈成本；同一测试集参与反馈和评分，无留出测试。",
+      "method": [
+        "从LiveCodeBench-Pro取40题：易15、中15、难10，限制为测试可放入上下文。固定模型参数、解码配置和每题初始代码；模型输出Python 3，放宽原C++题的时空约束。",
+        "比较六种反馈：逐例执行失败、总分、自我反思、同模型独立审查、同模型生成测试及官方题解策略Hint。生成测试每题另采20次，提供输入和模型自算的期望输出。",
+        "每种条件每题重复10次，最多10次目标模型调用，全部测试通过则早停；循环只输入题目、上一版代码与当前反馈，以最终轮测试用例通过比例计分。",
+        "另做十次独立采样，以评测测试集最高分选择BoN。补充全轨迹最好分、两道难题50轮和程序嵌入分析，检查退化、重采样及是否累积进展。"
+      ],
+      "inspirations": [
+        "将同一失败状态随机分到行动Hint、题解策略Hint、可执行短反例和无Hint重采样；同时报题目完全通过率、用例通过率、修复后回退率，避免局部通过分冒充任务成功。",
+        "并行基线同时设真实可用选择器与评测oracle两档；分别控制目标调用数和全链路Token/工具成本，观察结论是否依赖额外测试生成或隐藏评测信息。",
+        "若研究训练内化，另设训练后无Hint留出评测，并按初始可解程度分层；本篇固定参数结果只用于选择运行期反馈，不替代训练因果实验。"
+      ],
+      "reviewedAt": "2026-12-02T20:31:17.626508Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.02313",
+        "https://arxiv.org/html/2612.02313v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.02313",
+      "status": "pending",
+      "checkedAt": "2026-12-02T20:33:15.455Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.01473v1",
+    "url": "https://arxiv.org/abs/2612.01473",
+    "id": "paper-difficulty-aware-help-2612-01473",
+    "title": "求助并非总是成本：用当前可解率训练选择性请求专家",
+    "summary": "Qwen3-4B通过GRPO学习何时调用专家：容易题惩罚求助、难题奖励正确求助。AIME25以31.9%求助率得72.3%，接近求助率的DA-GRPO为67.3%；关掉专家后仅49.0%→52.9%，应区分协作收益与自身增益。",
+    "insight": "不要把所有失败题统一加Hint或统一惩罚求助。按学生当前无辅助可解率调节干预，同时单独测“专家在场”“训练后专家禁用”；记录专家内容、学生继续作答和整任务移交的差异。",
+    "limits": "主结果测试时仍可求助，非删Hint轨迹训练；无辅助仅另测小增益。未测Opus/Fable；成本非全链路，Oracle有嵌套能力及基线固定假设；代码尚待发布，无no-tool样本时难度估计未交代。",
+    "dateLabel": "12月1日v1首发｜本轮核读方法与附录",
+    "evidence": "已核验arXiv版本历史及v1方法、实验和相关附录；verified仅指公开来源核验，非实验复现。",
+    "originalTitle": "Help Is Not Always a Cost: Difficulty-Aware RL for Efficient Hybrid Intelligence",
+    "date": "2026-12-01",
+    "checkedAt": "2026-12-02T20:31:17.626508Z",
+    "originalDate": "2026-12-01",
+    "paperOriginalDate": "2026-12-01T10:19:53Z",
+    "paperUpdatedAt": "2026-12-01T10:19:53Z",
+    "updatedAt": "2026-12-01T10:19:53Z",
+    "firstSeenAt": "2026-12-02T16:00:01Z",
+    "lastSeenAt": "2026-12-02T16:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "选择性求助",
+      "GRPO",
+      "运行期专家",
+      "无辅助对照"
+    ],
+    "authors": [
+      "Hanning Zhang",
+      "Huizi Mao",
+      "Shizhe Diao",
+      "Jindong Jiang",
+      "Hao Zhang",
+      "Zhen Dong",
+      "Song Han",
+      "Pavlo Molchanov"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与版本历史",
+        "url": "https://arxiv.org/abs/2612.01473"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.01473v1"
+      },
+      {
+        "label": "v1方法、结果与附录",
+        "url": "https://arxiv.org/html/2612.01473v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "难题上的正确求助可被奖励，简单题上的求助应被抑制。结果主要证明可训练的专家协作策略；关专家的小幅提升并不等于把教师Hint全面内化。",
+      "motivation": "固定调用惩罚可能让学生在真正不会的题上仍不愿求助，而一律奖励正确率又会导致全量委托。需要随学生能力变化，给“值得求助”的时机更细的训练信号。",
+      "novelty": "作者主张：以当前组内无辅助可解率连续塑造GRPO奖励，难题求助不仅免罚，还可加奖，进而学习高效委托。本站判断：值得迁移的是难度条件化的干预策略及关专家对照；BOE超过作者的Oracle参考线不代表突破普遍上界，也不能把包含专家完整解答的协作视为短Hint蒸馏。",
+      "evidenceScope": "阅读范围：v1 §3奖励及Random/Oracle/BOE定义、§4设置、§5–6结果，附A GRPO、B Token表、C Claw指标与D数据难度消融；arXiv v1首发2026-12-01T10:19:53Z。未复现，原文仅承诺将发布代码，未核到作者方法实现/权重仓库。\n机制：Qwen3-4B-Instruct-2507在179,698题训练，来自DAPO、SCP、Reasoning Gym、DeepScaleR及Nemotron数学子集。GPT-OSS-20B专家medium effort，专家输出无显式长度上限；学生配置最大响应12,288 Token。8条/题、至多4轮、batch 512轨迹、学习率1e-6，共16 H100（学生训练/rollout与专家服务各8）。不是更强闭源教师Hint轨迹SFT/RFT，未测Opus5.5/Fable5.2。\n奖励：p_solve按同组no-tool响应的正确比例计算，不是整组所有响应正确率；正确且求助的奖励为1−αp+β(1−p)，α=.25、β=.50。错误响应不塑形。专家Token mask=0，但其完整逐步解答与boxed答案保留在上下文，学生仍可使用专家信息；无监督其Token不代表没有行为模仿。论文未明确一组8条全都求助、没有no-tool样本时如何定义p，也未提供当前实现供核验；这是复现缺口，不能自造默认值。\n主评测：每方法训练3次取均值；AIME25/GPQA每题温度0.6采16条，报告平均表现，不是pass@16；其他benchmark采3条。训练专家20B，GPQA/Claw评测改用GPT-OSS-120B。工具率是至少一次求助的题/任务占比，不是每条轨迹平均调用次数。AIME基线49.0%、专家78.0%；本文72.3%、tool .319、BOE1.077；DA-GRPO67.3%、tool .306，差5.0个百分点但并非严格同调用率。Outcome-only达83.0%但100%求助，准确率最高，不能称本文所有方法最高。GPQA本文68.3%、tool .204、BOE.957，DA-GRPO67.7%、.229；GPQA仍低于作者Oracle参考线。\n无辅助对照：表2改变prompt且全程禁用专家，AIME49.0→52.9(+3.9pp)，GPQA61.6→62.2(+0.6pp)。这支持有限学生自身提升，不是删除教师Hint后重写轨迹再训练的消融，也不能把协作主分数当成无Hint迁移。\n预算：AIME专家输出Token均摊全部题（包含零调用题）本文5.09k，对照DA-GRPO5.29k、Outcome-only29.99k；专家单独12.3k。GPQA本文4.28k，DA-GRPO4.21k，并非更低成本。数学/GPQA仅计专家输出，排除学生计算、专家输入、训练成本与延迟，故不能宣称端到端省时省钱；AIME每1k专家Token增益4.57pp也低于DynaCollab5.36pp。\nOracle边界：参考线假设专家能解所有基线学生能解的题，学生自身保持训练前能力，并由边际准确率推断失败子集专家可解率。训练会改变学生能力，因此BOE>1并非突破普遍上界；它也不能单独识别纯委托策略贡献。Claw主指标是连续平均分，复用该参考线应视为作者评估参照，非对所有部分分数和交互方式证明的数学上界。\nClaw迁移：199项文本任务=161通用工作流+38多轮对话，排除多模态；原学生51.5%、专家60.7%。本文平均分57.0%、求助10.7%，Outcome-only62.5%、求助96.5%，故最高只限选择性委托方法。求助后把完整历史交给120B完成所有剩余轮次，和数学的一次专家解答后返回学生不同。附C本文score≥.75的pass=28.7%，score≥.5的accuracy=61.1%，不能将57.0均分当成功率；该场景计专家输入+输出。难度标签由基线每任务3次决定，全≥.75为易、全未达为难。\n负边界：附D将困难题从0%增至30%，准确率66.5→72.3%，但BOE1.096→1.031，说明高准确率/高难度相关不等于效率同步提升；专家在难题也会错。替换专家的分析固定原委托决定，AIME20B→120B→GPT-5.6-Luna对应72.3→78.2→81.5，不代表更强专家下重新闭环形成了同一策略。",
+      "limits": "主结果测试时仍可求助，非删Hint轨迹训练；无辅助仅另测小增益。未测Opus/Fable；成本非全链路，Oracle有嵌套能力及基线固定假设；代码尚待发布，无no-tool样本时难度估计未交代。",
+      "method": [
+        "用Qwen3-4B-Instruct-2507作学生、GPT-OSS-20B作训练专家，在约18万推理题直接GRPO；每题8条rollout、最多4轮，不先做SFT或预设委托预算。",
+        "用同组不调用专家的响应正确率p估难度。答错奖0，独立答对奖1；求助后答对奖1−0.25p+0.50(1−p)，因此p<2/3时正确求助高于独立答对。",
+        "专家收到原题及固定解题指令，返回逐步解答和最终答案；学生读取后继续作答。专家Token的训练mask为0，只更新学生Token，仍保留专家上下文条件。",
+        "分开测协作准确率、求助题占比、难度相关和专家Token成本；另改prompt并禁用专家，检验学生自身增益。比较以训练前能力计算的Random/Oracle参考线。",
+        "无需再训，在199项Claw-Eval文本任务测迁移，但一旦求助就把余下整任务交给GPT-OSS-120B，不再返回学生；此处专家成本计输入与输出Token。"
+      ],
+      "inspirations": [
+        "训练时为难度估计安排独立无辅助探针，显式规定无no-tool样本和低样本方差的处理；同时对照固定惩罚、难度塑形和随机求助，避免用策略自己选择的子集循环定义难度。",
+        "拆开报告两条曲线：专家可调用时的收益—成本，以及同一训练模型禁用专家后的表现；进一步对照短行动Hint、完整解答和整任务移交，不能共用一个“Hint有效”结论。",
+        "在困难题增加后同时看准确率和边际成本。专家也可能失败，更多求助或更高难度相关未必更有效；记录输入、输出、学生计算、往返延迟与训练成本。"
+      ],
+      "reviewedAt": "2026-12-02T20:31:17.626508Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.01473",
+        "https://arxiv.org/html/2612.01473v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.01473",
+      "status": "pending",
+      "checkedAt": "2026-12-02T20:27:42.492Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.02403v1",
+    "url": "https://arxiv.org/abs/2612.02403",
+    "id": "paper-2612.02403",
+    "title": "DominoPlanner：先学会何时调用物理代码，再检查成片保留了多少因果",
+    "summary": "DominoPlanner先用可执行物理程序生成经核验的控制，再交给冻结视频模型。84题上，LTX-2.5因果链分数由0.09到0.33，但完整成功仅平均8.5/84，真实感4.22降到4.13；代码算对不等于成片保留因果。",
+    "insight": "监督应来自同题同种子的真实视频收益，而非“看起来合理”的工具路线。把计划可解析、程序可执行、参照因果正确、最终视频因果和视觉真实感分别记录；预算有限时，可筛选部分路线获得昂贵视频反馈，但必须报告省算力伴随的质量损失。",
+    "limits": "已核论文及固定版本部分公开代码，未复现或逐段审片。训练代码和PhyHarness仍未发布；可修改的程序计划不等于可交付的原生剪辑工程。测试保留运行时coder、验证器和视频控制，没有撤去辅助后的内化实验，也没有Opus5.5/Fable5.2结果。不同生成器、预算和评审不能合并排名；64帧默认、缺答评审和缺视频分母等公开脚本边界需另行配置核对。",
+    "dateLabel": "2026-12-01 · arXiv v1；规划器训练与运行时程序控制",
+    "evidence": "已读v1方法、实验及附录A–E；固定SHA静态核部分benchmark代码；未复现",
+    "originalTitle": "DominoPlanner: Making Physical Dynamics Programmable in Video Generation",
+    "date": "2026-12-01",
+    "checkedAt": "2026-12-02T20:33:12.589003Z",
+    "originalDate": "2026-12-01",
+    "paperOriginalDate": "2026-12-01T18:46:16Z",
+    "firstSeenAt": "2026-12-02T08:34:20.030273Z",
+    "tags": [
+      "程序化视频",
+      "物理代码",
+      "成对结果监督",
+      "延迟视频反馈",
+      "执行与成片分评"
+    ],
+    "authors": [
+      "Jinfa Huang",
+      "Yusheng Xie",
+      "Yipeng Gao",
+      "Junzhe Sun",
+      "Tianyi Xiong",
+      "Chenxi Liu",
+      "Tan Wang",
+      "Quanzeng You",
+      "Mubarak Shah",
+      "Ali Thabet",
+      "Jiebo Luo"
+    ],
+    "topics": [
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv发表历史",
+        "url": "https://arxiv.org/abs/2612.02403"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2612.02403v1"
+      },
+      {
+        "label": "此前候选核验来源",
+        "url": "https://huggingface.co/papers/2612.02403"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.02403v1"
+      },
+      {
+        "label": "作者项目页",
+        "url": "https://infaaa.github.io/DominoPlanner/"
+      },
+      {
+        "label": "固定版本开源范围",
+        "url": "https://github.com/inFaaa/DominoPlanner/blob/501c72ba3fdccca9d09b81b18418ac4d5147bc02/README.md"
+      },
+      {
+        "label": "固定版本评分实现",
+        "url": "https://github.com/inFaaa/DominoPlanner/blob/501c72ba3fdccca9d09b81b18418ac4d5147bc02/bench/dominochainbench/score.py"
+      },
+      {
+        "label": "固定版本评审实现",
+        "url": "https://github.com/inFaaa/DominoPlanner/blob/501c72ba3fdccca9d09b81b18418ac4d5147bc02/bench/dominochainbench/judge.py"
+      },
+      {
+        "label": "固定版本84题任务",
+        "url": "https://github.com/inFaaa/DominoPlanner/blob/501c72ba3fdccca9d09b81b18418ac4d5147bc02/bench/dominochainbench/tasks.jsonl"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "DominoPlanner先用可执行物理程序生成经核验的控制，再交给冻结视频模型。84题上，LTX-2.5因果链分数由0.09到0.33，但完整成功仅平均8.5/84，真实感4.22降到4.13；代码算对不等于成片保留因果。",
+      "motivation": "视频看起来流畅，仍可能缺失接触、先后顺序或连锁触发；一段程序能运行，也未必计算了正确物理过程。作者希望规划器学会选择确有成片收益的工具路线，并保留从可检查的计划到最终视频的证据。",
+      "novelty": "作者主张以成对成片结果训练工具规划，并把低成本即时验证与延迟视频偏好结合。本站判断：关键是把“工具有效”定义为同条件下最终视频确有改善，同时把执行失败和生成阶段损失显式留下；这支持程序控制与规划训练，尚不证明撤去辅助后能力内化，或所有任务的视觉质量同步提高。",
+      "evidenceScope": "已读arXiv v1§3–5、附录A–E和表1–17，核作者项目页文字，未观看全部示例视频。规划器Qwen3-VL-8B-Instruct，LoRA rank64/alpha128；SFT 3 epochs、batch64、4,314 updates、32 A100；RL每步64题×8计划、每题最多1,536新token、temperature0.8/top-p0.95、偏好系数0.1，1/4渲染即128次/步；coder固定GPT-5.6且API调用不设种子。生成器为LTX-2.5、Wan2.1-VACE-1.3B/14B；论文对每个base/+planner配对请求、种子、时长与评审，未实现总计算等预算。DominoChainBench有84题/42对正常与反事实；固定数据文件独立解析为34易/30中/20难，74个10秒、10个5秒请求。论文用GPT-5.6与Qwen3.8-27B对8fps带时戳帧作2种问法×3样本，因果判定要求双评审一致；CCS是逐视频已验证因果单元占比再平均，不可判定仍留分母。LTX-2.5 CCS 0.09→0.33、Depth22.7%→46.8%、Strict两种子平均1.5/84→8.5/84、Realism1–5分4.22→4.13；不是成功率33%。119个已验证参照单元来自55题，两个种子成片仍可验证62%/50%，至多3%变明确错误，剩余多为不可判定，不能写成97%保留。固定74个代码决策×3抽样中，GPT-5.6执行率无检查18.9%、同预算Retry68.0%、完整89.6%，参照CCS0.03/0.17/0.28；这不是84题最终视频成功率。Wan1.3B在PhyGen力学子项0.49→0.46，存在退步。LazyRL四分之一与全渲染的质量/成本权衡按上述值保留；工具路线推理成本约1.99×来自分阶段中位数之和，非端到端p50。固定仓库SHA 501c72ba3fdccca9d09b81b18418ac4d5147bc02仅静态核README、bench文档、84题JSONL、judge.py、score.py及run_eval.py；训练/PhyHarness标为Coming soon。",
+      "limits": "已核论文及固定版本部分公开代码，未复现或逐段审片。训练代码和PhyHarness仍未发布；可修改的程序计划不等于可交付的原生剪辑工程。测试保留运行时coder、验证器和视频控制，没有撤去辅助后的内化实验，也没有Opus5.5/Fable5.2结果。不同生成器、预算和评审不能合并排名；64帧默认、缺答评审和缺视频分母等公开脚本边界需另行配置核对。 静态代码核验发现：judge.py默认max_frames=64而bench README写80，长片会再次均匀采样；score.py按实际答案文件中的视频聚合，不自动给缺视频补齐84题分母，且会忽略未答该问题的judge，单一有答案judge也可能给确定判定。故论文双评审全题协议与发布脚本的默认行为需分别核对；这不是对作者历史运行数据的复现或否定。未测试跨域可编辑性/交互编辑成功率。",
+      "method": [
+        "规划器输出预期失败、工具路线/子任务、事件规格和控制通道。11工具含物理求解、Blender/CadQuery/Three.js/SVG/Canvas程序及关键帧；固定GPT-5.6写程序，空路线只改写文本后生成。",
+        "PhyHarness先做接口修复，再依次核输出契约、代码任务符合性、渲染是否空白/冻结/截断、物理事件是否达标；每次最多3个程序尝试，保留通过更多检查的修订。它可修程序但不改规划路线/规格/通道；仍失败则回退文本生成，论文评测保留这些请求。",
+        "把核验数值写入物理描述，并按选择传递边缘参照视频、首尾关键帧或外观图给冻结生成器。程序是中间控制表征；要再检查视频是否保留接触与事件，不能用程序执行成功代替视觉或因果验收。",
+        "PairSFT同题同种子比较路线与直接生成；家族默认路线须≥15成对题、95%区间无退化且均收益为正，否则空路线。逐题规则生成监督，仅训规划器token；91,994条监督仅543条为执行轨迹，另11,005条RL提示。",
+        "LazyRL每步64题×8计划，以可解析性、无渲染规格求解和历史家族收益打快分；仅贪心加一个采样计划执行并评视频，延迟反馈做成对偏好更新。只训Qwen3-VL-8B-Instruct LoRA，coder/生成器冻结。"
+      ],
+      "inspirations": [
+        "给行动指导附上可计算的事件/约束，而非长工作流描述；同题同种子比较无指导、仅文本指导、执行核验后的程序/视觉控制，在固定工具次数与总预算下分别测计划、执行、成片三层收益。",
+        "把便宜验证与昂贵结果评审分开采样，保留每条路线被抽中概率、回传延迟和失效原因。先复核节省预算是否牺牲最终质量：本文四分之一渲染为33 GPU小时/步、CCS 0.33，全渲染112小时/步、0.36，不能宣传无损省算力。",
+        "训练数据区分家族默认路线、真实执行轨迹及失败回退；部署另设无coder/无运行时控制和跨家族测试。按全题分母报告，不只收成功视频，并分别给双评审缺答率、可执行率、最终因果正确和视觉真实感。"
+      ],
+      "reviewedAt": "2026-12-02T20:33:12.589003Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.02403",
+        "https://arxiv.org/html/2612.02403v1",
+        "https://infaaa.github.io/DominoPlanner/",
+        "https://github.com/inFaaa/DominoPlanner/blob/501c72ba3fdccca9d09b81b18418ac4d5147bc02/README.md",
+        "https://github.com/inFaaa/DominoPlanner/blob/501c72ba3fdccca9d09b81b18418ac4d5147bc02/bench/dominochainbench/score.py",
+        "https://github.com/inFaaa/DominoPlanner/blob/501c72ba3fdccca9d09b81b18418ac4d5147bc02/bench/dominochainbench/judge.py",
+        "https://github.com/inFaaa/DominoPlanner/blob/501c72ba3fdccca9d09b81b18418ac4d5147bc02/bench/dominochainbench/tasks.jsonl"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.02403",
+      "status": "pending",
+      "checkedAt": "2026-12-02T20:33:15.455Z"
+    }
   }
 ]
