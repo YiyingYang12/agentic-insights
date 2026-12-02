@@ -37690,5 +37690,303 @@
         "https://github.com/cuga-project/cuga-agent/blob/main/src/cuga/settings.toml"
       ]
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.40952v1",
+    "url": "https://arxiv.org/abs/2611.40952",
+    "id": "paper-progress-aware-opd-2611-40952",
+    "title": "Progress-Aware OPD：按答案状态变化分配指导，不能把变化当正确进展",
+    "summary": "Δ-OPD用参考答案似然的变化幅度，给学生各轮分配反向KL、正向KL或零损失。4B在OmniGAIA由40.8%升至45.4%，但2B的VideoDR回退；这是训练监督分配线索，非目标闭源模型的Hint实证。",
+    "insight": "指导不只关乎教师说什么，还关乎何时继续模仿、何时增加替代方向、何时停止强化继续动作。这里的进展信号依赖训练答案且只反映状态变化，应与真正获得证据及最终正确性分别验收。",
+    "limits": "未测Opus5.5/Fable5.2；2B的VideoDR回退。readiness依赖训练答案，低变化人工审有20%仍在进展。四次为评测采样，非独立训练；额外评分成本未报，源码包未见实现；未复现。",
+    "dateLabel": "11月30日v1首发｜本轮完整核读方法、实验与附录",
+    "evidence": "已读v1完整方法、实验、附录A–D，并检查arXiv公开源码包目录。verified仅表示来源核验；未运行训练、评测或复现。无精确Opus5.5/Fable5.2实验，仅可迁移方法线索。",
+    "originalTitle": "Progress-Aware On-Policy Distillation for Multimodal Agents",
+    "date": "2026-11-30",
+    "checkedAt": "2026-12-02T02:28:37.744552Z",
+    "originalDate": "2026-11-30",
+    "paperOriginalDate": "2026-11-30T11:33:48Z",
+    "firstSeenAt": "2026-12-02T02:31:13.997756+00:00",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "OPD",
+      "训练特权",
+      "进展判断",
+      "低进展继续"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv版本历史",
+        "url": "https://arxiv.org/abs/2611.40952"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2611.40952v1"
+      },
+      {
+        "label": "v1全文、实验和附录A–D",
+        "url": "https://arxiv.org/html/2611.40952v1"
+      },
+      {
+        "label": "arXiv源码包：核验公开实现范围",
+        "url": "https://arxiv.org/src/2611.40952v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "Δ-OPD按学生答案状态的变化分配教师监督，4B的OmniGAIA准确率40.8%→45.4%。它使用训练参考答案，测试不需额外提示；2B的VideoDR出现回退。",
+      "motivation": "小模型模仿教师的停止时机可能过早作答，普通OPD又可能反复找资料。仅看教师与学生差异或调用次数，难以判断当前交互是否改变了学生的答案状态。",
+      "novelty": "作者主张：用学生已发生的答案状态变化和成功轨迹参照选择蒸馏方向。本站判断：价值在监督时机分配；似然变化是代理信号，不是因果进展或自然语言Hint内化的证明。",
+      "evidenceScope": "完整核读v1§2–4、算法1及附录A–D；未复现。教师为Qwen3.8-27B，学生为已发布后训练且支持工具的Qwen3.5-4B/2B，训练和评测均关闭thinking；没有Opus5.5或Fable5.2，不推断名称别名。学生rollout只看原题、多模态输入、既有学生输出和工具结果；训练批含正确参考答案，readiness用生成该轨迹的学生参数、优化前且stop-gradient评分。教师分布与学生用相同学生前缀；没有自然语言Hint教师、外部修复轨迹或教师动作注入。测试不需参考答案、readiness或教师，这不同于实测“读过Hint后撤掉Hint”的迁移。\n方法：V为answer前缀下参考答案平均log概率，|V(t+1)-V(t)|≤0.05或完全重复工具调用算低进展；正负大变化均保留反向KL。低进展默认正向KL；仅验证成功轨迹且V(t)>V(T)时屏蔽此轮，失败轨迹不按readiness屏蔽，终局始终反向KL；屏蔽轮仍计入轮均值分母，不训练显式stop动作。论文§3.3明确正向KL在教师top-64上用全词表概率、不在子集重归一；反向分支用学生top-64与policy-gradient surrogate，候选权重在保留集归一，log比仍用全词表概率，不能写成精确全词表KL。附录B.5将截断/缺失评分处理交给代码；本轮未获实现，细节尚不可独立验证。附录C对局部差异又写teacher top-64 support，和§3.3学生support表述不同，未据此自行补实现。\n训练使用OmniGAIA的2156题，verl、100步、batch64、每题1rollout、采样温度1.0、学习率1e-6、top-k64、τ0.05；SFT仅用同题教师验证成功轨迹。主评测OmniGAIA标360题、VideoDR100题、VisualSimpleQA500题（Hard129、Normal371）。每个已训练模型做四次独立评测，每题每次一条轨迹，报告均值；非四次独立训练、非pass@4；跨三benchmark平均为不加权均值。OmniGAIA先精确匹配，否则由DeepSeek-V3.2判语义等价。各训练方法评测提示、解码、工具和上限一致；历史模型榜按各自原协议，只是参考，不能做严格规模排名。\n4B：OmniGAIA OPD40.8→45.4，VideoDR44.8→51.8，VisualSimpleQA66.6→69.2，均值50.7→55.5。OmniGAIA预算耗尽15.3→9.8是5.5个百分点；无额外rollout不代表零额外训练算力，逐状态reference评分及教师分布计算未给墙钟、GPU或总token成本。2B：OmniGAIA21.7→25.0、VisualSimpleQA56.6→58.4，但VideoDR34.8→33.3，低于SOD35.8，Hard子集23.4→10.2；均值37.7→38.9不掩盖回退。4B消融去FKL/随机FKL/去readiness mask/去轮归一均值52.8/52.1/54.2/54.7，相比完整55.5；Table5的Uniform RKL43.3不能混同普通OPD40.8，不能把不同消融列合并。\n交互Table4另取358题每策略一条存档轨迹、50轮上限，非主表360题×4次；工具轮5340→4145，低进展轮3995/5340→2611/4145，分析样本与未纳入两题原因未解释。附录C为2139训练题、6400rollout、28952工具轮、16轮预算，非相同评测分母。人工检查从55题586个低变化窗口均匀抽100，隐藏readiness、路由、gold及未来；80停滞、20仍有进展，只验证该低变化切片，不给总体precision/recall或对照高变化的误判率；未报标注者一致性。四个附录个案明确是手选解释，失败检索和额外核验不一概视为无用循环。\n公开性：arXiv HTML/源码均可访问，作者说代码在补充材料，但此次官方src包仅TeX/图/样式等条目，未见训练实现或存档轨迹；没有据此声称代码已复现。",
+      "limits": "未测Opus5.5/Fable5.2；2B的VideoDR回退。readiness依赖训练答案，低变化人工审有20%仍在进展。四次为评测采样，非独立训练；额外评分成本未报，源码包未见实现；未复现。",
+      "method": [
+        "让学生独立完成工具轨迹；轨迹完成后、优化前用同一学生、停止梯度，在每个历史后加固定answer前缀，计算参考答案的平均逐token对数似然V。参考答案只用于事后评分，不插入行动轨迹。",
+        "取相邻状态差值的绝对值；幅度≤0.05或工具名与规范化参数完全重复，判为低进展。下降也算状态变化，因而这里的进展不等于正确性持续提高。",
+        "有变化的轮次保留反向KL；低进展轮次用正向KL加强教师支持的替代选项。只有最终答案验证正确、且当前V高于成功作答前V时，才将低进展轮次损失置零。",
+        "终局回答始终用反向KL；各轮先平均token再等权平均。实现采用方向不同的top-64近似；不生成教师续跑、不插入教师动作，也不把零损失改成显式停止标签。",
+        "用相同学生与工具环境比较准确率、预算耗尽和交互变化；四次单轨迹评测取均值。测试移除参考答案评分与教师组件，正常运行训练后的学生。"
+      ],
+      "inspirations": [
+        "比较不同指导方式时，分别记录答案状态变化、新证据、纠错和最终结果；保留“似然变了但判断变差”及“似然没变但核验有用”的反例。",
+        "将指导的作用拆成强化当前策略、引入替代方向和停止强化继续动作；保持同一失败集与总预算，并用打乱指导位置的对照检验时机是否有用。",
+        "把训练可用的参考答案、测试不可见的信息单独列出；若要检验撤Hint迁移，需要另设带Hint学习后无Hint的留出任务，不能借本篇直接下结论。"
+      ],
+      "reviewedAt": "2026-12-02T02:28:37.744552Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.40952",
+        "https://arxiv.org/html/2611.40952v1",
+        "https://arxiv.org/src/2611.40952v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.40952",
+      "status": "pending",
+      "checkedAt": "2026-12-02T02:26:16.018249+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.38588v1",
+    "url": "https://arxiv.org/abs/2611.38588",
+    "id": "paper-sirca-static-attribution-2611-38588",
+    "title": "SIRCA：沿负反馈定位错误起点，静态修复评分不是修复成功",
+    "summary": "SIRCA把负反馈、错误起点和传播步骤连成图，以假设修复筛选根因。50条无线轨迹上F1为23.30%，精度19.56%低于基线；没有实际重跑验证修复，当前作者仓库也尚未发布代码数据。",
+    "insight": "同一处反馈可能暴露多个上游错误；先区分引入、继承和表现，再决定在哪里给修复指导更合理。但若评分只在假设图上完成，仍需真正续跑验证，不能把诊断候选当已证因果根因。",
+    "limits": "静态图与LLM判断不等于真实修复；50条无线轨迹精度19.56%低于基线。无等调用成本、关键模块消融或标注一致性报告；代码数据尚未公开。未测Opus5.5/Fable5.2，也未训练或验证撤Hint迁移。",
+    "dateLabel": "11月28日v1首发｜本轮完整核读静态归因与发布范围",
+    "evidence": "已读v1完整方法、实验、附录A–E及作者固定提交README/仓库文件树；verified指来源核验，未执行方法或接触用户私有轨迹。仅为Hint定位/诊断的方法线索。",
+    "originalTitle": "SIRCA: Root Cause Attribution in LLM Agent Trajectories via Static Interventions",
+    "date": "2026-11-28",
+    "checkedAt": "2026-12-02T02:28:37.744552Z",
+    "originalDate": "2026-11-28",
+    "paperOriginalDate": "2026-11-28T06:57:59Z",
+    "paperUpdatedAt": "2026-11-28T06:57:59Z",
+    "updatedAt": "2026-11-28T06:57:59Z",
+    "firstSeenAt": "2026-12-01T04:00:01Z",
+    "lastSeenAt": "2026-12-01T04:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "错误归因",
+      "用户反馈",
+      "静态反事实",
+      "定位精度"
+    ],
+    "authors": [
+      "Kun Jiang",
+      "Han Lin",
+      "Xingyu Liao",
+      "Guang Yang",
+      "Mengjie Zhang",
+      "Sijie Wu",
+      "Kai Zhang",
+      "Xingyu Yan",
+      "Bowen Liu",
+      "Jiantao Ye",
+      "Qitao Song",
+      "Xubin Li",
+      "Xin Chen"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv版本历史",
+        "url": "https://arxiv.org/abs/2611.38588"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2611.38588v1"
+      },
+      {
+        "label": "v1全文方法、实验及附录",
+        "url": "https://arxiv.org/html/2611.38588v1"
+      },
+      {
+        "label": "作者仓库固定提交：仅README，待正式录用发布",
+        "url": "https://github.com/lh1293151824-max/SIRCA/tree/92d8cb4ea4d292cfbcccc7d33848e08ae0f9de6c"
+      },
+      {
+        "label": "固定README公开范围说明",
+        "url": "https://github.com/lh1293151824-max/SIRCA/blob/92d8cb4ea4d292cfbcccc7d33848e08ae0f9de6c/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "SIRCA用负反馈追踪错误来源，再静态评估修复提案。50条无线轨迹F1为23.30%，但精度19.56%低于基线；它没有证明实际修改后任务就能成功。",
+      "motivation": "用户看到的是最后暴露的错误，真正的错误可能更早引入并被多次沿用。只找最近的失败步骤，容易把错误传播者当成起点，也会漏掉多个共同根因。",
+      "novelty": "作者主张：用负反馈锚点、传播图和静态修复组合定位根因。本站判断：它提供修复指导的位置候选；图上阻断及LLM充分性仍是假设，不能替代真实续跑的因果验证。",
+      "evidenceScope": "完整核读v1§3–4及附录A–E；未运行SIRCA或复现。该方法是离线轨迹诊断，使用已经发生的用户反馈/失败信息与整段可用轨迹，不是在线执行agent策略或权重训练。主实验全部判断/推断模块按原文用DeepSeek-V4-Flash；敏感性比较列Kimi-K3、GPT-5.6-sol、Grok-4.6、Gemini-3.8-Flash、DeepSeek-V4-Flash，未测Opus5.5/Fable5.2，不能凭名字推断其他版本。没有教师—学生蒸馏，也没有测带Hint学习或撤Hint迁移。\n输入与方法：反馈识别可见截至最后候选反馈之后第一条agent步骤的上下文；每条反馈以原文引用校验，最多保留五个，根因搜索限制在反馈之前。无真实反馈时追加基于任务失败信息的合成消息。先保留表现步骤并用词/数值/文件工具重叠检索最多八个，再由LLM从早中晚分层池补候选；角色、引入/继承强度与证据判断经确定规则修正。图边依赖与传播强度混合词汇、时间、文件读写、LLM推断；没有路径者可获0.12弱路径，故“路径存在”不是观测到因果链。责任分数偏向有证据的错误起点，并惩罚上游继承。\n静态验证给前五候选、至多四个修复提案，组合一至三项；删除候选节点及边，重新计算图路径强度阻断率，再用充分性和最小性评分合成。可行阈值为阻断≥0.8、充分性≥0.65；充分性是LLM估计而非实际成功率，组合充分性1-乘积(1-Suf)也不是实证独立成功概率。最终再补核邻近、优先或更早候选。没有重新执行工具、环境回滚或真实干预后的成功测量。\n分母：无线领域50条带显式负反馈且一或多个标注根因的轨迹；Who&When AG126条较短轨迹、HC58条较长轨迹，均标单个决定性错误。每方法每数据集独立运行三次是诊断重复，不是三个独立数据集。无线对AAO/SBS作多根因适配；Traj-P/R/F1先每轨迹计算再平均，Hit-any只要命中一个根因，不代表整组正确。Who&When额外第五阶段明确读取任务描述、gold参考答案、失败信息和截至当前步历史，图角色只作soft prior；找到首个肯定判断后再LLM复核邻步及结构性向前修正。其表现不能单独归因于核心四阶段静态图，也不能与不见gold的在线Hint场景等同。\n结果：主文AG精确44.44%、±1步56.88%，相对最强对应基线提升36.59%/5.39%，不是百分点。HC较难且波动更大，原文报告精确指标相对SBS提高13.51%，不把主实验与Table2骨干敏感性结果混合。无线F1 23.30%、召回36.43%、Hit-any47.33%，但精度19.56%低于AAO23.21%和SBS23.22%；召回改善伴随更多误选，整体定位水平仍低。Table2同名DeepSeek行给AG43.65、HC22.41、无线F1 23.64等，与主实验数值不同，论文未明确单独重跑/聚合关系，本条保留主实验并不强行合并。没有关键图模块/静态修复的消融、统一总LLM调用/token/墙钟成本报告、参考答案信息条件消融或修复成功率；无线标注者数量及一致性亦未充分说明。没有实证保证所有图规则跨领域有效。\n公开性核验：论文声称公开代码、数据和全部提示，但官方链接仓库固定提交92d8cb4ea4d292cfbcccc7d33848e08ae0f9de6c文件树只有README.md，README写正式录用后发布源码和相关数据。当前没有可核逐轨迹标注、提示实现、逐次诊断输出；不能声称已公开可复现。只读公开论文与仓库，不访问任何用户私有轨迹或企业资料。",
+      "limits": "静态图与LLM判断不等于真实修复；50条无线轨迹精度19.56%低于基线。无等调用成本、关键模块消融或标注一致性报告；代码数据尚未公开。未测Opus5.5/Fable5.2，也未训练或验证撤Hint迁移。",
+      "method": [
+        "将推理、回复、工具调用与观测整理为有序步骤；识别最多五条负反馈，并用原轨迹引文核验。没有真实用户反馈时，从已知任务失败信息构造替代锚点。",
+        "在反馈之前检索候选，先用词语、数字和文件/工具标识取最多八步，再按早中晚位置补充；LLM区分错误引入、传播、表现、已修复、上下文及缺失动作。",
+        "结合引文、时间和文件读写关系建传播图，计算起点强度与到反馈的路径分数；排除已被后续修复的候选，保留错误起点与仅暴露问题的区别。",
+        "对前五候选生成最多四个假设修复，枚举一到三个提案组合；在图上删节点估算阻断率，再合并LLM给出的充分性、最小修改评分，筛选并补核根因集合。全程不重放环境。",
+        "多根因任务按轨迹平均精度、召回和F1评估。Who&When另加第五阶段：读取参考答案逐步找首个决定性错误，再用图先验和结构规则修正，不能当成只靠负反馈的同一协议。"
+      ],
+      "inspirations": [
+        "将修复Hint的目标区分为错误起点、传播步骤和最终表现，并保留对应证据；在公开可重放任务上分别干预三类位置，比较真实续跑结果。",
+        "同时报告候选覆盖率、错误指控率和每条轨迹的建议数；允许输出不确定或证据不足，避免靠给出更多候选提高召回却增加误修复。",
+        "把仅看失败结果、看具体反馈、再看参考答案分成信息条件；统一诊断调用预算，另测指导是否跨新题有效，不把定位分数直接当任务成功率。"
+      ],
+      "reviewedAt": "2026-12-02T02:28:37.744552Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.38588",
+        "https://arxiv.org/html/2611.38588v1",
+        "https://github.com/lh1293151824-max/SIRCA/tree/92d8cb4ea4d292cfbcccc7d33848e08ae0f9de6c",
+        "https://github.com/lh1293151824-max/SIRCA/blob/92d8cb4ea4d292cfbcccc7d33848e08ae0f9de6c/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.38588",
+      "status": "pending",
+      "checkedAt": "2026-12-02T02:26:16.018249+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.40472v1",
+    "url": "https://arxiv.org/abs/2611.40472",
+    "id": "research-ecovid-261140472",
+    "title": "EcoVid：把计时和布局核对交给程序，省token仍须看计费与分母",
+    "summary": "EcoVid把语音计时、布局检查和历史压缩交给程序。Qwen3.8-Max-Medium的Manim实验中，相对Agent-VLM，token约降84%、API费约降57%，静止帧缺陷率降至2.8%。",
+    "insight": "能由时间表和几何程序检查的错误，可从长轨迹中移出。对Hint研究更有价值的是拆分文字指导与可执行反馈，并另测撤去支架后的能力。",
+    "limits": "未复现；84%/57%/2.8%限Manim主实验。Def只算静止帧，非执行成功率；AES为合成指标非人评。未证实等总预算或易编辑性；Opus5.5是运行时辅助对照，非Hint内化，未测Fable5.2。",
+    "dateLabel": "2026-11-30 · arXiv v1；运行时框架，非训练内化",
+    "evidence": "已核全文方法、实验、附录及固定公开代码；静态审读，未复现",
+    "originalTitle": "EcoVid: Efficient Code to Video with a Token-Saving and Geometry-Aware Agent Harness",
+    "date": "2026-11-30",
+    "checkedAt": "2026-12-02T02:30:02.909884Z",
+    "originalDate": "2026-11-30",
+    "paperOriginalDate": "2026-11-30T05:26:09Z",
+    "paperUpdatedAt": "2026-11-30T05:26:09Z",
+    "updatedAt": "2026-11-30T05:26:09Z",
+    "firstSeenAt": "2026-12-01T10:00:00Z",
+    "lastSeenAt": "2026-12-01T16:00:02Z",
+    "tags": [
+      "Evaluation",
+      "程序化视频",
+      "几何反馈",
+      "缓存成本",
+      "运行时辅助"
+    ],
+    "authors": [
+      "Zexuan Yan",
+      "Zhikai Wang",
+      "Zhenkun Gao",
+      "Yizhuo Jia",
+      "Juncheng Zhou",
+      "Xinyu Wang",
+      "Yuzhou Wu",
+      "Jinghong Liu",
+      "Yuanhuiyi Lyu",
+      "Yue Ma",
+      "Linfeng Zhang"
+    ],
+    "topics": [
+      "code2motion",
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv发表历史",
+        "url": "https://arxiv.org/abs/2611.40472"
+      },
+      {
+        "label": "arXiv · Code2Video",
+        "url": "https://arxiv.org/abs/2611.40472v1"
+      },
+      {
+        "label": "v1方法、实验、附录",
+        "url": "https://arxiv.org/html/2611.40472v1"
+      },
+      {
+        "label": "作者仓库固定提交",
+        "url": "https://github.com/yuriYanZeXuan/EcoVid/tree/38913047ddb9da78a5f1deaa7134d649fe0d6658"
+      },
+      {
+        "label": "固定README与发布范围",
+        "url": "https://github.com/yuriYanZeXuan/EcoVid/blob/38913047ddb9da78a5f1deaa7134d649fe0d6658/README.md"
+      },
+      {
+        "label": "静止帧缺陷计算",
+        "url": "https://github.com/yuriYanZeXuan/EcoVid/blob/38913047ddb9da78a5f1deaa7134d649fe0d6658/eval/defect_rate.py"
+      },
+      {
+        "label": "合成指标公式",
+        "url": "https://github.com/yuriYanZeXuan/EcoVid/blob/38913047ddb9da78a5f1deaa7134d649fe0d6658/eval/metrics.py"
+      },
+      {
+        "label": "几何检查与静止帧分母",
+        "url": "https://github.com/yuriYanZeXuan/EcoVid/blob/38913047ddb9da78a5f1deaa7134d649fe0d6658/ecovid/core/geometry.py"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "EcoVid把语音计时、布局检查和历史压缩交给程序。Qwen3.8-Max-Medium的Manim实验中，相对Agent-VLM，token约降84%、API费约降57%，静止帧缺陷率降至2.8%。",
+      "motivation": "程序化视频虽然可修改，却常把大量模型轮次花在手算时间、截图找遮挡和重复回放历史上；这些机械工作既昂贵又容易出错。",
+      "novelty": "作者主张以句锚计时、结构几何反馈与缓存友好压缩组成跨引擎harness。本站判断：把可计算错误移出模型是具体收益来源；不能把更好的运行时支架等同于模型学会Hint，静态几何指标也不覆盖完整审美。",
+      "evidenceScope": "本轮重新读取arXiv v1全文方法§3–4.3、§5实验、表2–6/8–9/12–13、附录B计费分析、F提示词与指标、G数据划分，并静态核对作者仓库固定提交的README、句锚校验、几何检查、上下文压缩、Def/AES/M-KC计算、judge配置、批跑器及两个数据清单。未安装或执行第三方代码，未调用模型、合成语音、渲染或观看演示视频。verified仅表示来源核验，非实验复现。原发表2026-11-30T05:26:09Z，当前仅v1；checkedAt不当成新发表或修订日期。\n\n任务与可编辑性：产物是Remotion React组件、HyperFrames HTML/SVG+GSAP时间线或Manim Python动画程序，不是普通视频扩散。源代码可修改是结构属性；论文未单独做后续编辑任务、人工修改效率或各方法渲染成功率评测，不能由布局分推断交付成功。先做一锚一句的口播，再把TTS实测区间绑定动画的句锚与归一化进度，改口播时重算时间表。几何检查在8Hz读取元素结构，合并连续问题成文字残差，最终仍有9帧视觉拼图、至多一次整体修改，因此不能说全过程零视觉token。缓存边界floor(max(0,k−2)/4)*4，保留最新工作代码和末2轮，旧读文件/图像等也可压缩。\n\n分母与预算：10开发题为5英文+5中文；Bench60共60题=30英文+30中文，六领域各10题，不是60题各做两种语言。每题要求45–60秒解释视频，含核心概念、机制和实例。MMMC40为另外40个3Blue1Brown数学主题，代码与提示词冻结后评价；固定公开JSON实际为40英文题。作者称各实验取3随机种子均值，未给完整逐trial日志、种子ID和置信区间。主表模型标签Qwen3.8-Max-Medium、相同TTS设置；论文没有完整请求级模型快照，也未证明所有基线等最大总token、工具次数、时延或总费用，不把matched backbone说成严格等总预算。\n\n表2主实验：Manim的Agent-VLM→EcoVid为1135K→183K token（约−83.9%），$0.49→$0.21 API费（约−57.1%），15.4%→2.8%静止帧缺陷，VS 0.746→0.840；摘要84%/57%/2.8%是这一引擎条件，不是三个引擎汇总。Remotion为806K→243K、$0.39→$0.28、28.7%→5.8%、VS 0.735→0.811；HyperFrames为1146K→210K、$0.54→$0.25、18.2%→6.8%、VS 0.746→0.769。按实际表格数值解释，不沿用个别绿色差值的舍入不一致。Remotion的anything2explainer VS为0.821，高于EcoVid 0.811，不能说全指标领先；Manim两个声明式基线token为126K/133K，比183K少，但API费为$0.41/$0.39，不能说EcoVid绝对token最少。\n\n消融：Remotion不用句锚计时的VS为0.667，完整配置0.811；表3无几何反馈行多项数值与Agent-VLM整行相同，不据此强推所有差异都是独立单因素因果。表5不压缩/每轮压缩/4轮压缩分别342K/228K/243K token、$0.31/$0.32/$0.28，说明最短历史不必最便宜。表4以15Hz为参考定义召回，8Hz总体94.1%、瞬时问题86%，不等于对连续时间所有视觉错误的真实召回。Appendix B的计费是作者当时的token单价和缓存折扣，不作为现价或全生产成本；未充分计入TTS、渲染、部署与失败调查费用。\n\n指标边界：Def是15Hz独立布局探针在持续至少0.5秒的静止区间中，出现任一空间缺陷的帧比例；不是失败视频率、执行成功率，也不覆盖全部运动过渡。VS是去音频/掩掉口播文字后的句段匹配准确度，不是精确时间同步百分比。Vis-Rel是VLM对句子概念支撑的1–5分。AES=100×(0.55Pgeo+0.45Sact)×(1−0.4Def)，是程序派生的活动/几何指标，非人工美感评分。M-KC结合10题知识问答、Def与句首同步，是复合代理指标，非真实学生学习效果；多个指标共用Def，不能当独立五重证据。未核到独立人评或judge一致性，论文未完整固定judge身份。\n\nOpus5.5边界：附录D表13在Remotion、medium设置下，Claude-Opus-5.5的Agent-VLM→EcoVid为790.4K→107.1K token、20.8→5.4调用、14.8→7.3分钟、22.3%→0.2%静止帧缺陷、VS 0.688→0.788；缓存命中比例反而74.7%→46.4%，不能把收益说成所有缓存率都上升。这是推理时harness对照，不是Teacher Hint重roll、删Hint训练、参数内化或跨任务Hint迁移实验。论文未测Fable5.2。Qwen3.8-27B标为xhigh，其余主要模型medium，不能混作统一reasoning配置排名。\n\n公开范围：固定提交38913047ddb9da78a5f1deaa7134d649fe0d6658已实际提供核心Python/TypeScript检查及压缩代码、评测函数、Bench60和MMMC40清单与批跑器；这比只有README更具体，但本轮没有穷举全仓或运行复现。README注明知识问答bank只有10主题starter，完整60主题需另生成；公开judge_client默认EVAL_JUDGE_MODEL，否则用生成模型或gpt-5.6，不能默认它等于原表固定独立裁判。静态geometry实现中无静止帧时Def返回0且分母0，因此应检查rest_frames，不能把0自动当全片无缺陷；此为本站代码审读发现，未证明论文实验实际触发。公开句锚校验只接受顺序sN，提示词却允许任意短名，属于接口需验证的一处边界；未运行确认其影响。",
+      "limits": "未复现；84%/57%/2.8%限Manim主实验。Def只算静止帧，非执行成功率；AES为合成指标非人评。未证实等总预算或易编辑性；Opus5.5是运行时辅助对照，非Hint内化，未测Fable5.2。",
+      "method": [
+        "先生成逐句带锚点的口播，通过缺失、重复、顺序检查后合成语音；再写Remotion、HyperFrames或Manim代码，动画绑定句锚与句内进度，使用实测语音时间。",
+        "渲染前以8Hz读取结构化场景的元素边界、遮挡和样式，检查重叠、越界、字号与对比度；把连续问题压成带对象和时间位置的文字反馈，让模型批量修改代码。",
+        "按4轮步长压缩历史，保留最近2轮，删除被新版本替代的代码和旧诊断；边界不变时复用相同前缀，分别记录总token、未缓存token及API账单。",
+        "检查通过后渲染视频，读9帧拼图并至多做一次整体修改；另用15Hz布局探针及句级视觉匹配评价结果，区分静止帧布局缺陷、视听匹配和派生综合指标。",
+        "固定模型与TTS设置，比较三个动画引擎上的运行时方案；10题开发后评60题双语集，另在冻结代码和提示词后评40题数学留出集。未报告严格等总token或工具预算。"
+      ],
+      "inspirations": [
+        "把行动Hint中的“按时出现、避免遮挡”拆成文字要求和可执行诊断，做两者及组合对照；固定任务、模型和预算，并保留无诊断的后续测试，检验是否只依赖运行时支架。",
+        "评估分开报告执行产物率、全程动态缺陷和人工视觉偏好；静止帧为空时单独标记，不能让缺少可评帧得到零缺陷。编辑性另用局部修改后保留项与修改成本衡量。",
+        "历史管理同时比较token量和计费构成：每轮压缩可能破坏缓存而更贵。另列失败重试、语音与渲染开销，避免把少token直接解释为总成本更低。"
+      ],
+      "reviewedAt": "2026-12-02T02:30:02.909884Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.40472",
+        "https://arxiv.org/html/2611.40472v1",
+        "https://github.com/yuriYanZeXuan/EcoVid/tree/38913047ddb9da78a5f1deaa7134d649fe0d6658",
+        "https://github.com/yuriYanZeXuan/EcoVid/blob/38913047ddb9da78a5f1deaa7134d649fe0d6658/README.md",
+        "https://github.com/yuriYanZeXuan/EcoVid/blob/38913047ddb9da78a5f1deaa7134d649fe0d6658/eval/defect_rate.py",
+        "https://github.com/yuriYanZeXuan/EcoVid/blob/38913047ddb9da78a5f1deaa7134d649fe0d6658/eval/metrics.py",
+        "https://github.com/yuriYanZeXuan/EcoVid/blob/38913047ddb9da78a5f1deaa7134d649fe0d6658/ecovid/core/geometry.py"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.40472",
+      "status": "pending",
+      "checkedAt": "2026-12-02T02:26:16.018249+00:00"
+    }
   }
 ]
