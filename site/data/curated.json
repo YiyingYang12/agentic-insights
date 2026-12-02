@@ -37988,5 +37988,275 @@
       "status": "pending",
       "checkedAt": "2026-12-02T02:26:16.018249+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.37276v1",
+    "url": "https://arxiv.org/abs/2611.37276",
+    "id": "paper-antenna-expert-hint-2611-37276",
+    "title": "天线设计中的Hint：Opus 5.5先检验专家假设，Fable 5.2结果不能直接排名",
+    "summary": "精确型号公开案例：Opus 5.5在三次连续设计运行间接受专家Hint，先做诊断仿真再改结构；Fable 5.2另做两种设计。只有设计C在两套求解器的全部评估频点超过50%效率，但没有受控的Hint增益实验。",
+    "insight": "把Hint写成可证伪的行动假设：说明怀疑什么、哪次检查能区分原因、何时放弃当前拓扑。评价应同时看最差频点、独立工具复核和总成本；漂亮均值不能替代逐项达标。",
+    "limits": "运行期工程案例，无无Hint对照、重复随机运行或训练后迁移。Opus/Fable的目标、历史与工具版本不同，不能排名；A/B仍各有频点未达50%。时耗不含独立验收；未复现或核齐原始轨迹。",
+    "dateLabel": "11月27日v1首发｜本轮核读全文与公开代码说明",
+    "evidence": "完整阅读v1正文、表I和作者实验边界，核验Hertzon v0.3.18固定提交README。精确型号为作者原文名称；verified指来源核验，非复现。",
+    "originalTitle": "Antenna Design at a Turning Point - Giving general-purpose AI agents the freedom to choose their tools",
+    "date": "2026-11-27",
+    "checkedAt": "2026-12-02T08:36:18.463213Z",
+    "originalDate": "2026-11-27",
+    "paperOriginalDate": "2026-11-27T11:14:34Z",
+    "paperUpdatedAt": "2026-11-27T11:14:34Z",
+    "updatedAt": "2026-11-27T11:14:34Z",
+    "firstSeenAt": "2026-11-30T10:00:01Z",
+    "lastSeenAt": "2026-11-30T22:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "Opus5.5",
+      "Fable5.2",
+      "运行期指导",
+      "专家假设",
+      "独立验证"
+    ],
+    "authors": [
+      "Dominik Mair",
+      "Daniel Baumgarten"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv版本历史",
+        "url": "https://arxiv.org/abs/2611.37276"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2611.37276v1"
+      },
+      {
+        "label": "v1完整方法、表I和实验边界",
+        "url": "https://arxiv.org/html/2611.37276v1"
+      },
+      {
+        "label": "Hertzon公开工具仓库",
+        "url": "https://github.com/c8501024/Hertzon"
+      },
+      {
+        "label": "论文所引v0.3.18固定提交README",
+        "url": "https://github.com/c8501024/Hertzon/blob/e4e1917c694489e786a4831148ef254292db522b/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "这是Opus 5.5/Fable 5.2参与真实仿真设计的公开Hint案例：专家提出原因假设，Agent先检查再行动。不同运行历史和工具更新使它不能证明Hint净收益或模型优劣。",
+      "motivation": "工程设计不总适合固定的拓扑搜索加参数优化。Agent既要会选已有专用工具，也要在陌生结构上提出、检验并放弃假设；教师或专家的指导不应省掉独立验收。",
+      "novelty": "作者主张：让通用Agent自行选择标准设计工具或几何探索，并与工程师共同检验假设。本站判断：最直接的Hint启发是“给待验证原因与判别动作”；这是一组工程案例，不是训练方法，也没有隔离Hint、模型或开放harness的因果贡献。",
+      "evidenceScope": "阅读范围：v1完整正文、图注、表I与参考文献；固定读取论文引用的Hertzon v0.3.18 README，未执行代码、仿真或复现。arXiv首发2026-11-27T11:14:34Z，正文排版出现April 2027不能当已发表期刊日期。\n型号/角色：作者明确设计A用Claude Opus 5.5，三次连续运行间有专家Hint；B/C用Claude Fable 5.2，见benchmark文件及A的效率曲线。两者是运行期设计Agent，不是轨迹提供教师或训练学生。没有训练数据、撤Hint训练、SFT/RFT或无Hint泛化实验；模型具体API快照、种子与总token未报。Hint含领域知识和验证建议，不能归为纯通用短提示。\n干预：专家认为6.5 GHz附近损失非匹配造成，建议考虑6–7 GHz额外谐振；Agent以无损模型及电流检查检验，再添加接地寄生结构。文中未给同状态随机无Hint对照；“过紧harness限制创造力”属于作者早期经验与待研究问题，不是受控结论。\n任务/结果：标准2.45 GHz贴片在1.6 mm FR4上，从2.43 GHz谐振、目标频点−9.1 dB，经长度28.81→28.64 mm、嵌入深度10.69→9.33 mm的一次调参，独立全波检查到−21.3 dB；两设计全波求解、优化93秒、总会话约6分钟。不能推广成所有工程问题两次仿真即可。第一眼镜benchmark约25×5 mm设计窗，约2.5小时/50次仿真，HFSS均值约85%（2.4 GHz）/77%（5–7 GHz）；无匹配元件。\n第二benchmark为约15×3 mm柔性电路，固定周围结构。表I时耗明确不含独立验证：A为6.5小时、74次仿真、3 runs；B先5.5小时/39次，再2小时/7次；C为2.5小时/23次。HFSS低频均值/最小值：A 68.7/63.4%、B 53.4/46.4%、C 66.4/59.6%；高频：A 71.7/46.0%、B 77.8/52.1%、C 75.6/61.4%。只有C在两求解器全部评估频点超过50%；A/B较高均值不能掩盖各自最低点失败。未报告全部频点数、独立随机重复、误差条或统计检验，3 runs是A连续设计过程而非3个独立样本。\n可比性：A最初指令最简单、后加Hint；B先逐点40%后改50%，C从头要求50%；Hertzon在运行之间更新。不能由74/46/23仿真次数或时长给Opus/Fable排位。B只重塑原拓扑，C从头寻找额外共振，目标路径也混杂。本文自由空间结果和相关研究头部模型旁的结果不同环境，不能直接宣称优于对方。早期求解器错误曾让Agent给出貌似合理解释，独立求解器才发现问题。\n公开性：Hertzon仓库及论文引用v0.3.18（commit e4e1917c694489e786a4831148ef254292db522b）可公开读取；README提供工具/仿真验证案例说明。本轮未核齐这几次设计的完整prompt、逐轮工具轨迹和每次更新版本，不把“工具开源”写成“论文全流程已复现”。",
+      "limits": "运行期工程案例，无无Hint对照、重复随机运行或训练后迁移。Opus/Fable的目标、历史与工具版本不同，不能排名；A/B仍各有频点未达50%。时耗不含独立验收；未复现或核齐原始轨迹。",
+      "method": [
+        "通过Hertzon MCP向Claude Code开放几何、全波仿真、结果、标准设计器和优化工具，由Agent自己选设计路线；本轮实验没有任务专用训练，产品记忆保持空白，也未使用图中设想的子Agent和拓扑优化器。",
+        "标准贴片任务只给2.45 GHz、1.6 mm FR4、S11≤−20 dB及全波验收要求。Agent自己选择贴片设计器与信赖域优化；两个全波设计、一次调参后独立检查得到−21.3 dB。",
+        "在固定机械约束的眼镜天线任务中，让Agent探索、仿真并重构几何。Opus 5.5的设计A经历三次连续运行，其间专家提出6–7 GHz额外谐振的Hint。",
+        "把Hint当假设检验：无损模型在6.5 GHz附近仅改变不到一个百分点，电流检查未见辐射模，随后增加接地寄生结构。Fable 5.2另做B/C，但目标设置、既有A曲线和Hertzon版本均不同。",
+        "用原始benchmark CAD及独立Ansys HFSS复核均值和最差频点；设计C才在两套求解器的所有评估频点超过50%。记录设计时长与仿真次数，并保留A/B仍未逐点达标的结果。"
+      ],
+      "inspirations": [
+        "将行动Hint拆成“假设—判别检查—结果分支”：例如先区分不匹配、损耗与缺少谐振，再决定调参数还是重建结构。比较时保持同一失败状态、工具版本与预算。",
+        "对逐项验收任务同时报告均值、最坏项和全部达标率；为与主求解器同源的错误增加独立验证器，记录首次被独立检查推翻的结论。",
+        "另设无Hint、仅建议动作、附领域假设三组，并跨多种设计重复；若要研究Hint内化，应再单独训练并在无Hint留出任务测迁移，不能拿本篇运行期案例代替。"
+      ],
+      "reviewedAt": "2026-12-02T08:36:18.463213Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.37276",
+        "https://arxiv.org/html/2611.37276v1",
+        "https://github.com/c8501024/Hertzon",
+        "https://github.com/c8501024/Hertzon/blob/e4e1917c694489e786a4831148ef254292db522b/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.37276",
+      "status": "pending",
+      "checkedAt": "2026-12-02T08:28:24.050875+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.00577v1",
+    "url": "https://arxiv.org/abs/2612.00577",
+    "id": "paper-opse-teacher-only-hint-2612-00577",
+    "title": "OPSE：教师独享自生Hint，训练后无Hint收益伴随已披露的实现偏差",
+    "summary": "OPSE让同一模型生成题目与教师独享Hint，学生始终不看Hint。论文报告Qwen3-4B三轮后，三项留出数学基准均值45.8%→53.5%；但公开实现披露训练目标与token对齐偏差，结果尚不能当可直接复用的已复现配方。",
+    "insight": "它把“Hint帮助教师判断学生下一步”与“学生照着Hint写答案”分开，值得对照测试。优先检验提示是否改变可学监督、是否引入错误假设，并用原始日志核查公式与实际训练一致性。",
+    "limits": "代码披露原结果IS未生效、部分教师token错位且已修、reward公式有差异；AMC23用于选型也计均分。Opus5.5仅污染judge，未测其/Fable作Hint教师；众数可错，权重/训练对未发、未复现。",
+    "dateLabel": "11月30日v1首发｜本轮核读全文与公开代码说明",
+    "evidence": "完整核读v1方法、实验及附录A–D，并静态核验作者固定提交README、PIPELINE和DEVIATIONS；未训练或复现。Opus5.5仅用于污染审核judge，不是Hint实验教师；未见Fable5.2实验。",
+    "originalTitle": "Zero-Data On-Policy Self-Evolution of Large Language Models",
+    "date": "2026-11-30",
+    "checkedAt": "2026-12-02T08:36:18.463213Z",
+    "originalDate": "2026-11-30",
+    "paperOriginalDate": "2026-11-30T23:58:17Z",
+    "firstSeenAt": "2026-12-02T08:37:33.071254+00:00",
+    "tags": [
+      "CoT",
+      "Hint方法线索",
+      "教师特权",
+      "自蒸馏",
+      "无Hint评测",
+      "共识门控",
+      "实现偏差"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与版本历史",
+        "url": "https://arxiv.org/abs/2612.00577"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2612.00577v1"
+      },
+      {
+        "label": "v1全文、表1–7及附录A–D",
+        "url": "https://arxiv.org/html/2612.00577v1"
+      },
+      {
+        "label": "作者公开代码仓库",
+        "url": "https://github.com/GasolSun36/OPSE"
+      },
+      {
+        "label": "固定提交实现偏差说明",
+        "url": "https://github.com/GasolSun36/OPSE/blob/23bc6a279ccbfc9b086e7bcf583b1cc722d92c2e/docs/DEVIATIONS.md"
+      },
+      {
+        "label": "固定提交管线说明",
+        "url": "https://github.com/GasolSun36/OPSE/blob/23bc6a279ccbfc9b086e7bcf583b1cc722d92c2e/docs/PIPELINE.md"
+      },
+      {
+        "label": "固定提交README与发布范围",
+        "url": "https://github.com/GasolSun36/OPSE/blob/23bc6a279ccbfc9b086e7bcf583b1cc722d92c2e/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "同一模型先自生题与Hint，再让只有教师可见的Hint指导学生自己的无Hint轨迹。论文无Hint数学评测有收益；公开仓库同时披露重要实现偏差，须先审对齐与真实reward再复用。",
+      "motivation": "自蒸馏没有更强教师时，教师优势来自额外信息。固定参考解未必适合当前学生；作者利用“先选关键方法出题”比“只看题恢复方法”容易的非对称性，自造教师指导。",
+      "novelty": "作者主张：用共识保持/增强及分布差异训练自生Hint，再按低早期差异选对，形成无需外部训练题和答案的迭代自蒸馏。本站判断：指导教师而不把Hint放进学生轨迹很贴近撤特权训练问题；但共识只是代理信号，且仓库披露的实现偏差削弱了将论文公式和数值直接视为可复现配方的依据。",
+      "evidenceScope": "来源范围：已完整阅读arXiv v1§2–4、表1–7、算法1与附录A–D；静态核验作者仓库固定HEAD 23bc6a279ccbfc9b086e7bcf583b1cc722d92c2e的README、PIPELINE、DEVIATIONS。arXiv ID虽是2612，首发实际2026-11-30T23:58:17Z；checkedAt是本轮核查时刻。未运行第三方实现或复现实验。\n角色与特权：实验模型是Qwen3-4B-Instruct-2507、OLMo-3-7B-Instruct、Ministral-3-8B-Instruct-2512；每轮同模型分别充当可训练出题器、学生及冻结教师，另用Qwen3-Embedding-4B作去重/多样性。学生训练、选择、测试均只见原题；教师见Hint及reference-solution措辞，不能把测得差异只归因Hint内容。Hint不显式给答案但允许方法、陷阱和中间结果，16–1536 tokens；Qwen选中集的Hint中位641个归一化文本token，非两句通用短Hint。Opus5.5只在附录B.4充当污染审核LLM judge，未作为Hint教师或学生，未测Fable5.2。\n论文方法：出题器30步GRPO，8组×8个输出；同一冻结模型对每对题/Hint各采10条带/不带Hint响应。完成比例至少80%，学生众数至少2票，带Hint众数必须是学生众数之一且在完成样本中占比更高；“多数”可能不到50%，更不等于真值。奖励/选对的δ在带/不带Hint各top-16并集上重归一算前向KL。出题器奖励完整响应差异，选对取4条前512-token平均差异最低的约1600对。约4.8万生成经规则去重成约8000对；答案门控不用于最终bank，低差异保守选择也不能保证Hint正确。蒸馏为学生自采轨迹、教师同前缀评分，没有把带Hint轨迹删提示后直接当学生监督，也没有纠错工具Agent环境。每rollout round采160题×8响应，用其初始样本做5次更新；不能说每优化步都全新on-policy样本。\n实现偏差必须单列：附录A.4称token级重要性权重截断2.0，但作者DEVIATIONS说reported runs和release均因rollout不回传log-probs而未实际应用IS。该文件还说原运行删除所有pad-id token，而Qwen pad也是stop token，含该stop的行教师目标错位一位；release修复，原受影响行比例未测。论文式8–9给纯δ均值奖励；固定PIPELINE/DEVIATIONS写实际reward为A2D=δ×ω，ω为教师分布在学生top-16集合上的质量，选择才只用δ。以上是作者公开披露，本站未凭静态阅读重算受影响成绩。附录损失为teacher top-100加尾桶、每词表项上限0.05的代理目标，允许负值，不能写成精确KL。教师超上下文时从左截提示，接近16k响应上限可先丢原题。\n评测口径：AMC23为83题（AIMO收集的2022/2023 AMC12整数答案改写），用于checkpoint选择；AIME24/AIME25/HMMT25各30题，共90题留出测试。每题3个评测seed×16次响应，共48条；主分数是各题正确样本比例的均值average@16，不是pass@16，也非3次独立训练。统一T0.6、top-p0.95、top-k20、最多38912生成token，三模型thinking关闭；主Avg为四基准等权，含AMC23，不是全留出均分。各方法checkpoint检索间隔不同（OPSE每10步，DeepMath OPSD/GRPO每20步），不主张选择机会完全一致。\n结果及负结果：一轮四基准Avg：Qwen55.7→59.0，OLMo48.6→50.1，Ministral38.7→40.9。Ministral的AMC23 71.9→71.4回退；OLMo HMMT25 24.2低于G-Zero24.7。Qwen三轮Avg59.0→61.3→62.6，相比初始55.7；只算三项留出则45.8→53.5。Qwen去出题训练/去增强门/去KL奖励/去保持门为57.6/58.2/57.7/58.3，完整59.0。固定1600题换教师上下文，Hint和仅答案峰值均分59.0/58.2；完整学生解到第200步53.5，低于55.7初始值且四项皆回退；这不证明所有完整参考解都有害。低全程KL选择59.6、低前缀59.0、高全程57.9、随机56.7。仅答案重加权不能改变同答案轨迹的相对概率是附录D条件化数学结论，不是过程正确性实测。\n预算/泛化：三轮属累计训练，不与一轮等成本。附录C.5另按尽可能接近的solver FLOPs选checkpoint，Qwen OPSE估算11.9×10^18 FLOPs、均分57.8，其中31%用于造数筛选；R-Zero总成本约多24%、54.8；DeepMath OPSD总量少8%、56.3但不计外部DeepMath制作成本；G-Zero约63%预算、55.8。该图checkpoint/分数不是主表最优59.0。pass@256仅83.6 vs base82.7，收益更偏少次尝试可靠性而非证明可解范围大幅扩张。未给训练多seed稳定性。\n污染与公开性：作者对173评测题做n-gram/相似检索及Opus5.5语义审，未发现所查合成题是相同题，不能排除base预训练见过评测题。仓库README的权重与1600训练对均标to be added；只含Qwen单轮配方和三种loss，未含其他两模型、基线、奖励消融、迭代多轮及256-sample分析。DEVIATIONS还声称外部检查发现许多生成题ill-posed，但此处未给可复核逐题结果/比例，不把该声称写成本站验证事实；它至少提示“众数一致”不能代替题目与Hint正确性审核。",
+      "limits": "代码披露原结果IS未生效、部分教师token错位且已修、reward公式有差异；AMC23用于选型也计均分。Opus5.5仅污染judge，未测其/Fable作Hint教师；众数可错，权重/训练对未发、未复现。",
+      "method": [
+        "每轮由同一checkpoint初始化出题器、学生与冻结教师。出题器生成单题及不直接给最终答案的Hint；学生只看题，教师把Hint放在标为reference solution的额外上下文中。",
+        "用GRPO训练出题器：带/不带Hint各采10条响应，再统计完成样本，要求带Hint保持学生众数且提高该众数在完成样本中的占比，并排除过多截断；通过后奖励教师与学生分布差异及多样性。众数不是正确答案，门控只用于出题器训练。",
+        "从约4.8万次生成经格式、去重与规则过滤得到约8000对，不重施答案/完成度门控；每对采4条学生前512-token轨迹，保留Hint诱导差异最低约20%（1600对），而非挑最高差异。",
+        "学生每题采8条无Hint响应；冻结同模型教师在相同前缀上提供带Hint的逐token分布。论文给教师top-100加尾桶的截断前向KL；代码说明实际IS与部分token对齐存在偏差，不能把公式当已复现实现。",
+        "每10步用AMC23选择checkpoint，再以学生无Hint在三项留出基准评测；选中的学生初始化下一轮。三轮收益与代码当前只发布Qwen单轮实现须分开说明。"
+      ],
+      "inspirations": [
+        "对照“学生直接带Hint采样”“仅教师带Hint评分”“只给教师最终答案”“给完整参考解”，保持同题、预算和学生输入一致，分别量化短期完成率与训练后无Hint迁移。",
+        "将Hint造成的分布变化大小与是否可学分开；按早期KL分桶，同时人工核查隐含假设、题目是否适定和Hint是否泄露答案，保留高共识但错误的反例。",
+        "在训练前先验收教师/学生token逐位置对齐、截断、重要性权重是否实际进入loss，并保存可审计样本；独立留出选checkpoint，避免把验证集收益算成全留出泛化。"
+      ],
+      "reviewedAt": "2026-12-02T08:36:18.463213Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.00577",
+        "https://arxiv.org/html/2612.00577v1",
+        "https://github.com/GasolSun36/OPSE",
+        "https://github.com/GasolSun36/OPSE/blob/23bc6a279ccbfc9b086e7bcf583b1cc722d92c2e/docs/DEVIATIONS.md",
+        "https://github.com/GasolSun36/OPSE/blob/23bc6a279ccbfc9b086e7bcf583b1cc722d92c2e/docs/PIPELINE.md",
+        "https://github.com/GasolSun36/OPSE/blob/23bc6a279ccbfc9b086e7bcf583b1cc722d92c2e/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.00577",
+      "status": "pending",
+      "checkedAt": "2026-12-02T08:33:31.971321+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.39366v1",
+    "url": "https://arxiv.org/abs/2611.39366",
+    "id": "research-video-harness-261139366",
+    "title": "Video Harness：把镜头缺口变成行动反馈，收益先看成片率",
+    "summary": "Video Harness先写有来源的口播，再按实测语音时长全局分配镜头。40题消融中，MILP方案成片率100%，逐段贪心为57.5%；共同完成题的质量均为4.14分，主要收益是把片子做完。",
+    "insight": "行动反馈可明确到“哪段口播缺多少合格镜头、哪些镜头冲突”，再决定补素材还是局部改稿。评价必须同时保留未完成题，并把成片率、叙事兑现、视觉质量和额外成本分开。",
+    "limits": "仅核原文，未复现。40题消融按类别和完整系统表现选取，质量只比较共同完成题；不能把成片率提升写成视觉质量全面领先。预算上限不等于实际成本；未核到作者实现或可下载的编辑工程。此为运行时反馈，未测撤去辅助后的训练内化，也未测Opus5.5/Fable5.2。",
+    "dateLabel": "2026-11-29 · arXiv v1；运行时剪辑框架",
+    "evidence": "已读v1方法、实验及附录A–F；未复现、未核作者实现",
+    "originalTitle": "Video Harness: Evidence-Constrained Video Editing with Agentic Search",
+    "date": "2026-11-29",
+    "checkedAt": "2026-12-02T08:34:20.030273Z",
+    "originalDate": "2026-11-29",
+    "paperOriginalDate": "2026-11-29T05:49:21Z",
+    "paperUpdatedAt": "2026-11-29T05:49:21Z",
+    "updatedAt": "2026-11-29T05:49:21Z",
+    "firstSeenAt": "2026-12-01T10:00:00Z",
+    "lastSeenAt": "2026-12-01T16:00:02Z",
+    "tags": [
+      "Agent systems",
+      "视频剪辑",
+      "全局镜头分配",
+      "缺口反馈",
+      "运行时辅助"
+    ],
+    "authors": [
+      "Zhiteng Zheng",
+      "Xiangyu Yue"
+    ],
+    "topics": [
+      "video-editing"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv发表历史",
+        "url": "https://arxiv.org/abs/2611.39366"
+      },
+      {
+        "label": "arXiv · 视频剪辑",
+        "url": "https://arxiv.org/abs/2611.39366v1"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2611.39366v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "Video Harness先写有来源的口播，再按实测语音时长全局分配镜头。40题消融中，MILP方案成片率100%，逐段贪心为57.5%；共同完成题的质量均为4.14分，主要收益是把片子做完。",
+      "motivation": "先搜到什么素材就讲什么，容易让内容迁就画面；先写完整口播，又可能遇到镜头不够长、多个段落抢同一素材或画面无法支撑事实。该框架把事实来源、视觉支撑、真实语音时长和素材复用约束连起来。",
+      "novelty": "作者主张将自适应事实搜索、口播优先规划、带视觉证据的全局镜头分配及冲突驱动修复连成框架。本站判断：更具体的贡献是让行动反馈来自容量和约束冲突；当前消融最清楚地支持成片率改善，不支持“加反馈就提高所有质量指标”或Hint已被模型内化。",
+      "evidenceScope": "已读arXiv v1第3节方法、第4节实验、附录A–F及表1–12；未观看全部结果视频，未执行代码或复现实验。表1使用GPT-6-astra负责路由/事实搜索/写稿与局部修订，GPT-5.6-sol负责素材分析、候选核验与语义检查，MiniMax Speech-2.8-hd合成语音；主要评审GPT-6.1-sol，视听计时有Gemini 3.8 Flash辅助。未报告Opus5.5或Fable5.2实验。附录C配置搜索18个控制轮次、24次查询、24篇文档；初始最多12个源视频，每查询8个结果、每源24–240镜头与250次语义检索，至多5轮素材反馈，后端每请求2次主路由+2次备用尝试；这些是配置上限，不是实测总成本或跨系统等预算证据。主实验114提示、5系统共570配对，558个可用视频；整体1–5质量缺产物计0，Video Harness均分3.59，但视觉2.98低于ChatCut的3.24。六维提示兑现评分另为0–100：全114题51.85对Crayotter34.68；摘要的18.24点优势仅对应105个内容类提示，不能套到全体；视觉体验类40.91低于Crayotter46.12。40题消融按类别与完整系统表现选取：成片率Full100%、逐段Greedy57.5%、去缺口细节72.5%；共同完成题Full/Greedy质量都4.14，Full/去缺口细节为4.31/4.34。独立40个复杂需求的search-on/off使用另一套加权0–100评分，平均差7.62点、新闻子类29.05点；不能与六维兑现分混为同一指标。视觉证据比例只针对已完成视频的抽样陈述，33.78%直接支撑、63.79%背景说明、2.44%不足，不是事实正确率。人工评价3人、20个选定提示，非全部114题。",
+      "limits": "仅核原文，未复现。40题消融按类别和完整系统表现选取，质量只比较共同完成题；不能把成片率提升写成视觉质量全面领先。预算上限不等于实际成本；未核到作者实现或可下载的编辑工程。此为运行时反馈，未测撤去辅助后的训练内化，也未测Opus5.5/Fable5.2。 局部可用容量会重复计入多单元共享素材，不能替代全局可行性证明；冲突诊断给出一种短缺解释，不保证唯一根因。论文中的代表帧核验、有限取帧评审及字幕时点抽样也不等于全程逐帧事实审计。",
+      "method": [
+        "先判断是否需要事实检索；需要时保存原始段落、引文与来源，再写完整口播。把口播拆成带字符范围、叙事功能、所需实体/动作及禁止内容的视觉单元，避免素材倒过来决定事实。",
+        "检索真实视频并分镜、转录和建索引；用代表帧核验候选镜头，将支撑角色分为直接证据、来源/说话者归属、背景说明和受限的中性过渡。未知身份或矛盾画面不能靠元数据相似就通过。",
+        "整段合成语音并做词级对齐，得到各单元的实测时长；MILP联合选择来源视频、起点与时长，满足准确时长、源片边界、核验帧保留及镜头不复用。无已接受解但尚未确认不可行时，走受约束的确定性回退。",
+        "先用局部容量检查发现短缺，再对确认不可行的全局分配做冲突诊断；扩大已有候选或定向补素材，必要时只重写受影响口播。修改校验父版本、保留其他文本并重新核事实与时间，不任意重写整篇。",
+        "输出可追溯的来源区间计划并渲染配音字幕视频；分别检查计划结构、时间线覆盖/重用和媒体解码等条件，采用有上限的修复。论文描述可定位区间，尚不足以证明导出原生剪辑工程后的交互可编辑性。"
+      ],
+      "inspirations": [
+        "将行动Hint做成带缺口位置、缺失时长、允许支撑角色和冲突素材的短诊断；对比泛化提示、局部诊断、完整诊断，在固定检索/工具预算下测是否少走无效补素材轮次。",
+        "保留同一组题的全体分母，先报可交付产物率，再报共同完成题的视觉与叙事质量；记录每轮补检索、改稿和重合成成本，避免只看成功样本带来的选择偏差。",
+        "若把此类反馈用于训练，另测无反馈部署、跨主题任务及未见冲突类型；分别评估仍需运行时约束求解的能力与模型能独立迁移的策略。论文自身没有完成这些训练实验。"
+      ],
+      "reviewedAt": "2026-12-02T08:34:20.030273Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.39366",
+        "https://arxiv.org/abs/2611.39366v1",
+        "https://arxiv.org/html/2611.39366v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.39366",
+      "status": "pending",
+      "checkedAt": "2026-12-02T08:33:31.971321+00:00"
+    }
   }
 ]
