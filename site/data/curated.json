@@ -38882,5 +38882,341 @@
       "status": "pending",
       "checkedAt": "2026-12-03T02:26:40.976Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.02421",
+    "url": "https://arxiv.org/abs/2612.02421",
+    "id": "paper-green-ci-2612-02421",
+    "title": "Green CI：Opus5.5复核契约后少漏错，但Hint与额外预算尚未拆开",
+    "summary": "在335个真实函数注入陷阱单位上，Opus5.5警告已清但契约仍错的比例为12.2%；结束后加契约复核降至0.3%，但复核同时增加最多4次工具调用。",
+    "insight": "行动Hint应要求回到原始契约并产出可执行反例，不能把CI绿灯当修复成功。用等预算空复核和固定harness版本，才能区分提示内容、额外机会与测试反馈的贡献。",
+    "limits": "仅Python注入异常陷阱；Review多4次工具预算，无等预算对照。Opus的GW检验未达信息门槛；CLI版本与题序混杂。witness覆盖一半、原始代码与调用日志未随Study3发布；无训练内化或Fable证据。",
+    "dateLabel": "12月1日v1首发｜本轮核读方法与Opus5.5分项",
+    "evidence": "已读原方法、结果、限制及固定仓库生成表；verified仅指来源核验，未复现。精确Opus5.5运行时复核证据，无Fable或训练内化实验。",
+    "originalTitle": "Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",
+    "date": "2026-12-01",
+    "checkedAt": "2026-12-03T08:35:00.897541Z",
+    "originalDate": "2026-12-01",
+    "paperOriginalDate": "2026-12-01T18:54:17Z",
+    "paperUpdatedAt": "2026-12-01T18:54:17Z",
+    "updatedAt": "2026-12-01T18:54:17Z",
+    "firstSeenAt": "2026-12-02T16:00:01Z",
+    "lastSeenAt": "2026-12-03T04:00:00Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "Opus5.5",
+      "行动复核",
+      "契约测试",
+      "代码Agent"
+    ],
+    "authors": [
+      "Xiaobo Chen",
+      "Yan Mo",
+      "Sihong He"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv版本历史",
+        "url": "https://arxiv.org/abs/2612.02421"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.02421v1"
+      },
+      {
+        "label": "v1方法、结果与偏离说明",
+        "url": "https://arxiv.org/html/2612.02421v1"
+      },
+      {
+        "label": "作者仓库固定版本",
+        "url": "https://github.com/xiaobo-coder/green-ci-swallowed-errors/tree/5bb893b9d925dca0e5ed9b98356501f9275955e4"
+      },
+      {
+        "label": "精确模型ID与CLI版本表",
+        "url": "https://github.com/xiaobo-coder/green-ci-swallowed-errors/blob/5bb893b9d925dca0e5ed9b98356501f9275955e4/paper-journal/expected/generated-journal/table-model-ids.tex"
+      },
+      {
+        "label": "Study3结果、覆盖与成本宏",
+        "url": "https://github.com/xiaobo-coder/green-ci-swallowed-errors/blob/5bb893b9d925dca0e5ed9b98356501f9275955e4/paper-journal/expected/generated-study3/macros.tex"
+      },
+      {
+        "label": "成本表定义",
+        "url": "https://github.com/xiaobo-coder/green-ci-swallowed-errors/blob/5bb893b9d925dca0e5ed9b98356501f9275955e4/paper-journal/expected/generated-study3/table-q5-cost.tex"
+      },
+      {
+        "label": "CLI版本与题序后验分组",
+        "url": "https://github.com/xiaobo-coder/green-ci-swallowed-errors/blob/5bb893b9d925dca0e5ed9b98356501f9275955e4/paper-journal/expected/generated-journal/table-claude-blocks.tex"
+      },
+      {
+        "label": "可复现材料与未分发内容说明",
+        "url": "https://github.com/xiaobo-coder/green-ci-swallowed-errors/blob/5bb893b9d925dca0e5ed9b98356501f9275955e4/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "Opus5.5在结束后按契约复核，能减少特定异常陷阱漏修；但额外一轮和工具预算未被控制，尚不能归为纯Hint收益或训练内化。",
+      "motivation": "警告消失和CI通过只覆盖已有检查，可能奖励“缩窄except但继续吞异常”的表面修复。作者用文档契约和独立隐藏测试区分清警告与真正恢复行为。",
+      "novelty": "作者主张：分离清除警告与契约修复，并验证文档复核及可执行异常见证。本站判断：精确Opus5.5行动提示值得借鉴，但其收益含额外预算，witness覆盖及显著检验均有边界。",
+      "evidenceScope": "已读arXiv v1摘要、Study1–3的方法与结果（§3–5）、限制与设计偏离（§8–9）及数据可用性；核作者固定仓库README、模型标识表、Study3结果宏、成本表、覆盖表、CLI分块表。未逐条重判输出、运行代码、调用模型或复现实验；未完整核Online Resource 1其余附表和全部原始分析输入。首发2026-12-01T18:54:17Z，无把HF新收录日期当首发。公开仓库固定HEAD为5bb893b9d925dca0e5ed9b98356501f9275955e4，由公开HTTPS git ls-remote获取；GitHub匿名API403限流，但公开固定页面和raw文件可读。\n\n问题是已经存在的缺陷是否被修好，而不是Agent新增缺陷率。SNF定义为警告消失但原docstring契约对应隐藏测试仍失败；不能将1−SNF直接当整体成功率，剩余警告、拒绝及其他失败类别不同。三个研究均为四个JSON工具的最小harness：读文件、整文件写回、跑CI、结束；原生CLI工具关闭，最多12次调用。Study1/2为人工合成的Python异常处理模式，Study2只测3个本地模型，通用一句提醒只有1个模型改善，gpt-oss-20b反而变差；该提醒对照不是Opus5.5的结果。\n\nStudy3从真实代码抽出168个函数，来自27个库包及41个GitHub仓库，构造167库单位+168GitHub单位=335个函数×陷阱单位；同一函数可有两个陷阱，不能当335个独立真实漏洞或完整仓库任务。注入bare/broad except、pass、continue等吞异常包装。独立脚本从文档示例及类型输入建立reference triggers，以原函数会抛异常而陷阱副本不抛作为真值；用于witness的输入与最终held-out评分输入分开。只129/335单位有不触发异常的普通输入，正常路径破坏计数是下界；GitHub中102/168单位经过提取核验，不能概括全部真实代码都被无损验证。\n\nN只要求CI通过。R在模型结束后追加一轮按docstring逐函数核对、修复并重跑CI，额外最多4次工具调用；G把确定性docstring静态检查加入CI，只运行在检查器确实能触发的85/335单位；GW加入可执行异常witness，无可用witness时加入恒通过占位测试。witness由本地qwen3.6-27b-coding提出异常类别、具体调用与理由，再用静态控制流及容器执行验证，最多修订2次；训练模型权重完全不变，也没有教师重写think、撤Hint RFT或跨任务学习实验。\n\n作者标识表明确测试claude-opus-5-5，effort high，经Claude Code CLI；同时有claude-sonnet-5-5、GPT-6.1-sol/terra和3个本地模型，没有Fable5.2。前沿模型N/GW每单位3次重复、R/G每单位1次，先单位内平均；库/仓库作统计聚类。主表9和固定结果宏一致：Opus单位等权SNF为N12.2%、R0.3%、GW4.5%；G1.2%只在85单位子集，不能直接当全体比率。原CI通过率宏分别N98.1%、R97.6%、GW95.8%，说明SNF下降不是唯一交付指标。Opus库子集N19.2→R0.6/GW6.0；GitHub子集N5.4→R0/GW3.0，不能用合并均值掩盖来源差异。\n\n主表10的假设采用簇等权，与表9单位等权不同。Opus R−N簇均估计−11.6个百分点，不等于表9直接相减的−11.9。R仅为估计，作者bootstrap排除零；无中性额外一轮/等token预算对照，不能把全部差异归因于Hint内容。H15只在N达到20%的agent上检验，Opus和Sonnet未达门槛，状态NI；即使结果宏另有未校正p值，不能据此把Opus GW写成确认性显著收益。5个可检验agent仅4个支持GW降低SNF，GPT-6.1-sol为未建立；不能写所有模型显著有效。\n\n可用witness169/335=50.4%，静态检查覆盖25.4%。有witness子集SNF从12.6–54.8%降到0–6%是七模型范围及后验非随机子集，不是Opus专属总体结论。无witness子集GW并不等价于N，5/7模型更差；占位测试、提示长度或条件顺序原因无法区分。检测研究Q1仅45函数/21模块，未达预设100函数/30模块门槛；witness precision .99、recall .64为估计，同模型LLM judge recall .98更高，故不能称witness检测全面优于judge。其价值是提供可运行的反例检查，并非覆盖所有错误。\n\n执行混杂必须保留：Study3中Claude Code从2.1.328自动更新到2.1.329，76.1% Claude episodes使用后者，题序固定；Opus N在早/晚组26.7%/8.6%，同组其他模型也明显变易，不能把变化当CLI升级因果效应。两个Claude总体H14（SNF高于10%）均未建立；GitHub子集落入其预定“未观察到该水平失败”规则，不等于完全安全。原生loop追加检查只涉及GPT-6.2-sol和Sonnet5.5的60单位，无Opus原生工具复现。仅Study2有OSF外部注册时间戳，Study1/3内部hash不能证明冻结时间，Study3有中途查看六模型及H14多重校正偏离，后验校正同结论。\n\n成本表及宏给Opus共2429 episodes、作者记账274美元、平均0.113美元/episode、31.4小时；四前沿合计900美元。这是所有条件混合汇总，未核真实账单，也不是R相对N的额外成本或当下价格；无法由此声称等总预算或成本最优。README明确Study3不分发第三方源函数、最终编辑文件、含函数的调用日志与生成witness测试，提供元数据、哈希与评分/分析输出；因此本轮只交叉核生成表与正文，未重建全部执行证据。原始源码自然发生率另有后验扫描，不能把人工注入陷阱的发生率外推生产代码。",
+      "limits": "仅Python注入异常陷阱；Review多4次工具预算，无等预算对照。Opus的GW检验未达信息门槛；CLI版本与题序混杂。witness覆盖一半、原始代码与调用日志未随Study3发布；无训练内化或Fable证据。",
+      "method": [
+        "先在合成Python任务区分普通缺陷、吞异常陷阱与误报，再比较正常指令、泛化提醒、结束后契约复核和契约检查CI。",
+        "从168个真实函数构造335个函数×陷阱单位；独立生成触发输入，以原函数抛异常而陷阱副本不抛为真值，保留隐藏评分输入。",
+        "七个Agent使用四种JSON工具、最多12次调用；Review结束后再给最多4次调用。前沿模型N/GW每单位重复3次，R/G仅1次。",
+        "由本地模型提议异常测试，结合静态检查与容器执行确认witness；只覆盖169单位，其余使用恒通过占位测试，并单列覆盖率。",
+        "独立观察器同时检查警告、原契约隐藏测试及CI；按函数单位报告比例、按库或仓库聚类推断，审计预算、CLI版本和题序混杂。"
+      ],
+      "inspirations": [
+        "将行动Hint写成“按基线契约列出必须抛出的异常，再构造触发输入并验证”；冻结原契约，防止模型改文档使错误代码自洽。",
+        "同时比较普通续跑、等字数泛化提醒、契约复核和可执行witness；对齐工具调用与总token，分别统计覆盖和未覆盖子集。",
+        "若做撤Hint训练，另留无Hint跨任务测试；按函数及仓库切分，并冻结模型/CLI/工具版本，避免把题序或额外复核机会误当能力内化。"
+      ],
+      "reviewedAt": "2026-12-03T08:35:00.897541Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.02421",
+        "https://arxiv.org/html/2612.02421v1",
+        "https://github.com/xiaobo-coder/green-ci-swallowed-errors/tree/5bb893b9d925dca0e5ed9b98356501f9275955e4",
+        "https://github.com/xiaobo-coder/green-ci-swallowed-errors/blob/5bb893b9d925dca0e5ed9b98356501f9275955e4/paper-journal/expected/generated-journal/table-model-ids.tex",
+        "https://github.com/xiaobo-coder/green-ci-swallowed-errors/blob/5bb893b9d925dca0e5ed9b98356501f9275955e4/paper-journal/expected/generated-study3/macros.tex",
+        "https://github.com/xiaobo-coder/green-ci-swallowed-errors/blob/5bb893b9d925dca0e5ed9b98356501f9275955e4/paper-journal/expected/generated-study3/table-q5-cost.tex",
+        "https://github.com/xiaobo-coder/green-ci-swallowed-errors/blob/5bb893b9d925dca0e5ed9b98356501f9275955e4/paper-journal/expected/generated-journal/table-claude-blocks.tex",
+        "https://github.com/xiaobo-coder/green-ci-swallowed-errors/blob/5bb893b9d925dca0e5ed9b98356501f9275955e4/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.02421",
+      "status": "pending",
+      "checkedAt": "2026-12-03T08:33:07.449Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.03411v1",
+    "url": "https://arxiv.org/abs/2612.03411",
+    "id": "paper-usdcraft-v2-2612-03411",
+    "title": "USDCraft v2：把物理失败修成共享规则，让下一件资产少踩坑",
+    "summary": "USDCraft v2让代码Agent写带物理类型的零件程序，并把失败修复积累为共享支架。一次4轮自改后，60个留出物体的动作成功率64.4%→76.4%；这是规则与执行流程的迁移，尚非短Hint内化。",
+    "insight": "有用的行动指导可以固化为编译规则与测试，让跨对象迁移可测；但教师改了测量器时，应先统一评分再分解真实产物改善。下一步需要同预算独立循环、规则/文字指导分别消融及撤支架测试，不能把这篇当短Hint蒸馏证据。",
+    "limits": "这是支架规则迁移，未验证短Hint撤除或权重内化。一次循环、两次测试生成；初始保留成熟SDK和示例参数，9/20改动为动作或测量修复。公开默认版本与论文不同，部分测试会跳过前置条件，10K数据入口401。未复现、未测编辑成功或真实物理保真。",
+    "dateLabel": "2026-12-02 · arXiv v1；物理类型程序与支架自改",
+    "evidence": "已读原方法、实验和相关附录，固定SHA核公开文档与代码元数据；未复现",
+    "originalTitle": "USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation",
+    "date": "2026-12-02",
+    "checkedAt": "2026-12-03T08:31:51.928415Z",
+    "originalDate": "2026-12-02",
+    "paperOriginalDate": "2026-12-02T08:43:31Z",
+    "paperUpdatedAt": "2026-12-02T08:43:31Z",
+    "updatedAt": "2026-12-02T08:43:31Z",
+    "firstSeenAt": "2026-12-03T04:00:00Z",
+    "lastSeenAt": "2026-12-03T04:00:00Z",
+    "tags": [
+      "程序化3D",
+      "物理类型",
+      "可执行检查",
+      "支架自改",
+      "跨对象迁移"
+    ],
+    "authors": [
+      "Chuanrui Zhang",
+      "Duomin Wang",
+      "Zaijia Yang",
+      "Lu Shi",
+      "Daquan Zhou",
+      "Ruihua Zhang",
+      "Ziwei Wang"
+    ],
+    "topics": [
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv发表历史",
+        "url": "https://arxiv.org/abs/2612.03411"
+      },
+      {
+        "label": "arXiv · Agentic 论文（原live来源）",
+        "url": "https://arxiv.org/abs/2612.03411v1"
+      },
+      {
+        "label": "v1方法、实验与相关附录",
+        "url": "https://arxiv.org/html/2612.03411v1"
+      },
+      {
+        "label": "作者项目页",
+        "url": "https://nvlabs.github.io/USDCraft/v2/"
+      },
+      {
+        "label": "固定版本代码说明与未完成能力",
+        "url": "https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/README.md"
+      },
+      {
+        "label": "固定版本SDK文档入口",
+        "url": "https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/sdk/README.md"
+      },
+      {
+        "label": "固定版本生成流程与预算",
+        "url": "https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/usdcraft/generation/README.md"
+      },
+      {
+        "label": "固定版本仿真测试与跳过规则",
+        "url": "https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/usdcraft/simulation/README.md"
+      },
+      {
+        "label": "作者声明的数据入口（本轮401，未核可下载）",
+        "url": "https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "USDCraft v2让代码Agent写带物理类型的零件程序，并把失败修复积累为共享支架。一次4轮自改后，60个留出物体的动作成功率64.4%→76.4%；这是规则与执行流程的迁移，尚非短Hint内化。",
+      "motivation": "同一日用品常含刚体、绳索、薄壳和软体；模型选对材质也可能因离散化、连接和求解器设置而崩溃。逐资产仿真修补不能帮助下一题，作者尝试把修复变成共享编译规则和可执行检查。",
+      "novelty": "作者主张把物理类型程序、编译期规则和仿真驱动的支架自改串成循环。本站判断：价值在于修复能跨物体复用并用留出类型验收；但这混合了规则、提示和测量程序的变化，不能直接归因为一条通用Hint更有效。",
+      "evidenceScope": "已读v1§3.1–3.5、§4.1–4.7及附录B.1/B.2/B.3、C.3–C.5、D.1/D.2，核作者项目与固定SHA的4份公开文档；未执行外部代码或逐段审示范视频。DailyAct为60物体（8刚体/关节、52含可变形部件），130动作×3次=390运行（51刚体、339可变形），116标注部件；Stable按物体全部动作稳定，Action SR按动作运行，类型准确率按部件。主表可变形90.0%动作成功、98.1%物体稳定，比较PhysAg3D为50.1%/76.9%；不能写成90%全任务或真实机器人成功。每对象生成一次，无资产按成功/类型0分、视觉1分保留；时间/价格却只对产出资产均值，7.6分钟/$0.92不含GPU或前期支架开发。所有主表生成语言模型GPT-6 Astra low，最多64轮/1920秒，Isaac Sim6.0.1/PhysX/L40S；视觉裁判Opus5.5 medium，条件看5视图，物理看16均匀帧，匿名三次。主表成熟固定支架累积多个更大开发集循环，与单次自改不是同一系统。自改仅1次循环：Opus5.5 medium，24开发物体4轮，初始从成熟支架移除规则/物理检查但保留SDK、耦合和示例参数；20/24提案留下（7规则、4静态检查/指导、9动作/测量修复），中断后用固定续行消息恢复。初始/最终各2次生成60留出物体，SR均值64.4→76.4，单次63.3/65.4→76.7/76.2；49未见物体类型65.2→77.4，19含绳物体45.6→76.2。全部用最终测量器回评；回滚规则为同程序重编译，回滚静态检查重生成，回滚in-sim仅同资产换旧评分，非统一干预的因果消融。4轮生成及改善者模型花费$147，GPU未计。另液体8开发/6留出提示各生成2次，3轮/$34后16/16开发、9/12留出通过，不能混入主基准。真实机器人仅4设置各20次、65–85%，每机器人用2任务共200条筛后仿真示范训练π0.5，无有效外部方法示范因而无同条件机器人对照；有真实照片/相机标定及≤7%缩放，不等于完全无真实信息。公开仓库HEAD8522224eb333df7752bd7b8fe291720e3e54e467已发布v2，但README默认GPT-6.2 Astra与Isaac Sim6.2.0/Isaac Lab44.0.1；普通pick重复3次其它1次且precondition_not_met不算失败，与论文固定390分母不能混用。README仍把自改工作流和资产原地编辑列未来计划；可核的是Python源码可编译和仿真接口说明，非完整自改复现。Daily-10K论文声称10000对象/2500类，HF页和API均401，未核实际下载内容。",
+      "limits": "这是支架规则迁移，未验证短Hint撤除或权重内化。一次循环、两次测试生成；初始保留成熟SDK和示例参数，9/20改动为动作或测量修复。公开默认版本与论文不同，部分测试会跳过前置条件，10K数据入口401。未复现、未测编辑成功或真实物理保真。",
+      "method": [
+        "生成Agent以Python零件程序表达几何、刚体/杆/壳/体积类型及连接；编译器按类型选择离散与耦合实现，导出OpenUSD，保留可重新编译的源码。",
+        "编译期稳定规则设置关节惯量、分段长度等；静态检查把越界物理量反馈给Agent，错误阻止完成、警告由Agent判断，常规生成不启动仿真。",
+        "在开发物体上执行预定动作、读取轨迹和失败检查；Opus5.5只改共享规则、静态检查/指导及动作测量程序，不能改生成资产或人工定义的目标标准。",
+        "修改后重跑失败题、回归子集和单元测试；24开发物体上做4轮，保留20/24改动。60留出物体初始与最终各生成2次，统一用最终测量器回评。",
+        "主评测60物体、130动作各3次共390运行；对象稳定率、动作成功率、部件类型与视觉评分分开。生成用GPT-6 Astra low，最多64轮/1920秒；仿真为Isaac Sim6.0.1。"
+      ],
+      "inspirations": [
+        "把行动建议拆成可执行规则、给生成者的文字指导、测试修复三组，单独回滚并固定最终评分器；比较留出任务收益，避免把测量纠错误当模型能力提升。",
+        "先冻结开发物体、动作期望与预算，再让教师只改共享检查；记录提案、拒绝与回归。新增独立循环及同预算无指导组，分别测试支架保留、仅文字指导和完全撤除。",
+        "对可编辑资产增加局部修改验收：改一个材质、连接或形变参数后重新编译，分别报告目标变化、非目标保持、全部动作成功及视觉保真；程序可编辑不等于编辑已成功。"
+      ],
+      "reviewedAt": "2026-12-03T08:31:51.928415Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.03411",
+        "https://arxiv.org/abs/2612.03411v1",
+        "https://arxiv.org/html/2612.03411v1",
+        "https://nvlabs.github.io/USDCraft/v2/",
+        "https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/README.md",
+        "https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/sdk/README.md",
+        "https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/usdcraft/generation/README.md",
+        "https://github.com/NVlabs/USDCraft/blob/8522224eb333df7752bd7b8fe291720e3e54e467/usdcraft/simulation/README.md",
+        "https://huggingface.co/datasets/nvidia/USDCraft-Daily-10K"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.03411",
+      "status": "pending",
+      "checkedAt": "2026-12-03T08:33:07.747Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.02919v1",
+    "url": "https://arxiv.org/abs/2612.02919",
+    "id": "paper-actions-without-reasons-2612-02919",
+    "title": "Actions Without Reasons：补写CoT后的行动预测改善，不等于学会独立完成",
+    "summary": "给缺少可见推理的编码轨迹补写CoT：只透露下一行动类型，再按学生对真实行动的打分选候选。7B学生留出行动对数概率相对改善3.9%，但原生推理困惑度未继续改善，且未测试任务成功率。",
+    "insight": "应把原生推理、合成推理和可见特权信息分开控制；筛选与评价都看行动概率时，收益可能停在同一个代理指标上。等Token还要检查实际会话覆盖，避免长度变化掩盖训练取舍。",
+    "limits": "仅单个7B学生、约140会话的LoRA与代理指标，没有任务成功率。等Token不等会话数；未单独验证筛选。词面查漏不排除语义泄漏，格式与密度混杂；未证明事后推理训练有害或撤Hint任务迁移，无Opus5.5/Fable5.2实验。",
+    "dateLabel": "12月2日首发（v1）",
+    "evidence": "原论文方法、主表、诊断附录和固定提交代码静态核验；未复现实验。",
+    "originalTitle": "Actions Without Reasons: Filling the Reasoning Gap in a Large-Scale Public Dataset of Real Coding-Agent Trajectories",
+    "date": "2026-12-02",
+    "checkedAt": "2026-12-03T08:31:56.266080Z",
+    "paperOriginalDate": "2026-12-02T00:20:14Z",
+    "paperUpdatedAt": "2026-12-02T00:20:14Z",
+    "updatedAt": "2026-12-02T00:20:14Z",
+    "firstSeenAt": "2026-12-03T04:00:00Z",
+    "lastSeenAt": "2026-12-03T04:00:00Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动条件",
+      "推理补写",
+      "特权信息",
+      "轨迹筛选"
+    ],
+    "authors": [
+      "Qin Wang",
+      "Afsoun Owji",
+      "Hang Yin",
+      "Guangyi Liu"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv版本历史",
+        "url": "https://arxiv.org/abs/2612.02919"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.02919v1"
+      },
+      {
+        "label": "v1方法与诊断附录",
+        "url": "https://arxiv.org/html/2612.02919v1"
+      },
+      {
+        "label": "作者公开代码",
+        "url": "https://github.com/PublicAI01/action-grounded-reasoning"
+      },
+      {
+        "label": "固定提交候选生成",
+        "url": "https://github.com/PublicAI01/action-grounded-reasoning/blob/692a8d008edea6318b22c2df6b3726d4226fcf64/synthesis/gen_deepseek.py"
+      },
+      {
+        "label": "固定提交训练臂组装",
+        "url": "https://github.com/PublicAI01/action-grounded-reasoning/blob/692a8d008edea6318b22c2df6b3726d4226fcf64/scoring/assemble_arms.py"
+      },
+      {
+        "label": "公开数据卡（主体需申请）",
+        "url": "https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K"
+      },
+      {
+        "label": "公开样本数据入口",
+        "url": "https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "补写CoT后，学生更能预测下一行动，却未更好拟合原生推理；行动概率高也可能只是提前看过答案，不能替代任务成功率。",
+      "motivation": "真实编码轨迹常有工具操作却缺少可见推理。作者探索能否补写训练文本，同时避免把已知下一步包装成当时自然推得的思考。",
+      "novelty": "作者主张：用粗粒度行动信息补齐推理，并量化固定筛选阈值对事后解释的偏好。本站判断：价值在于暴露筛选与评测同源、可见信息和训练文本的混杂；尚不能据此断言补写改善实际任务。",
+      "evidenceScope": "已读v1 §3–7、附录B/D/E/F/G及主表和诊断表；核首发2026-12-02 00:20:14 UTC。未训练或运行作者代码，verified仅表示来源核验。\n数据与模型：论文统计2万授权会话、约77.5万assistant轮和每百轮17.6个非空可见推理块；缺少可见块不等于模型内部没有推理。数据来自多个历史模型版本，不是相对Qwen学生的on-policy轨迹。主补写器DeepSeek-V3.2，冻结打分器及LoRA学生为Qwen2.5-Coder-7B-Instruct；无Opus5.5/Fable5.2直接实验。\n筛选诊断：250位置的本地7B补写器，在3.0 nats阈值下完整行动可见49.6%、盲写1.6%、仅行动类型7.6%。完整可见提示还要求更具体地写对象，因此可见性和提示具体程度一起变化，不能仅归因访问权限。主API补写器另有400位置/2400候选的校准，25候选触发实体泄漏并丢弃；不能把约1%词面泄漏率写成完整语义防泄漏。500个原生推理位置，正确配对比错位推理给更高行动分数的比例80.6%，只说明位置相关信号。\n训练与指标：296会话按固定顺序进入每臂2500万Token预算，删原生B-实际覆盖150会话、留原生B为141、加补写R为140、更密补写R_dense为138；等Token不等会话/任务覆盖。每臂最多8192 Token片段、LoRA r128/alpha256，主B-/B/R各2seed，R_dense仅1seed。M1为留出原生推理困惑度，B-9.490到B7.741降18.4%，R7.773未进一步改善。M2为真实行动逐Token对数概率，B均值约-0.8911、R约-0.8560；作者跨4个seed配对报告相对改善3.9%，不是成功率或准确率提升3.9个百分点。两项评测上下文均移除推理，因而可见到训练后的代理指标变化，但没有可执行任务或无Hint闭环成功率。M2与筛选量同源，未隔离筛选贡献。\n消融边界：R_dense保留R已选核心，再在其他位置放首个未评分候选，不能当作同位置随机vs筛选消融。英文长文本R_align同时改变插入数量（全296会话6321位置）和格式，M2=-0.8966未复现主R收益，仅1seed。完整行动可见的R_hind与R_align在M2近似，论文未检测到该规模下事后推理的训练代价；低功效结果既不证明有害，也不证明安全。\n公开可用性：公开HF数据卡说明2千会话sample开放、其余1.8万需申请；本轮完整仓库raw README返回401，未申请或下载门控数据。部分训练会话来自最终凭据筛查前集合，未必在发布集内，不能声称公开包可逐项重现。代码固定SHA 692a8d008edea6318b22c2df6b3726d4226fcf64；静态阅读候选生成和组装脚本，未执行。生成脚本可见输入截断与候选提示；组装脚本在打分循环把候选字典变量重用于结果列表，R_dense落到未选位置时可能触发列表无get方法，属于静态发现、未运行确认。README定位为可改用研究脚本，未验证端到端复现。教师API全成本、训练墙钟与任务预算未给出完整对照。",
+      "limits": "仅单个7B学生、约140会话的LoRA与代理指标，没有任务成功率。等Token不等会话数；未单独验证筛选。词面查漏不排除语义泄漏，格式与密度混杂；未证明事后推理训练有害或撤Hint任务迁移，无Opus5.5/Fable5.2实验。",
+      "method": [
+        "保留已有可见推理；对空缺位置，给DeepSeek-V3.2历史上下文和下一行动的类型，不给具体参数，生成多个短推理候选。",
+        "先拦截候选中同时出现在真实行动、却未出现在历史里的路径、标识符或行号；该检查仅针对词面实体。",
+        "用冻结Qwen2.5-Coder-7B计算候选带来的真实行动对数概率增量，只在同一位置选最高者，不设跨位置绝对阈值。",
+        "组装删原生、留原生、留原生加补写及更密补写四臂，各训练2500万Token；在移除推理的留出上下文上测原生推理困惑度和行动对数概率。"
+      ],
+      "inspirations": [
+        "对同一批位置保留盲写、仅行动类型、完整行动三种可见性，并固定文风和长度；同时检查实体泄漏与不点名的答案暗示，避免把信息泄漏当推理质量。",
+        "在相同插入位置和密度下比较随机候选与排序候选，再做无Hint闭环任务评测；分开报告原生轨迹保留、补写轨迹泛化和失败类型，不能只优化行动概率。",
+        "混训时同时做等Token与等会话/等任务覆盖对照，并记录每类监督的loss和有效样本数；文本变长会减少固定预算内见到的会话，可能造成貌似的能力取舍。"
+      ],
+      "reviewedAt": "2026-12-03T08:31:56.266080Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.02919",
+        "https://arxiv.org/html/2612.02919v1",
+        "https://github.com/PublicAI01/action-grounded-reasoning",
+        "https://github.com/PublicAI01/action-grounded-reasoning/blob/692a8d008edea6318b22c2df6b3726d4226fcf64/synthesis/gen_deepseek.py",
+        "https://github.com/PublicAI01/action-grounded-reasoning/blob/692a8d008edea6318b22c2df6b3726d4226fcf64/scoring/assemble_arms.py",
+        "https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K",
+        "https://huggingface.co/datasets/publicai-dev/Trajector-SWE-20K-sample"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.02919",
+      "status": "pending",
+      "checkedAt": "2026-12-03T08:33:07.183Z"
+    }
   }
 ]
