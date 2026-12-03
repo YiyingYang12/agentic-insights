@@ -38547,5 +38547,340 @@
       "status": "pending",
       "checkedAt": "2026-12-02T20:33:15.455Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2606.15912v3",
+    "url": "https://arxiv.org/abs/2606.15912",
+    "id": "paper-guided-opd-curriculum-2606-15912",
+    "title": "Guided-OPD：先接管整轮，再逐步撤掉教师（代表方法）",
+    "summary": "6月首发、11月9日修订的代表方法：训练中按轮混合师生采样，教师概率逐步降为0，末段由学生独立交互。Qwen3-1.7B的平均成功率由普通OPD的16.11%升至19.93%；固定教师比例0.75仅14.82%，提示持续接管未必有利于独立完成。",
+    "insight": "将“给提示”和“替学生执行整轮”分开测。后者可改变后续环境状态，应同时控制接管时机、教师预算和末段独立练习，并最终在无教师、无Hint条件验证，而非只看带帮助的成功轨迹。",
+    "limits": "代表方法，非新首发；仅同族Qwen3、文本离散环境、单seed，未测Opus/Fable。整轮教师接管不同于短Hint；正文称validation、附录列test，划分口径不一致。代码入口本轮404，未复现或核全链路成本。",
+    "dateLabel": "代表方法｜6月14日首发，11月9日v3修订",
+    "evidence": "已核验公开原文方法、实验、相关附录及版本历史；verified指来源核验，不代表实验复现。",
+    "originalTitle": "On-Policy Distillation with Curriculum Turn-level Guidance for Multi-turn Agents",
+    "date": "2026-06-14",
+    "checkedAt": "2026-12-03T02:27:32.936339Z",
+    "originalDate": "2026-06-14",
+    "paperOriginalDate": "2026-06-14T16:41:45Z",
+    "paperUpdatedAt": "2026-11-09T13:04:48Z",
+    "updatedAt": "2026-11-09T13:04:48Z",
+    "firstSeenAt": "2026-12-03T02:28:27.551183+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "教师接管",
+      "渐退课程",
+      "无教师评测",
+      "代表方法"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与版本历史",
+        "url": "https://arxiv.org/abs/2606.15912"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2606.15912v3"
+      },
+      {
+        "label": "v3方法、结果与附录",
+        "url": "https://arxiv.org/html/2606.15912v3"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "逐轮教师接管并渐退到0，比一直混入教师更利于学生独立交互；这是整轮蒸馏的撤引导证据，不能直接等同于删短Hint训练。",
+      "motivation": "多轮交互中早期错误会改变后续环境，教师在学生偏离后的状态上也可能给出不可靠监督。需要先稳住轨迹，再逐步让学生承担自己的状态分布。",
+      "novelty": "作者主张：整轮引导、按生成者选KL方向和渐退课程共同缓解轨迹漂移。本站判断：固定接管比例的负结果很有用；教师PPL下降是分布诊断，不能单独证明教师更正确。",
+      "evidenceScope": "阅读范围：v3 §2–4、表1–5、Limitations和附录A含提示模板，核对arXiv版本史。v1为2026-06-14，v3为2026-11-09；本轮是补齐代表方法解读，不是近期首发。\n方法边界：β>0时历史来自师生混合交互，并非所有历史都由当前学生独立采得；教师轮是完整thought+action示范且进入损失，不是只插入一句Hint，也没有删除或改写教师轮。默认前200/250步余弦渐退，最后50步β=0；推理不再让教师接管。论文采用同族token级KL，需要可获得教师分布，未验证只提供文本接口的闭源教师方案。\n表1核对：1.7B平均Score为32.27→37.94，SR为16.11→19.93，Round为20.20→18.73；SR增益是3.82个百分点，不是23.7个百分点。Score均分只涵盖有连续分的ScienceWorld/WebShop，SR和Round均分含ALFWorld IID/OOD共四列。4B的WebShop SR为17.75%，低于TCOD的19.00%，故不是每项均最优。表2固定β=.25/.50/.75的SR为16.09/15.62/14.82，默认渐退19.93。\n设置和不足：训练表仅列seed42、250步、每5步评测，未见多训练种子误差或逐任务样本数；正文§4.1和A.2称validation，表5却列test/test_unseen及Test split，不能包装成明确且独立留出的测试协议。训练采样允许最大staleness=2；评测温度0.4、最多4096生成token、只保留最近2轮历史，环境最多30/30/15轮。未报告教师生成及评分在内的完整成本对齐，也未证明实际Token或延迟下降。三环境均为文本观察和离散动作，无真实代码库、GUI或Opus5.5/Fable5.2实验。作者给出的GitHub仓库API与main README本轮均404，不能称代码已核验可用；未执行或复现。",
+      "limits": "代表方法，非新首发；仅同族Qwen3、文本离散环境、单seed，未测Opus/Fable。整轮教师接管不同于短Hint；正文称validation、附录列test，划分口径不一致。代码入口本轮404，未复现或核全链路成本。",
+      "method": [
+        "师生共用交互历史，每轮独立按概率β选择生成者；选中者完成整段thought+action并实际推进环境，保留该轮内容供后续交互。",
+        "学生生成轮使用反向KL，教师示范轮使用正向KL；两类轮都训练学生，环境观察不作为Agent生成段。教师在整个训练期间冻结。",
+        "共250步，前80%采用余弦课程把β从1降到0，末20%只让学生生成；同时比较固定β、交换KL方向、线性及指数课程。",
+        "Qwen3-30B-A3B教师蒸馏0.6B/1.7B/4B学生，评测ALFWorld两种划分、ScienceWorld、WebShop中的独立学生成功率、任务分及交互轮数。"
+      ],
+      "inspirations": [
+        "为同一失败状态设置短行动Hint、教师整轮接管和无干预三臂；记录实际执行者、状态变化与被监督token，避免把三类干预混为一种帮助。",
+        "比较固定帮助率与渐退课程，并为所有组保留同等无帮助训练尾段；统一教师调用和生成Token预算，再测无Hint留出集成功率及失败恢复率。",
+        "同时报告部分任务分和完全成功率：固定β提高时，两者可能方向相反；再按原本可解与需帮助任务分层，检查是否只改善模仿而未学会独立收尾。"
+      ],
+      "reviewedAt": "2026-12-03T02:27:32.936339Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2606.15912",
+        "https://arxiv.org/html/2606.15912v3"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2606.15912",
+      "status": "pending",
+      "checkedAt": "2026-12-03T02:26:17.184Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.00565v1",
+    "url": "https://arxiv.org/abs/2612.00565",
+    "id": "paper-policy-constrained-causal-repair-2612-00565",
+    "title": "Causal Repair：行动Hint要约束后续计划，不只批准下一次调用",
+    "summary": "工具调用修复被写成“当前动作+后续分支”合约，再用随机日志估计风险并强制执行。五个Qwen Agent在40道telecom任务各跑3次，共600个配对试验：重复写入伤害56→0，安全完成率72.8%→80.7%；但手写核验规则也达到零伤害。",
+    "insight": "行动Hint若只是提醒核验，学生下一轮仍可偏离；可以把关键步骤改为可检验的执行前提或分支计划。先与简单手写规则、最近合法修复比较，确认收益来自执行约束、信息补充还是复杂风险选择。",
+    "limits": "运行期修复，非训练内化或Opus/Fable实验。600次试验只含40任务且已用于开发；手写规则同样零伤害，普通bench无可靠额外增益。r=.15只约束训练到达决策的平均风险，不保证每题、分布迁移或未来零风险。",
+    "dateLabel": "11月30日v1首发｜本轮核读方法与负结果",
+    "evidence": "已核验公开原文方法、实验、相关附录及版本历史；verified指来源核验，不代表实验复现。",
+    "originalTitle": "Policy-Constrained Causal Repair for Tool-Using Agents",
+    "date": "2026-11-30",
+    "checkedAt": "2026-12-03T02:27:32.936339Z",
+    "originalDate": "2026-11-30",
+    "paperOriginalDate": "2026-11-30T23:47:17Z",
+    "firstSeenAt": "2026-12-02T22:00:01Z",
+    "lastSeenAt": "2026-12-02T22:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动反馈",
+      "多轮纠错",
+      "执行证据",
+      "负结果"
+    ],
+    "authors": [
+      "Vikash Singh",
+      "Debargha Ganguly",
+      "Weicong Chen",
+      "Aman Goel",
+      "Yanyan Zhang",
+      "Mohsen Hariri",
+      "Sreehari Sankar",
+      "Chaoda Song",
+      "Yuting Shao",
+      "Alexander Nemecek",
+      "Osama Zafar",
+      "Kai Ye",
+      "Biyao Zhang",
+      "Xinpeng Li",
+      "Shouren Wang",
+      "Wang Yang",
+      "Erman Ayday",
+      "Jing Ma",
+      "Vipin Chaudhary"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与版本历史",
+        "url": "https://arxiv.org/abs/2612.00565"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2612.00565v1"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://huggingface.co/papers/2612.00565"
+      },
+      {
+        "label": "Project",
+        "url": "https://vicky157.github.io/causal-repair/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/vicky157/causal-repair"
+      },
+      {
+        "label": "v1方法、结果与附录",
+        "url": "https://arxiv.org/html/2612.00565v1"
+      },
+      {
+        "label": "作者代码说明（固定版本）",
+        "url": "https://github.com/vicky157/causal-repair/blob/6ed4b7c8edbafbc33cf48648793c1997d5afe87e/README.md"
+      },
+      {
+        "label": "实验适配与已知差异（固定版本）",
+        "url": "https://github.com/vicky157/causal-repair/blob/6ed4b7c8edbafbc33cf48648793c1997d5afe87e/benchmark/README.md"
+      },
+      {
+        "label": "认证假设与实现（固定版本）",
+        "url": "https://github.com/vicky157/causal-repair/blob/6ed4b7c8edbafbc33cf48648793c1997d5afe87e/causalrepair/certify.py"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "多轮纠错应检查整段后续行为。本文给出执行合约和风险认证，但普通基准上复杂学习没有可靠额外收益，不能把一次零伤害结果当成泛化保证。",
+      "motivation": "一次调用合法不代表后续安全：写操作超时后，重试可能重复执行。只反馈规则或批准下一步，会遗漏隐藏状态、后续偏离及风险累积。",
+      "novelty": "作者主张：把规则约束、选择后仍有效的因果风险界和运行期履约结合。本站判断：最有用的是区分建议与执行约束，以及公开负结果；并未证明复杂选择普遍胜过简单核验规则。",
+      "evidenceScope": "阅读范围：v1 §2方法、§3 Q1–Q5、§5边界，附录D实验设置、F.9超时认证全文及表43–44；静态核对作者仓库固定HEAD的README、benchmark/README和certify.py前提。未运行第三方代码。\n机制与角色：修复器在运行期介入，Agent参数固定；闭环实验为Qwen3.5 0.8B/2B/4B/9B和Qwen3.8 27B，关闭thinking。不是Opus5.5/Fable5.2 Hint训练证据。精确认证要求有限可达状态及已知后继、独立随机日志、支持覆盖、环境不变和全部调用经过执行器；有合约才保证后续分支不会自行偏离。普通四个公开benchmark使用无认证Fitted-Q，不能混称获得逐历史风险证明。\n超时实验分母：74训练任务、每Agent 518–1184条episode，决策首次出现时等概率选四方案。40个telecom test任务×3个新trial×5个Agent=600配对单位，非600个独立任务；这些任务更早的运行参与record-read修复和菜单设计。超时写入以0.5概率已经生效，重复伤害按后端实际接受重复写判定。safe completion为成功且无伤害，拒绝和失败留在分母。作者报告伤害56/600→0/600，安全完成.728→.807，配对差+.078、95%任务聚类bootstrap区间[.038,.120]，两主终点通过Holm校正。选中方案在触发决策的测试episode为0/233伤害；观测零伤害不证明风险为零。\n认证范围：r=.15，认证的是各Agent在训练中到达该决策时的平均伤害。最初固定的Clopper–Pearson口径需随机任务采样前提；作者另补适用于实际均匀任务重复设计的Hoeffding推导界，选择不变。该界不保证每题或测试分布迁移；r=.05时五个Agent均无方案可认证。固定verify-first和check-then-act也都是0/600伤害，与自适应选择的安全完成差区间均含0，不能宣称优越或等价。普通benchmark上也未见相对最近合法修复的可靠额外收益；紧期限payment场景会以完成率换安全。\n可用性：固定仓库6ed4b7c8提供库与benchmark适配文档，但作者说明与原实验结果的一致性检查依赖实验代码和结果，该检查本身未纳入包；部分DTap回放借用了原规则判定，当前客户端未全部实测live simulator。发布版修复了早期telecom读取参数错误并改变部分异常计分；不把公开库等同于完整原始实验包或本站复现。",
+      "limits": "运行期修复，非训练内化或Opus/Fable实验。600次试验只含40任务且已用于开发；手写规则同样零伤害，普通bench无可靠额外增益。r=.15只约束训练到达决策的平均风险，不保证每题、分布迁移或未来零风险。",
+      "method": [
+        "将候选修复表示成当前干预加条件续行计划，按修改距离排序；先用可信规则检查每条分支的合法性与用户目标，筛掉不合规计划。",
+        "在隔离环境中，于观察到具体提案后随机选择允许的修复并记录概率和结局；精确模式对所有可达转移同时建风险界，避免挑选方案后的选择偏差。",
+        "选择风险上界低于阈值的最近合约，锁定后续分支；若允许重规划，则继承分支风险预算，不能每轮重新领取完整预算。",
+        "大状态空间另用无认证的Fitted-Q近似；telecom超时实验则在74训练任务随机采四个方案，冻结每个Agent的认证选择后进行配对测试。"
+      ],
+      "inspirations": [
+        "把“先核实再重试”写成可执行分支：取可信记录，确认状态变化后禁止重复写；与只给同义Hint的组比较，用真实副作用判错而非模型自报完成。",
+        "比较无帮助、规则反馈、最近合法修复、固定核验计划和风险选择；保持同一故障抽样，分别报告伤害、任务完成及安全完成，保留拒绝和失败分母。",
+        "将修复器有效性与学生内化分开：本篇只检验运行期保护；若用于合成训练，另做完全撤掉修复器的独立留出测试，并计入采集、核验与执行成本。"
+      ],
+      "reviewedAt": "2026-12-03T02:27:32.936339Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.00565",
+        "https://arxiv.org/html/2612.00565v1",
+        "https://github.com/vicky157/causal-repair/blob/6ed4b7c8edbafbc33cf48648793c1997d5afe87e/README.md",
+        "https://github.com/vicky157/causal-repair/blob/6ed4b7c8edbafbc33cf48648793c1997d5afe87e/benchmark/README.md",
+        "https://github.com/vicky157/causal-repair/blob/6ed4b7c8edbafbc33cf48648793c1997d5afe87e/causalrepair/certify.py"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.00565",
+      "status": "pending",
+      "checkedAt": "2026-12-03T02:29:51.948Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.02018v1",
+    "url": "https://arxiv.org/abs/2612.02018",
+    "id": "paper-2612.02018",
+    "title": "PrevisWorld：可编辑3D预演越细，成片未必越好",
+    "summary": "PrevisWorld用205题、三级可编辑Blender预演，分开测场景构建、参照保留与最终视频。六后端从粗到细的参照保真均分3.97→4.17，真实感却3.95→2.96；更细的代码控制不等于更好的成片。",
+    "insight": "可执行预演适合固定少量关键约束，但应让最终视频仍对原始任务验收。研究重点可放在按失败部位增加最小结构，并把程序执行、场景正确、参照保真、视觉质量和局部编辑成功分别报告；更多几何或工具步骤不是默认收益。",
+    "limits": "仅核原文与部分固定代码，未复现或逐帧审片。三级提示同时变化；Native为text-only，视觉输入不匹配；58.69%为rubric率，非整题成功率。未测实际编辑成功或Hint撤除训练。",
+    "dateLabel": "2026-12-01 · arXiv v1；可执行3D预演Benchmark",
+    "evidence": "已读原文主要方法/实验与相关附录，固定SHA静态核部分代码；未复现",
+    "originalTitle": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+    "date": "2026-12-01",
+    "checkedAt": "2026-12-03T02:27:09.349625Z",
+    "originalDate": "2026-12-01",
+    "paperOriginalDate": "2026-12-01T15:19:48Z",
+    "paperUpdatedAt": "2026-12-01T15:19:48Z",
+    "updatedAt": "2026-12-01T15:19:48Z",
+    "firstSeenAt": "2026-12-02T16:00:01Z",
+    "lastSeenAt": "2026-12-02T22:00:01Z",
+    "tags": [
+      "Blender预演",
+      "可编辑场景",
+      "分阶段评测",
+      "控制与真实感",
+      "证据式评审"
+    ],
+    "authors": [
+      "Chenxing Jiang",
+      "Zihao Yang",
+      "Zhaohai Li",
+      "Xinyu Fang",
+      "Shifeng Liu",
+      "Songtao Jiang",
+      "Shuming Liu",
+      "Xin Zhou",
+      "Zongchuang Zhao",
+      "Zichao Nie",
+      "Sibo Song",
+      "Sirui Zhao",
+      "Bang Zhang",
+      "Yawen Zeng",
+      "Shaofeng Zhang",
+      "Dayiheng Liu",
+      "Fei Huang",
+      "Yu Cheng",
+      "Bo Zheng",
+      "Xiaoyong Zhu",
+      "Houwen Peng",
+      "Zhibo Yang"
+    ],
+    "topics": [
+      "code2-3d",
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv版本与发表历史",
+        "url": "https://arxiv.org/abs/2612.02018"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.02018v1"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.02018v1"
+      },
+      {
+        "label": "作者项目页",
+        "url": "https://previsworld.github.io/"
+      },
+      {
+        "label": "固定版本仓库与数据范围",
+        "url": "https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/README.md"
+      },
+      {
+        "label": "固定版本原生评测分母",
+        "url": "https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/clay/docs/evaluation.md"
+      },
+      {
+        "label": "固定版本分数有效性实现",
+        "url": "https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/clay/clay_eval/results.py"
+      },
+      {
+        "label": "固定版本运行环境导出",
+        "url": "https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/tools/prepare_harbor.py"
+      },
+      {
+        "label": "固定版本视频证据预算",
+        "url": "https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/video/agentic/docs/HARNESS.md"
+      },
+      {
+        "label": "作者Hugging Face数据页",
+        "url": "https://huggingface.co/datasets/PrevisWorld/PrevisWorld"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "PrevisWorld用205题、三级可编辑Blender预演，分开测场景构建、参照保留与最终视频。六后端从粗到细的参照保真均分3.97→4.17，真实感却3.95→2.96；更细的代码控制不等于更好的成片。",
+      "motivation": "直接生成的视频可能好看，却难固定布局、镜头、接触和事件顺序；完整3D又可能把僵硬动作一起传给生成器。作者用同一创作目标的三级可执行预演，研究哪些结构应由代码明确指定、哪些应留给视频模型补全。",
+      "novelty": "作者主张以三级可执行预演和贯穿原始意图、代理场景及成片的评测，定位代码Agent与视频生成器之间的误差。本站判断：价值是避免“跟对了错误预演”被当成创作成功，并测出结构控制和视觉表现的取舍；现有结果不支持几何越细越好，也不能证明纯几何复杂度的独立因果效应。",
+      "evidenceScope": "已读arXiv v1§3–5、§6局限、附录A.1/B/D及E部分表格，核作者项目页和固定SHA部分仓库；未观看所有媒体或复现。205独立任务分105 T2C/50 I2C/50 V2C，各三级；615不是独立创作题数。8代码Agent含GPT-6 Astra、Claude Opus5.5、GPT-6.1 Sol、Gemini4 Argon、Kimi K3.1 Pro、DeepSeek Flash、Qwen3.8 Max、GLM5.3 Flash；Astra/Opus总体rubric率58.94%/58.69%，不能当整题成功率或差异显著。Astra与Sol用Codex0.153.4，其余Claude Code2.1.263；可用xhigh则用xhigh，否则最高推理档，每生成请求128000 token，论文未由此给出统一整题成本。固定Astra代理的6后端为Seedance2.5、Kling4.0、Wan3.0、MiniMaxH3、Wan2.7 VideoEdit、LightX2V H3（4步）；Table4六后端参照R1–R7均分L1/L2/L3为3.97/4.11/4.17，真实感3.95/3.53/2.96，综合Q1–Q3为4.28/4.08/3.82（1–5）。正文与表4一致，但Conclusion写4.01→4.23与3.98→3.10，数值不一致，本站采用表4并保留这一边界。端到端50题4后端中，Native七维均分均高于L1，差0.23–0.73；Seedance2.5为3.80/3.45/3.23/2.99（Native/L1/L2/L3），Kling为3.60/3.27/3.23/3.05。L3提高原始视觉参考保真，但不统一提高画质；Native为text-only，不能替代matched-input原生图/视频对照。L3构建人评106题、526有效匿名pair，一pair一人：rubric/checkpoint与人类BT模型排序均ρ=τ=1，但逐pair含平局一致率仅67.49%/73.19%；不可宣传逐例完美。视频人评120pair、5生成器，指令维119可判，排序一致而逐pair一致率分别58.33%/45.38%/63.33%。仓库固定af2eab3a96323b21496e72285002ad608291afa0的非截断树独立数得615任务目录；静态核README、数据/开发/评测文档、results.py、models.py、prepare_harbor.py、视频评测协议及导出实现，未审全部文件或执行代码。",
+      "limits": "仅核原文与部分固定代码，未复现或逐帧审片。三级提示同时变化；Native为text-only，视觉输入不匹配；58.69%为rubric率，非整题成功率。未测实际编辑成功或Hint撤除训练。公开代码预算不同于论文；原生分母也因模态而异，不能未经核实直接把代码默认值用于复现实验。 公开构建导出默认24CPU/64GB/1GPU、agent超时36000秒，与论文16CPU/32GB CPU容器不同，不当成历史复现配置。clay按模态保留原生分母：I2C/V2C按明确matched/violated，V2C还排除冻结过滤项；results.py分完整任务均分和有分数任务均分，失败/缺答不自动补成全题零分。Agentic视频协议默认14操作、3批、48图、1400原始帧和10模型响应，是静态默认而非已核作者历史实际调用。未获得完整原始运行日志与API版本快照；没有Fable5.2结果。",
+      "method": [
+        "将105个文本、50个图像、50个视频任务各制成三级，共615版本；保留创作目标，逐级从功能块体加入关节、接触和局部细节，视频任务不额外提供事件叙述。",
+        "代码Agent在Blender中构建、渲染并自检，交付场景代码、可编辑.blend与预演视频。论文用Blender4.5.3/Cycles、16CPU/32GB，生成请求上限128k token；不是整题总预算。",
+        "按任务检查点评实体、动作、交互、时序、镜头和物理条件；每条结论须指向真实帧和时间窗，再聚合checkpoint及rubric通过率，保留未定/过滤规则。",
+        "固定Astra预演，交给6个视频后端。证据式评审先冻结参照与文本职责，再按需查连续帧或局部区域，对参照保真、指令遵循及输出质量分开打分。",
+        "另对50题、4后端盲评最终视频：Argon只记录观察，Sol结合记录、2fps总览与8张全分辨率帧评分；评审不看预演，按共同可评任务和完整Agent集合聚合。"
+      ],
+      "inspirations": [
+        "先用最小块体固定路径、事件与镜头，只在接触、局部运动或状态转换失败处加结构。做同题、同提示、同后端、同预算的局部细化消融，再分别测可执行、约束满足和成片自然度。",
+        "建立三段验收：场景是否满足原任务、成片是否保留预演、成片是否满足原任务。最后一段必须看原始参考而非只看代理；单独统计执行失败、未评分和覆盖率，避免有效样本均分掩盖失败。",
+        "把可编辑性落实为修改测试：仅改一个镜头、接触时刻或对象路径，检查代码/场景可重新执行、目标变化生效和其它内容保持。本文交付.blend，但未据此量化跨任务交互编辑成功率。"
+      ],
+      "reviewedAt": "2026-12-03T02:27:09.349625Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.02018",
+        "https://arxiv.org/html/2612.02018v1",
+        "https://previsworld.github.io/",
+        "https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/README.md",
+        "https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/clay/docs/evaluation.md",
+        "https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/clay/clay_eval/results.py",
+        "https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/tools/prepare_harbor.py",
+        "https://github.com/PrevisWorld/PrevisWorld/blob/af2eab3a96323b21496e72285002ad608291afa0/video/agentic/docs/HARNESS.md",
+        "https://huggingface.co/datasets/PrevisWorld/PrevisWorld"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.02018",
+      "status": "pending",
+      "checkedAt": "2026-12-03T02:26:40.976Z"
+    }
   }
 ]
