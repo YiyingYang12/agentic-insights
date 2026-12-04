@@ -39497,5 +39497,380 @@
       "status": "pending",
       "checkedAt": "2026-12-03T20:26:38.521Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.05074v1",
+    "url": "https://arxiv.org/abs/2612.05074",
+    "id": "paper-tracewitness-2612-05074",
+    "title": "TraceWitness：重建CoT要对上同一次执行，语义像不代表证据真",
+    "summary": "12月3日新论文：把重建CoT绑定到同一次执行，分别检查原生步骤恢复或行动前证据对齐。Opus5.5的99条有效重建得96.46%决策链对齐、100%必需事实覆盖，但另审94条的工具声明精确率仅87.86%，覆盖高仍可能夹入无据内容。",
+    "insight": "用于改写轨迹质检时，先冻结任务、事件与时间顺序，再分别量化漏写、虚构和提前使用未来结果。不要只用相似度或综合分筛数据；公开可见执行的一致性，也不能证明还原了模型的私有推理。",
+    "limits": "含Opus5.5执行但只核可见证据，未验证私有CoT、Fable5.2或训练迁移；831条RECAST正文未公开。同队列全给满分仍有94.76%一致率，不能把约95%当泛化准确率。参考多为模型辅助标签，未复现。",
+    "dateLabel": "12月03日首发（v1）",
+    "evidence": "已核原文方法、结果、版本历史及下述公开材料；verified表示来源核验，不表示实验复现。",
+    "originalTitle": "TraceWitness: Evidence-Grounded Evaluation of Chain-of-Thought Reconstructions",
+    "date": "2026-12-03",
+    "checkedAt": "2026-12-04T08:27:06.671735Z",
+    "originalDate": "2026-12-03",
+    "paperOriginalDate": "2026-12-03T06:22:57Z",
+    "paperUpdatedAt": "2026-12-03T06:22:57Z",
+    "updatedAt": "2026-12-03T06:22:57Z",
+    "firstSeenAt": "2026-12-04T04:00:00Z",
+    "lastSeenAt": "2026-12-04T04:00:00Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "轨迹重建",
+      "执行证据",
+      "Opus5.5",
+      "评估"
+    ],
+    "authors": [
+      "Qi Wang",
+      "Han Zheng",
+      "Chengcheng Wan",
+      "YuYang Zhao"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与版本历史",
+        "url": "https://arxiv.org/abs/2612.05074"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.05074v1"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.05074v1"
+      },
+      {
+        "label": "作者评价器说明（固定提交）",
+        "url": "https://github.com/C1ove-ai/tracewitness-evaluator/blob/4175d3c720099c64d706c497a1a394cb15aafed8/README.md"
+      },
+      {
+        "label": "数据集v1.0：正文公开范围",
+        "url": "https://huggingface.co/datasets/jerogo/tracewitness/blob/v1.0/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "重建CoT应解释“这一次行动当时可见的证据”。TraceWitness把相似度、事实覆盖和无据断言拆开；它是质检框架，尚未证明能改善撤Hint后的训练表现。",
+      "motivation": "事后改写可以把最后答案写得很合理，却遗漏真实转折、替换成另一条成功路径，甚至引用尚未返回的工具结果。这样的轨迹与当前执行不一致，普通语义相似度很难识别。",
+      "novelty": "作者主张：以指定执行为锚点，用原生参考与可见执行双轨评估重建CoT。本站判断：可执行的引文和时间约束、将覆盖与精确率拆开，对合成轨迹审计有价值；综合高分仍受条目稀疏、参考标签和候选缺失影响。",
+      "evidenceScope": "阅读范围：v1 §3–5、表2–7、附录中的评分和评审敏感性说明；核abs首发2026-12-03 06:22:57 UTC。另读作者评价器固定提交4175d3c720099c64d706c497a1a394cb15aafed8的README，以及HF数据集v1.0卡和元数据（版本bedfbf59f116014fa34b8ccab4e7c69b1c5e1bb5）。未执行代码、调用评审模型或下载完整数据集。\n方法边界：原生轨道每轮挑一个核心步骤，只有完全present计入恢复；observable细粒度轨道核五项，每项0/1/2，两条连接都为0则该项总分归0。Opus Web-Bench冻结至多3个工具事实、2个行动，偏重首次成功写入、最后验证和首次阻塞；因此100%覆盖只指这些已选事实。全文声明精确率不直接进入45/30/25综合分。确定性检查器只验证引文与事件/时序约束，语义支持和后果严重性仍由模型判断。权重来自19组网格中与人工排序最一致的选择，未据此证明对新分布最优。\n模型与分母：五队列共4300计划实例、4010个返回重建、3914个完整质量分。模型包括DeepSeek-v4.1-flash-1017、Claude Opus5.5、Kimi-K3.1-Pro、GPT-6.2-Astra，论文未给Opus5.5带日期快照ID。Opus5.5队列100次执行来自48项目，99个有效质量分覆盖193个决策项和296个必需事实：RECAST对齐96.46%、覆盖100%、4条确认重大错误、质量97.40/100。全文声明另在94条上审4863条：4293支持、73矛盾、497证据不足；87.86%是逐候选精确率的宏平均，不能以4293/4863替代。评价器验证队列的299事实/195行动是另一个统计口径，不与前述193/296混用。未评Fable5.2；文中Fable5.1的拒绝实验不是Hint收益证据。\n对照及缺失：DeepSeek Web-Bench中Trace Inversion语义相似71.75/100、步骤恢复16.21%、质量51.32（46个完整三元组）；RECAST质量99.76用80个完整三元组。各指标有效集合不同，不是等分母全面胜率。Opus的Global CoT计划100次，完整返回28、过滤67、截断4、网关错误1；24条有质量分，返回条件均值64.58，给过滤/截断计0后的95位置均值16.32，其他技术/评审缺失仍未计0。原生工具轨道与无工具QA采用不同质量公式，不可直接比较均分。\n评价器局限：Opus5.5+Gemini3.1 Pro Preview相对冻结模型辅助参考一致率95.10%，重测稳定96.35%，重试后可用389/400；该参考含模型复核和Codex辅助裁决，不是独立真值。人工初评加作者裁决的参考上，整体质量κ=.676、精确一致83.3%；三人初评κ=.439–.525。§5.5同有效位置全给满分也达94.76%一致率、100%稳定，说明该队列标签偏斜，高一致不等于普遍鉴错准确。70个手工注入错误全部检出只适用于这组控制；代表性跨执行案例8次比较全部偏好匹配执行，不能当大规模检索准确率。Qwen3.8+DeepSeek的93.81%来自另一个细粒度协议，不能与原配对95.10%作纯模型替换归因。\n公开与成本：HF卡列703源任务、829冻结问题版本、885执行、4010候选；仅3179候选正文公开，831个RECAST记录保留标签但隐藏正文及可能引用正文的评审解释。42556个细粒度标签并非独立执行或人工标注；同题分组切分。公开评价器README给可接模型角色、合成示例与结果CSV，未核所有实现分支，也不能用它补回被隐藏的831正文。单执行/候选通常含1次冻结、2次质量评审、至多1次裁决和2次相似度调用，并可能纠错/重试；不是零成本或等预算训练对照。未测任何撤Hint训练迁移。",
+      "limits": "含Opus5.5执行但只核可见证据，未验证私有CoT、Fable5.2或训练迁移；831条RECAST正文未公开。同队列全给满分仍有94.76%一致率，不能把约95%当泛化准确率。参考多为模型辅助标签，未复现。",
+      "method": [
+        "把候选绑定到指定执行，固定任务、工具事件ID、顺序和文件摘要。评分条目在看候选前冻结；同一执行的不同候选尽量共用同一评分表。",
+        "有原生推理时逐轮核核心步骤；没有时只核行动前证据、推断、实际行动及两段连接。允许不同但有记录支持的解释，不宣称恢复私有思考。",
+        "分别核必需工具事实覆盖、全文工具声明支持度及重大错误。双评审分歧交匿名裁决；确定性检查器验证逐字引文、事件存在与先后顺序。",
+        "用对齐、覆盖和无重大错误按45/30/25合成质量分，另报精确率、双向语义相似度及长度。缺失评分保留为空，并报告有效分母及缺失区间。",
+        "通过同题跨执行错配、人工与模型辅助参考、错误注入、评审替换和组件消融检查评价器；不开展学生训练或无Hint迁移实验。"
+      ],
+      "inspirations": [
+        "给每段改写标注前缀可用证据与下一行动ID，先筛出未来信息、虚构检查和跨执行拼接；保留“无证据”而非强行补齐解释。",
+        "在同一执行上比较保留Hint、删Hint改写及重新无Hint采样，冻结共用评分表；同时报必需事实覆盖和全文声明精确率，防止扩写把覆盖刷高。",
+        "建立含真实错误、漏写和错配执行的人工留出集，加入全给满分基线；只有再做独立训练和等预算评测，才讨论这些分数能否预测迁移收益。"
+      ],
+      "reviewedAt": "2026-12-04T08:27:06.671735Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.05074",
+        "https://arxiv.org/html/2612.05074v1",
+        "https://github.com/C1ove-ai/tracewitness-evaluator/blob/4175d3c720099c64d706c497a1a394cb15aafed8/README.md",
+        "https://huggingface.co/datasets/jerogo/tracewitness/blob/v1.0/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.05074",
+      "status": "pending",
+      "checkedAt": "2026-12-04T08:25:19.228839+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.04613v1",
+    "url": "https://arxiv.org/abs/2612.04613",
+    "id": "paper-minimal-action-hint-2612-04613",
+    "title": "短行动Hint能压住额外改动，但“更短”也可能让本来能解的题失败",
+    "summary": "12月2日新论文：在已有轻度最小修改要求上，再加三句行为约束。14模型各做500题，13模型补丁尺寸比下降，平均相对降40%；排除测试文件仅降14%。总体解题率无显著变化，GPT-5.4降7.6个百分点，说明同一Hint会因模型而得失不同。",
+    "insight": "行动Hint需要规定允许和禁止的额外动作，而不只要求“简洁”。筛选时同时追踪空补丁、原本可解退化、输入Token和修改范围；删掉更多测试或文件不自动等于更优工程。",
+    "limits": "未测Opus5.5/Fable5.2或撤Hint训练迁移。主实验无shell、每格单轮；40%减幅剔除测试后仅14%，GPT-5.4解题率降7.6个百分点。OES是相对参考补丁的尺寸比，不等于代码质量；成本主要报输入Token，未复现。",
+    "dateLabel": "12月02日首发（v1）",
+    "evidence": "已核原文方法、结果、版本历史及下述公开材料；verified表示来源核验，不表示实验复现。",
+    "originalTitle": "Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It",
+    "date": "2026-12-02",
+    "checkedAt": "2026-12-04T08:27:06.671735Z",
+    "originalDate": "2026-12-02",
+    "paperOriginalDate": "2026-12-02T20:43:31Z",
+    "paperUpdatedAt": "2026-12-02T20:43:31Z",
+    "updatedAt": "2026-12-02T20:43:31Z",
+    "firstSeenAt": "2026-12-04T04:00:00Z",
+    "lastSeenAt": "2026-12-04T04:00:00Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动提示",
+      "代码Agent",
+      "预算控制",
+      "负结果"
+    ],
+    "authors": [
+      "Jay Desai",
+      "Fanyou Wu",
+      "Srinivasan H. Sengamedu"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与版本历史",
+        "url": "https://arxiv.org/abs/2612.04613"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.04613v1"
+      },
+      {
+        "label": "v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.04613v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "一条固定的范围约束能明显减少多余编辑，但不保证解题更好。最值得迁移的是把缩小改动、节省预算和能力退化分开做同题对照。",
+      "motivation": "只看测试通过率无法区分恰好修复问题的补丁和附带大量未要求改动的补丁。作者希望用无需训练的短提示约束动作范围，并检查它是否牺牲修复能力。",
+      "novelty": "作者主张：用参考补丁归一的尺寸/范围指标把过度编辑量化，短系统提示即可减少额外改动。本站判断：按额外文件与测试代码分解、明确保留负结果，比只报少写多少行更有用；不能把参考解法当唯一好实现。",
+      "evidenceScope": "阅读范围：v1 §3–6、表1–13及附录A–L中的提示、模型版本、分母、重跑、非测试分解和排除项；核abs首发2026-12-02 20:43:31 UTC。未运行任何模型、官方测试或第三方代码。论文abs/HTML未给作者实验代码或完整轨迹仓库，不能声称可完整复现。\n定义与分母：OESlines=Agent修改行/参考修改行，scope和creep分别是参考文件内、外修改，二者和为OES；它只量尺寸与范围，不判断语义等价、必要性、维护性或人工是否合并。历史描述是14个公开Agent的6790任务对（6788非空）；新提示实验是另外14个2026模型×500道Verified题，不能混为一批。C0/C1均值只在各自非空补丁上算，解题率对全500题，空补丁单报；40%是每模型相对降幅再取均值，不是总体平均2.12→1.16的直接百分比。\n模型及预算：主六工具无shell，不能在执行期间跑测试；温度0、20工具调用、4096输出Token/调用、10分钟。C0已含最小正确修改和不额外重构，C1是在此基础加固定三句，既不见参考补丁也不见隐藏测试。模型包括claude-opus-4-5-20251101、claude-opus-4-6、Sonnet4/4.5/4.6、GPT5.4/mini、GPT-OSS120B等；没有Opus5.5或Fable5.2。GPT5.4主Verified用厂商API，S1/S2消融及其他基准经云服务，消融的访问路径存在混杂。各模型×条件主格只跑一轮，温度0不保证确定性。\n主要结果：13/14模型OES下降，均值40%（模型bootstrap95%CI29–50），10倍截尾后36%；DeepSeekV3.2整体非空均值1.19→1.25反而上升，成对都有补丁子集的结果另报，不能混用。输入Token/题13/14下降，模型平均约15%，最大GPT5.4下降42%；GPT-OSS120B反增3%。总解题率约40.7%→41.3%，+0.6个百分点，task bootstrap95%CI[-0.2,+1.6]，汇总McNemar p=.17仅描述性，因为重复模型×任务非独立；跨模型t检验p=.51。Holm后Sonnet4.6 +6.4pp与GPT5.4 -7.6pp仍显著，其他模型不可宣称确定增益。GPT5.4空补丁118→147，解对236→198；Opus4.5解对302→310（+1.6pp），Opus4.6 278→290（+2.4pp），均未达校正显著。\n机制与负面对照：减少范围外编辑约解释模型平均OES降幅的81%，1219/1544个额外文件为测试文件。排除测试代码后相对降幅仅14%（CI8.5–19.7）；事后删C0测试约降34%，不节省原执行Token。主支架不能跑这些新测试，因此“别加测试”不能直接推广为生产中不验证修复。删句实验在3模型做，S1/S2都保留第三句，不是完整独立因子设计；Opus4.5保留最小修改句与行数句的S1解对272/500，低于C0的302/500。S1/S2各隔天重复一次，仅49%非空补丁逐字相同、解题率平均差1.2pp最多2.8pp，不能替代主C0/C1多seed。\n扩展范围：Multilingual运行300题、13模型、40调用，OES均值仅用299题，排除一个小参考却产生约1.6万行补丁的极端任务；全300任务未截尾模型平均相对变化反而增加71%，截尾后下降40%，必须报告排除/截尾口径。Pro只用731中可构建的666题，排除同一仓库65题；基线各模型OES<1，继续降低不等于去除冗余。两者总体解题变化均不显著。SWE-agent v1.1.0含bash、150调用，仅Sonnet4.6一模型从250/500到313/500，主要伴随空补丁176→89；不能推到其他支架或模型。历史Goldilocks尺寸区间与成功率相关，控制难度/Agent仍非尺寸的因果效应；偏好训练导致过度编辑只是作者假说。没有训练或撤Hint迁移结果，也未测人工审查时间。",
+      "limits": "未测Opus5.5/Fable5.2或撤Hint训练迁移。主实验无shell、每格单轮；40%减幅剔除测试后仅14%，GPT-5.4解题率降7.6个百分点。OES是相对参考补丁的尺寸比，不等于代码质量；成本主要报输入Token，未复现。",
+      "method": [
+        "以补丁改动行数除以参考补丁行数定义OES，再分解参考文件内修改和额外文件修改；先描述公开Agent历史补丁分布，避免把尺寸关联当因果。",
+        "固定同一模型、工具和任务；在已要求最小正确修改的C0上，C1再加三句：限定必要改动、除明确要求外不添指定类别内容、尽量少改行。",
+        "在500道Verified题上逐模型对照，主支架6工具、无shell、20调用、每次最多4096输出Token、10分钟；独立官方测试判定空补丁和错误补丁。",
+        "按模型统计非空补丁OES、全任务解题率和输入Token；拆分测试与非测试编辑，另与事后删除测试文件对照，并做删句消融。",
+        "扩展到多语言和Pro任务，以及单模型SWE-agent支架；核多重检验、空补丁变化及有限重跑，模型参数始终固定。"
+      ],
+      "inspirations": [
+        "把共享行动Hint写成可核查范围规则，保留任务明确要求的测试与重构；对原本可解题另报保持成功、改坏和空交付，避免只优化平均长度。",
+        "至少比较原提示、只说最小修改、明确禁止额外动作、两者合用四臂；固定调用上限并记录实际输入/输出Token、工具耗时和正确率，按模型分别判断。",
+        "若用带Hint轨迹训练，单独评无Hint重采样；将参考文件外改动和真实交付质量共同审查，不能用少写测试或低OES直接筛作好轨迹。"
+      ],
+      "reviewedAt": "2026-12-04T08:27:06.671735Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.04613",
+        "https://arxiv.org/html/2612.04613v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.04613",
+      "status": "pending",
+      "checkedAt": "2026-12-04T08:25:19.228839+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.03471v1",
+    "url": "https://arxiv.org/abs/2612.03471",
+    "id": "paper-physvideo-2612-03471",
+    "title": "PhysVideo：程序物理正确，还要量一遍真正生成的视频",
+    "summary": "PhysVideo把SceneSpec程序仿真与真正成片逐项对账。Opus5.5在240道单事件测试的独立测量通过率由66.7%到83.8%；全300题平均生成调用由8到1.37次。但封存集86.3%的自测通过率，不等于55.7%的轨迹核验。",
+    "insight": "把反馈拆成“程序错、渲染漂移、不可观测”三种行动，比泛泛要求重试更可检验。训练可用真实产物结果筛轨迹，但必须补上同候选池、同仿真与生成预算的对照，并另测撤反馈后的迁移。",
+    "limits": "限已知尺寸、短刚体事件；独立测量仍共用检测器和尺度定义。部分Test设置看过测试，Verified与自测不是包含关系；主要成本是生成调用，非总耗时。源码只发布组件，未含Agent/训练、权重及完整基准。没有通用视觉质量、编辑成功或Hint撤除实证。",
+    "dateLabel": "2026-12-02 · arXiv v1；程序仿真与成片测量",
+    "evidence": "已读原方法、实验及关键附录；核固定SHA代码组件与发布范围，未复现",
+    "originalTitle": "Simulate, Render, Measure: A Video Generation Agent That Measures Its Own Physics",
+    "date": "2026-12-02",
+    "checkedAt": "2026-12-04T08:28:46.419000Z",
+    "originalDate": "2026-12-02",
+    "paperOriginalDate": "2026-12-02T09:23:51Z",
+    "paperUpdatedAt": "2026-12-02T09:23:51Z",
+    "updatedAt": "2026-12-02T09:23:51Z",
+    "firstSeenAt": "2026-12-03T04:00:00Z",
+    "lastSeenAt": "2026-12-04T04:00:00Z",
+    "tags": [
+      "程序化视频",
+      "物理测量",
+      "可验证反馈",
+      "轨迹筛选",
+      "Opus5.5"
+    ],
+    "authors": [
+      "Xin Li",
+      "Yuchen Xie",
+      "Hao Jiang",
+      "Wei Chow",
+      "Jia-Wang Bian",
+      "Chau Yuen"
+    ],
+    "topics": [
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv 论文",
+        "url": "https://arxiv.org/abs/2612.03471"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.03471v1"
+      },
+      {
+        "label": "Hugging Face · Daily Papers",
+        "url": "https://huggingface.co/papers/2612.03471"
+      },
+      {
+        "label": "Project",
+        "url": "https://lixin.ai/PhysVideo/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/LiXin97/PhysVideo"
+      },
+      {
+        "label": "v1方法、实验与关键附录",
+        "url": "https://arxiv.org/html/2612.03471v1"
+      },
+      {
+        "label": "固定HEAD的代码发布范围",
+        "url": "https://github.com/LiXin97/PhysVideo/blob/adbe3b30f42ee3c17c6b63118746389a7ef926a0/README.md"
+      },
+      {
+        "label": "SceneSpec到PyBullet的仿真接口",
+        "url": "https://github.com/LiXin97/PhysVideo/blob/adbe3b30f42ee3c17c6b63118746389a7ef926a0/srm/sim.py"
+      },
+      {
+        "label": "独立视频测量器的公开实现",
+        "url": "https://github.com/LiXin97/PhysVideo/blob/adbe3b30f42ee3c17c6b63118746389a7ef926a0/srm/measure_ind.py"
+      },
+      {
+        "label": "隐藏参考与成片账单的离线评分",
+        "url": "https://github.com/LiXin97/PhysVideo/blob/adbe3b30f42ee3c17c6b63118746389a7ef926a0/srm/scorer.py"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "PhysVideo用程序仿真和成片测量指导修复。Opus5.5在240道单事件独立测量中由66.7%升至83.8%，全300题平均生成调用8→1.37；封存集自测86.3%与轨迹核验55.7%口径不同。",
+      "motivation": "物理仿真正确不保证生成器遵守轨迹，VLM看起来合理的判断也难精确量出重力或反弹比。作者让Agent同时看请求、自己的仿真和成片测量，从而分清该修程序、换随机种子，还是改善可观测性。",
+      "novelty": "作者主张以成片物理测量把程序修复、渲染重试和训练筛选连成闭环。本站判断：可借鉴的是反馈直接指向可执行动作、且用另一测量器复核；强同池选片与等预算结果要求把成功率和节省生成次数分开解释。",
+      "evidenceScope": "已读v1正文方法§3、实验§4及附录独立测量器、代理提示/锁控制、训练F、补充控制G、模型设置H的相关段落；未声称逐行读完全部附录、观看所有示例或复现实验。实时abs仍仅v1，首发2026-12-02T09:23:51Z，正文HTML与前晚下载SHA相同。核作者项目页及公开仓固定HEAD的README、sim.py、scorer.py和measure_ind.py主要接口。\n\n任务包含1至2个物理目标与真实物体尺寸，隐藏目标来自规范仿真，给Agent的数值取3位有效数字。SceneSpec是声明式JSON，不是模型自由生成Python；PyBullet有效1920Hz仿真，Blender生成深度控制，冻结Wan2.2-Fun-A14B-Control出片。主测量器用GroundingDINO/SAM2.1跟踪并拟合物理量；Qwen3-VL-8B看16帧核对象保持。不让测量器读Agent程序或推理，但仿真参考与主测量共享拟合定义。不可测、低覆盖或门控失败不能当成功；预算耗尽仍会交付最佳候选，不能说每条交付都已通过物理验收。\n\nPhysSpec600分cal120/selection180/test300；Test为240单事件加60碰撞后抛体。另封存Unseen300；Hard76含36个selection题与40个封存题，不能把全76写成独立测试。多数主表每题一次，任务配对区间并不覆盖模型重复采样方差。主容差为相对10%，反弹高度比绝对0.06。Qwen397B在Unseen300自测86.3%，同300题Verified55.7%。Verified重用主轨迹，要求仿真达标且对象在每阶段紧跟自身仿真（中位偏差至多2像素），不拟合视频物理量；它不是Test通过的子集，也不是独立外部真值。\n\n独立测量用CoTracker3及不同估计器，但共用检测器、已知直径尺和碰撞入射速度时间定义；验证组合事件未过门槛，因此主独立分数只读240单事件。Opus5.5的Sim-only为66.7%，闭环83.8%（+17.1个百分点）；8与1.37次调用来自全300题，不混用分母。更强的Sim-only加测量选片已到75.0%，不能把全部17.1点归于程序修复。五模型测量选片59.2至82.9%，闭环60.8至83.8%；Gemini4Argon为82.9对82.5，没有普遍胜过该强对照。论文确有Opus5.5，未给Fable5.2证据。\n\n早期Qwen代理在看过Test错误后才锁成只改seed，因此相应Test是test-informed；封存Unseen另测。Sim-only默认最多5次再仿真，Hard实际5.8次对闭环15.3次；解除此限制且用测量选片后，Verified未检出差异，优势主要为生成调用8对3.4/3.7。等8次生成预算时Test Verified亦无明确领先，Unseen为+4.7点。程序敏感200碰撞题采用异种子预筛，独立通过闭环69.5%、仅重复渲染66.0%、仿真加测量选片63.5%、打乱反馈58.5%；选择性任务集不能外推所有视频。另等仿真审计200题在第二测量器下较仅重渲染+8.5点[3.0,14.0]，2.42对3.61次生成。第二测量器用相机几何定位，但共享每事件拟合，仍非完全独立。\n\n人类成对复评91对视频，优势区间下界为0，未分开两代理；评分者见过素材，非独立复现。本文未建立一般美学质量或局部编辑成功率。可编辑的是场景规范/参数，不能推出生成视频像素可无损编辑。生成调用计费不包含仿真、测量、模型推理的完整墙钟成本。\n\n训练是Qwen3.5-27B拒绝采样监督微调，冻结视觉编码器、thinking off，非PPO。480条GPT-6-Astra成功示范起步，再筛自身轨迹，assistant-token loss、2 epochs；每轮候选按事件平衡，有些阶段每题限2或4条。训练4步渲染与评估20步不同，120程序通过一致90.8%。原计划9B后看selection/Hard换27B，属于模型选择边界。主VLM滤波与测量滤波训练池一度不同，匹配到同一困难池后，240单事件独立分数测量滤波比VLM滤波+6.3点[1.5,11.1]；这是结果筛选证据，不是Hint保留/删除对照。27B Test表仅各自完成题平均、相关配对290/291题，不能把该表直接说成完整300题同分母。\n\n固定仓HEAD adbe3b30f42ee3c17c6b63118746389a7ef926a0公开测量、仿真、控制渲染和评估模块；README明确不含Agent/RL代码、baseline、模型权重、基准隐藏答案与运行输出。个别附录读数脚本亦未发布，缺资料的测试可SKIPPED或报错；本站未执行测试，不能称完整可复现。代码静态核验确认SceneSpec解析、PyBullet接口及离线隐藏参考评分。",
+      "limits": "限已知尺寸、短刚体事件；独立测量仍共用检测器和尺度定义。部分Test设置看过测试，Verified与自测不是包含关系；主要成本是生成调用，非总耗时。源码只发布组件，未含Agent/训练、权重及完整基准。没有通用视觉质量、编辑成功或Hint撤除实证。",
+      "method": [
+        "把对象尺寸、质量、接触、初始状态和相机写成SceneSpec JSON；PyBullet仿真，Blender渲染深度，再由冻结视频生成器产出视频。可编辑的是这份程序规范。",
+        "冻结检测/跟踪器从成片拟合加速度、周期及碰撞量；结合真实尺寸换算尺度，低覆盖、漏事件和对象变形判失败，返回目标/仿真/实测三列表。",
+        "程序偏离目标则改参数再仿真；程序正确而视频漂移则换seed；不可测则改相机或遮挡。每次生成计预算，首个实测达标就停，耗尽时交付最佳候选并附账单。",
+        "将自身测量、跟踪仿真的Verified、独立CoTracker估计和人工检查分开；比较同池选片、仅重渲染、打乱反馈以及相同生成/仿真预算，定位收益来源。",
+        "先用成功教师工具轨迹训练27B策略，再以成片测量通过筛自身轨迹做拒绝采样微调；对照VLM评分筛选，并在同训练池和独立测量下复核。"
+      ],
+      "inspirations": [
+        "把Hint限制为可观测的错误类型和下一步动作，对照等字数通用建议、打乱反馈与仅多试几次；事先冻结生成次数和仿真次数，测试是否真的改变有效行动。",
+        "轨迹筛选同时记录程序是否正确、成片是否跟随及测量是否有效，拒绝把不可测当成功；用独立检查器复评，再做无Hint重跑，区分工具反馈与学入权重。",
+        "对程序视频另建编辑测试：改变一个物理目标时查目标达标和非目标保持，连同审美、人评与总耗时报告；避免由场景JSON可改直接宣称视频可编辑。"
+      ],
+      "reviewedAt": "2026-12-04T08:28:46.419000Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.03471v1",
+        "https://huggingface.co/papers/2612.03471",
+        "https://arxiv.org/abs/2612.03471",
+        "https://lixin.ai/PhysVideo/",
+        "https://github.com/LiXin97/PhysVideo",
+        "https://arxiv.org/html/2612.03471v1",
+        "https://github.com/LiXin97/PhysVideo/blob/adbe3b30f42ee3c17c6b63118746389a7ef926a0/README.md",
+        "https://github.com/LiXin97/PhysVideo/blob/adbe3b30f42ee3c17c6b63118746389a7ef926a0/srm/sim.py",
+        "https://github.com/LiXin97/PhysVideo/blob/adbe3b30f42ee3c17c6b63118746389a7ef926a0/srm/measure_ind.py",
+        "https://github.com/LiXin97/PhysVideo/blob/adbe3b30f42ee3c17c6b63118746389a7ef926a0/srm/scorer.py"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.03471",
+      "status": "pending",
+      "checkedAt": "2026-12-04T08:31:09.101486+00:00"
+    }
+  },
+  {
+    "sourceType": "huggingface",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://huggingface.co/blog/qwen4",
+    "url": "https://huggingface.co/blog/qwen4",
+    "id": "official-qwen4-35b-a3b-20261204",
+    "title": "Qwen4-35B-A3B开放：35B主干之外，还有大型按层嵌入与多模态长上下文",
+    "summary": "Qwen开放Qwen4-35B-A3B的BF16与FP8权重，支持文本、图像和视频输入，配置原生约1M上下文。35B是主干口径，还须计入按层嵌入（PLE）等组件；小激活量不代表同样小的内存占用。",
+    "insight": "选型应同时核对完整权重、上下文缓存、推理强度与端到端工具成本。博客的小型RL示例还提示：训练奖励上升时，留出任务成绩可能先升后降，检查点和独立评测须分开。",
+    "limits": "已读发布博客、官方模型卡和配置；未运行权重、训练或端侧测速，未核模型卡图片中的排行榜数值。博客样例仅12道网络防御留出题，随训练由4/12到6/12再到3/12，不能证明稳定泛化；没有撤除Hint后的迁移实验。",
+    "organization": "Qwen / Hugging Face",
+    "dateLabel": "2026-12-04 · HF发布公告；仓库创建为12月3日",
+    "evidence": "核验指公开来源，不代表复现实验。HF博客按35B主干＋20.5B PLE约56B、约3.8B激活描述，并另提MTP；官方模型卡则写35B/3B激活，另列20B n-gram和2B MTP，计数口径不能直接等同。HF仓库createdAt为12月3日、lastModified为12月4日，均与公告日及本次核验时间分开。",
+    "date": "2026-12-04",
+    "checkedAt": "2026-12-04T08:27:41.547650+00:00",
+    "firstSeenAt": "2026-12-04T04:00:00Z",
+    "lastSeenAt": "2026-12-04T04:00:00Z",
+    "tags": [
+      "Qwen4",
+      "开放权重",
+      "稀疏MoE",
+      "长上下文",
+      "多模态",
+      "RL评估"
+    ],
+    "topics": [],
+    "featured": true,
+    "sourceId": "hf_blog",
+    "sources": [
+      {
+        "label": "Hugging Face与Qwen团队发布解读（12月4日）",
+        "url": "https://huggingface.co/blog/qwen4"
+      },
+      {
+        "label": "Qwen官方BF16模型卡",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+      },
+      {
+        "label": "Qwen官方FP8模型卡",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
+      },
+      {
+        "label": "官方配置（固定仓库版本）",
+        "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/849378c8db0d4537b7c6731738147378729d8920/config.json"
+      },
+      {
+        "label": "HF仓库创建与修订元数据",
+        "url": "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B"
+      }
+    ],
+    "projectBrief": {
+      "tldr": "这是一项开放模型发布。Qwen4-35B-A3B以稀疏路由、混合注意力及大型按层嵌入支持长上下文多模态Agent；官方提供BF16与FP8权重，采用Apache 2.0许可。",
+      "motivation": "长上下文Agent既要降低每步计算，也要保留知识容量与多模态感知。需要区分每token参与计算的参数、所有权重的存储，以及长轨迹的实际延迟。",
+      "novelty": "官方主张以稀疏计算和按层嵌入兼顾能力与效率。本站判断：组件配置和推理开关较透明，便于做成本归因；尚不能据发布描述确认端侧速度、长程成功率或领先性。",
+      "evidenceScope": "已完整读取HF发布博客、Qwen官方BF16/FP8模型卡及配置，交叉核仓库元数据和固定版本配置链接。HF博客约35B＋20.5B PLE≈56B、约3.8B激活；模型卡另用35B/3B并列20B n-gram与2B MTP。博客12题样例由4到6再到3题，样本很小，检查点选择也用这组题。未读独立技术论文、未核基准图表或执行代码；创作demo只读描述，未检查产物与轨迹，因此不加创作专题。",
+      "limits": "已读发布博客、官方模型卡和配置；未运行权重、训练或端侧测速，未核模型卡图片中的排行榜数值。博客样例仅12道网络防御留出题，随训练由4/12到6/12再到3/12，不能证明稳定泛化；没有撤除Hint后的迁移实验。",
+      "method": [
+        "40层主干以三层Gated DeltaNet配一层稀疏注意力重复；稀疏注意力从索引筛选的token组读取上下文。",
+        "MoE每token从256个路由专家选8个，另有共享专家；第二层加入基于相邻token组合查表的PLE，增加容量而不遍历全部嵌入。",
+        "视觉编码器处理图像与视频，官方配置max_position_embeddings为1,048,576；上下文上限不等于设备上的实测可用长度。",
+        "官方推理模板支持不同reasoning effort；博客另示范AsyncGRPO加LoRA，并用独立任务集观察训练检查点，未证明Hint移除迁移。"
+      ],
+      "inspirations": [
+        "固定硬件、总token与任务预算，比较推理强度、工具次数和失败重试；单轮更快不一定让整项任务更省。",
+        "对参数报告分别列主干、PLE、MTP、激活量、完整权重和缓存。HF约56B口径不能无条件当成包含全部MTP的总量。",
+        "以检查点选择集和独立最终测试集分开复核RL收益；博客12题曲线的先升后降值得作为评估设计提醒。"
+      ],
+      "reviewedAt": "2026-12-04T08:27:41.547650+00:00",
+      "sourceUrls": [
+        "https://huggingface.co/blog/qwen4",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+        "https://huggingface.co/Qwen/Qwen4-35B-A3B/blob/849378c8db0d4537b7c6731738147378729d8920/config.json",
+        "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B"
+      ]
+    }
   }
 ]
