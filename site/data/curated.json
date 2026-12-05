@@ -39872,5 +39872,271 @@
         "https://huggingface.co/api/models/Qwen/Qwen4-35B-A3B"
       ]
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.05497v1",
+    "url": "https://arxiv.org/abs/2612.05497",
+    "id": "paper-veilgrpo-2612-05497",
+    "title": "VeilGRPO：完整轨迹采样、缺观察更新，紧邻动作不要直接照学",
+    "summary": "12月3日新论文：先在完整观察下采样，再在更新时遮住部分工具反馈，同时过滤其后紧邻回复的训练损失。Qwen3.5-4B在WebShop仅保留最近工具反馈时，成功率由4.60%到43.87%；这不是教师Hint撤除实验。",
+    "insight": "对删Hint训练的启发是先标出哪些动作依赖被删信息，再分别比较直接照学、过滤依赖动作和重新采样。必须同时测完整前缀与无Hint前缀，保留原本会做题目的能力，不能把缺观察鲁棒性当作撤Hint迁移已经成立。",
+    "limits": "不是Teacher Hint或撤Hint蒸馏，也未测Opus5.5/Fable5.2。多数环境单训练seed，ALFWorld干净集下降4题；遮观察后的梯度并非真实缺观察在线策略梯度。概率重算路径不完全一致，未复现。",
+    "dateLabel": "12月03日首发（v1）",
+    "evidence": "已核原文方法、实验、附录和版本历史；verified只表示来源核验，未复现实验。",
+    "originalTitle": "VeilGRPO: Observation-Masked GRPO for Robust Multi-Turn LLM Agents",
+    "date": "2026-12-03",
+    "checkedAt": "2026-12-05T13:30:31.872285Z",
+    "originalDate": "2026-12-03",
+    "paperOriginalDate": "2026-12-03T11:19:07Z",
+    "paperUpdatedAt": "2026-12-03T11:19:07Z",
+    "updatedAt": "2026-12-03T11:19:07Z",
+    "firstSeenAt": "2026-12-04T04:00:00Z",
+    "lastSeenAt": "2026-12-05T10:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "GRPO",
+      "上下文移除",
+      "行动监督",
+      "Agent训练"
+    ],
+    "authors": [
+      "Jianwei Sun",
+      "Jiaxuan Xie",
+      "Shichen Yang",
+      "Wenhui Luo",
+      "Yifeng He",
+      "Xuan Ji",
+      "Blaze Zhang",
+      "Alex Wei"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与版本历史",
+        "url": "https://arxiv.org/abs/2612.05497"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.05497v1"
+      },
+      {
+        "label": "v1原文方法、结果与附录",
+        "url": "https://arxiv.org/html/2612.05497v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "先正常采样，再遮住部分观察训练；把紧邻的、可能依赖已删信息的回复排除出损失。它改善部分缺上下文场景，但未证明教师Hint撤除后的技能内化。",
+      "motivation": "把工具反馈删掉后，原先合理的下一步可能已失去依据。若仍逐字强化这一步，模型会学到无法从现有前缀推出的行为；只看最终成功奖励难以发现这种错配。",
+      "novelty": "作者主张：用更新侧观察遮挡加紧邻回复过滤提高多轮鲁棒性，无需额外采样。本站判断：价值在于区分信息移除与动作监督；对Hint依赖的推广仍需独立验证。",
+      "evidenceScope": "阅读范围：原文v1 §3–4及附录A–F的训练、扰动、全表、梯度诊断、预算与执行审计；核首发2026-12-03 11:19:07 UTC。全文HTML可读，未执行作者代码、训练模型或下载完整轨迹。这里讨论可见文本与行动监督，不推断模型私有推理是否真实。\n机制：full-observation rollout与masked update是两个不同条件。默认p=.1遮role=tool的后续观察；任务、初始观察、用户角色提醒和生成回复保留。同一轨迹共享固定mask。next-response filter只去掉紧邻回复的loss，回复仍供后续历史使用；正负优势都过滤。没有重新rollout或重算奖励。核心目标在固定前缀与展开点下的梯度分析包含带符号的分布匹配方向和任务权重校正项，并非额外添加蒸馏目标，不是固定正系数KL，也不等于真实退化在线策略梯度。紧邻启发式可能漏掉远程依赖，也可能过滤无需该观察的目标。\n模型与切分：Qwen3.5-4B主四环境，Qwen3.5-9B补充WebShop；没有教师Hint、Opus5.5或Fable5.2。各环境训练1600题；dev/test分别WebShop200/500、ALFWorld140/134、ScienceWorld150/300、DeepSearch210/900。WebShop按ID切，ALFWorld用train/valid_seen/valid_unseen，ScienceWorld原生variant切分且为easy设置。DeepSearch测试由HotpotQA、2WikiMultihopQA、MuSiQue各300题组成，训练集仍是原混合QA。task-ID无交集及文件hash一致是作者审计，本轮未独立重建。\n训练预算：Adam恒定学习率1e-6；16任务×8轨迹，100更新，每次运行12800轨迹；统一最终iter99而非选最好测试点。训练温度1、评测0，单回复1024 Token、上下文32768。最大轮数WebShop20、ALFWorld50、ScienceWorld100并受任务限制、DeepSearch8。4张H100 80GB训练加4张用于rollout。WebShop4B主比较3训练seed，其他主要单seed2，DeepSearch新反馈E30A另报seed2/3；9B与p消融单seed。\n效果与分母：WebShop T1保留最近工具反馈但保留全部历史回复，500任务×3seed均值4.60→43.87%，配对任务bootstrap差值95%CI[36.00,42.53]个百分点。ALFWorld W1只留最近一对回复/反馈、会删旧回复，134题16.42→63.43%，CI[38.06,55.97]；这两个扰动不可混作同一设置。9B WebShop T1为0→44.80%。干净WebShop47.40→48.80%，但ALFWorld100→97.01%少4题；并非所有场景都获益。ALFWorld短截断Ptrunc下降5.22个百分点。WebShop p=.05/.1/.2时T1为12.4/44.4/20.8%，仅单seed，强度非单调。ScienceWorld只遮不滤在八条件均差于基线，组合改善，支持组件区分但不证明所有训练场景需要同一种过滤。\n统计与执行边界：20000次任务bootstrap、WebShop按任务成组保留各seed结果；区间不覆盖训练seed总体不确定性，且是点对点未多重校正。WebShop T1配对诊断中的601条组合独有成功样本是按结果筛出的子集，不能当总体因果估计。WebShop TIS关闭；ScienceWorld、ALFWorld、DeepSearch开启[0,2]截断权重。审计到ScienceWorld/DeepSearch组合组以masked-view SGLang重算替换采样侧概率，基线保留full-view生成概率；部分run未保存对应环境开关。相同开关不等于相同条件概率路径，这不是退化在线轨迹的完整重要性修正。\n成本：WebShop三seed平均总耗时103.02→99.35分钟，逐seed变化+11/-22/0分钟，不能称稳定加速。保留目标Token反从3.70M到4.45M，动作87817→72713；目标统计含零优势轨迹且不含输入Token，不是FLOPs。相同rollout数量不等于同算力或同长度。无需额外增强rollout是采样设计，不代表零计算开销。",
+      "limits": "不是Teacher Hint或撤Hint蒸馏，也未测Opus5.5/Fable5.2。多数环境单训练seed，ALFWorld干净集下降4题；遮观察后的梯度并非真实缺观察在线策略梯度。概率重算路径不完全一致，未复现。",
+      "method": [
+        "用完整任务和工具观察采样GRPO轨迹，保留原奖励和组内优势；不重采样回复，也不重新计算奖励。",
+        "更新时独立遮住约10%的工具观察，替成省略标记；同一轨迹固定遮挡，不遮任务、初始观察或模型回复。",
+        "被遮观察后的整条紧邻回复不计训练损失，但仍留在后续历史里；其余保留目标按轨迹归一化优化。",
+        "以相同最终checkpoint比较完整上下文、历史裁剪、摘要和新反馈受损；再拆开只遮观察、只滤回复和二者结合。"
+      ],
+      "inspirations": [
+        "为每个被删Hint标记依赖它的下一行动，做“直接照学／过滤依赖目标／无Hint重采样”三组，保持任务、奖励和总预算一致。",
+        "分开报告原本会做、Hint帮助后会做两组的无Hint成功率与退化；用重新执行的结果检验迁移，不能只看改写CoT得分。",
+        "把损失过滤比例、依赖跨度、工具调用和总Token列为独立指标；比较相邻过滤与更长依赖窗，避免一刀切丢掉可学的有效行为。"
+      ],
+      "reviewedAt": "2026-12-05T13:30:31.872285Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.05497",
+        "https://arxiv.org/html/2612.05497v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.05497",
+      "status": "pending",
+      "checkedAt": "2026-12-05T12:34:55.088256+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.05657v1",
+    "url": "https://arxiv.org/abs/2612.05657",
+    "id": "paper-harnesstax-2612-05657",
+    "title": "HarnessTax：Opus5.5的上下文压缩，可能同时增加成本并降低成功率",
+    "summary": "12月3日新论文：同一模型换Agent支架，会同时改变工具、提示、上下文和运行边界。Opus5.5在15道TB4任务上把压缩阈值从167K降至64.8K，成功率66.7%→42.2%；更短上下文并不自动更便宜、更可靠。",
+    "insight": "Hint实验需要冻结支架与真实模型ID，拆分提示本身、工具定义、历史重发和压缩成本。对“加Hint后轨迹变长”，先看是否多调用工具、反复摘要、重新读取证据或触发上下文保护，再讨论推理质量与训练迁移。",
+    "limits": "精确覆盖claude-opus-5-5，但Fable仅claude-fable-5，不能外推Fable5.2。是推理时支架与上下文实验，未做Hint训练或撤除迁移。压缩子集仅15题且按原运行是否压缩分层，运行限制参与失败，未复现。",
+    "dateLabel": "12月03日首发（v1）",
+    "evidence": "已核原文方法、实验、附录和版本历史；verified只表示来源核验，未复现实验。",
+    "originalTitle": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+    "date": "2026-12-03",
+    "checkedAt": "2026-12-05T13:30:31.872285Z",
+    "originalDate": "2026-12-03",
+    "paperOriginalDate": "2026-12-03T13:15:15Z",
+    "paperUpdatedAt": "2026-12-03T13:15:15Z",
+    "updatedAt": "2026-12-03T13:15:15Z",
+    "firstSeenAt": "2026-12-04T10:00:01Z",
+    "lastSeenAt": "2026-12-05T10:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "Opus5.5",
+      "行动提示",
+      "上下文管理",
+      "成本评估"
+    ],
+    "authors": [
+      "Melissa Z. Pan",
+      "Shuo Yang",
+      "Negar Arabzadeh",
+      "Wei-Lin Chiang",
+      "Ion Stoica",
+      "Matei Zaharia"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与版本历史",
+        "url": "https://arxiv.org/abs/2612.05657"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.05657v1"
+      },
+      {
+        "label": "v1原文方法、结果与附录",
+        "url": "https://arxiv.org/html/2612.05657v1"
+      },
+      {
+        "label": "作者HF数据卡（固定版本，公开范围与运行分母）",
+        "url": "https://huggingface.co/datasets/melissapan/harnesstax/blob/3131f466576ff8f6fd746d71e36d548efbccdb76/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "同一模型的效果与成本会被支架改变。Opus5.5更早压缩上下文，在小规模TB4对照中变慢并退化；Hint收益评测必须把支架、历史和运行限制一起冻结。",
+      "motivation": "额外提示不仅增加开头几个Token，还可能改变工具调用、历史重发、摘要和子代理。若只比较成功率与最终长度，容易把支架成本或运行失败误当成Hint或模型能力差异。",
+      "novelty": "作者主张：量化在近似成功率下支架带来的额外成本，并定位组件来源。本站判断：对Hint研究最有用的是逐调用归因及运行失败审计；全支架差异不能直接归因某句提示。",
+      "evidenceScope": "阅读范围：v1 §3–8、附录A、B的主结果与压缩/失败分析、C逐调用成本、D.7压缩设计、F/G支架及真实请求ID；核首发2026-12-03 13:15:15 UTC。另读作者HF数据卡及公开元数据，固定版本3131f466576ff8f6fd746d71e36d548efbccdb76；未下载16.6GB压缩轨迹、未执行验证脚本或重跑模型。作者GitHub链接本轮web工具不可读，API遇限额，猜测main的README返回404，因此不声称源码已核读。\n模型与范围：表41请求ID明确claude-opus-5-5及claude-fable-5；其余含Opus4.8、Sonnet4.6、Haiku4.5、GPT-5.6 Sol/Luna、KimiK3。没有Fable5.2，也没有Teacher Hint、学生训练或撤Hint蒸馏。Claude Code/Codex/Pi整体比较7092run；连同Cursor及组件实验共11887run，不可把全部计为同一对照。HF卡说明11886有文件归档、部分记录缺日志或用量，不能叫全部完整轨迹。\n主实验：SWE-bench Lite随机30题×3次、TB2.0随机30题×3次，high effort；TB4.0全部63道CPU题×1次、TB-Science0.1全部70题×1次，max effort，后者6模型。TB2抽样曾替换拒绝/验证超时题，访问形式亦有网关与订阅差异，不能视为完整基准随机无偏估计。按任务配对bootstrap和精确sign-flip；成功率“接近”要求90%区间落入±10个百分点，不是p不显著。72对中36对达此较宽等效界限；缩至±5仅9对，61对仍不确定。多重比较会减少结论；官方同名effort在厂商和支架间并非同计算量。\nOpus5.5具体边界：Claude Code/Pi在SWE-bench Lite均94.4%，前者成本比1.63倍[1.48,1.84]；TB2均78.9%，比1.32倍[1.21,1.48]；TB4均57.1%而成本约相等。TB-Science为64.3%对54.3%，不应称等价成功率；Pi有5/70外部限制终止，其中4个为30MB请求大小上限，3个在71K–150K Token、未及压缩阈值就出错。Claude Code在其中3题通过，只能解释最多4.3个百分点，不能解释整个10点差距。工具图像编码、适配器和预算也会影响结果。\n压缩实验：Claude Code2.1.280、Opus5.5、max effort，15道TB4任务按此前是否压缩分层抽10+5；四组均开启web，须与本实验自己的默认组比较，不能混用主TB4关闭web的成绩。默认167K每题2次、其他各3次，共165run。167K成功66.7%、13.76美元、1.18小时；100.8K为53.3%、23.38美元、1.96小时；64.8K为42.2%、20.17美元、1.84小时。1M设置请求claude-opus-5-5[1m]，本组未触发压缩，成功64.4%、12.89美元。费用按论文固定单价重算，仅模型Token、不含沙箱，不是当前报价。\n统计与机制：64.8K成功差-24.4个百分点，95%CI[-40.0,-11.1]，sign-flip p=.016、三设置Holm后.047；100.8K虽bootstrap区间为负，精确检验p=.063未显著，成本上升原p=.029但Holm后.088。不能只看一种区间挑结论。64.8K有15/45因重复压缩保护终止，计失败；排除后是结果条件子集，不是主ITT对照。100.8K平均177轮对默认141轮，输出及缓存写入增长抵消缓存读入节约。没有证明压缩内容失真是唯一机制，也不支持所有任务都关压缩。\nHint相关外推：Fable5短任务的工具定义与指令占额外成本很大，不代表Opus5.5长任务也相同；长任务累计上下文更突出。缩短Codex工具描述在所测GPT-5.6 Sol/Luna上未检出成本改变，不能保证缩短Hint就省钱。子代理最高倍数来自Sol特定effort、包含更多调用，不是Opus通用效应。可借此设计等预算、等工具、等环境的Hint评估，但本研究没有给出Hint的因果训练收益。公开轨迹包含评测题、测试和解法，只作为审计资料，不用它训练后再在同基准声称泛化。",
+      "limits": "精确覆盖claude-opus-5-5，但Fable仅claude-fable-5，不能外推Fable5.2。是推理时支架与上下文实验，未做Hint训练或撤除迁移。压缩子集仅15题且按原运行是否压缩分层，运行限制参与失败，未复现。",
+      "method": [
+        "固定模型和任务，比较Claude Code、Codex CLI、Pi三种支架；分别记录官方验证结果、逐调用Token、缓存与结束原因。",
+        "主比较覆盖SWE-bench Lite、TB2.0、TB4.0及TB-Science0.1；按任务配对，用区间检验成功率是否接近，而非把不显著等同无差别。",
+        "逐调用拆分系统提示、工具定义、累计上下文和新输出成本；用组件实验单独改变子代理、工具集、输出长度或压缩。",
+        "Opus5.5的压缩对照固定Claude Code版本与max effort，比较167K、100.8K、64.8K阈值和1M窗口，包含运行保护终止的失败。"
+      ],
+      "inspirations": [
+        "Hint保留、聚类和撤除组固定实际请求的模型版本、工具定义、上下文阈值与重试设置；报告成功率、总成本及超限/压缩终止，不只看CoT长度。",
+        "将成本拆成初始Hint、重复历史、工具输出、新生成和缓存写入；检查增加轮次是否来自证据回读或压缩，而不是预设“长推理更好”。",
+        "用独立留出任务测短Hint和不同注入时点，并固定可用信息与总预算；关闭或单列支架自动提醒，避免把系统附加指导混进Hint收益。"
+      ],
+      "reviewedAt": "2026-12-05T13:30:31.872285Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.05657",
+        "https://arxiv.org/html/2612.05657v1",
+        "https://huggingface.co/datasets/melissapan/harnesstax/blob/3131f466576ff8f6fd746d71e36d548efbccdb76/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.05657",
+      "status": "pending",
+      "checkedAt": "2026-12-05T12:34:55.088256+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.06015v1",
+    "url": "https://arxiv.org/abs/2612.06015",
+    "id": "paper-cadagentbench-2612-06015",
+    "title": "CADAgentBench：Opus5.5反复自检后，仍有25题只败在隐藏载荷",
+    "summary": "CADAgentBench评估代码CAD与物理求解闭环。Opus5.5在100道设计题可见检查通过86%，最终隐藏载荷验收61%；39个失败里25个只败于隐藏条件。即使最后改动后做过自检，也不等于具备足够余量。",
+    "insight": "行动Hint值得从“再检查一下”改为明确独立对照、扰动条件与保留余量，并用同预算检验。对训练轨迹，应分别记录执行成功、可见反馈通过和隐藏验收，另做无Hint重跑；本文只是评测证据，未证明这些建议会提高训练后的模型。",
+    "limits": "作者报告的200题结果，本站未复现；代码与任务在项目页仍标coming soon。模型使用不同原生Harness和推理设置。限机械单实体与线弹性验收，6道参数修改题不足以证明通用编辑能力；无Hint训练、撤Hint迁移或Fable5.2实验。",
+    "dateLabel": "2026-12-03 · arXiv v1；程序化CAD与独立物理验收",
+    "evidence": "已读v1方法、实验与相关附录，核项目发布范围；来源核验，未复现",
+    "originalTitle": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+    "date": "2026-12-03",
+    "checkedAt": "2026-12-05T12:42:02.620Z",
+    "originalDate": "2026-12-03",
+    "paperOriginalDate": "2026-12-03T16:26:33Z",
+    "paperUpdatedAt": "2026-12-03T16:26:33Z",
+    "updatedAt": "2026-12-03T16:26:33Z",
+    "firstSeenAt": "2026-12-04T10:00:01Z",
+    "lastSeenAt": "2026-12-05T10:00:01Z",
+    "tags": [
+      "参数化CAD",
+      "独立验收",
+      "行动Hint启发",
+      "隐藏测试",
+      "Opus5.5"
+    ],
+    "authors": [
+      "Jiale Liu",
+      "Guanguan Ke",
+      "Shaokun Zhang",
+      "Xinchen Zhang",
+      "Huazheng Wang",
+      "Qingyun Wu"
+    ],
+    "topics": [
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "首发日期与版本记录",
+        "url": "https://arxiv.org/abs/2612.06015"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.06015v1"
+      },
+      {
+        "label": "v1方法、实验及附录",
+        "url": "https://arxiv.org/html/2612.06015v1"
+      },
+      {
+        "label": "作者项目页（代码和任务仍标coming soon）",
+        "url": "https://cadagentbench.github.io/"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "CADAgentBench让Agent写CAD程序并用求解器自检。Opus5.5在100道设计题可见检查通过86%，加入隐藏载荷后只剩61%；检查次数多并不保证验收过关。",
+      "motivation": "代码能执行、图像看起来正确，都不足以证明机械零件符合尺寸和受力要求。作者把交互式建模与独立的几何、隐藏载荷验收放在同一任务中，观察Agent怎样利用反馈。",
+      "novelty": "作者主张将程序化CAD、物理反馈和隔离规则验收联成端到端基准。本站判断：最有价值的是把“会自检”与“能通过未见条件”分开；它提供行动Hint的实验设计线索，并未验证Hint训练收益。",
+      "evidenceScope": "已读arXiv v1正文方法§3、实验§4、行为分析§5及附录A–F相关方法、评分、模型设置与失败分析；核作者项目页，未执行CAD或FEM、未下载未公开任务、未复现实验。首发为2026-12-03T16:26:33Z；核验时间不是发表日期。\n\n公开划分为100道重建和100道设计，401道私有任务未提供主表分数；论文措辞称发布200题，但本轮项目页HTTP200仍显示Paper/Code/Tasks coming soon且没有下载链接，因此这里只确认公开论文和项目介绍。重建包括6道Revision，评分会扰动驱动参数并重新执行；该小子集不能支持一般复杂模型编辑能力。\n\nAgent使用2vCPU/8GB沙箱，重建1小时、设计2小时；最终评分另用隔离容器。程序通过CadQuery/build123d造闭合实体，设计调用Gmsh/CalculiX；主验收是几何与线弹性规则，非VLM审美。重建不做尺度归一化，质量属性及几何分数均须达到0.95且不镜像；设计须过全部约束才按参考质量/候选质量计奖。参考质量不是全局最优证明。\n\nOpus5.5使用Claude Code 2.1、medium adaptive thinking；200题总体63%，重建65%、设计61%。在同100道设计题上，可见通过86%、最终61%；39个失败中25个仅败于隐藏载荷，即64.1%是失败子集占比，不能写成全任务失败率。99%轨迹在最后改动后还做过检查，中位6次；这是观察性关联，不证明多检查导致失败。隐藏载荷是已告知存在但未暴露具体定义的受力扰动，作者通常以增加10%载荷并变方向或位置来测余量，不是突然添加未说明的新主载荷。\n\n78道分层重建子集上，Opus5.5仅栅格图71.8%，图纸加解析尺寸79.5%，图纸加DXF84.6%（后二者为独立输入设置）；这增加了结构化输入信息，不等同教师行动Hint。不同模型收益不一致，且子集不可与全100道重建的65%混为一组。原生Harness、默认采样与推理预算不同，不能据主榜排纯模型能力。文中未见重复采样方差说明；这里不作统计显著性断言。\n\n本站启发是假设：把可见反馈后的行动约束与独立验收结合，可能改善提示轨迹筛选，仍需等预算、撤Hint和跨题实验。论文没有SFT/RFT或Hint保留/删除对照，不能支持on-policy/off-policy混训结论；Opus5.5是直接执行建模的Agent，不是本文的Hint教师。未见Fable5.2数据。线弹性求解与有限验证不能替代真实制造、材料非线性或工程认证。",
+      "limits": "作者报告的200题结果，本站未复现；代码与任务在项目页仍标coming soon。模型使用不同原生Harness和推理设置。限机械单实体与线弹性验收，6道参数修改题不足以证明通用编辑能力；无Hint训练、撤Hint迁移或Fable5.2实验。",
+      "method": [
+        "构建601个已核验环境，论文将200题划作公开集、401题留私有；主表用100道图纸重建和100道结构设计题，参数扰动降低直接记忆答案的机会。",
+        "Agent用CadQuery或build123d写参数化Python，输出单一闭合实体；设计题可调用网格与线弹性求解器，得到应力、位置及接口诊断，而非最终标量奖励。",
+        "隔离环境执行提交脚本，评分器只读导出的干净STEP：重建核真实尺度几何；设计核几何及可见、隐藏载荷，通过后按相对参考质量计奖。",
+        "比较11种模型与各自Harness，并在78道重建题换输入形式；结合工具轨迹分析可见通过却隐藏失败的案例，区分读图、建模与验收问题。"
+      ],
+      "inspirations": [
+        "行动Hint可针对“独立对照、扰动载荷、保留余量”分别设计；固定任务、模型、工具次数和总预算，比较具体提示、通用提醒与无提示，避免把多调用当提示有效。",
+        "记录每轮可见检查、最终隐藏检查与几何执行三种结果，按失败类型分层抽样；筛入训练前再无Hint重跑，检验是否学到稳定做法，而非只拟合可见反馈。",
+        "参数化3D应另测目标参数改动与非目标保持：重跑脚本、核几何约束、统计执行率和视觉质量；程序可修改与成品可控编辑需分别验收。"
+      ],
+      "reviewedAt": "2026-12-05T12:42:02.620Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.06015v1",
+        "https://arxiv.org/abs/2612.06015",
+        "https://arxiv.org/html/2612.06015v1",
+        "https://cadagentbench.github.io/"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.06015",
+      "status": "pending",
+      "checkedAt": "2026-12-05T12:34:55.088256+00:00"
+    }
   }
 ]
