@@ -40138,5 +40138,286 @@
       "status": "pending",
       "checkedAt": "2026-12-05T12:34:55.088256+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.05100v1",
+    "url": "https://arxiv.org/abs/2612.05100",
+    "id": "paper-i2s-2612-05100",
+    "title": "I2S：把教师干预变成跨任务行动技能，仍需区分外部记忆与内化",
+    "summary": "I2S让Qwen3-8B先提出行动，按校准置信触发强模型干预，再把执行有效的步骤沉淀成后续任务可读的技能。三环境334题支持外部技能协作；两行动模型冻结，不代表撤Hint后能力进入参数。",
+    "insight": "共享Hint值得写成可触发、可执行、可核验的程序，而非教师推理改写。要补齐有/无技能与有/无校准的四格对照，并做撤技能测试；教师调用减少和技能被引用都不等于独立能力迁移。",
+    "limits": "两个行动模型冻结，但推理仍读取外部技能且置信adapter另有训练；不是撤Hint参数内化。334题按场景顺序适应，未见多顺序置信区间；DeepSeek配对ScienceWorld的加权输出Token高于SkillGen。未测Opus5.5/Fable5.2，未复现。",
+    "dateLabel": "12月03日 arXiv首发（v1）",
+    "evidence": "已核v1原文方法、实验及相关附录，另核固定提交的作者公开仓库文档；verified仅表示来源核验，未复现实验。",
+    "originalTitle": "From Intervention to Skill: Evolving Small–Large Language Model Collaboration",
+    "date": "2026-12-03",
+    "checkedAt": "2026-12-05T20:34:05.738207Z",
+    "originalDate": "2026-12-03",
+    "paperOriginalDate": "2026-12-03T06:50:09Z",
+    "paperUpdatedAt": "2026-12-03T06:50:09Z",
+    "updatedAt": "2026-12-03T06:50:09Z",
+    "firstSeenAt": "2026-12-05T20:38:07.210420+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动指导",
+      "共享技能",
+      "教师干预",
+      "外部记忆"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与版本历史",
+        "url": "https://arxiv.org/abs/2612.05100"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2612.05100v1"
+      },
+      {
+        "label": "v1方法、实验和附录",
+        "url": "https://arxiv.org/html/2612.05100v1"
+      },
+      {
+        "label": "作者仓库README（固定提交）",
+        "url": "https://github.com/ModalityDance/I2S/blob/efd927dd6c6e8c3da83774184aa37073a3696877/README.md"
+      },
+      {
+        "label": "模型实际请求配置（固定提交）",
+        "url": "https://github.com/ModalityDance/I2S/blob/efd927dd6c6e8c3da83774184aa37073a3696877/configs/models.yaml"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "把大模型有效干预沉淀成可复用行动技能，供小模型后续任务读取。收益发生在外部技能仍可见的协作系统中，不能直接称为撤Hint后的能力迁移。",
+      "motivation": "教师救回一道题后，帮助通常只停留在当前轨迹。作者希望保留可执行、可核验的工作步骤，使后续同类任务减少再次求助，而不更新两个行动模型的参数。",
+      "novelty": "作者主张让单次干预转为持续演进的程序化技能。本站判断：行动Hint可用“前提—步骤—验证”组织；论文验证外部技能复用，尚未验证移除技能后的参数内化。",
+      "evidenceScope": "阅读范围：arXiv v1正文§3–5、附录A/B的方法和协议、C复用与消融、D提示接口及E讨论；另读作者仓库固定提交efd927dd6c6e8c3da83774184aa37073a3696877的README、default.yaml和models.yaml。未训练、调用模型或执行作者代码。版本页首发2026-12-03T06:50:09Z；HTML另有内部PublicDate 2026-10-25，README称10月实现已公开，不能把12月arXiv首发说成方法首次对外出现。未独立核更早公开时间。\n模型与Hint条件：小行动模型Qwen3-8B，强后端Qwen3-32B、DeepSeek-V4-Flash、Gemini-2.5-Flash；配置实际API字符串为deepseek-v4-flash及gemini-2.5-flash，未提供日期固定的API快照。两个acting模型部署时固定，技能仍在以后推理上下文中。另用Qwen3-8B骨干训练LoRA置信adapter，不能说整个系统没有训练。README收集流程指定ALFWorld train，训练/验证任务身份分离；论文分别564例/60题和513例/26题，3 epochs，rank8、q/v投影、lr1e-4，训练输入8192。其标签来自局部执行支持/故障证据，不等于独立估计所有行动最终成功概率。\n技能证据：触发时未执行的小模型提议仅定位决策差异，没有反事实结果，不能断言它必错。任务结束后的完整可见轨迹用于识别程序残差，不能当作在当时前缀中已经可见的知识。技能卡给适用条件、有序语义操作和预期检查，由行动模型绑定当前实体；新增/修订需支持锚点，未见每条技能统一做无技能反事实重放。活跃技能上限6条/约2800 Token，单条900，每张技能卡最多8个语义步骤，旧版本保留审计但未必留活跃上下文。\n切分与预算：ALFWorld全部134个valid_unseen、6类；WebShop测试100题、5领域；ScienceWorld测试100题、4类、easy设置。共334题、15场景，场景间清空技能、场景内按固定顺序累积，比较方法同任务ID/顺序。属于测试时顺序适应，不是每题孤立的IID评测。ALF/WebShop/Science的总行动上限为50/15/100，教师每题16/8/30、每次干预4/3/4步。本地Qwen pair行动输入32768、输出8192，confidence最大输入16000（服务max_model_len为16384），归纳输入24576/输出16384；本文未独立确认每个云模型的实际运行快照、采样差异或全部原始运行日志。\n结果与成本：任务分数为ALF完成百分比、WebShop原生奖励×100、Science 0–100分，后两者不是统一pass率。Qwen3-32B配对中SkillGen→I2S：ALF82.8→90.3，WebShop60.8→64.1，Science62.3→73.9；对应加权输出Token为14.7K→8.3K、5.1K→2.1K、17.3K→10.9K。Gemini配对Science56.2→83.3是27.1分差值。负面例外：DeepSeek配对Science87.8→91.0，但加权输出Token24.3K→31.6K，约增30%。W=L+0.25S，统计模型输出且包含置信、教师、技能归纳、重试及基线辅助调用；0.25是统一归一化权重，不是各供应商价格，不计输入Token或训练开销，不能据此宣称美元费用或延迟同幅下降。\n复用与归因：856次后续技能引用决策中，675次(78.9%)由小模型无教师接管执行；675次中519次(76.9%)有与技能一致的原生反馈，只有136次(20.1%)同一步提高任务分数。引用、反馈确认、终局成功和因果收益是四种不同证据。ALF/DeepSeek消融：完整系统100分、W6.044K；有技能但无校准94.78、W9.775K；技能/校准都去掉95.52、W6.814K。缺少“有校准无技能”格，不能把完整系统全部收益归因于技能；未校准时加技能反而分数略降、成本升高。未见跨多任务顺序/训练seed的置信区间，也未测撤技能、跨环境无记忆迁移或Opus5.5/Fable5.2。技能有效性和未来任务泄漏隔离仍需独立复核。",
+      "limits": "两个行动模型冻结，但推理仍读取外部技能且置信adapter另有训练；不是撤Hint参数内化。334题按场景顺序适应，未见多顺序置信区间；DeepSeek配对ScienceWorld的加权输出Token高于SkillGen。未测Opus5.5/Fable5.2，未复现。",
+      "method": [
+        "Qwen3-8B先提出行动；单独训练的置信adapter检查该行动，低于0.99或出现执行故障时调用强模型接管有限步。",
+        "记录当时可见前缀、未执行的小模型提议、教师实际行动及环境反馈；只从有可识别执行效果的干预抽取证据。",
+        "任务结束后结合完整可见轨迹，提取适用前提、顺序步骤和结果核验；具体对象抽象成角色，保留支持证据。",
+        "对技能执行新增、保留或修订；单题内技能快照固定，更新只影响后续任务。每个场景独立维护最多6条活跃技能。",
+        "在三环境334题、15条固定顺序任务流比较协作基线，分别统计任务分数、教师介入和包含技能生成的加权输出Token。"
+      ],
+      "inspirations": [
+        "将行动Hint拆成适用条件、执行步骤、可观察验证三部分，分别比较单题Hint、共享技能与无技能；保留原本会做题目的退化统计。",
+        "补齐“校准/未校准×有技能/无技能”的四格对照，并做新任务、新场景、打乱顺序和撤技能测试，区分路由改进、记忆复用与真实迁移。",
+        "把被救回的任务与后续复用任务分开计数；分别记录教师调用、全部输入/输出Token、技能维护成本和真实账单，不用归一化Token替代费用。"
+      ],
+      "reviewedAt": "2026-12-05T20:34:05.738207Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.05100",
+        "https://arxiv.org/html/2612.05100v1",
+        "https://github.com/ModalityDance/I2S/blob/efd927dd6c6e8c3da83774184aa37073a3696877/README.md",
+        "https://github.com/ModalityDance/I2S/blob/efd927dd6c6e8c3da83774184aa37073a3696877/configs/models.yaml"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.05100",
+      "status": "pending",
+      "checkedAt": "2026-12-05T20:30:55.749917+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.06002v1",
+    "url": "https://arxiv.org/abs/2612.06002",
+    "id": "paper-tracerigor-2612-06002",
+    "title": "TraceRigor：RLVR成功率与CoT可靠性分开看，先排查长度和早停混杂",
+    "summary": "在五个Qwen2.5 Agent主运行中，RLVR任务表现改善并不稳定对应更可靠的可见推理。ALFWorld行动一致性与表现的同checkpoint相关由+0.40降至长度控制后的+0.08；这不是无因果关系的证明。",
+    "insight": "Hint轨迹评价应拆开观察依据、行动一致性和跨轮更新，并与同任务实际执行结果配对。改写CoT综合分接近不能单独说明策略没变；长失败循环、早停和judge模板偏差都可能改变评分。",
+    "limits": "研究可见reflection与行动/观察的一致性，不验证私有推理或因果faithfulness。长度受成功终止影响，控制后仍有选择偏差；人审465轮且部分κ偏低。不是Hint训练实验，未测Opus5.5/Fable5.2；公开包缺原始实验轨迹和完整环境版本，未复现。",
+    "dateLabel": "12月03日 arXiv首发（v1）",
+    "evidence": "已核v1原文方法、实验及相关附录，另核固定提交的作者公开仓库文档；verified仅表示来源核验，未复现实验。",
+    "originalTitle": "RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably",
+    "date": "2026-12-03",
+    "checkedAt": "2026-12-05T20:34:05.738207Z",
+    "originalDate": "2026-12-03",
+    "paperOriginalDate": "2026-12-03T16:17:18Z",
+    "paperUpdatedAt": "2026-12-03T16:17:18Z",
+    "updatedAt": "2026-12-03T16:17:18Z",
+    "firstSeenAt": "2026-12-04T10:00:01Z",
+    "lastSeenAt": "2026-12-05T16:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "RLVR",
+      "轨迹审计",
+      "推理可靠性",
+      "长度控制"
+    ],
+    "authors": [
+      "Wenhao Lu",
+      "Josua Spisak",
+      "Jae Hee Lee",
+      "Stefan Wermter"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv首发与版本历史",
+        "url": "https://arxiv.org/abs/2612.06002"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.06002v1"
+      },
+      {
+        "label": "v1方法、统计与附录",
+        "url": "https://arxiv.org/html/2612.06002v1"
+      },
+      {
+        "label": "TraceRigor作者仓库（固定提交）",
+        "url": "https://github.com/LukasWill/tracerigor/blob/b6410ce001bc67c8a9f6315fa9c78d8cf06d9716/README.md"
+      },
+      {
+        "label": "原论文运行配置与结果",
+        "url": "https://github.com/LukasWill/tracerigor/blob/b6410ce001bc67c8a9f6315fa9c78d8cf06d9716/docs/results.md"
+      },
+      {
+        "label": "作者列明的复现与默认配置差异",
+        "url": "https://github.com/LukasWill/tracerigor/blob/b6410ce001bc67c8a9f6315fa9c78d8cf06d9716/docs/known-issues.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "RLVR能让Agent更常完成任务，但成功轨迹的可见推理未必更可靠。比较CoT时需同时检查观察依据、行动一致性和跨轮更新，并控制轨迹长度与终止方式。",
+      "motivation": "训练后成功率和CoT平均分一起升，可能只是共同随训练进度变化。若把成功轨迹直接当优质推理，还可能混入更短任务、陈旧状态或基于错误前提的连贯行动。",
+      "novelty": "作者主张把任务表现与可见推理可靠性拆开，提供逐轮三维审计及长度控制。本站判断：适合给Hint轨迹增加行为一致性检查；这些代理分数不能替代无Hint执行与迁移评测。",
+      "evidenceScope": "阅读范围：arXiv v1正文§3–4，附录A训练/环境、B初步奖励塑形、C.1–C.4判断器验证、E统计定义及F.2/F.4长度与bootstrap敏感性；核固定仓库b6410ce001bc67c8a9f6315fa9c78d8cf06d9716的README、results.md和known-issues.md。未完整逐项复核全部注意力图、全部定性轨迹或原始judge输出，未执行模型训练。arXiv首发2026-12-03T16:17:18Z；仓库标题是较早的Reason Better工作坊版本，arXiv标题为Reason More Reliably，本文数值按v1核对，不把仓库版本名当新增模型或独立复制实验。\n模型与训练：五个主运行是Qwen2.5-3B-Instruct在ScienceWorld/ALFWorld、Qwen2.5-7B-Instruct在ScienceWorld、Qwen2.5-VL-3B-Instruct在Sokoban/Navigation。PPO actor/critic lr1e-6/1e-5，分层GAE跨轮折扣0.95、KL奖励系数0.001，128环境×每环境1轨迹/步、300更新、温度0.7/top_p0.95。历史保留5交互轮；格式合规每轮另加0.5奖励。没有Teacher Hint或撤Hint条件。附录有少量Sokoban运行变体和ScienceWorld复查，不是覆盖所有主设置的训练seed总体估计。\n预算与切分：ScienceWorld与ALFWorld最多30个Agent轮，Sokoban和Navigation最多5轮，每轮分别可含3/5个原生动作；max response为文本512、Sokoban200、Navigation256 Token。文本prompt2048、视觉1024；总轨迹Token上限分别Science3B15000、Science7B/ALF18000、Sokoban2400、Navigation5000。Science任务variation分离且easy，ALF是in-distribution评测，Navigation用base split；不能外推长终端任务或跨域泛化。各checkpoint评测128轨迹，judge通常采64；Science3B在step0–70为128、80–190为64，不能把所有128都当逐轮已评分样本。\n判断对象：显式reflection的观察grounding、行动coherence、时间consistency按轮二元打分，再聚合到轨迹；是可观察一致性，不证明隐含推理faithfulness。judge为gpt-5.4-nano-2026-03-17，最多400输出Token、2次重试，解析失败≤0.15%，将失败计零的均值影响≤0.002。首轮时间一致性可天然为YES，因此短视觉轨迹另做去首轮检查。无场景声明可能grounding为YES，不能理解为提供了充分解释；空reflection按NO。\n人审与代理边界：Science/ALF/Sokoban/Navigation分别201/135/84/45轮，共465轮，不是465道独立任务。Science行动一致性人机raw agreement0.82、κ0.42，judge阳性率0.89高于人工0.74，说明总体高一致率掩盖具体维度偏差。人工审计的152个文本轮约4%没有可核场景声明。Sokoban的3524轮中26.3%复用in-context例句，其grounding阳性率约0.11，低于其他轮0.28；可见流畅文本不能自动作为有效行为依据。\n关键统计：同checkpoint的轨迹相关再按长度作秩偏相关后，ALF行动一致性与表现从ρ=+0.40降至+0.08，Sokoban grounding从+0.45降至+0.15；残余不等于全为零，Navigation行动一致性为+0.20。Science/视觉主要表现指标是累计奖励，ALF为二元成功；格式奖励及任务终止都会影响长度。长度是结果相关变量，统计控制并非随机干预。固定前3个文本轮时ALF行动相关约+0.02；仅保留高低组共有长度区间时升至+0.25，但只剩21%的ALF轨迹，不能用不同分母挑选所需结论。视觉固定前2轮仅覆盖47%–69%的轨迹，短离散回合尤其受选择影响。\n不确定性：F.4以2000次bootstrap重算分组、长度分层与权重，任务实例重采样时跨checkpoint成组，避免把相关checkpoint当独立样本。长度控制的高低组综合分差ALF约+0.068、Science3B+0.013；视觉Sokoban约+0.022且区间跨零，Navigation+0.120但受dense reward及单轮quick-solve结构影响。视觉bootstrap中位数偏离点估计，percentile与BCa可分歧，因此不能宣称所有环境均证明“成功与CoT无关”。注意力/熵为相关诊断，无因果操纵证明；初步把rubric入奖励出现迎合措辞等现象，也不是充分调优后证明过程监督无效。\n开源复现边界：公开README明确没有原始实验run、模型checkpoint、原始judge输出或完整研究笔记。known-issues注明原训练torch/transformers/vLLM等版本未完整记录，VERL为固定自定义构建而非任意上游版本。发布包默认judge是gpt-5-nano-2025-08-07，示例是两步smoke且gamma=1.0，不能等同论文gpt-5.4-nano-2026-03-17/300步/gamma0.95。本站未复现实验，更不能据这些Qwen2.5代理指标断言Opus5.5或Fable5.2的Hint有效性。",
+      "limits": "研究可见reflection与行动/观察的一致性，不验证私有推理或因果faithfulness。长度受成功终止影响，控制后仍有选择偏差；人审465轮且部分κ偏低。不是Hint训练实验，未测Opus5.5/Fable5.2；公开包缺原始实验轨迹和完整环境版本，未复现。",
+      "method": [
+        "在四环境训练五个Qwen2.5语言/视觉Agent主运行，采用PPO与分层GAE、环境和格式奖励；可见reflection之后才执行action。",
+        "各checkpoint采集评测轨迹，事后用固定版本judge逐轮检查观察依据、行动一致性和跨轮更新；主实验judge分不进入训练奖励。",
+        "对465轮做人工标签核验，报告各环境/维度一致率与κ；另审查没有可核场景声明、重复模板和复制观察的情况。",
+        "分开分析训练进度间共变、同checkpoint轨迹差异与单轨迹轮次退化；控制长度、排除首轮并用固定前几轮等替代统计检验。",
+        "按任务实例和轨迹重采样估计不确定性，检查高低表现组分布重叠；将注意力/熵作为相关诊断，不能当因果或可信证明。"
+      ],
+      "inspirations": [
+        "在Hint前后、删Hint重写后分别审查“观察是否支持声明、声明是否支持行动、失败后是否更新”；同时报实际成功，避免只用一个CoT综合分。",
+        "按同任务、同预算配对，并同时比较固定前几轮、共享长度范围与全轨迹；把早停成功和长失败循环分开，明确任何筛选留下的分母。",
+        "将高成功低可靠、低成功高可靠和格式合规但无可核内容单独抽样人审；用可执行局部检查辅助judge，不把奖励堆到漂亮解释上。"
+      ],
+      "reviewedAt": "2026-12-05T20:34:05.738207Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.06002",
+        "https://arxiv.org/html/2612.06002v1",
+        "https://github.com/LukasWill/tracerigor/blob/b6410ce001bc67c8a9f6315fa9c78d8cf06d9716/README.md",
+        "https://github.com/LukasWill/tracerigor/blob/b6410ce001bc67c8a9f6315fa9c78d8cf06d9716/docs/results.md",
+        "https://github.com/LukasWill/tracerigor/blob/b6410ce001bc67c8a9f6315fa9c78d8cf06d9716/docs/known-issues.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.06002",
+      "status": "pending",
+      "checkedAt": "2026-12-05T20:30:55.749917+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.06105v1",
+    "url": "https://arxiv.org/abs/2612.06105",
+    "id": "paper-duetcrafter-2612-06105",
+    "title": "DuetCrafter：让程序化部件与生成网格共享装配约束，再局部编辑",
+    "summary": "DuetCrafter按部件选择Python网格程序或原生3D生成，利用整物四视图、接触标注和ARAP局部形变组装资产。在16个对象的同模型比较中，Geo视觉评分由直接写程序的0.652升至0.822；这不是执行通过率，编辑能力目前主要由定性案例支持。",
+    "insight": "可编辑创作的控制点可放在“部件图、接触关系、变形权限、候选保留/拒绝”上，让自然语言决定目标、数值工具承担局部求解。值得分别评测程序执行、接触误差、目标编辑成功与非目标保持；整物看起来更好，不代表每个部件都能参数化编辑。",
+    "limits": "作者在16个对象上报告视觉指标，本站未复现；Geo不是执行成功率或真实碰撞率。局部编辑仅定性案例，官方代码与基准工具尚待发布；薄片接触和严重穿插仍会修错。未见Hint训练、撤Hint迁移、Opus5.5或Fable5.2实验。",
+    "dateLabel": "2026-12-03 · arXiv v1；程序化与生成式部件混合装配",
+    "evidence": "已读v1方法、实验、实现及Harness附录；核作者项目与仓库，来源核验而非复现",
+    "originalTitle": "DuetCrafter: Agentic Hybrid 3D Modeling with Geometric Tools for High-Fidelity Mesh Generation",
+    "date": "2026-12-03",
+    "checkedAt": "2026-12-05T20:30:19Z",
+    "originalDate": "2026-12-03",
+    "paperOriginalDate": "2026-12-03T17:22:03Z",
+    "paperUpdatedAt": "2026-12-03T17:22:03Z",
+    "updatedAt": "2026-12-03T17:22:03Z",
+    "firstSeenAt": "2026-12-04T10:00:01Z",
+    "lastSeenAt": "2026-12-05T16:00:01Z",
+    "tags": [
+      "混合3D建模",
+      "部件编辑",
+      "几何工具",
+      "装配图",
+      "评测边界"
+    ],
+    "authors": [
+      "Jiarui Liu",
+      "Weiyu Li",
+      "Xiao Chen",
+      "Zihao Zhang",
+      "Jiazheng Liu",
+      "Ping Tan"
+    ],
+    "topics": [
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "首发日期与版本记录",
+        "url": "https://arxiv.org/abs/2612.06105"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.06105v1"
+      },
+      {
+        "label": "v1方法、实验与实现/Harness附录",
+        "url": "https://arxiv.org/html/2612.06105v1"
+      },
+      {
+        "label": "作者原文直链项目页",
+        "url": "https://liuliujerry.github.io/DuetCrafter-project/"
+      },
+      {
+        "label": "官方仓库（代码仍标coming soon）",
+        "url": "https://github.com/LiuLiuJerry/DuetCrafter"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "DuetCrafter把程序化规则部件与生成式复杂网格接在同一装配图里，用真实表面接触和局部形变修接缝。16个对象上视觉评分提升，但未报告可复现的编辑通过率。",
+      "motivation": "纯代码难刻画复杂自由曲面，独立生成部件又容易比例不合、悬空或穿插。作者希望保留程序化规则结构与可单独替换的部件，同时让生成网格按共同几何约束装起来。",
+      "novelty": "作者主张以共享多视图、真实网格工具与关系感知装配协调混合建模。本站判断：价值在可检查的部件接口和局部修复闭环；当前证据不足以证明通用编辑可靠性或纯模型能力优势。",
+      "evidenceScope": "已读arXiv v1正文§3.1–3.3方法、§4实验与消融、§5编辑应用、§6限制，以及附录§7实现和评测、§8运行时、§9–11附加结果与Harness算法；核作者原文链接的项目页和公开GitHub仓库。未执行源码、渲染或复现实验，未播放或逐帧检验项目视频。首发2026-12-03T17:22:03Z，当前v1；reviewedAt/checkedAt是本轮阅读核验时间，不是发布日期。\n\n程序化归属依据是正文和算法明确用Python网格程序构造规则部件，且程序/配置与生成网格共同保存在装配图中；不是因“3D生成”关键词归类。复杂部件的原生生成过程对Agent仍不透明，因此整个资产不能统称完整参数化CAD。slot/hang使用真实渲染接触标注并反投影求刚体位姿，fit先调整姿态和比例，必要且获准时做ARAP；对每个候选须检查并明确接受/拒绝，变形权限和依赖关系限制改动范围。\n\n主表同16个代表对象，覆盖角色、动物、家具、建筑等。Agent基线使用GPT6-Astra(high)，另测本系统GPT6.1-Sol(high)；整物与部件四视图均由gpt-image-2接口生成。Astra版本Geo/Aes/Sem为0.822/0.815/0.844，直接程序化GPT-Astra为0.652/0.593/0.815；这些是四个统一缩放、灰模正交渲染的视觉评估，不是任务执行成功率、毫米接触误差或真实碰撞检测比例。VLM每轴1–10分再按(s-1)/9归一化；所读评价说明未明确judge的实际模型版本或重复打分方差。CLIP-T/CLIP-I另用100×2.5尺度，不能当百分比。未见独立的隐藏编辑测试、总体执行失败分母或统计显著性检验。\n\n同16对象、Sol骨干消融：Full Geo0.785；单视图0.681；去contact0.674；去ARAP0.770。去ARAP的Sem0.867略高于Full0.859，说明减少穿插与维持轮廓可能权衡，不能称所有指标一致提高。论文自述薄片/杂乱部件的接触标注可错，严重穿插可导致不正确修复。原生部件生成基线输入接口不同；部分布局模块未发布时由Astra提供盒子，不能视为严格同信息量的纯模型排名。\n\n§5只有南瓜角色连续两轮局部编辑，第二轮保留第一轮短外套；证明所示案例可增量修改，不足以量化普遍成功率、非目标保持率或重生成确定性。附录另给绑定与行走定性演示，本轮未独立播放核验，也不因此把人体动作生成归入code2motion。\n\n原生3D骨干Step1X-3D用约65万资产四视图训练27000步，再SMD蒸馏6000步成4次Euler条件评估；这是几何生成器训练，不是语言Agent的Hint/RFT或CoT蒸馏。运行时在单H100上计几何和纹理生成，正文称装配占最大记录开销，生成第二；本条不推算未核图表数值或声称整系统四倍加速。论文未包含Opus5.5、Fable5.2、Hint移除或无Hint迁移实验，本站行动提示建议仍待独立验证。\n\n项目页和仓库公开可读，但仓库README仍写official code is coming soon；有src目录不等于可运行方法已发布。附录称基准与评价工具将发布，本轮未取得对应可执行评测包。verified仅指上述公开来源核验。",
+      "limits": "作者在16个对象上报告视觉指标，本站未复现；Geo不是执行成功率或真实碰撞率。局部编辑仅定性案例，官方代码与基准工具尚待发布；薄片接触和严重穿插仍会修错。未见Hint训练、撤Hint迁移、Opus5.5或Fable5.2实验。",
+      "method": [
+        "从单张参考图生成整物四视图，解析部件和装配依赖；规则部件写Python网格程序，复杂部件由带整物上下文的四视图驱动原生3D生成。",
+        "将部件组织为父子树与邻接接触边，用slot、fit、hang区分接口对齐、贴合和悬挂；共享部件复用网格，独立分支按依赖并行生成。",
+        "在真实网格渲染上标注接触区域，反投影为表面点后求刚体对齐；确认穿插且允许形变时，将多视图控制点转为ARAP局部约束。",
+        "每次装配后重渲染并明确保留或拒绝候选。局部编辑先改目标部件四视图、重生成并重装配，再调整其子部件位置。",
+        "以Step1X-3D为原生几何骨干做四视图训练，再用SMD蒸馏成四步学生；在16个对象上比较混合系统与代码、部件生成基线并消融几何工具。"
+      ],
+      "inspirations": [
+        "把行动提示写成带前提的工具策略：先识别接口，再对齐；只对获准变形部件修穿插，每次候选须保留或拒绝。固定工具预算对照笼统“再检查”。",
+        "建编辑测试时同时测目标变化和非目标保持，并记录脚本可执行率、接触/穿插误差与视觉分；对生成网格不要把可替换部件等同可参数化修改。",
+        "先定位整条工作流的耗时：本文装配开销高于生成。分别计图像规划、网格生成和修复时间，避免把四步生成器直接宣传为整条Agent同倍加速。"
+      ],
+      "reviewedAt": "2026-12-05T20:30:19Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.06105v1",
+        "https://arxiv.org/abs/2612.06105",
+        "https://arxiv.org/html/2612.06105v1",
+        "https://liuliujerry.github.io/DuetCrafter-project/",
+        "https://github.com/LiuLiuJerry/DuetCrafter"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.06105",
+      "status": "pending",
+      "checkedAt": "2026-12-05T20:30:55.749917+00:00"
+    }
   }
 ]
