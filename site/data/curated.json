@@ -41617,5 +41617,252 @@
       "status": "pending",
       "checkedAt": "2026-12-08T02:29:22.791110+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.08251v1",
+    "url": "https://arxiv.org/abs/2612.08251",
+    "id": "paper-off-policy-hindsight-distillation-2612-08251",
+    "title": "OPHD：学生不再采样，复用教师轨迹做同前缀回顾蒸馏",
+    "summary": "同尺寸GRPO教师先训练再给旧轨迹逐token评分，学生只回放。Qwen3-8B混合三域mean@4均值35.7→38.9，训练步时约GRPO的1.15倍；一般QA仍有退化。",
+    "insight": "不必把参考答案塞进Hint：可让训练后的教师在相同前缀上重评分。关键是明确轨迹由谁生成，保留生成时概率，并把新增解题与原可解退化、学习率及完整训练成本一起比较。",
+    "limits": "未复现；仅Qwen3-8B、单训练seed、二元任务。学生学习率不完全配平，一般QA退化；需权重与log-prob访问，未验证Opus5.5/Fable5.2或推理成本下降。",
+    "dateLabel": "12月04日 arXiv首发（v1）；本轮完成方法解读",
+    "evidence": "已实读v1方法、实验、限制与附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "Off-Policy Hindsight Distillation",
+    "date": "2026-12-04",
+    "checkedAt": "2026-12-08T08:22:41Z",
+    "originalDate": "2026-12-04",
+    "paperOriginalDate": "2026-12-04T19:51:26Z",
+    "paperUpdatedAt": "2026-12-04T19:51:26Z",
+    "updatedAt": "2026-12-04T19:51:26Z",
+    "firstSeenAt": "2026-12-08T04:00:01Z",
+    "lastSeenAt": "2026-12-08T04:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "off-policy",
+      "轨迹回放",
+      "过程监督",
+      "同前缀蒸馏"
+    ],
+    "authors": [
+      "Sarthak Harne",
+      "Yash Pandya",
+      "Akshay Nambi"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.08251"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.08251v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.08251v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "教师先在自己的轨迹上学习，再回头逐token指导学生；学生不用重新采样，也不读取额外答案Hint。",
+      "motivation": "稀疏成败分数难定位长轨迹错误；常规先训教师再采学生轨迹又重复支付生成成本。",
+      "novelty": "作者主张以同前缀权重更新提供回顾监督，减少重复采样；本站判断其价值是明确的行为策略与成本账本，尚不能推广为所有off-policy更优。",
+      "evidenceScope": "阅读范围：本轮实读arXiv v1全文§3方法/算法1与公式1–15、§4数据和训练设置、§5主表2–5、§6退化及消融、限制和附录A–C（逐数据集表9、超参表10–11、公开行动/答案示例）。未查看图像像素、执行源码或复现实验；附录示例明确省略think全文，不尝试取得隐藏推理。首发2026-12-04T19:51:26Z，仅v1；本轮checkedAt/reviewedAt不改写发表日期，verified只指来源核验。\n\n教师、学生与Hint位置：所有主实验从相同Qwen3-8B checkpoint开始，训练与验证都为thinking mode。OPHD教师是持续用GRPO更新的同尺寸模型；MOPHD各域一个同尺寸教师。学生和教师每次评分读取完全相同的任务及轨迹前缀，不额外给教师答案、参考解或skill库。所谓hindsight来自已在这些batch上更新后的教师权重，不是把未来环境信息写进prompt。用户模拟器另为FP8 Qwen3.8-27B，只用于AReaL-τ²/τ²交互，不能误认教师。未给可锁定的模型commit；没有Opus5.5/Fable5.2实验。此法需要可训练权重及token log-prob访问，不能直接推断闭源教师接口可套用。\n\n行为策略与学习信号：每窗口L=8，教师逐batch生成8条/题轨迹、得到二元环境/答案验证奖励并做GRPO，同时保存生成时教师log-prob。窗口末冻结新教师，学生按原顺序重放这些轨迹，训练时没有自己的新rollout；后续窗口教师和学生分别延续各自权重，不重同步。D为冻结教师与当前学生log-prob差，截断到±C后除C（C=.005），只对模型生成token施加损失，prompt和工具返回被mask。D版只用D；V+D版用A+|A|D，保持原GRPO组内优势A的符号，不等同每个失败轨迹都必定负奖励。重要性比为当前学生/当时生成教师的概率并用PPO clip；相同前缀并不让教师轨迹变为学生on-policy，也不证明完整状态分布偏移被无偏消除。该方法不是成功轨迹SFT或仅删Hint的RFT，保留正负轨迹。附录超参表PPO行的“fully on-policy”不能覆盖正文明确的学生off-policy定义。\n\n任务、筛选与评测：IF训练1720题、搜索NQ1045+Hotpot1882、ATC999；所有训练集先用base每题8次采样，仅留成功1–6次的题，因此排除原本全错和全对题，不能断言救活最难全错训练样本。混合训练取IF1000+Search1001+ATC999共3000题。验证IF为Nemotron500+IFBench300；搜索7套各至多128题（Bamboogle125）；ATC为AReaL留出100、Airline50、Retail114、Telecom114。每题4次独立rollout取mean@4，不是至少一次成功的pass@4；域内各数据集等权，再对3域等权，整体38.9不是13数据集或所有题直接合池均值。表9标准误跨prompt，不能当跨训练seed置信度。\n\n成绩与选择：表2 MOPHD(D)混合3域均值38.9，对GRPO35.7、MOPD36.9；IF44.6、Search37.0、ATC35.1，优势并非每域均优于所有基线。单教师V+D整体38.2，ATC域38.35对GRPO29.9约+8.5点；这里ATC含AReaL与3个τ²集合，不能窄写成只在官方τ²三域平均提升。单域V+D为IF42.4/搜索38.5/ATC39.8，对应GRPO38.2/36.9/34.3。论文说每run在最终validation checkpoint评测；Mix共186更新，每20步验证到180，所以报告最后验证点，不宣称独立新盲测。主总体基线按表2约29.3；附录表9的base Overall单元显示0，与表2不一致，未采用该异常单元。\n\n成本与非等超参：1节点8张B200，batch32×8rollouts；IF53步、Search91步（均1epoch），ATC62步/Mix186步（2epochs）。最大response含think：IF/Search16384、ATC/Mix24576；prompt分别2048/8192。MOPHD(D)平均步时1.15×GRPO，MOPD1.99×；V+D混合1.19×、单域1.19–1.24×。比较计入同尺寸GRPO教师预训练和单独学生采样成本；有现成大教师或不同硬件时账本会变。1.15×是多花约15%训练步时，不是节省15%，也不是推理token/工具成本下降。学生学习率并不完全配平：基线和教师1e-5，V+D混合3e-5、IF/Search5e-5、ATC2e-5；MOPHD(D)3e-5。不能把全部收益归于单一监督公式或宣称严格等预算因果对照。\n\n退化与可迁移证据：混合MOPHD(D)在未训数学/代码均值由base63.4/47.6到71.3/55.6，但一般QA62.9→60.3；GPQA59.5→56.3、SciKnow59.0→55.5，MBPP+59.3→59.1、HumanEval+80.5→78.8也有退化。没有逐题原可解/新救活配对分层，不能写“不遗忘”或全部能力增强。最终学生不依赖外加参考Hint，属于无辅助prompt条件的训练后能力变化，但不是先带文本Hint再删除的干预实验。只有一个8B模型、每配置一个训练seed、二元可验证任务，开放式任务/更强模型迁移未证。\n\n机制证据边界：Search随机打乱token分数后31.2接近base29.9、完整D37.6，反转符号0，支持分数位置和方向在该设置有作用。另让学生新采样的对照37.1，比回放37.6略低且多一轮采样；差距小、单seed，不证明off-policy普遍优于on-policy。窗口大小在IF/Search的趋势不同。Gap单独37.0、Learning34.8，组合37.6，不能仅把作用解释为教师“学到了正确步骤”。每千think token的不确定词频在若干域升高；混合增量CI跨0，词频不是CoT质量或因果机制验证。附录行动示例为挑选的训练日志，未作为总体逐步正确率证据。\n\n资源范围：arXiv摘要/全文均HTTP200；对应HF paper页HTTP404。原文未给可核的本方法独立实现/模型仓库链接，不把文献中的通用框架仓库充作已发布代码，也未进行资源复现验收。",
+      "limits": "未复现；仅Qwen3-8B、单训练seed、二元任务。学生学习率不完全配平，一般QA退化；需权重与log-prob访问，未验证Opus5.5/Fable5.2或推理成本下降。",
+      "method": [
+        "同一Qwen3-8B初始化教师与学生，教师按8步窗口逐batch做GRPO，并缓存轨迹、奖励和生成时概率。",
+        "冻结窗口末教师，在与学生完全相同的前缀上评分；截断并归一化token log-prob差。",
+        "学生按时间顺序回放，用当前学生/生成教师概率比和PPO截断更新，训练零学生rollout。",
+        "可仅用token分数，或保留结果优势符号来重分配信用；多域版每域独立教师、学生累积梯度。"
+      ],
+      "inspirations": [
+        "同题比较参考Hint、同前缀教师与无教师回放，统一学习率、训练/推理预算，再按原可解和全错题分层。",
+        "缓存生成模型版本与token概率；重要性加权和同前缀评分应分开消融，不能靠RFT名称判断on-policy。",
+        "把一般QA、代码旧题退化作为保留能力门槛；不确定词频只作描述，不替代任务成功或因果评估。"
+      ],
+      "reviewedAt": "2026-12-08T08:22:41Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.08251",
+        "https://arxiv.org/html/2612.08251v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.08251",
+      "status": "pending",
+      "checkedAt": "2026-12-08T08:26:01.713339+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.08318v1",
+    "url": "https://arxiv.org/abs/2612.08318",
+    "id": "paper-simple-rewriting-skills-2612-08318",
+    "title": "优化Hint前先测无Hint：简单重写在三题族留出测试胜过Agent搜索",
+    "summary": "在GPT-5.5的三类文件任务中，简单重写skill通过28/30或25/30次留出测试，三种搜索各16/30，无skill为29/30。不能推出所有skills无用；推理仍加载skill，模型权重未更新。",
+    "insight": "先量化任务Agent无skill已能解决多少，再判断指导值不值得优化。门控除成功率外还需检查错误规则及同义重述，否则任务被模型自行救回，会掩盖Hint仍然有错。",
+    "limits": "未复现；仅4个任务、3题族留出且每臂5run。预算、门控和可见训练项不齐，检验独立性与verifier有局限；推理仍加载skill，无权重训练或撤Hint迁移证明。",
+    "dateLabel": "12月04日 arXiv首发（v1）；本轮完成方法解读",
+    "evidence": "已实读v1方法、实验、限制与附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "Do Agents Need Optimized Skills? Simple Rewriting Beats Agentic Optimizers for Coding Agents",
+    "date": "2026-12-04",
+    "checkedAt": "2026-12-08T08:22:41Z",
+    "originalDate": "2026-12-04",
+    "paperOriginalDate": "2026-12-04T21:10:09Z",
+    "paperUpdatedAt": "2026-12-04T21:10:09Z",
+    "updatedAt": "2026-12-04T21:10:09Z",
+    "firstSeenAt": "2026-12-08T04:00:01Z",
+    "lastSeenAt": "2026-12-08T04:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "Skill",
+      "无提示基线",
+      "错误提示修复",
+      "成本控制"
+    ],
+    "authors": [
+      "Akhil Kasturi",
+      "Sahil Sen",
+      "Elias Lumer",
+      "Vamse Kumar Subbiah"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.08318"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.08318v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.08318v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "有些任务强模型本来就能做；教师线索和搜索未必胜过简单改写，错误Hint还可能压低成功率。推理仍加载skill，模型权重未更新。",
+      "motivation": "只看优化后的成功率，容易把模型已有能力当作提示收益，也看不到坏规则被模型绕过却仍留在skill中。",
+      "novelty": "作者主张先测无skill与简单重写再投搜索；本站判断最有价值的是分离已有能力、规则修复与留出收益，结论仅限低提升空间的小样本。",
+      "evidenceScope": "阅读范围：本轮实读arXiv v1 §3–6、主表1–4、限制及附录A–G（每臂配置、错误规则、item构造/切分、逐题计数、成本、统计检验、版本）。未看图像像素、运行实现或复核真实产物。仅v1，首发2026-12-04T21:10:09Z；checkedAt/reviewedAt是本轮核验时间。verified仅指来源核验。\n\n角色与Hint条件：优化器、OPSD教师、学生编辑Agent和任务Agent均用GPT-5.5，pi0.73.1；模型经OpenAI-compatible gateway，temperature未设、provider默认、无seed，GPT-5.5默认reasoning。本文OPSD是作者实现的“教师先试改skill，再给学生线索”的优化器臂，不是通过token蒸馏训练LM权重的OPSD论文算法。教师给学生最多1200字节的clue，仅≤3条触碰文件路径、prioritize/deprioritize标签、train/validation分数变化；无文件内容、命令或patch。教师自己的改动不直接保留，学生从独立skill副本试改。线索在编辑skill时可见；评测任务Agent仍加载最终skill，未训练新权重，没有删Hint后权重迁移或Opus5.5/Fable5.2证据。\n\n比较臂与预算：pi search是一次无教师Agent搜索，可测一个train item一次，session上限5分钟；OPSD先教师后学生且session cap25分钟。因每run仅一轮，教师“历史尝试”始终为空；55个OPSD run中13个教师没改文件，均在original组，9个学生收到无教师clue、4个只收SKILL.md降优先级；split组教师都改过文件。causal-Q最多3个单文件试写打分，再选均值train增益最高的文件重新写，非复用最佳probe内容。SkillOpt使用官方trainer commit8a4c96a，一epoch、只改SKILL.md，最多3 analyst rounds；PromptChain每文本文件分析后统一重建一次candidate，可改脚本。两者“简单”不等于只有一次模型调用。no-skill臂关闭skill单次解题。每任务Agent/verifier各300秒；optimizer预算与gate不一致，不能当相同预算的算法消融。\n\n任务与切分：只有4个SkillsBench任务：辨伪引用、PDF表格对电子表格、举重Dots表、offer letter模板，虽由coding agent完成，不是覆盖软件开发的广泛编码基准。original组在同一原题v0优化、门控、测试，不能作为留出泛化。split仅引用/举重/offer三题族，各7个item：v1/v2训练、v3门控，v0和v6最终测试，v4/v5预留。SkillOpt/PromptChain同时看两train item，pi/OPSD/causal-Q按replicate只测其中一个，信息预算不齐。每臂每题族5个随机run，共15个最终skill×2测试=30次结果；不是30独立题族、不是375留出题。375总run=200原始优化+80原始no-skill+75 split优化+15 split no-skill+5完整SkillOpt配方；另有筛查/规则绑定检查，不混作主结果分母。\n\n主要成绩与退化：split最终PromptChain28/30=93%、SkillOpt25/30=83%，3种agentic优化器各16/30=53%；no-skill29/30=97%，最好优化器对no-skill差异并不显著，不能称所有skills无用。offer letter中pi/OPSD/causal-Q分别4/2/1次通过（各/10），no-skill9/10，提示错误指导可造成任务退化；引用也各5–8/10低于no-skill10/10，但没有大规模原可解样本分层。只有举重和offer的错误规则较稳定绑定，重写臂合计移除19/20；pi+OPSD合计10/20、causal-Q2/10。此处/20是两臂×两题×5skill，不与/30测试分母混用。引用规则25个最终skill全部保留，说明通过不等于错误规则已去除。\n\n门控与内容审计：original初始已经通过152/200，200次run只接受1次编辑，193次前后判定不变；3题的75个错误指令起点中40/74候选删除指令，但0接受，最终75份都仍含错误指令。所读到的45次“看到坏指令仍通过”轨迹仅来自SkillOpt臂日志，不概括为全部臂均有完整轨迹。split中pi/OPSD真正移除绑定规则的候选都获门控并通过两个测试，较低修复率主要在候选阶段；这是所采样设置的现象，不是普遍因果定律。作者手查错误规则同义改写，有代码docstring/示例重新带回错误规则的案例，所以删关键词不是充分验收。\n\n分数和统计限制：每run两个测试共享同一个最终skill，作者Fisher检验当30次独立且未多重校正，论文自行承认p值偏乐观；不能直接把0.0009/0.025当稳健跨题族显著性。引用规则在单独binding检查与优化内表现不同，内部门控24/25初始通过，外推受限。举重verifier只查预期函数公式存在，不执行公式；原始offer v0使用substring，20可被2024包含，均可能假阳性。构造item经过oracle/positive-control、69次verifier检查，仍不等于产物全面正确。业务部署建议来自公开任务，不存在真实生产任务收益验收。\n\n成本与模型比较：split每run平均分钟为PromptChain10.4、SkillOpt6.7、pi8.3、OPSD12.5、causal-Q14.5、no-skill1.9；是优化与评测整run开销，不是优化后每次部署推理时延。original OPSD28.1分钟、pi11.1分钟，分别29/40与31/40最终通过，教师线索没有带来额外通过；教师与更长session cap同时引入。表11 task-agent token多臂未记录，original pi/OPSD optimizer token只是下限，不能做完整token或美元成本排行。SkillOpt完整4epoch+slow/meta配方只测举重，10/10测试同通过，24.5对单epoch5.7分钟，不代表所有任务已等预算调参。no-skill另外GPT-6 Sol/GPT-6 Astra/GPT-5.1仅原始4任务各5run；Sol和5.1 thinking off、Astra low、5.5默认，不是严格同effort模型排名。\n\n可推广性与资源：结论限定强模型已能无skill解决的少数任务和人工构造坏规则；难任务、更多轮搜索、更强老师、跨题族迁移或必须使用skill的任务未证。原文称代码、初始skill和日志将在发表时释放，未给本研究可核发布仓库；HF论文页404，正式来源仅arXiv，不把依赖框架网址当完整复现实物。",
+      "limits": "未复现；仅4个任务、3题族留出且每臂5run。预算、门控和可见训练项不齐，检验独立性与verifier有局限；推理仍加载skill，无权重训练或撤Hint迁移证明。",
+      "method": [
+        "从空skill、显式错误指令或貌似合理的错误规则出发，比较3种Agent搜索、2种重写与无skill。",
+        "教师引导臂先用GPT-5.5试改，只给学生文件路径、优先级和分数变化，不共享补丁内容。",
+        "三题族分开训练、门控和两个留出item；每臂每题5次run，同时记录错误规则是否改写后仍残留。",
+        "按最终测试、每run时间和内容检查比较；明确最终skill仍在任务推理时加载，模型权重没有更新。"
+      ],
+      "inspirations": [
+        "同一批题先测无Hint、原Hint和改写Hint，只有无Hint失败且有效Hint能救回的子集才检验优化上限。",
+        "把错误规则的语义审查与任务门控并列，连同代码示例/docstring检查，避免仅删关键词造成假修复。",
+        "统一可见训练项、搜索时限和推理预算，按最终skill或题族聚类统计，分别报告救活与原可解退化。"
+      ],
+      "reviewedAt": "2026-12-08T08:22:41Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.08318",
+        "https://arxiv.org/html/2612.08318v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.08318",
+      "status": "pending",
+      "checkedAt": "2026-12-08T08:26:01.713339+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.08678v1",
+    "url": "https://arxiv.org/abs/2612.08678",
+    "id": "paper-harness4d-2612-08678",
+    "title": "Harness4D：用几何审计和回滚约束可编辑4D场景",
+    "summary": "从单目视频生成可编辑Blender场景，以遮挡追踪、分组碰撞审计和版本回滚约束修正。Drive-20片均穿插指标78.23%降至9.48%；双方执行率均100%，且几何通过不等于力学稳定。",
+    "insight": "把不可见状态记为未知，分开检查表面相交与实心包裹，再将验证回执绑定最终产物；对代码创作，比只看一张好看的截图更能定位隐性退化。",
+    "limits": "未复现；40片分两队列，后处理部分增益区间跨0、背景会变差。几何审计不保证力学稳定；专用内核尚未统一集成，仓库404，仍需冻结后新视频验证。",
+    "dateLabel": "12月05日 arXiv首发（v1）；本轮全文解读",
+    "evidence": "已读v1方法、主实验、负结果与附录逐片ledger；verified仅指来源核验，未运行Blender或复现。明确执行成功、几何审计、视觉评分和动力学稳定性的不同证据。",
+    "originalTitle": "Harness4D: Closed-Loop 4D Perception, Physical Verification, and Interaction-Specific Refinement for Agentic Monocular Real2Sim",
+    "date": "2026-12-05",
+    "checkedAt": "2026-12-08T08:25:09.244954+00:00",
+    "originalDate": "2026-12-05",
+    "paperOriginalDate": "2026-12-05T08:13:00Z",
+    "paperUpdatedAt": "2026-12-05T08:13:00Z",
+    "updatedAt": "2026-12-05T08:13:00Z",
+    "firstSeenAt": "2026-12-08T04:00:01Z",
+    "lastSeenAt": "2026-12-08T04:00:01Z",
+    "tags": [
+      "Agent systems",
+      "Blender",
+      "可编辑场景",
+      "几何验证",
+      "回滚",
+      "Real2Sim"
+    ],
+    "authors": [
+      "Hao Lou",
+      "Chengyu Zhang"
+    ],
+    "topics": [
+      "code2-3d",
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.08678"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.08678v1"
+      },
+      {
+        "label": "arXiv v1方法、表格与附录",
+        "url": "https://arxiv.org/html/2612.08678v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "让Agent写可编辑Blender场景，并用全时段抽样审计与版本回滚约束修正；可回放、好看、无穿插和动力学稳定需分开验收。",
+      "motivation": "单目遮挡和深度歧义会让能运行的程序产生错误大小、实心杯吞物、浅轮廓或碰撞；一张透明预览也可能掩盖真实导出的背景问题。",
+      "novelty": "作者主张把4D感知、几何查验和可追溯回滚接入代码生成。本站判断：产物版本与证据绑定值得迁移，但部分后处理收益未显著，也未证明力学稳定。",
+      "evidenceScope": "阅读范围：本轮实读arXiv v1全文§3方法、§4.1–4.6、§5限制、表1–8与附录A/B逐场景ledger；阅读图注但未观看视频或检查图像像素，未执行代码、下载模型或复现实验。v1首发2026-12-05T08:13:00Z，原页仅一个版本；本轮收录/checkedAt不是发表日期，verified仅代表公开来源核验。\n\n产物与模型：目标是从单目RGB生成原生bpy程序和可编辑.blend，包含语义实体分组网格、材质/灯光/相机、姿态与关节或shape-key轨迹，不是只输出扩散视频。Stage I编码模型原文明确gpt-6-astra；Stage II由GPT-6.2-Sol看16个均匀源帧、父场景回放和mesh inventory后作模块修正。正文未给可锁定API日期快照或请求ID。没有Opus5.5、Fable5.2教师实验，没有学生训练或撤Hint评测；不能把推理工具编排收益当无辅助迁移。可编辑产物结构是作者方法说明，未独立加载.blend或验收交互编辑。\n\n第一阶段：obs4d组合VGGT-1B点图/相机、SAM2.1实体分割及颜色拆分、CoTracker3（双向LK备用）追踪。深度边缘先侵蚀；遮挡区间以NaN记录不伪补坐标，只保留前后质心、可能遮挡物与位移；另记录实体包围盒相距4cm内区间。数值数组供程序读取，Agent可按需track4d细分追踪。先给12个均匀锚帧及最多4个运动峰/遮挡边界等事件，分两步按需取帧。\n\n审计与提交：check4d在保存的.blend上最多均匀抽48个时间点，不是连续时间的完备物理证明。按顶层EntityGroup分组，豁免静态组内接缝，检查组间及运动关节子部件；双向内部深度大于5mm才标穿插。无表面相交的大小物体用5个内部样本、6条轻微扰动射线的奇偶交点检测实心包裹；空心Solidify杯的双层壁可区分。预览采用真实RGB而非透明膜，白色工作室背景和相机不可见支撑平面与评测一致，再用CIE Lab边界亮度/色度阈值检查浅轮廓。DONE必须有与最终.blend SHA256完全匹配的最新check4d回执；哈希证明查验版本对应，不证明诊断无漏报。Stage I上限12轮/每片3美元API预算。\n\n冻结父场景后的修正：Stage II各分支从同一SHA锁定父场景出发。8个源帧拟合、8个交错偶数帧验证，16个奇数源帧报告诊断，4个评测相机在选择时封存。C/D/F/T按接触、形变、取景尺度、材质外观顺序修改；M沿父节点最多320个顶点以源相机射线可见性修遮挡。Meta gate拒绝相交pair-frame增加、源轮廓IoU降幅大于.015、EdgeF1降幅大于.025或前景ΔE恶化大于1的分支，再按源相机加权分排序，最佳增益不足.003退回父版；源相机门槛不保证四个新视角都变好。\n\n队列和分母：主实验是MVOIK-4D的Drive-20与Core-20，40片互不重叠。Core按刚性接触/关节/形变拓扑/长遮挡4族各5片。Drive用4×H200，Core用RTX A6000；不能把不同队列、硬件、评价阶段或额外机制套件混成40片统一均值。另有12果切及4跨类对照、6按压、2抓取、4剥皮及20刚体/24开合保护对照；专用套件片号与主队列有复用，不是再加全部条目得到独立总样本。Core保留3个到轮数上限但仍可回放的场景，20片49次check4d；8个Stage II分支=160逻辑评测/64不同渲染，未触发的场景仍在分母。\n\n主结果与执行边界：Drive主表所有程序Agent同gpt-6-astra、每片3美元上限，但实际Mini-BVB平均6.30轮/0.67美元，Harness v2为10.15轮/1.70美元；上限相同不等于实际token、工具、GPU或总费用相同。两者20/20执行成功都是100%，因此本文没有提高这项执行率。作者报告check4d片均组间穿插指标78.23%→9.48%，16/20片所审帧为0；实心包裹17.71%→.42%，19/20为0。这是几何采样审计指标，不能当失败视频占比或安全成功率。表7仍有0094穿插6.2→10.4%、包裹4.2→8.3%的退化；薄片折叠和卡片交错是主要剩余问题。\n\n视觉和语义：Drive四视角GT前景mask内PSNR14.34→15.03（配对+.69dB，95%CI[.23,1.31]），masked LPIPS.1933→.1767。未mask PSNR14.01→13.45反降，作者认为白背景占比及物体缩小会奖励错误结果，故不能说全指标领先。V-JEPA vision.8528→.9003是表征相似性；Dual-VQA由gpt-5.4-mini评54问，正文保留率51/52=98.08%，另准确率94.44%，不是98.08%的全部视频成功。轮廓可辨改善CI[-.74,24.17]跨0。Core的Relation/Deform用GPT-6.2-Sol对16帧四视角给0–10分，6.96/7.91是模型裁判分不是成功率，也不同于HAT-4D的Qwen裁判尺度。FVD按20片×4视角的80渲染clip计算，不是80独立源视频；报告5000次场景级bootstrap，不是5000个新实验。\n\n后处理负结果：Core FTCD比父版Relation+.225（CI[-.038,.513]）、Deform+.050（CI[-.063,.163]）均跨0；C/D各只触发2/20，不能宣称已证显著普遍改善。外观模块让前景ΔE24.32→20.44，却将背景RGB误差.32→25.29；Meta回滚后21.46仍差于父版。接触/形变分别多4/27个相交pair-frame，Meta拒绝这些退化把总数4644恢复到父版4613，并改善源IoU/EdgeF1；四视角FVD父版441.1、FTCD445.1、Meta451.3变差。M只触发3/6遮挡片，单次裁判也波动；这些不是稳定泛化或整体收益保证。\n\n专用机制和物理外推：果切G59→G62各阶段不均单调，G60时序误差改善却把8片×32帧的肉片交叉67/256增至124/256；G61回落12/256，G62在5个改动实例上以刚体SLERP避免线性顶点混合收缩。4个单mesh果切选择不处理，尚无真正单mesh切割；时序分母6片、速度7片、闭合117/152、视觉12片/Long11片不可合并。按压压缩仅3个可测片，抓取只两个指定片；保护路由让20刚体/24开合对照不动不是全部目标质量证明。完整G61/62、G64/65仍待集成统一Stage II。Bullet的9扰动/5提议上限中固定调度与反馈Agent得到同样轨迹，说明该控制主要来自工具而非调度智能；MuJoCo反事实抓取仍因间隙/摩擦滑落。几何贴合与可回放关键帧不证明力闭合、摩擦或可用于机器人训练的动态稳定性。\n\n实验选择与成本局限：附录帧数比较Astra只在共同成功17片报配对指标，24帧整体成功17/20；另Sol仅18共同成功片。不能以此得出16帧在任意场景最优。12+4原始策略相交指标48.75→60.31%，闭环后结果不能归因于加帧单组件。新视频上冻结提示、门槛和内核并做多次裁判验证被作者列为未来工作；本轮没有独立跨域留出、重复Agent种子或端到端GPU/感知/后处理成本审计。\n\n资源状态：arXiv摘要/全文本轮HTTP200；正文仍写代码和审计ledger将发布，所列GitHub zcychar/Real2SimAgent本轮404，HF paper页亦404。因此不声明已开源可复现，不把404链接列为已核正常内容源；两项失败保留独立记录。",
+      "limits": "未复现；40片分两队列，后处理部分增益区间跨0、背景会变差。几何审计不保证力学稳定；专用内核尚未统一集成，仓库404，仍需冻结后新视频验证。",
+      "method": [
+        "提取深度、实体和轨迹；遮挡坐标记为NaN，保留前后状态。按12个均匀帧加最多4个事件帧指导代码生成。",
+        "gpt-6-astra编写原生bpy场景；在最多48个时间点检查分组穿插、实心包裹、真实RGB背景和轮廓对比。",
+        "提交前核对最终.blend与审计SHA一致；冻结父版，再按源帧修接触、形变、取景、外观和遮挡记忆。",
+        "只用源相机证据筛选分支；碰撞增加或源轮廓/颜色退化则拒绝，收益不足退回父版；四个测试视角不参与选择。",
+        "分别评估20片Drive、20片Core及小规模专用内核；报告执行率、前景画质、模型裁判和几何检查，不合成单一成功率。"
+      ],
+      "inspirations": [
+        "把编译/执行、前景画质、遮挡记忆、碰撞和力学稳定分开计分；验证图像应走与正式导出一致的RGB路径。",
+        "每次编辑从冻结父版分支，留存完整场景回归检查和产物哈希；局部接触修好也要检查其他实体是否新增碰撞。",
+        "对不可见状态保留未知和弃权；把模块触发数、未改动对照与真实新场景留出分开报告，避免挑成功修复当泛化。"
+      ],
+      "reviewedAt": "2026-12-08T08:25:09.244954+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.08678",
+        "https://arxiv.org/html/2612.08678v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.08678",
+      "status": "pending",
+      "checkedAt": "2026-12-08T08:26:01.713339+00:00"
+    }
   }
 ]
