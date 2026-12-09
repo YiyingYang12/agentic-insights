@@ -42345,5 +42345,315 @@
       "status": "pending",
       "checkedAt": "2026-12-09T08:22:58.527Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.13675v1",
+    "url": "https://arxiv.org/abs/2612.13675",
+    "id": "paper-oscp-state-change-2612-13675",
+    "title": "OSCP：把成功轨迹的未来状态变化变成训练监督，推理时不再提示",
+    "summary": "OSCP用确定性环境状态差分构造成功轨迹的未来变化标签，与RL联合训练同一行动模型。Qwen2.5的ALFWorld无辅助测试成功率75.1→84.6，WebShop68.1→73.9；不是让学生推理时再看未来Hint。",
+    "insight": "值得借鉴的是把行动建议转成可核对的状态变化，而非模仿整段教师动作；先拆标签特权、成功筛选和时序价值，再检查撤辅助后的任务成功及原可解损伤。",
+    "limits": "未复现；需环境结构化状态且各环境分别训练，未分层测原可解损伤。Pick2退化，40.6%仅训练阈值样本节省；无Opus5.5/Fable5.2或跨环境无辅助迁移实证。",
+    "dateLabel": "12月08日 arXiv首发（v1）；本轮补全方法解读",
+    "evidence": "实读原始HTML方法、实验与所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-09T14:29:37.972443+00:00",
+    "originalDate": "2026-12-08",
+    "paperOriginalDate": "2026-12-08T18:54:25Z",
+    "firstSeenAt": "2026-12-09T10:00:01Z",
+    "lastSeenAt": "2026-12-09T10:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动与验证",
+      "特权信息",
+      "证据边界"
+    ],
+    "authors": [
+      "Yaoyin Zhang",
+      "Chongjun Tu",
+      "Zhibo Wang",
+      "Wei Cheng",
+      "Shuang Li",
+      "Difan Zou",
+      "Gang Yu"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.13675"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2612.13675v1"
+      },
+      {
+        "label": "既有HF作者摘要线索（保留历史来源）",
+        "url": "https://huggingface.co/papers/2612.13675"
+      },
+      {
+        "label": "作者项目页与论文/代码回链（资源页面核验）",
+        "url": "https://zyy182.github.io/OSCP/"
+      },
+      {
+        "label": "作者GitHub README与发布范围（未执行）",
+        "url": "https://github.com/zyy182/OSCP"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.13675v1"
+      },
+      {
+        "label": "ALFWorld公开权重元数据与文件清单",
+        "url": "https://huggingface.co/api/models/yaoyinZhang/OSCP-Qwen2.5-7B-Instruct-ALFWorld"
+      },
+      {
+        "label": "WebShop公开权重元数据与文件清单",
+        "url": "https://huggingface.co/api/models/yaoyinZhang/OSCP-Qwen2.5-7B-Instruct-WebShop"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "只在训练时预测成功轨迹的有序状态变化；行动测试不看未来标签，ALFWorld成功率75.1→84.6。",
+      "motivation": "终局奖励太稀疏，下一观察预测又含大量重复信息；希望从已有成功交互中抽取更直接的行动监督。",
+      "novelty": "作者主张：成功后缀的有序变化比完整快照更有效。本站判断：关键是可核验标签与训练/行动输入隔离，非任意Hint都有效。",
+      "evidenceScope": "阅读范围：实读arXiv v1正文§3–4、方法式1–10、主表1–4，以及附录A–G的构造/训练/状态投影、三seed结果、消融、效率与评测协议；另核作者GitHub README及两个HF模型API文件清单。未下载权重、运行代码或检视图表像素，不称实验复现。首发2026-12-08T18:54:25Z，当前仅v1；前轮HF的00:00标示日期不代替原始提交时间。checkedAt/reviewedAt是本轮阅读时间。\n\n模型与信息位置：主学生/行动策略为Qwen2.5-7B-Instruct，另测Qwen3-8B；没有外部语言模型Hint教师。标签由确定性环境程序产生：ALFWorld利用PDDL任务目标类与TextWorld物理谓词，WebShop利用session中的产品/选项/购买状态且不用目标元数据，ScienceWorld利用原生goal绑定实体，并过滤到当时公开观察中已明确命名的实体，补充环境确认的focus/reading/measurement等事件。底层状态和未来成功后缀仍是训练标签侧特权，不能因输出只保留可见实体就说完全无特权信息。\n\n方法：每次更新先用当前行为策略收集16组×8=128条rollout；所有轨迹进入GRPO等原RL损失，成功且状态记录完整一致的轨迹才生成辅助样本。每个非终止前缀用已观察历史加预测指令为输入，输出该位置直到成功结束的有序状态变化JSON；无变化步丢掉，逆转保留，单步内部事实字典序不表示时间。标签是实际发生的变化，不是最优、必要步骤或专家示范。辅助交叉熵只覆盖目标和EOS，不模仿成功动作；共享参数随后用于正常行动。\n\n抽样/条件分布：按合格候选所属组中有贡献的成功轨迹数m取1/m权重，再在全合格池归一到均值1；最多均匀无放回采128条。权重只乘目标token损失分子，分母是未加权目标token数。query超过8192或target含EOS超过1024则整条丢弃，没有样本时辅助损失为0。这里on-policy指每次收集时的行为策略；辅助分支又条件化到成功轨迹和预测指令，不是无条件动作轨迹分布，也不是直接删Hint后的RFT。ALFWorld/WebShop行动输入最多两步旧历史，辅助输入是完整已观察前缀，两者不能说上下文完全相同。\n\n训练与测试：默认lambda=0.01、actor学习率1e-6、clip0.2；三个环境分别独立训练/评测，不是一个checkpoint零样本跨环境。Qwen2.5主表评测固定最终update155/160/150，对应ALFWorld134个unseen游戏、WebShop500目标、ScienceWorld固定200条；每设置三次独立训练，报告均值和样本标准差。ALFWorld/WebShop训练温度1、评测0.4，maxstep50/15；ScienceWorld20轮，每轮最多512token，轨迹4096预算含环境反馈和模板，成功辅助要求原始分数100。正常测试不含辅助预测指令、结构化状态或未来变化，所以确有训练后无辅助输入的结果；但未给原本可解题逐题损伤/救活分层，也未证明跨环境撤辅助迁移。训练无关基线Reflexion最多三次尝试，不能和单次策略作完全等预算对照。\n\n主结果与退化：Qwen2.5的ALFWorld为84.6±4.4，对GRPO75.1±3.1、PaW78.1±6.3；WebShop成功73.9±3.8，对68.1±2.9/70.5±2.9；ScienceWorld成功64.3±6.0，对54.0±6.6/61.7±5.9，原始score仍[-100,100]不能当百分比成功。ALFWorld的Pick2为68.6，低于GRPO74.5，收益不覆盖每个任务类型。Qwen3主模型已接近天花板，ALFWorld96.8→97.5仅+0.7。GiGPO/PPO上ALFWorld分别90.3→92.5和66.4→76.9，但均属另训设置。\n\n机制与局限：FullStates74.6、纳入失败轨迹的Failures76.1、仅净变化Net76.4、相同变化按文本序Canon79.1均低于默认84.6；H=1只有71.39，低于GRPO75.12，不能说任何未来预测都改善。Failures同时改变轨迹资格与指令；FullStates更易超过1024长度被丢，因此这些对照不是全部等信息/等有效token。随机删除50%变化事实仍81.34，但只是ALFWorld随机缺失稳健性，不保证系统性错误标签安全。lambda六点扫描0.001/0.003低于基线，0.01在所报unseen评测最好；论文未给独立超参选择集的充分细节，不能把其选择过程说成预注册盲测。\n\n成本：ScienceWorld每次128条，三seed各11步尾随平滑再取均值，连续5步达到训练40%阈值的确认点为79对133，即10112对17024条、少40.6%；不是测试成功率提高40.6%，也不是全训练算力少40.6%。最终统一评测150步，GRPO延伸到156只为确认50%训练阈值。WebShop的8×H100计时中OSCP迭代均值153.2秒对GRPO178.9秒，少14.4%；辅助构造4.91秒、更新6.04秒确有开销，作者将净缩短解释为成功更多、耗尽步数的失败episode更少。只在该作业报告，不保证开放工具环境或标签工程的人力/基础设施总成本。\n\n资源状态：作者README公开Qwen2.5在ALFWorld/WebShop训练评测脚本和state hooks；两个HF模型API200、public且not gated，清单各有四片safetensors，但本站未下载验权重。README说明公开的是best-seed最终checkpoint：ALFWorld seed0/155步120/134=89.55%，WebShop seed1/160步391/500=78.2%；这些不是论文三seed均值84.6/73.9，不能当重新复现出的改进。没有Opus5.5/Fable5.2直接实验；环境状态标签构建与训练权重访问是迁移前提，无法据此承诺闭源API直接套用。",
+      "limits": "未复现；需环境结构化状态且各环境分别训练，未分层测原可解损伤。Pick2退化，40.6%仅训练阈值样本节省；无Opus5.5/Fable5.2或跨环境无辅助迁移实证。",
+      "method": [
+        "当前策略每轮收集128条轨迹，全部用于RL；仅从完整成功轨迹构造辅助标签。",
+        "用确定性环境接口提取有序状态增删，保留逆转；输入只含已观察历史和预测指令。",
+        "按组内成功轨迹数加权，最多采128前缀；只对未来变化与EOS做交叉熵，并与RL联合更新。",
+        "测试只用正常行动提示，不读取结构化状态或预测未来；按固定最终checkpoint评估。"
+      ],
+      "inspirations": [
+        "把“下一步怎么做”改为可验证的状态变化标签，并与整轨迹模仿、净变化和乱序变化做等预算对照。",
+        "分别统计原可解保留、难题救活、超长样本丢弃率，避免只看到成功轨迹筛选后的整体均值。",
+        "把状态投影/标注成本计入总账；在同一环境留出任务先测撤辅助，再谈跨任务族迁移。"
+      ],
+      "reviewedAt": "2026-12-09T14:29:37.972443+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.13675",
+        "https://arxiv.org/html/2612.13675v1",
+        "https://github.com/zyy182/OSCP",
+        "https://huggingface.co/api/models/yaoyinZhang/OSCP-Qwen2.5-7B-Instruct-ALFWorld",
+        "https://huggingface.co/api/models/yaoyinZhang/OSCP-Qwen2.5-7B-Instruct-WebShop",
+        "https://huggingface.co/papers/2612.13675",
+        "https://zyy182.github.io/OSCP/"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.13675",
+      "status": "pending",
+      "checkedAt": "2026-12-09T14:31:56.964195+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.12902v1",
+    "url": "https://arxiv.org/abs/2612.12902",
+    "id": "paper-rvd-retrospective-verifier-2612-12902",
+    "title": "RVD：用事后可审计证据训练选择器，把“候选里有答案”变成选对答案",
+    "summary": "RVD固定solver与每题8候选，用承诺后的执行/测试/状态证据训练承诺前选择器。相同测试池AppWorld40.1→44.8、LiveCodeBench58.9→63.0；SWE仅+0.8且不显著，改善的是选择而非生成。",
+    "insight": "行动Hint研究应同时报候选覆盖与最终选对率。若带Hint采样已经救出答案，却在过滤/重排时丢掉，可先做固定池验证器对照，再决定是否继续改solver。",
+    "limits": "未复现；只改善固定候选池选择，非solver无Hint迁移。SWE提升不显著，不能创造缺失答案；路线预算不等且未报告逐题损伤，无Opus5.5/Fable5.2直接实验。",
+    "dateLabel": "12月08日 arXiv首发（v1）；本轮补全方法解读",
+    "evidence": "实读原始HTML方法、实验与所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "When Solver Progress Outruns Selection in Self-Evolving Agents",
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-09T14:29:37.972443+00:00",
+    "originalDate": "2026-12-08",
+    "paperOriginalDate": "2026-12-08T10:40:34Z",
+    "paperUpdatedAt": "2026-12-08T10:40:34Z",
+    "updatedAt": "2026-12-08T10:40:34Z",
+    "firstSeenAt": "2026-12-09T04:00:00Z",
+    "lastSeenAt": "2026-12-09T04:00:00Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动与验证",
+      "特权信息",
+      "证据边界"
+    ],
+    "authors": [
+      "ZhenDong Zhang",
+      "Ziqian Wang",
+      "Zhaorong Wang",
+      "Yu Jing",
+      "Zhen Shen",
+      "Gang Xiong"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.12902"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.12902v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.12902v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "保持solver不变，用事后证据学会从8候选中选对；相同池AppWorld提高4.7点，不能称生成能力迁移。",
+      "motivation": "solver能生成正确候选，不代表筛选器能认出；继续增强生成可能扩大候选覆盖与实际成功的差距。",
+      "novelty": "作者主张：事后证据可蒸馏为事前排序。本站判断：固定池、claim弃权与一次性gate比“更强judge”口号更可检验。",
+      "evidenceScope": "阅读范围：实读arXiv v1的Verification Plateau、Problem Formulation、RVD方法、实验与限制，主表1–4，以及附录A/B/D/E/F/G的gate、证据审计、模型配置、统计、成本和隔离约束。未逐条审核原实验轨迹、未重算作者数据或运行训练；原页未给明确作者代码仓库，不称复现资源已齐。首发2026-12-08T10:40:34Z，当前仅v1；verified仅来源核验，checkedAt/reviewedAt不代替原始日期。\n\n对象与信息位置：主solver和verifier底座均Qwen3-8B（附录短revision b968826d）；solver冻结，RVD只训练rank16、alpha32、dropout0.05的约38M LoRA参数。不是把教师Hint灌入solver，也不是删Hint轨迹RFT。Qwen3-32B/9216db57、Qwen3.6-35B-A3B/995ad96e、Gemma3 12B IT/96b6f1ec为各自模型控制；闭源GPT-5.5快照gpt-5.5-2026-04-23只是强judge对照，不是RVD标签教师。无Opus5.5/Fable5.2验证。\n\n承诺前后分离：每题固定k=8候选，thinking模式温度0.6、top-p0.95、top20，先保存顺序并让当前verifier在结果不可见时选一个。开发阶段承诺后才执行所有8个候选，收集API有效性、执行错误、测试和状态变化。每benchmark固定证据规则判断候选承诺的局部claim：覆盖该claim的检查全过为1，未恢复的失败为0，冲突或未覆盖该claim则弃权。故局部claim标签不等于整体任务成功，即使官方checker全过/全错也可能形成训练对；此类池占有对开发任务28%。后见证据只做标签，不作为当前评分输入。\n\n训练/gate：同题池内1/0组成偏好对，精确重复轨迹去重，logistic成对排序损失训练verifier；其输入只含任务和承诺前候选文本。开发buffer可累计多轮旧候选，目标是冻结solver分布下的排序，不是更新中solver的on-policy策略梯度。AdamW学习率2e-5/decay0.01，最多3epoch、pair batch64。每轮候选verifier只在新的一次性40题已标注gate上测一次，配对95%bootstrap改善下界>0才接受，否则留旧模型；无对也跳过。最终verifier冻结，在未参与规则、提示、训练或gate的测试池一次评测。门禁防坏更新是这些实验的观察，不是所有自适应更新的形式化无退化保证。\n\n指标/分母：C是每池至少一个正确候选的覆盖率，R是实际被选中候选正确率，gap=C−R。本轮关注选得更好，不能把R提高说成单条solver生成能力或无Hint权重迁移。固定240/300/500题panel对应AppWorld/LiveCodeBench/SWE-bench Verified；每池8条。原文称记录了完整revision/task IDs，但本站没有下载核对其完整发布manifest，不自行补全未在HTML给出的开发总数和gate总预算。无效动作计错；基础设施错误有明码和一次重试仍保留分母；重复候选在8槽中保留，不能靠去重改coverage预算。\n\n主结果：同一冻结测试池五seed均值±标准差，相对pairwise prompted selector，AppWorld40.1±1.3→44.8±1.8、LCB58.9±0.8→63.0±1.2（+4.7/+4.1，Holm调整后显著）；SWE33.6±2.8→34.4±2.7（+0.8不显著）。对应coverage57.1/70.1/45.4不变，均值R44.2→47.4。接近GPT-5.5的45.4/63.9/35.6并不证明等效；差异不显著不能替代等效检验。23.8%指按未四舍五入值跨三benchmark平均的剩余headroom恢复比例，不是成功率增加23.8点。bootstrap按seed与题层级配对重采10000次，另按共享题ID聚类敏感性区间宽变化≤0.3；路线和跨模型控制为三seed。\n\n避免跨表比较：pilot、冻结测试、路线、diagnostic、ablation分别生成5套池。十轮GEPA pilot AppWorld C39.0→57.6而R30.3→33.8，gap8.7→23.8；这是开发诊断，不是表2测试绝对成绩。主路线表的pool和GPU小时各不同，不是等预算：RVD/GEPA/AgentFlow/GEPA+RVD成本34.3/59.9/88.1/67.7小时，不能直接据此给普遍性价比排名。附录另一AppWorld成本口径21.8基础+6.2=28.0小时，其中4.8LoRA/1.4评分；相同28小时对照RVD+9.8、GEPA+3.1，只限该控制，不与主路线34.3拼接。闭源API价格、人审/规则工程未见可统一核算总账。\n\n消融与边界：另一个五seed池，full45.3/62.3；换官方结果标签42.1/60.6，按同训练pair数RVD仍领先1.8/1.1。AppWorld标签46%可判、审计precision95.5%；SWE可判只有18%，precision91.4%，不足以说低收益一定是模型弱。两reviewer每benchmark至少200已标样本及配对弃权作审计，不是全部人工检查。去弃权yield46→91%但precision95.5→84.2、R降43.3；弃权是防噪音机制，不是简单多拿成功样本。去claim最终目标检查仍保留约73%增益，但仍需其他可执行证据。单次训练已有大部分静态池收益，持续重训额外+0.5/+0.7的置信区间含0。\n\n难题与退化：AppWorld测试混合池中正确候选1–2/3–5/6–7时分别+11.7/+8.6/+4.6，说明稀有正确候选更有恢复空间；不是原本solver可解/不可解题的无Hint训练分层。未给逐题原正确选择被改错的完整harm/rescue表。30%标签翻转时无gate降至36.8低于40.5基线，有gate40.7；这些有限压力测试不能保证所有噪音模式安全。路由用开发headroom≥10点且yield≥30%选verifier，否则solver，在3benchmark×3预算共9格猜中8格；阈值来自同一有限边界网格，不能外推一般资源分配。主观质量缺可审计信号或池里根本没有正确候选时，RVD不能创造答案。",
+      "limits": "未复现；只改善固定候选池选择，非solver无Hint迁移。SWE提升不显著，不能创造缺失答案；路线预算不等且未报告逐题损伤，无Opus5.5/Fable5.2直接实验。",
+      "method": [
+        "冻结solver，每题采8候选；先让verifier在不可见执行结果时承诺选择并保存有序池。",
+        "承诺后执行开发候选，以测试/状态规则标注局部claim；冲突和证据不覆盖时弃权。",
+        "同池正负候选组成去重偏好对，只用承诺前文本训练Qwen3-8B上的38M参数LoRA选择器。",
+        "新verifier须通过一次性40题gate的配对改善下界检查；最终冻结后测未参与开发的候选池。"
+      ],
+      "inspirations": [
+        "对同题Hint/无Hint候选分别保存有序池，同时报coverage、选择成功率与原正确候选被误弃比例。",
+        "将执行错误、状态检查和目标测试分开做标签消融，模糊证据弃权，并按相同pair数比较。",
+        "先测剩余选择空间和可判证据比例；再在等总预算下比较训练选择器、修复轨迹或继续采样。"
+      ],
+      "reviewedAt": "2026-12-09T14:29:37.972443+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.12902",
+        "https://arxiv.org/html/2612.12902v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.12902",
+      "status": "pending",
+      "checkedAt": "2026-12-09T14:30:20.884264+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.11880",
+    "url": "https://arxiv.org/abs/2612.11880",
+    "id": "paper-edenlive-2612-11880",
+    "title": "EdenLive：代码维护世界状态，视频模型负责实时渲染",
+    "summary": "把可检查的游戏状态留在代码/引擎中，以参考画面连接生成渲染器。EdenLive借共享视觉特征、四步分块蒸馏和流水线，在单H100上报告1280×704模型侧29.80FPS；最终像素仍不等于可编辑场景。",
+    "insight": "值得借鉴的是三层验收：程序规则是否正确、渲染是否忠实、玩家何时看到结果分别测。外观模型不必承担计分和碰撞真值；技能检查的存在，也要与实际任务通过率分开。",
+    "limits": "未复现；长视频对照提示信息不等，全集样本数未披露。29.80FPS是单H100模型侧暖态，非端到端交互；可编辑的是上游代码，生成像素无几何保证，未报游戏成功率或Hint消融。",
+    "dateLabel": "2026-12-07 · arXiv v1；实现更早公开",
+    "evidence": "已读方法、主表与公开实现文档；未复现",
+    "originalTitle": "EdenLive: Real-Time Generative Rendering from Any Visual Reference",
+    "date": "2026-12-07",
+    "checkedAt": "2026-12-09T14:31:03.130810+00:00",
+    "originalDate": "2026-12-07",
+    "paperOriginalDate": "2026-12-07T18:59:42Z",
+    "paperUpdatedAt": "2026-12-07T18:59:42Z",
+    "updatedAt": "2026-12-07T18:59:42Z",
+    "firstSeenAt": "2026-12-09T04:00:00Z",
+    "lastSeenAt": "2026-12-09T10:00:01Z",
+    "tags": [
+      "生成式渲染",
+      "代码世界",
+      "开源模型",
+      "EdenLive"
+    ],
+    "authors": [
+      "Zehuan Huang",
+      "Tian-Xing Xu",
+      "Chunli Peng",
+      "Cheng Zhang",
+      "Zeyi Zheng",
+      "Yifei Song",
+      "Zekai Gu",
+      "Zhipeng Yu",
+      "Peng Wang",
+      "Yan-Pei Cao"
+    ],
+    "topics": [
+      "code2-3d",
+      "code2video"
+    ],
+    "featured": true,
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv论文与版本史",
+        "url": "https://arxiv.org/abs/2612.11880"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.11880v1"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://huggingface.co/papers/2612.11880"
+      },
+      {
+        "label": "作者项目入口",
+        "url": "https://vast-eden.ai/?p=edenlive"
+      },
+      {
+        "label": "作者代码仓库",
+        "url": "https://github.com/VAST-AI-Research/EdenLive"
+      },
+      {
+        "label": "arXiv v1方法及实验",
+        "url": "https://arxiv.org/html/2612.11880v1"
+      },
+      {
+        "label": "公开模型与文件清单",
+        "url": "https://huggingface.co/VAST-AI/EdenLive"
+      },
+      {
+        "label": "固定提交说明",
+        "url": "https://github.com/VAST-AI-Research/EdenLive/blob/ee21c6c58b7ad9ffcca963bf6a9d963affc546fd/README.md"
+      },
+      {
+        "label": "固定EdenGolem技能契约",
+        "url": "https://github.com/VAST-AI-Research/EdenLive/blob/ee21c6c58b7ad9ffcca963bf6a9d963affc546fd/realtime/skills/edengolem/SKILL.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "让代码/引擎掌管游戏规则和状态，生成模型只把代理画面渲染成视频；5B在单H100上报告1280×704、模型侧29.80FPS。",
+      "motivation": "把逻辑与外观都藏进生成像素，状态难检查、修改和验证；上游程序保留真值，渲染器可专注外观。",
+      "novelty": "作者主张：跨粒度参考统一编码及实时渲染系统。本站判断：状态与像素分工最可迁移，但不是新游戏执行成功率或Hint迁移证据。",
+      "evidenceScope": "阅读范围：本轮完整阅读arXiv v1正文§3–7的方法、系统、实验表1–4和应用/局限；另读固定代码提交ee21c6c58b7ad9ffcca963bf6a9d963affc546fd的README、realtime README、EdenGolem v0.1 SKILL文档，以及Hugging Face模型页/公开文件清单。只静态阅读，未执行代码、下载权重、试玩或检查视频像素。项目主页HTTP200但返回Loading页面壳，未据此声称已验看交互演示。verified仅指公开来源核验。\n\n时间与归类：arXiv首发2026-12-07T18:59:42Z，目前仅v1；报告封面写October 2026。模型仓库公开API记录createdAt 2026-10-12、lastModified 2026-10-20；这些只表明实现早于本次论文收录，不把12/7叫作首次开源，也不把本轮checkedAt当发布日。code2video/code2-3d归属来自明确的上游程序、3D灰盒游戏与状态接口，不是因为生成视频或扩散关键词。可编辑、可检查的是上游Three.js场景、规则与状态；神经输出仍是RGB帧，不会自动变成可编辑网格、纹理或时间线。\n\n方法与训练：上游引擎执行输入、碰撞、分数、胜负等状态转移，输出参考视频及事件句；参考视频提供布局、镜头和粗动态，布局对齐的目标首帧及文本指定外观。精确HUD由状态直接渲染后覆盖，不靠视频模型生成准确数字。DINOv3 ViT-L/16主干及线性投影以参考/目标对同位置余弦对齐、多正样本patch对比和域对抗损失微调，随后冻结；这鼓励保留结构而抑制原参考外观。生成器基于Wan2.2-TI2V-5B与Wan2.1-I2V-14B，把参考特征沿通道拼接至latent输入，不增加token长度；成对参考视频与外观扰动的自配对普通视频共同做flow matching。训练数据筛选有MLLM对齐/粒度判断、DINO patch、运动/镜头/质量过滤，但正文没有完整训练集规模、阈值、混合比例及训练成本账本，不能声称可仅凭报告精确重训。\n\n流式化：先用clean/noisy双副本teacher-forcing适配chunk因果attention，再在模型自身rollout上分块生成、detach后可微replay，借冻结双向real score与学习fake score的差做分布匹配蒸馏。推理每chunk三latent帧、四步去噪，无CFG；永久attention sink加滚动KV窗口，按cache槽重定位RoPE，LightTAE解码。上游模拟/参考编码与前chunk生成重叠，一个chunk前瞻；动态事件仅更新文本cross-attention缓存。系统自己说明操作到显示约两个chunk时长再加传输，不是即时反馈。短chunk降低响应延迟，却增加自回归步数、漂移风险并降低GPU并行效率。不能把此生成器的on-policy蒸馏当代码Agent删Hint迁移实证。\n\n评测分母与比较信息：短视频目标5秒、长视频30秒。短时对照包括C2R、CWM、VACE、LTX2.5、Seedance2.0与MiniMax H3，§5.2主要给定性示例；主要量化表1是AgentGarten/StreamCWM/EdenLive5B/14B的长视频。正文未披露全部短/长评测样本数、随机种子重复数或置信区间；45例仅是长视频VLM裁判子集，不能当所有表的分母。长时EdenLive使用静态加分时动态提示，对照只有静态提示；各方法也使用各自支持的条件接口，因此不能将结果看作严格同信息或同预算的纯架构收益。VACE从源视频提DA3深度；StreamCWM用OneFormer语义及ViPE–DA3深度，生成器不改。\n\n指标及结果：Reference-DINO Patch使用同一套作者微调编码器/投影，可能偏好其表示；独立DA3相机误差仍需尺度对齐，不能证明几何/碰撞绝对正确。表1中14B相机旋转误差11.60634度低于AgentGarten12.23988度，但平移0.18507不及0.15169、DINO0.93038不及0.93466；5B旋转12.71493和平移0.20645也非全胜。14B I2V Subject/Background为0.94649/0.95691、VQAScore0.80361、VBL Subject0.96404；5B DOVER-Technical9.93847最高，但VBL Aesthetic0.58085仍低于StreamCWM0.58448。Gemini-3.8-Flash以2fps同步抽帧、双顺序成对比较后拟合Bradley–Terry/Elo；Eden5B/14B在五维各列第二/第一。这是45例自动裁判偏好，不是人评、连续帧物理验收或任务成功率，2fps也可能遗漏瞬时动作错误。\n\n编码器消融有取舍：同数据训练两套FLUX.2 Klein Base9B且冻结对应编码器，独立来源图像对上，粗输入DreamSim0.5134→0.3675、CLIP-T0.2214→0.3061；精细输入重建DreamSim却0.1049→0.3344变差，反映抑制参考外观与忠实重建的权衡。视频编码器部分主要是定性示例，不能把图像数值当视频整体提升。\n\n帧率与延迟口径：同约30秒离线proxy、相同随机seed、warmup后，从模型侧条件处理计至RGB帧到CPU；包括编码、生成、解码及host transfer，排除proxy渲染、离线预处理、视频文件编码与网络。5B单H100在1280×704为29.80FPS、首帧/首chunk1161.79/1161.81ms、chunk间隔P95为391.54ms、峰值allocated36.78GiB；480档832×480为73.52FPS。14B在832×480需8H100、26.76FPS，不是14B单卡720p。源码/摘要所说RTX5090支持没有同表延迟/内存对照，不能把H100成绩移植给5090。对照分辨率、GPU数及解码/CPU offload方式不同；几何/语义预处理不计对照计时，Eden参考编码计入，不能宣传严格等条件速度排名。暖态首chunk不是玩家端首屏或点击响应。RTF按作者口径保留但不借其反推未披露的播放时钟。\n\n代码与应用证据：EdenGolem文档确有intake/scene/behavior/acceptance四阶段、真实键鼠playthrough、win/loss/restart与搬移启动检查、阶段内有界修复；范围限定无声桌面键鼠、3D场景、单连续回合和可达胜负。其产物是独立浏览器项目；检查契约存在不等于我们跑过或全部生成成功。论文展示街战/推箱子/城市破坏等应用，没有完整任务集的游戏创建/执行/编辑通过率、独立技能消融或精确LLM型号的对照；参考文献仅注明Claude Code2.1.285，不能冒充Opus5.5/Fable5.2 Hint收益。具身数据增强也只演示外观变化，未给下游机器人成功率。\n\n公开范围：当前GitHub可读代码与技能/前端，Hugging Face API private=false、gated=false，模型commit 4efc2c4c33af7863f6048e36c2bceb2c30bfae97列出5B/14B各双向与chunk-AR权重及编码器；不等于已下载验证或训练全流程可复现。README写全树约210GB、已验证Linux/NVIDIA80GB环境，不能仅凭宣传认定任意消费卡开箱即用。代码Apache2.0但DINOv3组件另有许可，工作台首帧FLUX-c2f为非商用/非生产许可，不能统称全项目权重Apache；这里只记录作者许可说明，不作法律判断。显式对象对应仍隐含，长期遮挡/回访缺细节记忆，参考细节保留粒度不可单独控制，均为原文局限。",
+      "limits": "未复现；长视频对照提示信息不等，全集样本数未披露。29.80FPS是单H100模型侧暖态，非端到端交互；可编辑的是上游代码，生成像素无几何保证，未报游戏成功率或Hint消融。",
+      "method": [
+        "引擎先执行操作、碰撞与胜负，输出参考画面和事件文本；目标首帧指定外观，精确数值界面由程序叠加。",
+        "用对齐、patch对比和域对抗微调DINOv3，保留布局并抑制参考外观；冻结编码器给视频模型供条件。",
+        "把参考特征沿通道注入Wan5B/14B，以成对数据和外观扰动自配对视频训练，再适配chunk因果注意力。",
+        "在自身分块rollout上重放蒸馏为四步采样，结合attention sink、滚动缓存和LightTAE轻解码。",
+        "用一个chunk前瞻重叠模拟、编码和生成；EdenGolem另以四阶段检查构造可运行灰盒游戏。"
+      ],
+      "inspirations": [
+        "把代码状态断言、代理画面结构和最终像素忠实度分层验收；不要让视频裁判替代碰撞、分数与胜负检查。",
+        "做同静态/动态提示、同参考与硬件的对照，分别测操作到显示P95和模型帧率，量化chunk长度的延迟—漂移权衡。",
+        "冻结游戏代码比较共享编码前后外观泄漏与几何偏差；另做EdenGolem去阶段提示消融，先统计旧可解保留和执行成功。"
+      ],
+      "reviewedAt": "2026-12-09T14:31:03.130810+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.11880",
+        "https://arxiv.org/html/2612.11880v1",
+        "https://github.com/VAST-AI-Research/EdenLive",
+        "https://huggingface.co/VAST-AI/EdenLive",
+        "https://vast-eden.ai/?p=edenlive",
+        "https://github.com/VAST-AI-Research/EdenLive/blob/ee21c6c58b7ad9ffcca963bf6a9d963affc546fd/README.md",
+        "https://github.com/VAST-AI-Research/EdenLive/blob/ee21c6c58b7ad9ffcca963bf6a9d963affc546fd/realtime/skills/edengolem/SKILL.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.11880",
+      "status": "pending",
+      "checkedAt": "2026-12-09T14:31:56.964195+00:00"
+    }
   }
 ]
