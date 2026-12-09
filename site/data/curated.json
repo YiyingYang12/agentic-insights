@@ -41864,5 +41864,266 @@
       "status": "pending",
       "checkedAt": "2026-12-08T08:26:01.713339+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.08883v1",
+    "url": "https://arxiv.org/abs/2612.08883",
+    "id": "paper-rewarding-skill-adherence-2612-08883",
+    "title": "Skill Adherence：奖励遵循工作步骤，但别让过程分压过任务成功",
+    "summary": "将细化skill的遵循分加入GRPO。EB-ALFRED独立100题测试为51%，对同skill结果奖励42%、无skill43%；训练和推理仍带skill，不是撤Hint迁移。",
+    "insight": "行动指导可以变成可打分的行为要求，但遵循得更好不必然做得更对。应把结果奖励、原可解损伤和总评审成本同时保留；先测无skill留出推理再谈能力内化。",
+    "limits": "未复现；训练与推理均带skill，无撤Hint迁移证据。文本择优checkpoint，EB验证30/测试100分开；44.3%仅采样步数效率，不含评审总成本；无Opus5.5/Fable5.2实证。",
+    "dateLabel": "12月05日 arXiv首发（v1）；本轮完成方法解读",
+    "evidence": "已实读方法、实验及所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "From Refined Skills to Better Agents: Rewarding Skill Adherence",
+    "date": "2026-12-05",
+    "checkedAt": "2026-12-08T20:26:07Z",
+    "originalDate": "2026-12-05",
+    "paperOriginalDate": "2026-12-05T13:29:18Z",
+    "paperUpdatedAt": "2026-12-05T13:29:18Z",
+    "updatedAt": "2026-12-05T13:29:18Z",
+    "firstSeenAt": "2026-12-08T04:00:01Z",
+    "lastSeenAt": "2026-12-08T04:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "Skill",
+      "过程奖励",
+      "GRPO"
+    ],
+    "authors": [
+      "Jianxin Huang",
+      "Fengyuan Lu",
+      "Weinong Wang",
+      "Haotian Xu",
+      "Jingyi Peng",
+      "Takashi Isobe",
+      "Qi Fan"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.08883"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.08883v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.08883v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "先细化行动指南与评分规则，再奖励学生遵循；成功率可提高，但推理仍加载指南，不能当作已内化的无Hint能力。",
+      "motivation": "稀疏成败奖励不能区分哪些执行步骤有效；只给skill提示，又未必促使学生在长任务中真正遵循。",
+      "novelty": "作者主张联合修订skill与rubric并奖励遵循，提高成功及采样效率；本站判断关键证据是过程奖励的收益与退化，而非已证明Hint撤除迁移。",
+      "evidenceScope": "阅读范围：本轮实读arXiv v1正文方法§3、实验与主表、附录A–D及E提示开头；未完整读完E–F提示全文，未看图像像素、执行源码或复现实验。摘要版本史只有v1，首发2026-12-05T13:29:18Z。checkedAt与reviewedAt表示本轮核验和阅读，不是发表或修订日期；verified仅指来源核验。\n\n方法与教师角色：先由Skill Refiner、Rubric Writer、Scorer、Reviewer、Challenger五角色循环细化skill和可操作评分条目。ALFWorld/WebShop初始skill来自UCOB skill bank，ScienceWorld/EB-ALFRED初始skill及全部rubric由GPT-5.5生成与改进。Reviewer能利用训练试跑的结果标签和轨迹找问题，Challenger复核；首次同时无skill/rubric问题后冻结。试跑题与评测题分开：ALFWorld六类各2题共12，ScienceWorld八类各2题共16，WebShop 16商品任务，EB每类2题（此处未明确总数）。每类固定一个skill，WebShop共享一个购物skill；不是在线技能库进化或动态检索。训练及推理均保留skill，因此主结果不是删Hint后的参数迁移，也未证明无Hint重新采样的留出表现。\n\n奖励与行为分布：rubric条目含适用性、权重、[0,1]分数；必须做却漏做的条目记0并纳入，条件未触发的条目排除，再对适用项加权并跨skill归一化。Scorer读取任务、skill、动作和环境反馈，不显式读取最终结果标签；这不等于反馈不含任何结果线索。总奖励为β×skill分+(1−β)×结果分，主实验skill:结果=1:5。每步16题×8 rollout=128条，用当前rollout策略在带skill条件下采样，组内标准化总奖励做GRPO；同一轨迹的生成响应token共享优势，不能写成逐动作因果信用分配。PPO比率相对采样时旧策略、在相同带skill前缀计算；不属于教师logit蒸馏或仅筛成功轨迹的RFT，也不能把有教师打分叫学生off-policy轨迹回放。\n\n精确模型：文本策略为Qwen3-4B-Instruct与Qwen2.5-7B-Instruct（ALFWorld/WebShop），ScienceWorld只用Qwen2.5-7B-Instruct；具身策略ERA-3B(EPL-only)由Qwen2.5-VL-3B-Instruct具身预训练checkpoint初始化。文本三个环境scorer为GPT-OSS-120B；EB使用论文列出的视觉scorer，但未给可锁定精确版本，本解读不补私有映射或接口。SkillsBench评分及skill权重用DeepSeek-V4-Pro，rubric准确性参照GPT-6-Astra和人工判断。GPT-5.5是skill/rubric生成修订教师，不是这些学生，也不是所有轨迹的在线scorer。未给齐API日期快照或权重commit；没有Opus5.5/Fable5.2直接实验，旧SkillsBench含Opus4.5等也不能替代该证据。\n\n划分和选择：三个文本环境每次从官方留出评测池抽128 episodes，报告前150训练步内成功率最高checkpoint及其其他指标；不是固定最终checkpoint的一次盲测。ALFWorld Qwen2.5同skill、仅结果GRPO 87.5→加入遵循奖励95.3；若对无skill GRPO 85.9才是+9.4百分点，不能混分母。Qwen3同skill为93.0→96.1。WebShop两模型同skill为81.3→82.0和79.7→80.5，小于ALFWorld增益；ScienceWorld同skill79.7→84.4。表2引用其他论文基线，不是全部在相同设置重跑，WebShop也并非所有对照里最高。\n\n具身验证与测试分开：附录B训练150题（Base/Visual/Complex），验证30题每类10，用前40步最佳验证checkpoint；主表83.3对76.7/73.3是30题验证。另100题测试为50 Spatial+50 CommonSense，遵循奖励51.0%、同skill结果奖励42.0%、无skill结果奖励43.0%；skill本身对该对照并非只增不减。类别迁移仍带skill，不是无辅助跨域迁移；未报告逐题原可解集合的救活/损伤配对表。附录D.2列举模型与环境组合的文字与主表覆盖不完全一致，不能据其一句话为所有run补齐超参；正文设置以各表及明确列出的配置为准。\n\n遵循分不是任务成功：SkillsBench观察2404条、84任务、6模型和3harness的原skill轨迹；高遵循阈值0.6。失败中771/(771+606)=56.0%仍高遵循；成功中203/(824+203)=19.8%低遵循，二者分母不同。WebShop评分验证120轨迹来自60题各2条、6模型各20条；GPT-OSS对GPT-6-Astra参照的MAE从14.73降11.20，按任务成对bootstrap的5000次区间只支持这一评分一致性变化，不是任务成败或CoT因果质量认证。\n\n预算、退化与局限：44.3%更少训练步，是ALFWorld Qwen2.5上双方都达到的五个成功率目标平均；每步128 rollout，因此是该设置的采样步数效率，未计skill/rubric迭代、评审调用、token、墙钟或金额总成本。前150步非同奖励组比例69.4→98.9是奖励信息量描述。Qwen3 WebShop skill:结果从1:5改1:3/1:2，成功82.0→78.9/72.7，而遵循分68.9→70.6/69.4；过分奖励遵循可能牺牲目标。未见跨训练seed的完整稳健区间或端到端成本账本。轮次上限ALFWorld/ScienceWorld 50、WebShop 15、EB 30。本站建议加无skill重采样、原可解保留与等总预算对照；这些是待验证实验，不是本轮已完成。两拟精选HF页返回404，未将其标为已核HF资源。",
+      "limits": "未复现；训练与推理均带skill，无撤Hint迁移证据。文本择优checkpoint，EB验证30/测试100分开；44.3%仅采样步数效率，不含评审总成本；无Opus5.5/Fable5.2实证。",
+      "method": [
+        "GPT-5.5等角色用训练试跑细化skill与rubric，经审阅、质疑后冻结，评测题不参与细化。",
+        "按条目适用性与权重打遵循分；必须做却遗漏记0，未触发条件排除，再与结果奖励按1:5混合。",
+        "学生在带skill条件下每步16题×8次采样，GRPO组内标准化；全轨迹生成token共享优势。",
+        "训练及评测继续加载skill，分别比较无skill、同skill仅结果奖励与增加遵循奖励。"
+      ],
+      "inspirations": [
+        "加入同题无skill推理与重新采样对照，按原可解/原错分层，分别统计救活和损伤，而非只看遵循均分。",
+        "固定结果奖励和总评审预算，扫描遵循权重；设置任务成功下限，防止学生为过程分执行过多或不必要步骤。",
+        "把评分适用性、漏做和不触发分开标注；用独立结果检查审计rubric，避免自证式过程评分。"
+      ],
+      "reviewedAt": "2026-12-08T20:26:07Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.08883",
+        "https://arxiv.org/html/2612.08883v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.08883",
+      "status": "pending",
+      "checkedAt": "2026-12-09T02:20:48.198Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.11599v1",
+    "url": "https://arxiv.org/abs/2612.11599",
+    "id": "paper-lotis-tool-repairability-2612-11599",
+    "title": "LoTIS：在工具选择处估计“值得请强模型修吗”",
+    "summary": "8207次离线工具身份选择中，不确定性既关联错误也关联强模型可修复性。主预算实验用30.81%强模型token保留73%准确率增益；没有执行工具或训练无Hint学生。",
+    "insight": "介入应按修复收益减去原正确决策被改坏的风险评估。强模型调用占比还要加路由与base打分开销；候选工具判断有收益，不能直接外推长任务最终成功。",
+    "limits": "未复现；仅候选含gold的离线工具身份选择，无参数/执行/长任务验证。30.81%仅强模型token，跨来源阈值不稳；需logits，无无Hint迁移或Opus5.5/Fable5.2实证。",
+    "dateLabel": "12月07日 arXiv首发（v1）；本轮完成方法解读",
+    "evidence": "已实读方法、实验及所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "Beyond Error Detection: Uncertainty Reveals Repairability at Tool-Selection Boundaries",
+    "date": "2026-12-07",
+    "checkedAt": "2026-12-08T20:26:07Z",
+    "originalDate": "2026-12-07",
+    "paperOriginalDate": "2026-12-07T18:06:12Z",
+    "paperUpdatedAt": "2026-12-07T18:06:12Z",
+    "updatedAt": "2026-12-07T18:06:12Z",
+    "firstSeenAt": "2026-12-08T16:00:01Z",
+    "lastSeenAt": "2026-12-08T22:00:00Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动修复",
+      "工具选择",
+      "预算路由",
+      "损伤评估"
+    ],
+    "authors": [
+      "Wenrui Xu"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.11599"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.11599v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.11599v1"
+      },
+      {
+        "label": "作者公开代码仓库（仅核首页与README）",
+        "url": "https://github.com/turainXW/LoTIS"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "在工具名选择前用四种logit信号决定是否请强模型接管，同时计修复和改坏；这是一种推理时路由，不是学生能力迁移。",
+      "motivation": "知道学生可能出错，还不够判断强模型是否值得介入；强模型也会把原本正确的决定改坏，并带来额外成本。",
+      "novelty": "作者主张不确定性还提供“能否修复”的信息；本站判断价值是把修复、损伤与预算放在同一账本，但相关性及局部决策不等于闭环因果效果。",
+      "evidenceScope": "阅读范围：本轮实读arXiv v1正文方法、主表、限制和附录A–E及G–L关键协议；附录F表格仅部分核读，未看图像像素、运行代码或复现实验。首发2026-12-07T18:06:12Z，仅v1。作者GitHub公开仓库首页/README实际200，包含核心代码、配置和文档，数据、模型与实验记录须另外准备；仅核可访问和README，不声称全量复现资产已下载或测试通过。\n\n问题与干预位置：这里只评有限候选集合中的单次工具身份选择，gold工具保证在候选中；在参数生成和工具执行之前。Base为每个多token工具名计算teacher-forced平均log-prob，再候选softmax选最大；这里teacher-forced只是候选打分术语，不是教师轨迹训练。LoTIS合成四个特征：候选归一化熵、1−最高概率、1−前两名概率差、共享prompt后首个工具名位置的全词表熵；对fit集百分位秩取均值，LoTISGate无学习权重。校准阈值触发时由强模型替换工具身份，强模型无效输出回退base。强弱模型读取同一任务/对话及有序候选，强模型以确定性JSON选择；不向学生写Hint、训练权重或验证无Hint迁移。\n\n行为与监督：gold用于离线统计、LearnedGate拟合及校准对照，不是部署时LoTIS输入。Repair是base错且强模型对，Damage是base对且强模型错；条件修复率以base错为分母，条件损伤率以base对为分母。区域净收益为e×r−(1−e)×d，不能只看难例中的修复率。诊断回归中的gold rank不可当上线可得特征。不涉及RFT或学生on-policy训练。\n\n数据分母：8207个决策=MetaTool 3790、StableToolBench 3264、BFCL 1153。MetaTool Task2用自然名称、去描述；StableToolBench单gold、K=16，至多2近混淆候选加确定性干扰，名字在指定tokenizer下少于15token。BFCL来自478条轨迹，仅保留第一次多gold步骤之前的单gold前缀，排除该歧义步骤及后续；不是1153个完整成功任务，也不是全BFCL成绩。10个确定性hash划分，40% fit/20% calibration/40% test，BFCL按轨迹ID分组，其他按样本ID；test决策micro合池。校准目标30%强模型token，实际测试支出并不恰好30%。描述性全体quintile、来源内部20%尾部与跨来源合池20%尾部是不同集合，不能混合数字。\n\n精确模型与实验时间：base为本地BF16未量化Qwen2.5-3B-Instruct、Qwen2.5-7B-Instruct、Llama-3.1-8B-Instruct。强模型DeepSeek-V4-Flash经deepseek-chat、服务名deepseek-v4-flash，API观测为2026-05-23至31；另Qwen3.5-35B-A3B经阿里ModelStudio、观测2026-06-10；外部风险路由器GLM-4.5-Air观测6月11。托管调用temperature=0、关闭thinking、JSON、最多96输出token；base主打分context4096。论文12月发表不等于这些API是12月最新版本。没有Opus5.5/Fable5.2测试；LoTIS需候选概率和全词表熵，不能假设任意闭源API可同样取到。\n\n主要成绩：全部六种base×strong组合分析转移，预算主表固定Qwen2.5-7B-Instruct→DeepSeek-V4-Flash。10划分均值base69.70%、总调用81.18%；LoTISGate78.08%，消耗总调用强模型token的30.81%，保留准确率增益73.00%，而非准确率73%或总成本下降69%。LearnedGate78.17/30.40/73.86，表现接近，不能称LoTIS绝对优于所有gate。主表Net275.9/每10万强token净增29.8，属于各划分均值。另全8207总体1433/2478错误被修复（57.83%）、517/5729正确被损伤（9.02%），净916；不是主表测试划分的分母。\n\n机制边界：控制来源、候选数、gold rank及其他项后，2478个base错误样本中LoTIS与可修复性相关OR1.57[1.40,1.76]，不构成不确定性导致可修复的因果证据；StableToolBench内区间[0.98,1.53]跨1，不能写所有来源显著。离线固定错误数的error-only反事实在20/30/40% token处额外净收益74.2/56.0/24.2，到50%为−1.1；这是全体观测的诊断对照，不是随机干预或另一套留出任务成功结果。高不确定性常同时增加条件修复和条件损伤，必须同时计收益与伤害。\n\n跨来源与格式：leave-one-source-out另用两个来源拟定80%增益保留目标、统一阈值迁移，第三来源实际保留36.84%–99.71%、token支出17.86%–97.06%；不是阈值普适或跨域成本保证。自由生成和候选打分比较并非严格仅改变输出形式（MetaTool描述条件不同）。匹配JSON诊断会对无效格式最多重试5次，并在双方有效子集统计，不能把它当8207全体零额外成本。强模型无效返回按base回退，故总调用端点也不等于所有强模型直接输出均可用。10次重叠hash拆分的波动不等于独立训练seed置信度。\n\n成本与资源：30.81%只计下游强模型输入+输出token，基准candidate likelihood计算作为共同成本排除；LoTIS重用该harness已有logits，不等于任何生产系统获取这些信号免费。GLM-Air对每个测试决策额外路由，约1.90M±0.03M token/划分，单此项为总调用强模型的63.07%；加下游共93.63%，不能只报其下游30.56%。ABC-3还要另外两个base做完整候选打分，G-NLL/语义熵有额外生成或likelihood工作，也未折成总金额。无端到端延迟、工具执行、参数准确性、长期任务成功或权重迁移证据。本站建议固定总成本、按原可解/原错分层并保留Damage门槛，再测试工具执行闭环；未实际开展这些扩展实验。",
+      "limits": "未复现；仅候选含gold的离线工具身份选择，无参数/执行/长任务验证。30.81%仅强模型token，跨来源阈值不稳；需logits，无无Hint迁移或Opus5.5/Fable5.2实证。",
+      "method": [
+        "对候选工具名计算平均log-prob，以候选熵、最高概率、前两名差及全词表熵构造四个不确定性信号。",
+        "用fit集百分位秩平均成LoTIS，在独立calibration集选预算阈值；上线信号不读取gold答案。",
+        "触发时强模型在相同任务和候选上重选工具名，无效输出回退base；不生成参数或实际执行工具。",
+        "按40/20/40的fit/calibration/test划分，BFCL按轨迹分组，统计修复、损伤和实际强模型token。"
+      ],
+      "inspirations": [
+        "分开统计base错→强模型对和base对→强模型错；门槛用净收益与损伤上限，避免只在难例上报告修复率。",
+        "在固定总token/延迟预算下比较固定频率、错误预测与LoTIS，路由模型和候选打分也计费，再接真实工具闭环。",
+        "迁移到新任务族前重新校准阈值并做无gold诊断；不要把诊断回归所用的gold rank塞进部署特征。"
+      ],
+      "reviewedAt": "2026-12-08T20:26:07Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.11599",
+        "https://arxiv.org/html/2612.11599v1",
+        "https://github.com/turainXW/LoTIS"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.11599",
+      "status": "pending",
+      "checkedAt": "2026-12-09T02:20:57.755Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.10888v1",
+    "url": "https://arxiv.org/abs/2612.10888",
+    "id": "paper-proxyeditor-2612-10888",
+    "title": "ProxyEditor：用局部可执行3D代理规划视频编辑",
+    "summary": "把视频编辑拆成局部Three.js结构代理和像素渲染：690道视觉编辑题上，量化H3整体裁判分由2.62升至3.34，代理API成本显著下降。",
+    "insight": "把动作规划留在可核验的局部代码中，再由视频模型负责外观；但准确度、保真度和代理成本分别优化，不能用单个总分代替交付成功。",
+    "limits": "690题为模型裁判分，92.9%仅代理核验通过；20.2倍仅代理API降本。局部方案整体略低于全场景方案，最终视频非可编辑工程。代码/权重待发布，未复现；无撤Hint迁移实证。",
+    "dateLabel": "12月07日 arXiv首发（v1）；本轮全文方法与实验解读",
+    "evidence": "实读v1方法和主表/消融、作者项目与README；仅来源核验，未运行代码、未验证视频样例或实验复现。",
+    "originalTitle": "ProxyEditor: Learning Task-Agnostic Video Editing via Edit-Local Executable 3D Proxies",
+    "date": "2026-12-07",
+    "checkedAt": "2026-12-08T20:27:10.017201+00:00",
+    "originalDate": "2026-12-07",
+    "paperOriginalDate": "2026-12-07T11:47:50Z",
+    "paperUpdatedAt": "2026-12-07T11:47:50Z",
+    "updatedAt": "2026-12-07T11:47:50Z",
+    "firstSeenAt": "2026-12-08T16:00:01Z",
+    "lastSeenAt": "2026-12-08T22:00:00Z",
+    "tags": [
+      "Agent systems",
+      "Three.js",
+      "视频编辑",
+      "可执行代理",
+      "结构条件渲染",
+      "LoRA"
+    ],
+    "authors": [
+      "Yuanhong Zheng"
+    ],
+    "topics": [
+      "code2-3d",
+      "code2video",
+      "video-editing"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与v1版本史",
+        "url": "https://arxiv.org/abs/2612.10888"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.10888v1"
+      },
+      {
+        "label": "arXiv v1方法§3与实验§4、表1–4",
+        "url": "https://arxiv.org/html/2612.10888v1"
+      },
+      {
+        "label": "作者项目页与开放计划",
+        "url": "https://yuanhong-zheng.github.io/proxyeditor/"
+      },
+      {
+        "label": "作者GitHub README与未完成发布清单",
+        "url": "https://github.com/Yuanhong-Zheng/proxyeditor"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "把视频编辑拆成局部Three.js结构代理和像素渲染：690道视觉编辑题上，量化H3整体裁判分由2.62升至3.34，代理API成本显著下降。",
+      "motivation": "直接让视频模型理解接触、遮挡与动作时序较难；重建整片3D场景又昂贵。作者只把编辑所需的结构变化交给代码Agent。",
+      "novelty": "作者主张：局部可执行结构可在多类视频编辑间复用。本站判断：有价值的是最小结构约束与渲染分工，收益包含LoRA和编译流程，不能只归因于代码或Hint。",
+      "evidenceScope": "本轮实际读arXiv v1完整§3.1–3.3方法、§4.1–4.4实验与表1–4/消融诊断、§5结论及Impact Statement，并读项目页和GitHub README。verified只表示公开来源核验，没有运行Three.js、模型训练/推理或逐视频视觉验收。\n任务与可编辑性：输入原视频、自然语言编辑要求及可选图/视频参考。Stage1编写可执行Three.js程序，只描述发生变化的对象、轨迹、接触和遮挡，背景用中性画布；Stage2用原视频+代理视频条件生成最终像素。可编辑的是中间代理程序，不能声称交付原素材剪辑时间线、完整可编辑最终视频或真实物理仿真。\n方法：带坐标尺关键帧→schema验证的JSON计划→带人体rig/接触时间线/loft曲面等模块的Three.js编译与语法、时长、画布检查→无头渲染→事件时刻源片/代理成对网格及最多3局部裁剪的多模态核验→精确search/replace补丁，最多4次修复。离线训练代理合成可读目标视频关键帧，测试只能读源视频、指令和可选参考，目标不可见。训练集有5352个成对时序片段、18类，作者称与OmniEdit不重叠；另报告离线编译覆盖5929任务，两计数的对应关系及差额来源未明确，不能把差值直接当筛除数。无Spatial/Reasoning/Reference训练对，只能称该渲染器在这些评测轨道未用配对数据训练，不能推为整个Agent或预训练模型完全未见相关任务。\n渲染器：量化开源MiniMax-H3 INT8，rank32/alpha32 LoRA置于注意力及MLP，BF16计算/FP32适配器；1 epoch、有效batch24、AdamW学习率1e-4。原视频条件保留20个Euler步，代理只参与前5个高噪声步；960×544、24fps。所有开源H3比较都用官方Gemini-3.1-Pro提示增强器。不是仅换一句Hint的实验。\n评测分母：OmniEdit视觉690题=Spatial240+Temporal200+Reasoning50+Reference200，未含100音频题。Gemini-3.1-Pro按Accuracy/Preservation/Realism/Consistency及accuracy门控给0–5分；综合分不是成功率。表1量化H3-Open整体2.62、Temporal1.30，ProxyEditor3.34/2.51；Wan3.0的Spatial4.09仍高于本文4.03。主榜不同商业系统支持的轨道和资源预算不齐，不能宣称等总预算的普适领先。作者引用的与人类相关性来自既有基准，不是本轮新做人评；另报告GPT-6.2-Sol同rubric排名一致、r=.996，但不代替人类效度/跨judge独立性和逐题不确定性。未报告多种训练seed误差条。\n受控消融：同5352样本No-Proxy LoRA整体3.03，训练自由H3+代理2.77，完整方案3.34，支持代理和训练相互配合。全场景代理整体3.37略高于局部3.34；局部Reasoning2.88高于全场景2.33，其他三轨略低，不能写无损全面提升。代理全20步整体3.38/Accuracy3.74，早期5步3.34/3.65；早停Preservation3.96→4.15、Realism3.61→3.76、Consistency4.01→4.16，体现准确度/保真权衡。论文p<.003等陈述未充分披露检验协议。1008训练样本得到3.23高于5352样本No-Proxy3.03，5.3倍仅训练配对数对比，不是端到端样本/开发成本效率。\n成本与失败：表2以Kimi K3.1 Pro统一API单价计算690题Stage1，每clip全场景58调用/2.68M token/$5.65，局部+编译器4.98调用/68.5k/$0.28，即20.2倍美元降幅，未计Stage2渲染、LoRA训练、工具GPU/墙钟、库开发摊销。零修复代理通过58.7%、最多4次92.9%、2次88.4%；这属于多模态代理核验，不是最终编辑或程序执行成功率。最后未过的7.1%如何纳入端到端输出/评分未明确。10题换Claude Opus5.5的报告仅单clip成本$0.292对Kimi$0.243；没有相应质量、Hint因果/撤辅助迁移实验或Fable5.2证据。\n开放状态：2026-12-08本轮项目及README仍显示LoRA权重、Stage1编译器和Stage2推理代码Coming Soon，release checklist两项未勾选。公开仓库存在和项目样例不等于完整实现/权重已发布；GitHub API树查询403限额，未重试或执行仓库代码。",
+      "limits": "690题为模型裁判分，92.9%仅代理核验通过；20.2倍仅代理API降本。局部方案整体略低于全场景方案，最终视频非可编辑工程。代码/权重待发布，未复现；无撤Hint迁移实证。",
+      "method": [
+        "读取源片关键帧和编辑要求，生成对象、接触点、遮挡范围与事件时刻的JSON计划；离线制训练代理时额外可看目标片。",
+        "将计划编译为模块化Three.js局部代理，检查语法/时长/画布，再渲染与源片对照；最多四轮定点补丁修复。",
+        "用5352条时序编辑配对数据对量化MiniMax-H3做LoRA，让原片和代理共同条件化视频渲染器。",
+        "推理时原片贯穿20个采样步，代理只引导最初5步，随后细化外观；产物为像素视频，中间代理代码可修改。"
+      ],
+      "inspirations": [
+        "把动作/接触Hint编成可渲染的局部约束，分别核验时序、几何和最终视频；先测是否减少错误，再考虑泛化迁移。",
+        "将保真度与编辑准确度分开统计，并保留代理未过关样本；用局部/全场景、是否训练和引导步数做等成本对照。",
+        "建立代理生成、视频渲染及训练三本成本账，单独评估人工编辑代理后能否稳定改变最终成片。"
+      ],
+      "reviewedAt": "2026-12-08T20:27:10.017201+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.10888",
+        "https://arxiv.org/html/2612.10888v1",
+        "https://yuanhong-zheng.github.io/proxyeditor/",
+        "https://github.com/Yuanhong-Zheng/proxyeditor"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.10888",
+      "status": "pending",
+      "checkedAt": "2026-12-09T02:21:13.546Z"
+    }
   }
 ]
