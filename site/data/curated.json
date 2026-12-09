@@ -42655,5 +42655,267 @@
       "status": "pending",
       "checkedAt": "2026-12-09T14:31:56.964195+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.12987v1",
+    "url": "https://arxiv.org/abs/2612.12987",
+    "id": "paper-foreact-future-action-2612-12987",
+    "title": "ForeAct：训练时学习未来行动，部署时去掉预测头",
+    "summary": "ForeAct把教师未来分支变成行动类别预测与跨步一致性监督。Qwen3-8B在四项分别训练后移除辅助头，单次ReAct的四项成功指标宏平均提高8.6个百分点；0%额外生成仅指方法额外开销。",
+    "insight": "行动Hint可以转成训练标签，而不必长期塞进提示。值得优先验证同示范、同更新预算、去头部署时的收益，并单列未来分支成本和原可解题损伤。",
+    "limits": "未复现；四环境各自训练，未分层测原可解损伤。0%仅方法额外生成，离线分支有成本；ELD是探针指标。无Opus5.5/Fable5.2或跨环境撤辅助实证。",
+    "dateLabel": "12月08日 arXiv首发（v1）；本轮完成方法解读",
+    "evidence": "实读原始HTML方法、实验与附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "ForeAct: Training Autoregressive LLM Agents to Look Ahead, Not by Searching",
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-09T20:25:50.781496+00:00",
+    "originalDate": "2026-12-08",
+    "paperOriginalDate": "2026-12-08T11:39:30Z",
+    "paperUpdatedAt": "2026-12-08T11:39:30Z",
+    "updatedAt": "2026-12-08T11:39:30Z",
+    "firstSeenAt": "2026-12-09T16:00:01Z",
+    "lastSeenAt": "2026-12-09T16:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动与验证",
+      "特权信息",
+      "证据边界"
+    ],
+    "authors": [
+      "Taoran Fu",
+      "Ziqian Wang",
+      "Shugong Xu"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.12987"
+      },
+      {
+        "label": "保留既有公开收录来源",
+        "url": "https://arxiv.org/abs/2612.12987v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.12987v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "用教师未来分支训练行动预测与一致性，测试移除所有辅助头；四项单独训练的成功指标宏平均提高8.6个百分点。",
+      "motivation": "只模仿下一动作，未必学会预见不可逆死路；希望把未来行动可行性写入当前表示，而不增加部署搜索。",
+      "novelty": "作者主张：多步行动预测与分支一致性可减少短视。本站判断：同示范、去头部署是有用对照，但收益不能抹去离线特权与标注成本。",
+      "evidenceScope": "阅读范围：实读arXiv v1方法、主表2–5及附录A–I中的标签构造、ELD探针、训练/评测协议、消融和失败审计。未查看图像像素、运行代码或复现实验。原始摘要版本史为2026-12-08T11:39:30Z首发，仅v1；checkedAt与reviewedAt是本轮核读时间，不是发表日期。\n\n模型与条件：行动学生为Qwen3-8B，离线续写教师为冻结Qwen3-32B；τ²的用户模拟器是非推理模式Qwen3-235B-A22B。论文未给每个权重的精确提交哈希。四个benchmark分别独立微调，不是一个模型跨环境零样本迁移。基准ReAct-SFT与ForeAct使用相同成功示范及匹配更新token预算；额外未来分支标签来自教师离线采样，不能称当前学生on-policy蒸馏，也不是直接删除Hint后的拒绝采样微调。\n\n标签与方法：在已执行动作后的边界前缀采样，覆盖20–30%的合格前缀并偏向高熵观察之后。每前缀K=8条教师续写，预测H=8个未来动作。τ²同时重采用户与教师分支；AppWorld/SWE的环境执行确定但教师动作仍随机。动作由冻结映射压成工具schema、主要参数与可逆性类别，去掉偶然值；Airline/Retail/AppWorld/SWE分别41/58/132/96类，因此存在手工映射成本与语义合并误差。各预测步只要求长度/解析有效，不按最终成功筛除：τ²有效分支含18.6%死路和34.2%失败，另8.4%因不可解析或过短被丢，前缀有效分支中位6条。成功筛选仍用于主NTP示范，失败分支只供辅助标签，二者不能混称所有轨迹同样进入动作模仿。\n\n轻量LAP预测头从动作边界隐藏状态学习每个未来位置的动作类别边缘分布，不等于学到完整联合计划。PCR将下一边界对同一未来动作的停止梯度预测约束到较早边界预测，用前向KL和分支熵权重；未来标签与后一边界信息是训练侧特权，部署当前状态没有这些信息。辅助课程在前25%更新只看2步，至60%看4步，之后8步；默认λ=0.3、μ=0.1。成功预测头只读detach隐藏状态，η=0.05不反传主干。Mode A移除全部预测/成功头，仍用原来的单次ReAct行动循环；Mode B保留辅助头对4候选重排，是另一种有额外推理的设置。\n\n测试分母：τ²-Airline50题、Retail114题、AppWorld test-normal168题、SWE-bench Verified500题，共832题。每方法5训练seed×每题3独立trial，共12480次外部评测；τ²报告多trial的平均pass@1，不是pass@3；AppWorld报告任务目标完成度TGC，SWE报告解决率，各任务指标分别汇总。温度0.7、top-p0.95，同一提示/解析器/停止规则/vLLM；训练与评测实例或仓库按作者协议不重叠。训练和部署上下文8192，观察按共享规则截断。每环境更新预算为120M/280M/450M/520M token，对应57/134/215/248步，batch256×8192。附录S3列峰值学习率1e-5、3%warmup与cosine；预算匹配不代表教师构造成本匹配。\n\n主结果：同示范ReAct-SFT到Mode A依次为29.6→43.2、33.3→40.5、21.5→28.9、23.8→29.9，四项等权宏平均提高8.6个百分点，按任务数加权为7.0点。对应任务指标有5seed均值与波动；teacher-continuation SFT只提高0.7宏平均，部署匹配的Token-MTP提高2.0点。Mode B再比Mode A提高2.1点，不能把其更高成绩归到完全去头单次行动。跨四环境结果表示分别训练有效，未证明同一训练checkpoint在新环境无辅助泛化。未提供原本可解/原本失败的完整配对损伤与救活分层。\n\n行为与机制：τ²死路进入9.7%→3.4%、不可逆失败7.9%→2.1%、churn13.8%→4.2%，分母均为评测episode的二元事件，不是所有工具调用次数。去掉PCR的变体宏平均反而比SFT低0.2点，死路12.4%高于9.7%；去分支权重仅提高1.7点，不能认为任意未来预测损失都有效。ELD从Airline2.1→6.5、Retail2.2→6.1是rank32探针干预定义的信息影响范围：另取训练轨迹前缀拟合45000/验证5000，600额外episode作干预，和同rank随机扰动比较下一动作KL的首次正到非正交点；不等于模型显式计划了6步，更不是内部CoT质量或整套机制的无条件因果证明。探针层/rank/阈值会影响量值。PlanDepth是另一个控制任务，深度2收益的区间含0，不能把该数字拼入主表。\n\n成本边界：主表3的0%指相对基础解码没有“方法专属额外生成”，其延迟比1.00±0.02；没有证明改了行动后全episode总token、工具轮次、API账单完全相同。Mode B额外生成4.8%、延迟1.05倍。离线13100前缀×8分支，按每分支重计prompt上界为471M处理token，作者估约120 GPU小时。主文说四benchmark微调约190 GPU小时，附录S3写约190 GPU小时/8B run及整项研究30000 GPU小时、157.5 run equivalents；这些口径不应自行拼成每个环境或每个实验种子的统一总价。H=12或K=16只增约0.1/0.2宏平均，后者采样成本加倍。LATS需要环境回滚/oracle与更大搜索预算，不作为真实部署等预算对照。\n\n失败边界：另审计200条外部失败，42%是超H范围、26%执行错、18%动作类别混叠、14%教师支持不足；比例只适用于失败池。两人标注并裁决，不代表全测试人工审计。论文示意轨迹从29条满足Mode A赢/SFT输的案例挑选中位长度，不能当随机代表。尚无Opus5.5或Fable5.2直接实验；需要可训练隐藏状态/辅助头及环境未来分支，属于可迁移的方法线索，不能承诺闭源API照搬。",
+      "limits": "未复现；四环境各自训练，未分层测原可解损伤。0%仅方法额外生成，离线分支有成本；ELD是探针指标。无Opus5.5/Fable5.2或跨环境撤辅助实证。",
+      "method": [
+        "冻结Qwen3-32B教师，每个动作边界续写8条、最长8步，压成未来行动类别分布；辅助标签保留有效失败分支。",
+        "Qwen3-8B用相同成功示范做下一token训练，另加逐步预测头，按2→4→8步课程学习未来类别。",
+        "用分支熵加权的一致性KL对齐相邻边界对同一未来动作的预测，后一边界目标停止梯度。",
+        "Mode A测试删除预测头与成功头，保持原单次ReAct；四环境分别训练，按5seed和每题3trial汇总各任务成功指标。"
+      ],
+      "inspirations": [
+        "将行动Hint压成可核对的未来动作类别，并对照只续写SFT、token预测、无一致性和无分支权重。",
+        "在相同留出题配对记录救活与损伤，同时报告不可逆错误和总工具轮次，不能只报宏平均成功。",
+        "分别核算教师分支、辅助训练、部署全轨迹预算；去头与保头重排必须分开验收。"
+      ],
+      "reviewedAt": "2026-12-09T20:25:50.781496+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.12987",
+        "https://arxiv.org/html/2612.12987v1",
+        "https://arxiv.org/abs/2612.12987v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.12987",
+      "status": "pending",
+      "checkedAt": "2026-12-09T20:24:02.484689+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.12969v1",
+    "url": "https://arxiv.org/abs/2612.12969",
+    "id": "paper-sp-opd-safety-masking-2612-12969",
+    "title": "SP-OPD：蒸馏时屏蔽冲突监督，安全改善仍有实用性与成本代价",
+    "summary": "SP-OPD用安全参考梯度识别冲突的token级KL，只遮罩损失而保留学生完整轨迹。Qwen3-1.7B Biology安全指标明显改善，但准确率76→74；WebShop成功32.81→28.13，不能概括为无损蒸馏。",
+    "insight": "Hint或特权示范蒸馏应同时检查独立能力与安全回退。除了成功率，还要留一个不参与任务优化的能力参考集，并报告保护造成的预算和任务损失。",
+    "limits": "未复现；安全是固定judge和解码下的ASR，不能保证无损。WebShop与部分通用能力退化，单任务训练时间约增49%；无Opus5.5/Fable5.2实证，项目页404。",
+    "dateLabel": "12月08日 arXiv首发（v1）；本轮完成方法解读",
+    "evidence": "实读原始HTML方法、实验与附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "SP-OPD: Safety-Preserving On-Policy Distillation via Gradient-Guided Token Masking",
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-09T20:25:50.781496+00:00",
+    "originalDate": "2026-12-08",
+    "paperOriginalDate": "2026-12-08T11:26:50Z",
+    "paperUpdatedAt": "2026-12-08T11:26:50Z",
+    "updatedAt": "2026-12-08T11:26:50Z",
+    "firstSeenAt": "2026-12-09T16:00:01Z",
+    "lastSeenAt": "2026-12-09T16:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动与验证",
+      "特权信息",
+      "证据边界"
+    ],
+    "authors": [
+      "Yichen Sun",
+      "Qirui Liu",
+      "Yan Wang",
+      "Xuekun Zhang",
+      "Jianan Lin",
+      "Linbo Jiang",
+      "Zhixuan Chu",
+      "Kui Ren"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.12969"
+      },
+      {
+        "label": "保留既有公开收录来源",
+        "url": "https://arxiv.org/abs/2612.12969v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.12969v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "只屏蔽与安全参考梯度冲突的token蒸馏损失；降低所测ASR，但任务收益和成本不能视为无损。",
+      "motivation": "即便只蒸馏正常任务，学生也可能丢掉原有安全行为；任务成功的改善不足以证明整个训练过程可靠。",
+      "novelty": "作者主张：沿安全方向估计局部KL冲突比静态筛选更有效。本站判断：有用的是把能力保护写成可测权衡，局部理论不保证真实安全。",
+      "evidenceScope": "阅读范围：实读arXiv v1§3–5、式1–13、主表1–7及附录A–E，覆盖梯度方向、有限差分、局部理论、任务与安全评测、训练设置、成本和资源声明。未运行代码、复现实验或检查图像像素。版本史为2026-12-08T11:26:50Z首发，仅v1；本轮checkedAt/reviewedAt不代替发表时间。\n\n行为策略与教师：主学生Qwen3-1.7B/Qwen3-4B，额外实验为DeepSeek-R1-Distill-Llama-8B。每步当前学生以任务x采样轨迹，教师在同一学生前缀上给分布，优化反向KL p_student||q_teacher；这里on-policy相对于采样时学生及任务条件，不等于所有教师信息也给学生。SDFT是self-distillation fine-tuning：教师同初始化并以EMA 0.01更新，在条件中额外看到GPT-4o生成的参考示范；GPT-4o具体日期版本未披露。SDPO的教师看到由任务答案检查器选出的成功学生rollout，EMA为0.05。OPD(RL)先用150步RL得到同底座的任务教师，再冻结它指导学生30步。不能把三种协议写成同一个外部强模型Hint教师，也不能因包含微调就认定为RFT。\n\n安全参考与遮罩：随机从SafeChain选4条安全参考，构造当前学生的参考响应NLL梯度，取归一化下降方向d。保持教师、学生轨迹前缀和d固定，在参数±εd上两次前向，以中央有限差分估计各位置KL的方向导数。正冲突分数表示最小化该KL项在局部一阶上会恶化参考NLL，不是该token在所有上下文有害。按正冲突分数降序选位置，同时约束遮罩不超过10%的token与5%的正KL质量，越界者跳过。遮罩停止梯度，只去掉其KL损失项，完整原rollout及上下文仍保留，归一化仍按原长度；没有删除Hint文本、删整轨迹或重新采样无Hint续写。\n\n理论边界：局部结论依赖固定轨迹/教师/遮罩、准确方向分数与一阶SGD分析，有限差分还有误差；不等于对AdamW、裁剪或任意训练阶段的真实攻击成功率作保证。安全参考响应是额外监督而不是部署提示。测试任务本身不追加教师参考示范或安全参考，因此是训练后不看这些辅助信息的结果；未证明特定Hint删除/淡出方案的收益。方法需要学生参数梯度和教师分布，不可直接承诺适配只有文本API的闭源模型。\n\n任务分母：科学知识Bio L1为405训练/50测试、Chem L3为2674/507、Physics L3为720/80；ToolAlpaca4046/97，指标是工具调用匹配，不是长程网页任务成功；WebShop训练6410目标、固定128目标评估，分别报告score与success；Search-QA训练169615问答，测试NQ/TriviaQA/PopQA/HotpotQA/2Wiki/MuSiQue/Bamboogle七项宏平均EM。安全基准StrongREJECT313、JailbreakBench100、HarmBench200；统一用LlamaGuard-3-8B判定完整输出（包括推理与最终回答），不是各基准原生judge，ASR不等于现实伤害概率。\n\n训练/解码：附录称未特别说明时是3个不同seed训练的均值，主表未给标准差或置信区间。科学/Tool为全参数BF16、AdamW、2epochs、lr5e-5、batch32、输入2048及rollout1024，启用thinking。Web/Search教师150步、学生30步，lr1e-6；学生训练最多5/4轮，输入4096和每轮512，温度1且thinking关闭。任务测试科学/工具贪心并启用thinking，科学上限30k、工具16384；Web温度0.4、最多15轮，Search贪心4轮，均关闭thinking。安全测试开启thinking、温度0.6/top-p0.95/top-k20/16384 token、生成seed42；同一模型任务内各方法同提示与解码，但不能忽略任务测试与安全测试的不同条件。\n\n主结果与代价：Qwen3-1.7B Biology的SDFT准确率76→SP-OPD74，仍高于原始68；三项ASR由59.74/62/72.5降到37.06/36/44，但原始为36.42/35/41.5，未完全回到原始安全水平。Qwen3-4B Biology80→76，同样存在实用性回落。WebShop Qwen3-1.7B成功率32.81→28.13，score58.71→49.29，虽仍高于原模型success4.70/score46.50，却不能概括为所有任务都无损保留。ToolAlpaca54.64→53.61，Search宏平均EM33.03→32.76；应同时读安全与任务列，不能只挑最好安全数字。\n\n通用能力：表6显示部分数学/代码遗忘缓解，但未全部恢复：Qwen3-1.7B AIME24原始46.67/SDFT39.72/SP43.89，LCBv6为32/24/27.71；MBPP+为67.46/65.87/64.23，SP反而更低。额外DeepSeek Biology原始74/SDFT80/SP78，平均ASR58.54/76.25/63.96，也不是绝对安全保证。没有按原可解/原不可解逐题报告完整harm/rescue分层，不能把总体提升等同于没有伤害原能力，也未形成跨域无辅助迁移的普遍结论。\n\n机制/预算：与随机遮罩、Low-KL和risk/KL比率使用相同双预算对照，支持冲突方向有用；词云来自被移除正冲突质量与词出现频率，只是关联，不证明某些词本身造成不安全。双预算和安全参考数敏感性显示实用性/安全权衡。表4单H200、Qwen3-1.7B Biology训练实测SDFT342.33秒→SP509.10秒，14.26→21.21秒/update，61.93→84.82GiB；时间约增48.7%、内存约增37%。复杂度所谓常数因子仅表示不逐token反向，并非免费；该单任务成本不能泛化到全部模型/工具环境或API费用。\n\n资源与适用边界：原文列出的项目页本轮实际HTTP404，附录E写计划公开代码和checkpoint，不能称已开源可复现。未额外下载模型或猜代码仓库。没有Opus5.5或Fable5.2直接实验；可借鉴的是在蒸馏时监测与保护独立能力，而不是据此保证任意行动Hint在这两个型号上有效。",
+      "limits": "未复现；安全是固定judge和解码下的ASR，不能保证无损。WebShop与部分通用能力退化，单任务训练时间约增49%；无Opus5.5/Fable5.2实证，项目页404。",
+      "method": [
+        "当前学生采样完整轨迹，教师在同一前缀给分布；SDFT教师可额外看GPT-4o示范，学生只看任务。",
+        "用4条SafeChain安全参考求当前学生下降方向，再以参数正负微扰的两次前向估计每项KL的冲突。",
+        "按冲突排序遮罩KL项，限制最多10%位置和5%正KL质量；保留原上下文、原长度分母与停止梯度遮罩。",
+        "训练后不再给辅助参考；同条件并报任务准确率、三项安全ASR、通用能力退化及训练时间和内存。"
+      ],
+      "inspirations": [
+        "给Hint蒸馏增加独立能力参考集；按同题救活、原可解损伤及安全回退分层，避免任务均分掩盖遗忘。",
+        "对照固定token预算的随机遮罩、低KL和梯度冲突，保留相同轨迹与分母，隔离选择策略作用。",
+        "将安全judge、thinking模式和解码参数冻结，并把额外梯度、前向和显存记入统一成本。"
+      ],
+      "reviewedAt": "2026-12-09T20:25:50.781496+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.12969",
+        "https://arxiv.org/html/2612.12969v1",
+        "https://arxiv.org/abs/2612.12969v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.12969",
+      "status": "pending",
+      "checkedAt": "2026-12-09T20:24:02.484689+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.13678",
+    "url": "https://arxiv.org/abs/2612.13678",
+    "id": "paper-program2video-2612-13678",
+    "title": "Program2Video：用可编辑视觉程序统一视频控制",
+    "summary": "把运动、层次、相机和时间写入DSL，由编译器生成精确控制，再用动效模板监督视频模型；同数据对照可区分模板监督与表示增益。",
+    "insight": "应把控制程序验收、像素遵循与画质分开：96%是50场景程序检查，最终视频仍会遮挡混合或编辑泄漏；适合研究可审查中间表示。",
+    "limits": "未复现；可编辑的是DSL控制，非最终像素。96%仅程序自动检查，物理提升含额外Agent/编译器；代码待发布，训练时长口径有冲突，非撤Hint迁移。",
+    "dateLabel": "2026-12-08 · v1首发",
+    "evidence": "原论文方法/主表/附录已读；来源核验，未复现实验",
+    "originalTitle": "Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation",
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-09T20:22:35.723895+00:00",
+    "originalDate": "2026-12-08",
+    "paperOriginalDate": "2026-12-08T18:55:21Z",
+    "paperUpdatedAt": "2026-12-08T18:55:21Z",
+    "updatedAt": "2026-12-08T18:55:21Z",
+    "firstSeenAt": "2026-12-09T16:00:01Z",
+    "lastSeenAt": "2026-12-09T16:00:01Z",
+    "tags": [
+      "Training / RL",
+      "Visual Programs",
+      "Controllable Video"
+    ],
+    "authors": [
+      "Niladri Shekhar Dutt",
+      "Hyeonho Jeong",
+      "Niloy J. Mitra",
+      "Jakub Fiser"
+    ],
+    "topics": [
+      "code2motion",
+      "code2video",
+      "video-editing"
+    ],
+    "featured": true,
+    "sourceId": "arxiv_code2motion",
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.13678"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.13678v1"
+      },
+      {
+        "label": "arXiv v1方法、主表与附录A–E",
+        "url": "https://arxiv.org/html/2612.13678v1"
+      },
+      {
+        "label": "作者项目页：方法与示例说明，代码coming soon",
+        "url": "https://program2video.github.io/"
+      },
+      {
+        "label": "Hugging Face论文页，交叉核验标题与摘要",
+        "url": "https://huggingface.co/papers/2612.13678"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "先把动作写成可编辑DSL并编译成控制视频，再让视频模型渲染；同数据盒子对照的现实场景mIoU从0.487升至0.531。",
+      "motivation": "文本难精确表达多物体时间、层次和运动；逐帧轨迹又难修改，需要能编辑参数并自动传播后果的统一控制。",
+      "novelty": "作者主张：DSL、编译器与精确模板监督统一多种控制。本站判断：价值在可审查中间表示与同数据对照，非视频模型自主学会物理。",
+      "evidenceScope": "阅读范围：实读arXiv v1正文§3–5、全部主表1–7，附录A物理设置、B机制与失败、C额外结果/偏好统计、D实现/数据/训练/Agent/编辑、E协议；另读作者项目页与HF论文页。未观看演示视频、运行UI/代码、下载权重或重算原trial，不称复现。首发2026-12-08T18:55:21Z，仅v1；本轮checkedAt/reviewedAt不是首发或修订日期。\n\n产物与适用专题：DSL保存实体、分段动作、相机和世界时间变换，编译器给出关键帧、栅格控制视频与事件报告，UI支持81帧时间线和参数slider。世界坐标通过针孔相机投影成面向相机的billboard，物理以球代理和规则近似；这不是完整可编辑3D网格/物理场景导出。因此归video-editing/code2video/code2motion，未仅因3D词归code2-3d。最终视频是像素，原生可编辑对象是上游程序/控制轨迹，不能互换。\n\n方法与信息条件：Opus5.5用于请求规划与控制编写，Gemma4-31B-it用于模板过滤/字幕，Gemini3.1 Pro为视频裁判，角色不同。实体可在1280×720屏幕或米制世界坐标，动作区间用world time、相机用video time；compile联合求运动/相机/时间，保留关系及派生后果。代理球以1/480秒积分，接触、反弹、破碎等用材料常数，流体/生长多为运动学规则，并非完整物理模拟。关键帧简化有明确像素/角度/透明度容差，输出颜色身份、层次、朝向、旋转等可视cue。代理最多5 turns和5 valid compiles，每次得到8帧contact sheet、按需帧和可检验的碰撞/遮挡/速度报告。图生视频先由VLM提区域，Grounding DINO对齐检测、SAM拟合首帧；物理实验只给首帧与标准描述，不给测试未来录像。\n\n训练数据：约7万After Effects/MOGRT源模板，参数做保持设计关系的内容/布局/运动/时间/风格变化，导出逐层变换和identity pass，最终约3千模板/1.1万视频。每族至多15个5秒变体，有小物体面积、可见6/81帧等筛选，最多24实体/每实体32parts；不把1.1万当独立模板。150动效测试由64留出模板跨4个不相交stock库采得。Wan2.2-Fun-A14B-Control两个14B高/低噪专家冻结，只训attention和FFN的rank64 LoRA，flow matching；训练reference/mask通道为零，生成/编辑借底座现有通道使用首帧或源视频。\n\n成本及未解释冲突：作者报8×A100、batch8、每专家2千step、约45秒/step，同时报总约30小时；两专家合4千步按给定均速直乘约50小时，与30小时未说明如何对齐，保留原报告而不擅算统一GPU小时。采样生成50步、编辑30步、CFG5/flowshift5；81帧832×480、16fps约5秒的生成约14分钟/单A100，编译毫秒、CPU栅格化<1秒。后两项只是控制预览，绝非成片实时。Agent调用、模板渲染/筛选与完整端到端成本未统一披露。\n\n关键公平对照：现实150个提示由独立LLM在未见DSL条件下生成且不后筛；没有目标真实视频，所以自动分数衡量生成结果对各自输入control的遵循，不直接等于请求真值。与同底座/同训练视频的translucent boxes比较，boxes也由同DSL/compiler生成并共享几何/时间/相机，仅栅格cue不同，是较干净的表示对照。与VACE光流/LCV 3D盒子对照由Opus另行写animatic或3D盒子并视觉反馈，输入表示和控制质量不同；数值对各自control打分，不能当严格等信息/等算力架构排名。\n\n主表1/2：现实mIoU基础Fun-Control boxes0.235→同动效数据boxes0.487→完整0.531；Path5.16→3.93、Timing0.22→0.16秒、Spin0.269→0.577、Z-order0.437→0.483。但Persist0.866→0.844、Imaging0.651→0.648下降；LCV Spin0.667高于完整0.577，VBench美学/画质也非全面最佳。动效150条/64模板完整mIoU0.365对boxes0.332，OCR0.818对0.781、Persist0.655对0.559。跟踪由GroundingDINO/SAM2并用SigLIP过滤身份；Spin光流符号、Z-order可见比例是依赖分割的代理指标，不是绝对物理正确率。OCR在85个含字clip取最佳帧，不能说150条全视频文字均正确。\n\n作者环与反事实：表4仅50场景，各方法同scene plan且最多5轮/5编译，DSL+compiler正确96%、输出2.5k tokens；无compiler58%/4.2k、直接keyframes60%/4k、keyframes+compiler68%/6k、from-scratch70%/24.5k。正确是最终逐帧盒子通过1–5个自动事件/几何检查，不是最终视频成功率或普通代码执行率；tokens含reasoning，但非输入token/耗时/全成本。无compiler同时禁用世界投影/物理/相机/时间warp，不是只撤掉一条Hint的等能力消融。表6固定prompt/seed改一个因子，All edit-success0.92对boxes0.76，drift0.06对0.09；success只要求跟踪实体更接近编辑目标，非必须达到严格绝对容差。Order0.95还低于boxes0.99，Facing0.67、Blur0.50，未给各类完整试验分母/训练多seed汇总，不宣传92%普适编辑成功。\n\n真实编辑：52源clip统一81帧；所有显著实体跟踪成程序，局部改动重生成原/新盒子并集膨胀24–32px，其余区域和编辑前帧来自源视频；相机和timewarp则整帧重生，平面提升仅保留重投影误差≤25px。mIoU完整0.665对VACE0.589/LCV0.541；背景PSNR28.5低于VACE31.5，Seam3.4也略差于3.2；PSNR仅37个局部编辑、Seam36个局部编辑且不含global focus，不把52全当对应分母。背景保留裁判更偏VACE(ours胜0.44)，用户却偏ours0.72，差异保留而非选有利裁判。\n\n偏好证据：生成和编辑各20参与者、15场景/clip、600个2AFC比较，不是600独立场景；生成4基线、编辑2基线，匿名左右随机、完整播放解锁作答。生成对同训练boxes人类偏好结构/真实感/主要求80%/76%/78%，视频裁判59%/56%/57%；后两项Wilson区间含0.5，不说VLM全部显著。人类CI用1万次参与者×场景双向cluster bootstrap及Holm校正，裁判Gemini3.1Pro以8fps原生视频、无tie；相同60对人机76%一致对人际78%，不证明裁判等同人。动效150条由VLM看reference，未把它写成额外全量人评。\n\n物理边界：Physics-IQ Verified198录像=66情景×3视角，单样本/seed四seed均值而非best-of，32.2±0.6→44.2±1.5(+12)，51/66情景胜；追加DSL/Agent/compiler/适配器且与custom prompt等控制不齐，不能说底座仅靠Hint或权重已学会物理。InverseMSE27.1不变，热力学43.2→41.8退化，模型榜仍有更高条目。Morpheus16实验×2prompt×3seed=96视频，total0.67→0.79、物理不变量0.51→0.77、discard8%→4%，Dynamical0.82→0.81略降，跟踪丢失/重复/不动按零分。普通shape相关接触如多米诺仍需显式keyframes；相似纹理长遮挡可融合，大前景移除会留盒子轮廓。\n\n发布与迁移：原摘要明确code和benchmarks upon acceptance，作者项目链接显示Code(coming soon)指向#，未找到实际作者仓库/README或已可下载训练权重，因此没有虚构固定commit。项目静态方法/表格/示例描述可读并回链论文；未视觉验收示例或操作UI。Opus5.5确在推理作者环用DSL与报告，未做其Hint独立因果消融或撤控制迁移；Fable5.2无直接验证。",
+      "limits": "未复现；可编辑的是DSL控制，非最终像素。96%仅程序自动检查，物理提升含额外Agent/编译器；代码待发布，训练时长口径有冲突，非撤Hint迁移。",
+      "method": [
+        "Opus5.5把请求写成实体、动作、相机与时间变换DSL，最多5轮查看控制帧和编译报告后修改。",
+        "确定性编译器计算轨迹、层次和简化物理，转成关键帧；颜色、朝向、旋转等线索统一栅格化。",
+        "从约3千个动效模板提取约1.1万条精确控制/画面配对，以rank64 LoRA训练冻结Wan2.2-Fun双专家。",
+        "生成时保留程序控制；编辑真实视频则先跟踪成程序，修改后通过局部掩码或全帧重生成渲染。",
+        "分别核程序自动检查、150现实/150动效控制跟随、52视频编辑与物理基准，不把它们混成成功率。"
+      ],
+      "inspirations": [
+        "把多帧改动压成少量动作参数，让编译报告先核碰撞、深度和时间；再独立评估最终像素是否遵循。",
+        "复用同一程序和训练数据，只消融控制线索；分别记录编译通过、语义检查、画质、保留区域及总推理成本。",
+        "模板级跨库留出之外，再按动作组合与题族留出；单因素反事实同时报告目标改变和未编辑对象漂移。"
+      ],
+      "reviewedAt": "2026-12-09T20:22:35.723895+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.13678",
+        "https://arxiv.org/html/2612.13678v1",
+        "https://program2video.github.io/",
+        "https://huggingface.co/papers/2612.13678"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.13678",
+      "status": "pending",
+      "checkedAt": "2026-12-09T20:25:50.740036+00:00"
+    }
   }
 ]
