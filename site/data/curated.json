@@ -43157,5 +43157,290 @@
       "status": "pending",
       "checkedAt": "2026-12-10T02:19:26.330656+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.15347v1",
+    "url": "https://arxiv.org/abs/2612.15347",
+    "id": "paper-evohint-adaptive-hint-generator-2612-15347",
+    "title": "EvoHint：让Hint随学生变化，并单独验证撤提示后的能力",
+    "summary": "同尺寸独立Hint生成器根据学生尝试写提示，再用同题新尝试的回报学习。Qwen3-1.7B主表在无Hint/记忆推理下，Search-QA平均40.6→43.7，WebShop成功率57.0→62.6；但额外采样总成本未报告。",
+    "insight": "值得迁移的是“看见学生失败—生成行动建议—重新执行验证—再更新生成器”的闭环，以及把训练用Hint与部署保留Hint分开验收。",
+    "limits": "未复现；主表撤Hint，检索记忆却会降低搜索均分。消融多为单次，缺总预算、原可解损伤与跨领域统一模型证据；两目标教师型号无直接实验。",
+    "dateLabel": "2026-12-09 arXiv首发（v1）；本轮完成方法解读",
+    "evidence": "实读原始论文方法、主结果与所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "EvoHint: Evolving Agent Harnesses through a Learnable Hint Generator",
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-10T08:29:29.998794+00:00",
+    "originalDate": "2026-12-09",
+    "paperOriginalDate": "2026-12-09T17:32:16Z",
+    "firstSeenAt": "2026-12-10T08:31:44.564350+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "反思提示",
+      "无辅助迁移",
+      "自蒸馏"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.15347"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2612.15347v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.15347v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "学习随学生变化的Hint；撤生成器和记忆后，1.7B搜索均分40.6→43.7、购物成功率57.0→62.6。",
+      "motivation": "固定共享提示未必针对当前学生真正漏掉的步骤；需要用后续执行结果检验Hint，而不只评价提示文本是否合理。",
+      "novelty": "作者主张：生成器、学生与有效Hint记忆共同演化。本站判断：无Hint留出收益有直接证据，但单次组件消融和未披露总预算不足以证明最优或最省。",
+      "evidenceScope": "阅读范围：原始arXiv摘要/版本史与v1 HTML均实际200，首发2026-12-09T17:32:16Z，未见后续修订。实读§3–5、表1–7、式1–9及附录A.1–A.6算法/目标；没有运行代码、复现实验或核验图像像素。日期是发表时间，checkedAt/reviewedAt是本轮实际访问/阅读时间。\n\n模型与信息：Agentic任务学生为Qwen2.5-3B-Instruct、Qwen2.5-7B-Instruct、Qwen3-1.7B；数学为Qwen3-1.7B/8B。Hint生成器使用相同变体和尺寸但独立训练参数；不是外部更大模型直接担任蒸馏教师。自教师是学生采样时参数的无梯度快照，区别于生成器。生成器看到任务、学生完整尝试和检索Hint，因此给原前缀评分时包含事后信息；没有参考解输入不等于没有特权信息，也不保证Hint不含从尝试推得的答案。Agentic记忆以SkillRL的SkillBank初始化，数学空记忆起步，不可把整套方法称零数据。GPT-5.5仅在单次组件消融中替换生成器或整理记忆，未披露更精确快照/effort；无Opus5.5或Fable5.2直接实验，不能推断型号别名。\n\n训练与条件分布：每轮先按当前学生快照、普通任务采N条无Hint轨迹。每任务选择同一条尝试作为生成器上下文，提出H条候选Hint，每条用冻结学生重新从任务+Hint采K条完整尝试，以平均环境/验证器回报形成任务内标准化优势，H<2时优势置零；这不是原失败后缀直接改写。生成器只在Hint token上用截断策略梯度。学生可用GRPO的无Hint/带Hint回报轨迹混合；带Hint样本的当前概率与行为概率均必须包含同一Hint，不能删除Hint后仍沿用旧分母。OPSD额外对原无Hint响应token，由采样时学生快照在添加反思Hint的条件下评分；无Hint轨迹的on-policy仅相对于该批学生快照和原任务条件，带Hint轨迹属于另一条件分布，更新后也不能称旧样本仍严格当前策略分布。论文并非将RFT作为泛称。\n\n目标与调度：主表采用RLSD：用教师与旧学生的token log-prob差，按原回报优势符号作指数重加权并截断到0.8–1.2，λ0=.5、W=100步线性退至0，权重不反转优势符号。SDAR另以停止梯度sigmoid门控制辅助项，α=.01/β=5，不把两者混为同一loss。GRPO不需自教师，只使用回报；可复用候选Hint验证轨迹。在复用时先验证候选再更新学生，保存原采样概率与Hint上下文；不复用的OPSD可先更新学生再做生成器评估，后者冻结该阶段学生。主表未明确每个配置的复用开关，不补猜具体轨迹混合比例。Agentic RLSD/SDAR基线用固定SkillBank的通用/任务技能作自教师上下文；数学基线用成功学生rollout作特权上下文，无成功时跳过蒸馏仅RL；均未给基线教师或EvoHint生成器参考解。\n\n记忆与因果边界：容量300，任务embedding正余弦相似度取最多3条；相似度>.85的被接纳Hint强化已有条目，否则插入，按helped/(retrieved+ε)及年龄保护驱逐。helped是被接纳的相似Hint强化次数，不是逐条无Hint对照估计的因果帮助率。接纳规则、平滑项和年龄规则在所读文中仅作为输入/文字概述，未给完整操作阈值与embedding具体版本；不能宣称每条入库提示都已证明正增益。\n\n分母与结果：Search-QA在NQ/HotpotQA训练，测试NQ、TriviaQA、PopQA、HotpotQA、2Wiki、MuSiQue、Bamboogle，报告七榜不加权均分；WebShop训练1000任务、固定留出500任务，Score为0–100分级评分、Acc为任务成功率，不能互换；数学在DAPOMath训练，测MATH500/AIME24/AIME25/AMC23/Minerva/OlympiadBench六榜均分。表2作者本次结果为3 runs均值±标准差，上半部若干基线来自先前研究；数学表3未给误差条/重复次数，不能套用表2的3次。1.7B Search-QA 40.6±0.0→43.7±0.1，WebShop Score75.2±1.2→83.2±2.4、Acc57.0±.7→62.6±.6；3B搜索43.7→44.6、7B48.7→50.0。数学1.7B均分43.2→46.3，8B59.8→61.6。主表明确standalone：仅学生+测试任务，无生成器、自教师或记忆；这属于训练后无Hint留出表现，不只是带提示采样成功。但没有把最初可解/不可解题的救活与损伤逐题分层，也没证明一个混合域模型跨所有任务泛化。\n\n负结果与成本：3B主表相对RLSD的HotpotQA40.1→39.1、MuSiQue16.3→14.6下降；7B购物成功率80.7低于SDAR82.1，不能称各项最优。表4–6及图2为single-run。单次1.7B反思/反思配置购物85.6/63.2，完全前置通用Hint74.8/57.6；替换GPT-5.5生成器80.2/60.4，并非大模型普遍不如小模型。部署保留冻记忆的单次对照：WebShop Acc63.2→66.8，但搜索均分43.6→41.3且6/7下降；其原因仅作者假说，未建立检索污染的因果证据。算法给N/H/K符号而非实验实际值，未完整披露训练步数、batch/学习率、生成/提示长度上限、评测采样参数、checkpoint选择规则或GPU小时/总token成本；W=100是权重衰减窗口而非总训练步数。额外候选Hint和同题新尝试显然需成本，入库复用已有结果只表示该写入阶段不额外rollout，不等于全方法零额外开销。",
+      "limits": "未复现；主表撤Hint，检索记忆却会降低搜索均分。消融多为单次，缺总预算、原可解损伤与跨领域统一模型证据；两目标教师型号无直接实验。",
+      "method": [
+        "学生先无Hint尝试；同型号、独立参数的生成器结合任务、该尝试和最多3条记忆写反思Hint。",
+        "冻结学生，用每条候选Hint触发同题新尝试；按环境回报训练生成器，并保留通过接纳规则的提示。",
+        "学生用GRPO或自蒸馏更新；带Hint轨迹保留其条件，无Hint原轨迹由带Hint的冻结快照评分。",
+        "交替更新后，主表只用学生回答留出任务；另做部署检索记忆对照，分别报告成功率、评分及退化。"
+      ],
+      "inspirations": [
+        "同题固定学生先比无Hint与候选Hint，另留测试题；高回报不必然是Hint增益，需配对排除题目本来易解。",
+        "将具体失败提示与任务级通用提示分开评估；共享记忆需监测错误路由、题目事实残留与跨题族负迁移。",
+        "同时报告带Hint采样成功、训练后无Hint成绩、原可解题损伤和全部重试成本，避免只看整体均值。"
+      ],
+      "reviewedAt": "2026-12-10T08:29:29.998794+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.15347",
+        "https://arxiv.org/html/2612.15347v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.15347",
+      "status": "pending",
+      "checkedAt": "2026-12-10T08:30:13.993490+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.14636v1",
+    "url": "https://arxiv.org/abs/2612.14636",
+    "id": "paper-grft-trajectory-evolution-2612-14636",
+    "title": "G-RFT：保留已有搜索进展，再挑中间决策重采",
+    "summary": "G-RFT把同题轨迹中的共享事实对齐，用动作分歧与回报选续写位置，再筛选教师示范做SFT。近似匹配合成成本下，8B/14B五榜均分25.38→27.42、36.06→38.65；部署工具调用却可能更多。",
+    "insight": "修复并非必须让教师逐字重写思路：可以保留完整有效前缀，只重采有分歧的后续动作，并让失败轨迹提供选点证据。",
+    "limits": "未复现；五榜均分混合准确率/F1，1.9倍是候选产量。部署调用增多，缺逐题损伤与完整训练配方；正确性标签仍入评分，无目标教师型号直接证据。",
+    "dateLabel": "2026-12-09 arXiv首发（v1）；本轮完成方法解读",
+    "evidence": "实读原始论文方法、主结果与所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "Scaling Trajectory Evolution for Long-Horizon Search Agents",
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-10T08:29:29.998794+00:00",
+    "originalDate": "2026-12-09",
+    "paperOriginalDate": "2026-12-09T09:27:45Z",
+    "paperUpdatedAt": "2026-12-09T09:27:45Z",
+    "updatedAt": "2026-12-09T09:27:45Z",
+    "firstSeenAt": "2026-12-10T04:00:01Z",
+    "lastSeenAt": "2026-12-10T04:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "轨迹修复",
+      "拒绝采样",
+      "搜索Agent"
+    ],
+    "authors": [
+      "Jiajie Jin",
+      "Shihong Yi",
+      "Zhuohui Sheng",
+      "Binze Hu",
+      "Yujia Chen",
+      "Xinyu Yang",
+      "Guanting Dong",
+      "Yuyang Hu",
+      "Xiaoxi Li",
+      "Senjie Jin",
+      "Tao Gui",
+      "Qi Zhang",
+      "Yutao Zhu",
+      "Zhicheng Dou"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.14636"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.14636v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.14636v1"
+      },
+      {
+        "label": "作者公开代码仓库及README",
+        "url": "https://github.com/ignorejjj/GRFT"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "冻结教师复用完整前缀并重采后缀；相近合成成本下8B五榜25.38→27.42，但部署工具开销未下降。",
+      "motivation": "整条重采会重复搜索已有事实；最终答案的对错又不足以告诉我们，应从哪个中间决策重新开始。",
+      "novelty": "作者主张：跨轨迹共享信息能指导更有效的续写。本站判断：候选产量和留出成绩有对照，但这是教师数据合成优化，不是学生在线RL或直接Hint撤除实验。",
+      "evidenceScope": "阅读范围：原始arXiv摘要/版本史及v1 HTML均200，首发2026-12-09T09:27:45Z，仅v1。实读§2–5、式1–8、表1–4、附录A算法及B–D；作者GitHub首页/README实际200并核读其实现范围。未运行合成、训练、评测或代码测试；图4–6只据作者正文/图注中的文字数值，不声称像素读图。checkedAt/reviewedAt不是发表/修订日期。\n\n模型与接口：冻结GLM-5.2生成全部候选轨迹，不访问其token probabilities；学生为Qwen3-8B/14B，主文未给更精确checkpoint/提交哈希。DeepSeek-v4.1-flash抽事实与分类动作，Qwen3-Embedding-4B作L2归一化余弦top50候选，ModernBERT-large-nli双向蕴含较小概率≥.4才合并事实；争议分类只补一次审阅，仍不清楚或抽取不全者退出评分，冲突事实保留证据链但不作奖励参考/锚点。Qwen3.6-35B-A3B是需要模型判分时的统一judge；不能混称轨迹教师。三工具为Serper search、Jina visit加被评模型自身摘要、受限python。商业参考行是Claude-Opus-5等，不是Opus5.5；没有Opus5.5/Fable5.2作为Hint教师或学生的直接受控实验。\n\n方法与分布：RFT在本文明确为rejection sampling fine-tuning，即生成筛选后做监督微调，不是RL。共享节点只对齐同题不同轨迹已获得的语义等价事实，各条轨迹保留完整消息/工具观察；共享事实不意味着完整状态等价，动作回报比较也不是隔离其他历史后的随机因果效应。每轨迹在共享事实后只贡献首个合格工具动作，语义动作类频率估计熵，无token熵访问。回报以λ=.5混合最终正确性与原前缀尚缺参考事实的新增覆盖，并罚重复观察及执行错误；位置分数为各类熵贡献乘绝对相对优势。优先最高合格分数；回报全相等时可退到正熵最高点。选父前缀优先已获信息多、再按估计token少破同分。冻结生成器只接原问题及完整父前缀续写，不把其他路径事实直接拼成全知历史，也没有另向生成器注入教师自然语言Hint。\n\n更新与监督边界：成功并入图后，仅新后缀动作增加经验，已复制前缀不重计；错误最终答案仍可用其有效工具事实更新参考集、重算旧位置回报。失败尝试消耗预算，轨迹并入/观察完整后才退役位置；无可用位置时可提前停，初次fallback依模式用有效repair/coverage前缀，允许整条重采的模式才用ROOT。不能说每题一定产出4条。图参考事实来自工具观察，原文B.2称不使用benchmark答案/隐藏测试标签造事实/评分/生成，并称真实答案只用于最终准入；但式4回报显式含正确性标签y_r，B.3说原轨迹沿既有正确性标签、新轨迹由问题+参考答案+完整最终回答判正确。因此可说参考答案不直接作为生成器输入或图事实，不能进一步宣称选点完全无答案相关监督；该文字口径张力未由作者解释。无证据表明本文使用隐藏测试题训练，亦不把上述张力自行解释成泄漏。\n\n筛选与训练：最终准入要求正确终答、逐字可定位的直接工具证据支撑、可解析参数/匹配调用返回/无未完成调用，以及完整序列≤327680token，超长拒绝而非截断。过程质量U对证据、逻辑、遵循指令、搜索效率各0–4，先比前三项和再比效率，每题最多1条示范，也可能0条。教师与学生不同，示范由冻结教师和自适应选点/筛选条件产生，不能称相对当前学生策略的on-policy；学生部署不使用训练合成图或重采器，属于普通搜索任务上的SFT收益，不是相同Hint先保留再删除的实验。\n\n设置与分母：2000训练query由开源问题和新构造问题混合；细目、去重/污染审计和最终入选题数未完整给出。RFT/RFT+每题4独立整轨迹；G-RFT为2初轨迹+最多2续写。RFT随机取合格条，RFT+与G-RFT用相同judge质量选择；后者相对RFT同时改变采样与选样，不能将全部差异归于选点。主表五榜每榜抽200题：BC/BC-ZH/HLE准确率、DeepSearchQA/WideSearch题级宏F1，Avg为五榜均值而非统一成功率。xBench-DeepSearch另用于组件/扩展。主表与组件表为3 runs均值±标准差，不等于三个训练seed的明确披露。统一推理温度1.0/top-p .95、每轮生成上限16K、context320K，vLLM后端；8台H200为硬件配置而非GPU小时。所读设置未提供完整SFT学习率、epoch/batch、选checkpoint规则和评测重复采样数，不能声称完全可复现的等训练算力控制。\n\n主结果与费用：8B五榜RFT25.38→G-RFT27.42，14B36.06→38.65；8B五项全升，14B HLE26.17持平，不能说全项严格提升。对RFT+分别+3.26/+2.42，但8B WideSearch27.98→26.49下降。附录C.4同2000题的实际合成费用SFT5.785美元/题、RFT23.296、RFT+23.603、G-RFT22.658，后者是RFT的97.26%；账面包含生成、工具、图构建更新、选样judge，不等于部署成本或完整训练总成本，SFT单轨迹低预算不属匹配多候选比较。扩预算曲线约30美元/题时正确新增候选7.04对3.71，约1.9倍，这是正确候选产量，不是下游准确率1.9倍或推理加速，不能与最多4条的主实验混为同一预算。初始无正确候选问题可更快被救活的分析针对合成query，不是学生原可解题保留率；未给学生逐题救活/损伤矩阵。\n\n效率与迁移边界：同父前缀所选新后缀工具调用12.06对原后缀14.38、重复事实4.30对5.21，是选择后的合成局部配对；部署8B BC调用RFT97.92→G-RFT124.90，xBench67.80→79.33，同时分数升，不能外推部署更省。删图更新BC21.17→19.50、xBench23.33→20.33；随机前半/后半各有优劣，不说明越晚越好。扩展Qwen3-30B-A3B与Qwen3.5-9B在两榜改善并伴更多调用，不等于跨任意任务迁移。作者仓库确有src/tests/docs等目录，但README明确实现合成与筛选，微调/benchmark在下游框架；offline示例是脚本provider的虚构fixture，不是已复现LLM实验。",
+      "limits": "未复现；五榜均分混合准确率/F1，1.9倍是候选产量。部署调用增多，缺逐题损伤与完整训练配方；正确性标签仍入评分，无目标教师型号直接证据。",
+      "method": [
+        "冻结GLM-5.2，每题先生成2条轨迹；抽取工具事实并跨轨迹对齐，始终保留各自完整历史。",
+        "按语义动作多样性与相对回报选续写点，优先保留信息多的父前缀，不把共享事实当相同完整状态。",
+        "从原父前缀重采最多2条新后缀；失败答案仍可更新图，复制的前缀动作不重复计样本。",
+        "按正确性、直接工具证据、协议和长度准入，每题至多选1条示范，对Qwen3-8B/14B做SFT并测试搜索任务。"
+      ],
+      "inspirations": [
+        "修复策略对照整条重采、随机截点、固定中点与图引导；固定总合成费用，分别计正确候选和最终留出成功。",
+        "记录父轨迹、截点、完整前缀与新后缀来源，避免拼接互不兼容的历史或把复制动作当新增经验。",
+        "合成成本和部署成本分别结算；同时看原可解题损伤、调用次数与真实证据覆盖，别只看更长轨迹的均分。"
+      ],
+      "reviewedAt": "2026-12-10T08:29:29.998794+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.14636",
+        "https://arxiv.org/html/2612.14636v1",
+        "https://github.com/ignorejjj/GRFT"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.14636",
+      "status": "pending",
+      "checkedAt": "2026-12-10T08:30:13.993490+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.14575",
+    "url": "https://arxiv.org/abs/2612.14575",
+    "id": "paper-code-native-visual-intelligence-2612-14575",
+    "title": "CVI：Fable5.2的提示增益取决于缺的是边界还是算法",
+    "summary": "CVI用420例检验模型把视觉判断写成程序；20例配对干预中，候选轮廓改善Fable5.2分割，而规定算法可救Fable、却限制GPT。提示含额外视觉/真值信息，仅推理实验。",
+    "insight": "先区分感知缺口与算法缺口，再做同任务0/A/B配对；同时报告修复与伤害、实际预算及未提示位置表现，不能把训练时删Hint视作已被验证。",
+    "limits": "仅来源核验、未复现；干预每任务20例且含SAM2/真值等额外信息，只测推理时保留提示。Opus仅主榜；无撤Hint训练迁移。Agent预算不等，论文与公开数据的生成尺寸有差异。",
+    "dateLabel": "12月9日arXiv首发（v1）；本轮补齐方法与Hint干预解读",
+    "evidence": "原论文全文、作者回链、固定基础harness和数据卡已核；未运行、未复现。",
+    "originalTitle": "Code-Native Visual Intelligence",
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-10T08:31:33.399571+00:00",
+    "originalDate": "2026-12-09",
+    "paperOriginalDate": "2026-12-09T08:42:01Z",
+    "paperUpdatedAt": "2026-12-09T08:42:01Z",
+    "updatedAt": "2026-12-09T08:42:01Z",
+    "firstSeenAt": "2026-12-10T04:00:01Z",
+    "lastSeenAt": "2026-12-10T04:00:01Z",
+    "tags": [
+      "Hint",
+      "Fable5.2",
+      "可执行视觉程序",
+      "诊断评估",
+      "证据边界"
+    ],
+    "authors": [
+      "Zechuan Zhang",
+      "Anmin Liu",
+      "Xinyu Zheng",
+      "Zongxin Yang",
+      "Yi Yang"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.14575"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.14575v1"
+      },
+      {
+        "label": "arXiv v1方法、实验和诊断干预",
+        "url": "https://arxiv.org/html/2612.14575v1"
+      },
+      {
+        "label": "作者项目：论文与公开资源回链",
+        "url": "https://river-zhang.github.io/code-native-visual-intelligence/"
+      },
+      {
+        "label": "公开基础执行框架",
+        "url": "https://github.com/River-Zhang/cvi-base-harness"
+      },
+      {
+        "label": "固定提交README：280例直接可用与140例需还原",
+        "url": "https://github.com/River-Zhang/cvi-base-harness/blob/eaf55446ce8973275dbfc23cebfb60991afefadd/README.md"
+      },
+      {
+        "label": "固定提交评测协议",
+        "url": "https://github.com/River-Zhang/cvi-base-harness/blob/eaf55446ce8973275dbfc23cebfb60991afefadd/docs/protocol.md"
+      },
+      {
+        "label": "固定提交逐模型逐例预算",
+        "url": "https://github.com/River-Zhang/cvi-base-harness/blob/eaf55446ce8973275dbfc23cebfb60991afefadd/configs/base-settings.csv"
+      },
+      {
+        "label": "CVI-Bench公开数据集",
+        "url": "https://huggingface.co/datasets/RiverZ/CVI-Bench"
+      },
+      {
+        "label": "固定数据卡：输出尺寸、归档分母与缺失记录",
+        "url": "https://huggingface.co/datasets/RiverZ/CVI-Bench/blob/d5eb9e9b4bb005901990246c2d71e41ca296a07f/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "候选轮廓使Fable5.2分割62.2→77.8；规定算法救Fable却拖累GPT。它测推理辅助，不是撤Hint后的训练迁移。",
+      "motivation": "模型能说对视觉关系却画错结果，需要分开定位感知、策略和代码执行的瓶颈，判断何种提示会帮忙或伤害。",
+      "novelty": "作者主张：以可执行视觉程序拆分视觉能力瓶颈。本站判断：同提示对不同模型的增益与退化很有启发，但特权信息和小样本不支撑撤Hint训练结论。",
+      "evidenceScope": "阅读范围：本轮实读arXiv v1第3–7节、主表1–3及所有正文诊断实验，另读作者项目页、GitHub固定提交README/评测协议/逐例配置CSV与HF固定数据卡和模型表。正文未提供独立附录。未运行代码或模型、未下载图像/场景数据、未逐像素检查论文图示或项目媒体。首发2026-12-09T08:42:01Z，仅v1；checkedAt与reviewedAt是本轮核验时间，不是论文发布日期。verified只指一手来源核验。\n\n产物和分类：模型写Python，使用源RGB数组、NumPy及stroke/polygon/ellipse/clip；沙箱排除网络和预训练视觉模块，固定renderer从记录的笔画重放并核像素，再做任务评分。编辑从源RGB开始，其余从空画布开始。P程序与Y输出可观察，感知Z/策略S是功能分解，不能当模型内部思维已被直接观测。程序确实可修改、能画掩码/深度/法线/静态编辑和生成图，另有两帧光流；这不是视频时间线、动画代码或可编辑3D场景，因此topics留空，保留Benchmark分类。程序执行与重放检查不等于任务成功，也未提供统一执行成功率。\n\n主评测：420例=八个静态任务各50例+20个光流帧对（10个Sintel运动序列的Clean/Final）。四类分割来自COCO/RefCOCOg/ReasonSeg；深度与法线各10 NYUv2、20 DIODE、20 Hypersim；编辑GIE-Bench，生成PartiPrompts。12个基础模型每例独立生成3次，新上下文、无目标标注或渲染反馈。专业视觉模型和OVB对照各按自己的预处理运行一次，不能当信息/计算完全相同。VPS为九任务的归一化数值跨三次等权平均，不是成功百分比：四类掩码IoU/F1、深度δ1.25、法线11.25度内比例、编辑(UGE−1)/4、生成VQAScore、光流max(0,1−E/10.743)。VIEScore视觉质量不进入VPS，矢量图干净可获高分，不等于照片级纹理。GPT-6.1 Terra作为编辑/生成视觉裁判且来自参评模型家族；正文没有跨裁判或充分人评交叉验证。\n\n主榜只作背景：Fable5.2的VPS53.47、Opus5.5为52.59；不能据此推断两者Hint响应。最强LLM光流GPT-6.2 Sol为1.928px，仍落后RAFT-Large原始1.072/同codec1.095；最强LLM深度AbsRel .177仍落后OVB9B .101/Marigold .104。已知目标的表示能力控制每任务20例，把真值图/照片写成横向笔画，得到掩码97.41 IoU、深度.0136、光流.094、照片40.29dB；这些是目标已知的表示上界，不是模型预测或Hint迁移。\n\n核心Hint实验：第6.2节对GPT-6.2 Astra、GPT-6.2 Sol、Claude Fable5.2，每任务20例、每模型每条件仅一个计分输出，对照0为原输入，A补感知证据Z，B在A上再补策略/结果S。20深度例为15 Hypersim+5 NYUv2；光流就是10序列×Clean/Final。配对bootstrap一万次，掩码按问题组、深度按数据集分层；光流先在同序列平均Clean/Final，再对10序列重采样。报告逐点95%区间，未见多重比较校正；三次主榜均值与该一次子集分数不能混算。完全没有训练更新、撤去Hint再测或RFT实验。Opus5.5没有进入这些成对干预；也没有给出模型精确日期checkpoint。\n\n分割提示：A用离线SAM2产生目标与干扰物轮廓，编号随机；模型看叠图，但程序只能读取原RGB。Fable mIoU从62.2到77.8，作者配对增益15.7点（四舍五入后端点差15.6），95%CI[5.0,27.3]。B再给目标名和编号，Fable78.6，额外+.7且CI跨0；Sol73.6→72.8→71.5，Astra79.2→77.4→68.7，后者B−A为−8.7点[-16.8,−2.0]。一个Astra群体实例由多个连通区域误缩成单多边形，是案例分析不能泛化。另一独立条件给目标名、数值bbox与局部边缘，三个模型80.9/80.8/80.8，不与A/B混合。A用外部SAM2而基础沙箱禁止视觉模型，故有额外信息和外部计算成本，不能说只是更短的通用行动提示。\n\n光流提示：A明确给20个真值点对应，Astra EPE2.101→1.458、Sol2.154→1.233、Fable8.324→13.577；Fable变差的区间跨0，不可断言稳定伤害。B规定固定四层RGB块匹配算法，分别变为4.747、4.858、4.768；相对A，Astra/Sol变差+3.290/+3.624，Fable改善−8.809，三者对应区间均不跨0。这说明同一算法约束可限制较强模型同时救弱执行者，而非证明该算法普遍更好。确定性实现本身4.902；58个确定性变体/24策略族在同一批帧上选出1.297，不是独立测试优胜。Fable单帧越界patch被当零代价，122.11px；固定笔画重放修越界后26.66，仅这一帧，不是全模型修复后成绩。表3的0与表1三次均值并不相同，不把两者当重复测量一致。\n\n深度提示：A给近似平面区域轮廓、平均覆盖59.2%像素；B再给每区域中心逆深度和两个斜率，是额外目标几何信息，不能视作纯方法建议。Astra全图AbsRel .234→.185→.103，B−A −.082[-.129,−.037]；Sol .255→.196→.132、Fable .252→.178→.121，其B增益区间跨0。RGB-only Marigold同20例.117，信息不同不能宣称公平超越。18个同时有内外区域测试点的场景排序提高13.2/13.9/7.3点；注释区域内留出像素的数值控制.0961→.0014不是全图、模型或域外泛化得分。\n\n其他局部探针：12场景142点对、12模型直接QA83.6 vs已存深度图78.5，问题提供坐标而整图生成不先见这些测试点，信息条件不同。3场景2模型试验给全部15对答案后几乎完全遵循，连反转答案也99.4%照做；把稀疏锚点答对不保证未提示位置改善。另20场景/304留出点对中，在双方已有6个真值锚点排序时加轮廓，Luna排序78.3→78.3、Astra77.3→81.5且CI跨0，AbsRel均更差；11/160初次程序失败或超笔画，图/QA/AbsRel的有效场景分母不同，不能写成20例全成功。两个固定笔画案例删/改曲面梯度可改变未提示点对，提供局部程序参数因果证据，不是通用Hint因果效果或CoT质量评价。\n\nAgent回看：只在400静态例、八任务上，用GPT-6 Astra+Codex、GPT-6.1 Terra+Codex和Fable5.2+Claude Code做最终提交；VPS8分别提高6.22/6.23/11.44点，含缓存输入的总token达基础条件24.1/49.7/75.0倍。不是相等预算，也不是相同倍数的账单费用/延迟。编辑归一化增益21.83/21.83/28.50点，Fable生成对齐反降2.99点。没有Agent光流实验，正文未给此设置三次重复区间，不能把基础三seed误套到Agent。\n\n发布和复现边界：GitHub已实际公开基础harness、固定README/协议/配置及示例，HF已公开420例元数据与可用模型输出/分数。280例直接具备素材；140例要从ReasonSeg/GIE-Bench/NYUv2/Sintel按指南补齐。七任务本地评分，编辑/生成需配置裁判；没有运行这些命令，不声称独立复现。HF数据卡列15120次计划模型-案例重复，14400 PNG+719 flow；Kimi一例seed2 API失败，该模型光流均值取19例完整三次，不能把20一概写成所有模型有效分母。这里只核base资源，没有确认Agent/Hint所有干预端到端重跑入口。\n\n公开协议差异：论文第4节写生成512×512，固定HF卡与仓库协议明确50条生成/1800个输出1024×1024，其他370例长边≤512；尚无解释，不能替作者统一成同一协议。论文概述100k笔画上限，固定CSV给12×420=5040条计划设置，部分旧模型/例子50k、新模型默认100k，需按逐例配置对齐，不假设所有模型所有任务等预算；Fable/Opus/GPT6.2Sol这三者配置均100k。仓库README固定下载revision为1fba0efc34965e3399f2be5c7e64d205bfa31519，本轮HF API当前revision为d5eb9e9b4bb005901990246c2d71e41ca296a07f，不能默认两个快照相同。实际执行、视觉评分、API预算、选择性失败与可编辑程度应分别验收。",
+      "limits": "仅来源核验、未复现；干预每任务20例且含SAM2/真值等额外信息，只测推理时保留提示。Opus仅主榜；无撤Hint训练迁移。Agent预算不等，论文与公开数据的生成尺寸有差异。",
+      "method": [
+        "让12个模型以Python和受限画布做九类任务，共420例、基础条件每例三次；重放笔画后按输出评分。",
+        "用三个模型在每任务20例做0/A/B配对：无辅助、补轮廓或真值点等感知证据、再补目标或具体算法。",
+        "按同例差值和配对bootstrap看增益与退化，另用留出点对、固定笔画的局部参数修改检验错误来源。",
+        "在400静态例加渲染回看和代码修订，分别报告八任务指标与总token，保留实际预算及失败分母。"
+      ],
+      "inspirations": [
+        "将行动Hint与感知证据分开：同题固定输入做0/A/B，同时统计救回和原可解损伤，防止平均提升掩盖退化。",
+        "先核学生是否已有更优策略；只有定位到算法缺口才给具体流程，并把提示生成、额外视觉工具和总token一并计费。",
+        "另外安排训练后无Hint留出、未提示位置与跨题族测试；本论文没有这些证据，不能替代撤Hint的迁移实验。"
+      ],
+      "reviewedAt": "2026-12-10T08:31:33.399571+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.14575",
+        "https://arxiv.org/html/2612.14575v1",
+        "https://river-zhang.github.io/code-native-visual-intelligence/",
+        "https://github.com/River-Zhang/cvi-base-harness",
+        "https://github.com/River-Zhang/cvi-base-harness/blob/eaf55446ce8973275dbfc23cebfb60991afefadd/README.md",
+        "https://github.com/River-Zhang/cvi-base-harness/blob/eaf55446ce8973275dbfc23cebfb60991afefadd/docs/protocol.md",
+        "https://github.com/River-Zhang/cvi-base-harness/blob/eaf55446ce8973275dbfc23cebfb60991afefadd/configs/base-settings.csv",
+        "https://huggingface.co/datasets/RiverZ/CVI-Bench",
+        "https://huggingface.co/datasets/RiverZ/CVI-Bench/blob/d5eb9e9b4bb005901990246c2d71e41ca296a07f/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.14575",
+      "status": "pending",
+      "checkedAt": "2026-12-10T08:30:13.993490+00:00"
+    }
   }
 ]
