@@ -43442,5 +43442,280 @@
       "status": "pending",
       "checkedAt": "2026-12-10T08:30:13.993490+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.14890v1",
+    "url": "https://arxiv.org/abs/2612.14890",
+    "id": "paper-trace-self-guidance-2612-14890",
+    "title": "TRACE：训练时先拟行动再执行，评测撤掉草稿",
+    "summary": "TRACE在部分训练轨迹每步先生成不执行的行动草稿，再据此生成实际动作，只优化后者。评测不用草稿；FrozenLake五seed从57.8%到70.6%，同一小时预算58.2%到67.4%，但随机候选草稿对照也能更好。",
+    "insight": "它提供了训练辅助与部署单遍分开的直接证据；关键待验证点是行动内容本身有效，还是额外上下文与采样变化已足够。",
+    "limits": "未复现；主BFCL/τ²仅单seed，未分层原可解损伤。随机草稿消融更强；等时钟仅FrozenLake，仓库默认配方与论文不同，无目标教师型号实验。",
+    "dateLabel": "2026-12-09 arXiv首发（v1）；本轮完成方法解读",
+    "evidence": "实读原始论文方法、主结果与所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "One More Step Makes a Difference: Trajectory Shaping via In-Context Self-Guidance for LLM Reinforcement Learning",
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-10T14:25:36.141675+00:00",
+    "originalDate": "2026-12-09",
+    "paperOriginalDate": "2026-12-09T12:29:23Z",
+    "paperUpdatedAt": "2026-12-09T12:29:23Z",
+    "updatedAt": "2026-12-09T12:29:23Z",
+    "firstSeenAt": "2026-12-10T10:00:01Z",
+    "lastSeenAt": "2026-12-10T10:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动提示",
+      "自指导",
+      "无辅助迁移"
+    ],
+    "authors": [
+      "Dongmin Li",
+      "Hao Ma",
+      "Weihao Zhang",
+      "Jinyuan Feng",
+      "Jingjing Huang",
+      "Zhiqiang Pu",
+      "Tenghai Qiu",
+      "Feimo Li",
+      "Xiwen Ma"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.14890"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.14890v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.14890v1"
+      },
+      {
+        "label": "作者公开代码仓库及README",
+        "url": "https://github.com/Andyldm/trace-grpo"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "训练时自写行动草稿、评测单遍；FrozenLake五seed 57.8%→70.6%，但随机草稿对照更强。",
+      "motivation": "稀疏最终奖励下，一组轨迹全失败就没有组内优势差；训练时多一次行动检查，可能让部分尝试跨过成功门槛。",
+      "novelty": "作者主张：训练期自指导改变成功轨迹分布，改善稀疏奖励学习。本站判断：撤草稿收益有证据，但随机草稿更强的对照阻止把收益全归于自写行动质量。",
+      "evidenceScope": "阅读范围：arXiv摘要/版本史、v1全文与作者GitHub主页/README均实际200。首发2026-12-09T12:29:23Z，仅v1；实读方法、实验、表1–5、附录A–C与D的执行案例，图中趋势只采用正文/图注已给出的描述，未运行代码或复现实验。checkedAt/reviewedAt是访问/阅读时间，不是发表日期。\n\n模型与信息：FrozenLake学生Qwen3-0.6B，BFCL v4和τ²-Bench为Qwen3-8B，论文未给更精确权重revision。没有独立强教师，草稿和最终行动均由本轮采样旧策略生成。草稿是当前观察下的候选移动/工具调用，可包含参数或调用序列，不是外部参考解或额外成功轨迹；固定修订提示要求输出最终动作并遵循格式。训练执行案例列出的reference path是数据集元数据，不能据此推断给模型喂了参考路径。没有Opus5.5或Fable5.2直接实验，不作型号映射。\n\n训练与分布：轨迹开始仅抽一次Bernoulli(ρ=.4)，指导轨迹在每个动作步骤先采d~π_old(·|o)，再采a~π_old(·|o,d,修订提示)，非指导轨迹采a~π_old(·|o)。只把a送环境，d不执行；不是失败后才介入，也不是每一步重新独立抽40%。模型共享参数，原终局奖励不变，无额外过程奖励/参考答案筛选。草稿token留在上下文但损失mask为0，仅最终行动token获策略梯度；概率比分母与分子、参考KL均使用各自分支相同的条件。草稿在更新中视作固定上下文，没有对其采样过程作联合梯度。因此带草稿轨迹不是普通原观察条件的on-policy，也不是先删Hint再对合成轨迹做RFT；on-policy至多指采集时的旧策略与对应扩展条件/分支分布，批次更新后不再等同当前策略。环境转移不变不意味着访问状态或行为分布不变。\n\n主结果与分母：所有主结果用direct-action评测，关闭proposal分支，无草稿/修订提示或第二遍生成。FrozenLake每方法5个seed，最终validation均值TRACE .706对GRPO .578，Welch双侧p=.00990；这是留出验证分数，不是逐题成功保留率。BFCL四个子集各40题、2.5百分点一档：missing function45→52.5、missing parameter40→52.5、long context45→52.5、base42.5→52.5；相同最终分数并不证明共享能力上限。τ² retail35→50、telecom30→42.5、airline15→30。主BFCL/τ²表为单seed，附录C.4额外BFCL Base三seed仅给平滑曲线趋势，不能把主表全部升级成三seed均值；τ²附图另是一条代表run。文中称validation/held-out，没有完整列出所有划分规模、去重过程和checkpoint选择规则，不额外称完全独立的最终测试。各环境分别训练，未证明一个统一模型跨域泛化或原本可解题不退化。\n\n消融与机制边界：FrozenLake相同3seed比较，原观察直接重采.560对TRACE .620；另一组3seed空草稿.550对TRACE .680，两行不能混为相同seed。与直接重采同组seed，随机候选移动达.657，高于TRACE .620，故不能把自写草稿的语义质量认定为唯一必要原因。ρ=.2/.4/.6/1的跨checkpoint+seed平均为.424/.447/.422/.394；ρ=1最终.617接近ρ=.4的.620，不声称.4在所有标准最优。作者仅在一条FrozenLake run观察约step150全失败组40%→25%；理论中成功率p升高会提高非零优势组概率依赖独立二元回报和p<.5等条件，并非一般因果证明。KL/熵是在不同扩展上下文下测得，也不能直接证明同一原条件策略更稳定。\n\n成本与配方：FrozenLake五seed同一小时训练预算，按每run预算内最后一次评测，TRACE .674对GRPO .582；约.92小时.682/.586，1.5小时.706/.578。结束后曲线沿用最后值，不是假定继续训练；等时钟结论仅此环境，不外推全部工具任务。主表10个FrozenLake run记录训练步时间合计10.2小时、约33 A6000 GPU小时；8个BFCL run71.4小时、约571 GPU小时；6个τ² run149.4小时、约1086 GPU小时，均排除设置、预实验与单独消融，不能称每run成本或完整项目总成本。论文A.1：学习率均1e-6、clip .2、KL .001，组大小16/8/8，最大response2048/12288/12288、最大轮次10/30/30。当前仓库README默认则FrozenLake组4、学习率7e-7、response10240；BFCL组4；τ² response4096，与论文表不同。这里只记录两份公开口径，未执行脚本或确认复现应采用哪套覆盖项。草稿会增加生成成本；最终动作变短或工具只执行一次，不等于总token/训练费用下降。",
+      "limits": "未复现；主BFCL/τ²仅单seed，未分层原可解损伤。随机草稿消融更强；等时钟仅FrozenLake，仓库默认配方与论文不同，无目标教师型号实验。",
+      "method": [
+        "每条轨迹开始抽一次分支：40%在每步自写候选行动，再读取草稿和固定修订提示生成最终动作；其余直接行动。",
+        "环境只执行最终动作，保留原终局奖励；草稿留在条件上下文中，但其token不进入GRPO损失。",
+        "用同批旧策略及相同上下文计算最终动作概率比与KL，混合两类轨迹更新同一学生。",
+        "评测关闭草稿与修订分支，直接生成动作；分别比较留出分数、训练时钟和随机草稿等消融。"
+      ],
+      "inspirations": [
+        "固定同题和总训练时钟，对照真实草稿、随机动作、空草稿与原条件重采；分别验辅助采样和撤辅助成绩。",
+        "保存草稿、实际动作、旧策略概率和完整条件；删除草稿后重算概率不能继续沿用带草稿的行为分布。",
+        "按初始可解/不可解任务报告救活与损伤，并统计全部草稿token和工具调用，避免只看最终动作变短。"
+      ],
+      "reviewedAt": "2026-12-10T14:25:36.141675+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.14890",
+        "https://arxiv.org/html/2612.14890v1",
+        "https://github.com/Andyldm/trace-grpo"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.14890",
+      "status": "pending",
+      "checkedAt": "2026-12-10T14:21:08.362Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.11322v1",
+    "url": "https://arxiv.org/abs/2612.11322",
+    "id": "paper-teacher-reachability-opd-2612-11322",
+    "title": "教师可达性：更贴近教师分布，不一定做题更好",
+    "summary": "Qwen3-1.7B更容易拟合自身RL教师，但大教师蒸馏后的任务分数仍更高：数学均分29.81对33.47。论文同时比较几何外推和数学/代码教师路由，提醒将分布可学性与任务收益分开验收。",
+    "insight": "选择Hint或蒸馏教师不应只按教师榜单，也不应只看学生模仿得像不像；需要同学生、同数据和预算比较无教师部署成绩。",
+    "limits": "未复现；仅Qwen3、单seed预算，拟合≠正确率。局部理论不保证跨前缀全局可达，代码混合可优于路由；缺全成本/原可解损伤，无目标教师型号实验。",
+    "dateLabel": "2026-12-07 arXiv首发（v1）；本轮完成方法解读",
+    "evidence": "实读原始论文方法、主结果与所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation",
+    "date": "2026-12-07",
+    "checkedAt": "2026-12-10T14:25:36.141675+00:00",
+    "originalDate": "2026-12-07",
+    "paperOriginalDate": "2026-12-07T15:39:39Z",
+    "firstSeenAt": "2026-12-10T14:28:48.107835+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "on-policy蒸馏",
+      "教师选择",
+      "能力迁移"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.11322"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2612.11322v1"
+      },
+      {
+        "label": "既有HF发现来源（本轮复核200）",
+        "url": "https://huggingface.co/papers/2612.11322"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.11322v1"
+      },
+      {
+        "label": "作者公开代码仓库及README",
+        "url": "https://github.com/Jmh0527/Not-All-Teachers-Are-Reachable"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "同尺寸RL教师拟合最好，但8B教师学生数学均分33.47仍高于29.81；分布贴近度不能替代任务成功。",
+      "motivation": "更强教师未必给出学生容易学习的分布；但学习困难与任务收益小也不是同一件事，需要分别测量。",
+      "novelty": "作者主张：学生可表达的分布族影响教师选择和路由。本站判断：拟合实验支持优化差异，但有限预算不能证明大教师绝对不可达，拟合更好也非任务最优。",
+      "evidenceScope": "阅读范围：原始arXiv版本史、v1 HTML、作者GitHub主页/README与HF论文页均200；首发2026-12-07T15:39:39Z，仅v1。此篇此前仅摘要入队，本轮读§3–8、表1–7、附录A–C；不是本轮新发表。已核训练/推理协议与理论假设，未运行训练、代码或独立复现。保留旧HF发现来源，并将未知原日替换为本轮实际核实的arXiv首发日；checkedAt/reviewedAt另列。\n\n模型/信息：单教师固定pre-RL Qwen3-1.7B学生，教师分别是Qwen3-1.7B-RL/4B-RL/8B-RL；几何混合分别在1.7B、4B、8B的pre-RL与自身math-RL端点上进行。多教师学生Qwen3-4B，教师为其数学/代码RL对应体，附录明确都用step-543。公开模型名未附完整不可变HF权重revision。全程non-thinking模式；教师在学生生成前缀上提供token概率，不向学生输入自然语言Hint、教师完整回答或参考解。教师自身RL使用有奖励训练数据；域路由使用已知math/code标签，不是自动识别未知题族的实验。部署任务评测只用蒸馏学生，不需教师、混合分布或路由器；这是权重迁移证据，不是保留/删除同一文本Hint的对照。没有Opus5.5或Fable5.2直接实验，闭源接口未必提供所需log-prob和端点访问。\n\n目标/条件分布：学生自行采样完整响应，教师逐前缀评分，优势为logπ_teacher(y_t|s_t)−logπ_student(y_t|s_t)，对应文中sampled-token reverse-KL OPD；不是教师轨迹SFT。实际rollout温度1、top-k20/top-p1，因此行为来自学生截断采样器，不能无条件称对未截断原π的精确无偏采样/梯度；论文公式的理想分布与实现采样协议分别记录。几何目标为softmax((1−λ)logπ_pre+λlogπ_RL)，λ=.8/.9/1/1.1/1.2；训练因作者观察log-normalizer很小而省略该项，拟合指标则对归一化目标计算。多教师MOPD按域选单教师；ExOPD对已选教师作λ1.2外推；GeoMix/ProbMix分别等权混合两教师的log空间/概率空间，无域路由。域路由的目标相关性与混合方式同时不同，不能仅凭结果把差异全解释为流形几何。\n\n数据/预算：数学17398条DAPO-Math-17k，代码另17398条来自CodeContests/TACO/APPS/Codeforces；多教师合并34796条。单教师/几何OPD一epoch362步、global batch48，数学RL一epoch543步、32prompt×8rollout=256；多教师一epoch181步、batch192、每prompt1响应。学习率1e-6，最大completion10240/sequence12288，单教师表seed42，多教师shuffle seed42，没有多训练seed置信区间。教师先训练费用不能从蒸馏步数自动扣除；仓库提供脚本/后端/探针，数学RL示例配置4节点×8 H800，几何launchers2GPU服务冻结端点、6GPU训练学生，多教师服务分配另列，但未给完整GPU小时/总token/所有方法等墙钟成本。模型与数据访问、奖励实现和确切checkpoint不等于已独立复现。\n\n测量分母：分布探针在每个学生checkpoint自己的rollout所访问前缀上，计算两个top16集合交集大小/16，以及全词表D_KL(student||reference)均值；不是top16截断KL。探针温度1/top-k20/top-p1、seed42，生成/前缀各8192token限制；不同checkpoint前缀分布会变，不是全状态或固定前缀证明。任务用温度.7/top-p.95、无top-k，最大生成32768/sequence40960，数学每题16次、代码4次的平均准确率avg@16/avg@4，绝非pass@16/pass@4。数学四榜AIME25/26和HMMT25/26；代码LCBv6/HumanEval+/MBPP+；七榜总均分按4数学+3代码逐榜平均，不是两个域均分的等权平均，也不代表逐题相同分母。各榜完整题数、污染排除/留出审计未在所读设置详细报告。\n\n关键结果与反例：1.7B拟合自身RL教师终点top16重合率.9816/KL.0016，4B和8B教师约.75，KL分别.2907/.1665。但数学学生均分自身教师29.81、大4B30.41、大8B33.47，教师自身分别29.96/49.71/57.17；所以大教师并非对学生无益，也不能因更像教师就断定最好。λ1.2学生三个尺寸均分31.39/51.58/59.03，表2λ1对应29.35/49.94/57.85；表1同尺寸单教师29.81与表2λ1的29.35来自不同表/实验，不混作同一数。λ.8/.9插值无一致收益；范围扫到1.2最好不等于更大外推仍安全。MOPD对域教师拟合均值.9759/.0036优于GeoMix .9173/.0346，但代码均分GeoMix62.18高于MOPD61.37；数学则47.51低于48.81。ExOPD数学49.95、代码61.83、七榜55.04，MOPD七榜54.19。拟合是对原域教师测的，不完全是混合方法自己的训练目标，因此不能把这一差值直接称混合目标不可学的证明。缺原初可解/不可解题配对损伤与救活矩阵，也没有工具Agent或跨模型族泛化实验。\n\n理论边界：同架构RL教师可达指存在同一套教师权重可精确表示，并不保证蒸馏优化一定找到它。大教师有限362步内拟合较差，与off-manifold解释相容，却不是排除优化、预算或状态分布差异后的不可表达性证明。附录B只在固定前缀上，假设正则局部patch、弦处于管状邻域、投影C²且二阶导有界、各token概率有正下界；其常数依赖曲率和最小概率。文中明确不同前缀的近似点可需不同参数，不能推出存在一个统一checkpoint同时达到全部前缀界。全前缀可拟合程度仍是实验问题。",
+      "limits": "未复现；仅Qwen3、单seed预算，拟合≠正确率。局部理论不保证跨前缀全局可达，代码混合可优于路由；缺全成本/原可解损伤，无目标教师型号实验。",
+      "method": [
+        "固定Qwen3-1.7B学生，分别让自身1.7B-RL与4B/8B-RL教师给学生采样前缀逐token评分。",
+        "以教师减学生的采样token log-prob作蒸馏优势；另对同尺寸pre-RL与RL教师作0.8–1.2几何混合。",
+        "在4B上比较按已知数学/代码域路由教师，与不路由的几何/概率混合及域内外推。",
+        "分别测学生前缀上的top16重合率/全词表反向KL，以及不调用教师的数学avg@16和代码avg@4。"
+      ],
+      "inspirations": [
+        "固定学生初始化与训练预算，同时比较强教师、同架构RL教师和温和外推；把任务成绩与token拟合列为不同指标。",
+        "用固定留出前缀再测分布距离，避免各checkpoint自行采样的状态变化掩盖教师难度；原可解题单独统计损伤。",
+        "领域路由先用已知标签作上界，再测真实路由错误；数学改善和代码退化分别报告，不只给合并均分。"
+      ],
+      "reviewedAt": "2026-12-10T14:25:36.141675+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.11322",
+        "https://arxiv.org/html/2612.11322v1",
+        "https://github.com/Jmh0527/Not-All-Teachers-Are-Reachable",
+        "https://huggingface.co/papers/2612.11322"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.11322",
+      "status": "pending",
+      "checkedAt": "2026-12-10T14:21:08.362Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.15487",
+    "url": "https://arxiv.org/abs/2612.15487",
+    "id": "paper-aha-3d-2612-15487",
+    "title": "AHa-3D：把定位错误和拟合数值交给工具，再由Agent决定修复",
+    "summary": "AHa-3D以3D错误队列和X-Ray辅助检查Blender场景，约束ICP及灯光求解器负责拟合数值。HARMONY几何误差.049→.039；收益同时来自工具、模型分工和工作流，成本仅部分统计。",
+    "insight": "把“哪里错、错什么”和“应改多少”分开：用可验证工具定位与求解，Agent保留语义判断、接受或回滚；对原本正确对象也报告修坏比例。",
+    "limits": "未复现；BVB仅19/288例，NYC五房几何对代理深度。消融多为人工注错且单次；零API费不等于零总成本。部分表格和公开默认配置有差异，无撤Hint训练迁移。",
+    "dateLabel": "12月9日arXiv首发（v1）；本轮完成方法、实验与附录解读",
+    "evidence": "原始论文、作者页双向链接、固定README和发行范围已核；未执行或复现。",
+    "originalTitle": "AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim",
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-10T14:24:14.693753+00:00",
+    "originalDate": "2026-12-09",
+    "paperOriginalDate": "2026-12-09T18:58:34Z",
+    "paperUpdatedAt": "2026-12-09T18:58:34Z",
+    "updatedAt": "2026-12-09T18:58:34Z",
+    "firstSeenAt": "2026-12-10T10:00:01Z",
+    "lastSeenAt": "2026-12-10T10:00:01Z",
+    "tags": [
+      "Agent",
+      "可编辑场景程序",
+      "3D反馈",
+      "数值优化",
+      "证据边界"
+    ],
+    "authors": [
+      "Congrong Xu",
+      "Siyuan Bian",
+      "Jun Gao"
+    ],
+    "topics": [
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.15487"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.15487v1"
+      },
+      {
+        "label": "arXiv v1方法、主表与附录B–D",
+        "url": "https://arxiv.org/html/2612.15487v1"
+      },
+      {
+        "label": "作者项目页",
+        "url": "https://kevinxu02.github.io/real2sim-indoor-site/aha3d/"
+      },
+      {
+        "label": "公开实现仓库",
+        "url": "https://github.com/KevinXu02/aha-3d"
+      },
+      {
+        "label": "固定提交README与当前默认设置",
+        "url": "https://github.com/KevinXu02/aha-3d/blob/b3b1eafbf1e3d299796a79870e89bc455a33b532/README.md"
+      },
+      {
+        "label": "固定提交发行与依赖许可范围",
+        "url": "https://github.com/KevinXu02/aha-3d/blob/b3b1eafbf1e3d299796a79870e89bc455a33b532/DISTRIBUTION.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "用3D反馈找到场景错误，求解器拟合位姿/光照，Agent决定接受。几何与外观改善，但不是撤Hint训练实验。",
+      "motivation": "场景Agent既容易漏看局部错位，又不擅长靠反复猜测求精确数值；把定位、求解与语义决策分开才便于验证。",
+      "novelty": "作者主张：3D视觉工具改善Agent的反馈与数值修复闭环。本站判断：原可解对象伤害检查值得借鉴，但收益不是单一提示或等总算力实验。",
+      "evidenceScope": "阅读范围：实际读取arXiv v1第3–6节、表2–7及附录B–D/表8–12，含初始化、反馈、求解器、注错构造、全场景消融、模型替换和限制。另核作者项目壳及其公开header/citation片段，读固定提交README与DISTRIBUTION。未运行代码、重建或模拟，未下载媒体/模型权重，未逐像素检查作者图像、视频或交互demo。首发2026-12-09T18:58:34Z，仅v1；checkedAt/reviewedAt为本轮核验时间，不是发布日期。verified仅来源核验。\n\n产物与范围：输入单照片或RGB视频，输出Python场景程序P，由Blender构造房间、各对象mesh、材质与光照，可修改程序并回滚；确属code2-3d，不把输入视频或渲染浏览动画当剪辑/代码视频实验。场景可用primitive与外部asset，纹理可投影源照片、平铺补隐藏面或用预设PBR/PolyHaven；不是全部像素都由纯代码从零生成。论文未给统一程序执行成功率、编辑指令保留率、物理稳定性/机器人任务成功率，照片贴合不能替代这些验收。\n\n方法与模型：默认几何Agent为GPT-6 Astra、外观为GPT-6.1 Sol，通常high effort，模型精确日期checkpoint未披露。Pi3X估计相机/公制度量深度，SAM3按类名+框分割并lift为对象参考点，参考不是测量真值，玻璃/镜面可能错误。几何Agent列对象清单与墙/地板/天花，平面RANSAC结合多视图拟合房壳，再写P。系统确定性代码每轮排序两队列：接触/穿插/悬空的对象优先，以及未被现有对象解释的深度差区域。单照片每轮检查全部对象；视频按队列优先级处理并可加漏物。帧提议按对象可见面积、边缘截断、图像质量与相机间隔排序；Agent在提议中决定查看哪些帧。\n\n反馈与修复：X-Ray把对象边界及有符号深度差叠到原图，让微小位移/尺度错误可见；Agent决定改mesh、补物或调用位姿求解。约束ICP只允许在Agent指定支撑平面平移与可选绕法向转动，多初始姿态、鲁棒point-to-plane+point-to-point损失，并只匹配朝向该参考相机的表面；系统报告拟合前后误差和碰撞，Agent看前后图决定接受，代码不自动应用所有拟合。通用附录B.2写至少2帧拟合、另1帧核验，但单照位姿消融C.6明确给原相机和exact depth；这是不同实验条件，不把多视图要求硬套到单照结果或视为现实噪声鲁棒性已经验证。\n\n外观求解：Agent提出灯位、类型、颜色/分组，逐灯/关键帧预渲染basis，利用光传输线性组合联合拟合正光功率，soft-L1与正则防过改。每次求解不需新的LLM调用，但前置basis渲染、GPU与优化并非零成本。材料从可见输入取样，平面补全/投影/平铺，近似去除烘焙阴影后按关键帧拟合每材质亮度；只有平均LPIPS下降且CLIP不降才保留。遮挡面的外观仍靠平铺/先验，不是恢复真实隐面。Agent停止或达到回合预算即停，没有训练权重更新、撤反馈/撤Hint后迁移实验。\n\n全场景主比较：HARMONY300为100个有真值3D的合成场景+200张真实照片。几何只在100合成例以归一化坐标评CD与F@0.1；外观在全部300输入视角评N-CLIP、像素MSE型PL和LPIPS，不是300例新视角泛化。既有大部分baseline数值取HARMONY论文，HARMONY的LPIPS由其发布场景补算；SAM3D另给HARMONY对象mask，跨方法信息/预算不统一。相对HARMONY，CD .049→.039（约20%下降），F89.82→91.89，PL .053→.025，LPIPS .563→.395；不同指标/分母分别列出，不合称20%成功率提升。\n\n视频主比较：BVB只选288测试场景中19个（9 ARKitScenes、6 ScanNet、4 ScanNet++），未给足以验证无选择偏差的挑选规则。对相同19例的已发布reference harness，后者GPT-6.1 Sol extra-high，AHa几何/外观均GPT-6.1 Sol high且每场景在BVB的3美元预算内，不能据同上限说实际计算/effort等同。只报告冻结V-JEPA2.1对64帧的Layout/Motion潜特征相似LS，89.37→92.33，17/19更高；没有跑Dual VQA，不能称BVB总体分或人评质量提升。\n\nNYC只5个Zip-NeRF公寓房间，142输入帧（每房17–56）、另555帧留出。双方得到相同Pi3X相机/点云与SAM3工具；baseline为GPT-6 Astra high自行执行全流程，AHa最多5几何轮并用GPT-6.1 Sol处理外观。对留出帧Pi3X深度的AbsRel .094→.086、F@.02 39.19→45.54；这是代理几何参考，单位是COLMAP单位而非厘米，非实测真值。LPIPS .532→.507，PSNR12.83→14.38，SSIM.438→.475。表4是五房均值，不把555相关帧当555独立房间。未报告跨随机seed区间。\n\n诊断消融：C.6称除非另述各变体在同例运行一次。重建好的场景/render被当作真值再人工注错，不等同真实原始采集误差。选帧来自LiteReality两房、23家具，46简单位姿错误+22换mesh复杂错误；随机2帧CD1.51cm，Agent从提议选择平均2.8帧为.87cm，费用每对象.38→.50美元，不能声称同观察量或费用。仅top2提议为1.26cm/.39美元，也优于random但幅度更小。复杂例修复前CD为5.74cm，随机帧修复后恶化为7.03cm，Agent选帧降至5.00cm；相对随机帧改善不等于同观察量的纯选择器收益。\n\nX-Ray用HARMONY保存重建的100简单+80复杂例；简单只移位/旋转/缩放，复杂50换初轮mesh并位姿错、30删除物。find检测是报对错误类型和方向的代码核对，不是LLM裁判：并排84%、边界86%、深度差89%、双者94%、再加solver提示98%。repair至多3次编辑，简单CD6.40→1.71cm（X-Ray）→1.20cm（含solver），CD<1cm的准确率45→63；复杂3.81 vs3.63差距小。检测率与修复成功、全景执行率不可互换。\n\n位姿消融48图实际来自easy split八场景各六图，每图四物中移三个、第四不动，共144移动+48未动；每种方案都见原相机与exact depth、移动≤22cm、表报第三轮。四轮Agent去掉32%注入误差、.54美元/图；solver去掉73%、零模型费；加Agent检查为76%、.18美元/图。solver单独使6/144移动物和16/48原不动物CD恶化>.5cm，作者称加Agent接受/拒绝后未留此恶化；这是该注错集合的伤害记录，不是普遍保证。灯光消融48场景/3–11灯组，已知scene真灯单独render为target，功率变到20倍/复杂移动1.5或3m；solver LPIPS .0178接近真灯.0177、power log2误差.03，四轮Agent .0263/.47。复杂灯位不允许修位置，solver42/48更好，不能泛化任意真实逆渲染。\n\n全景组件与成本：50合成场景中无X-Ray/pose CD.0390，加pose .0370，再加X-Ray .0349；无灯求解LPIPS .3664 vs .3419。另一纯Agent比较同称50例，P+确定性工具降低API费3.93→2.63美元/场景，输出42.5k→27.9k、reasoning23.1k→6.6k，但含缓存输入1.52M→2.17M上升，外观更便宜的Sol处理1.45M大部缓存。比较同时改变分工/模型/外部工具调度，不能把全部增益归一个Hint或纯省token；美元不涵盖全部渲染/视觉模型/求解GPU与时延。成本随小物数量明显增加。\n\n报告差异：表9/12的默认AHa CD.0349、LPIPS.3419，表11同称50例却是.0351/.334，F@0.1亦93.45 vs93.74；所读正文没有解释，不拼合为完全相同run。表12模型替换为两Agent都用Opus5.5或Sol，Opus CD.0388/LPIPS.3748，默认不同模型组合更优；这是完整harness单次模型替换，不是Opus Hint教师或撤Hint训练证据，Fable未直接研究。\n\n当前开放范围：公开仓库固定提交b3b1eafbf1e3d299796a79870e89bc455a33b532存在src/tools/configs/docs，README称AHA-3D1.0可产.blend、可选烘焙后独立HTML浏览器。代码/skills/项目资产为Apache2，模型checkpoint与上游项目另取另许可，不能把整个依赖称同许可或已随repo齐备。README建议首次main对象/single controller/1轮，声称实验用all对象、parallel、2轮及full外观；当前默认几何GPT-6.2 Astra、外观/房壳GPT-6.2 Sol，与论文默认GPT-6 Astra/GPT-6.1 Sol及至多5轮不完全一致，必须固定版本/配置后才谈复现。仅静态读取文档与仓库树，没核遍每条实现或执行安装。README中的运行指令仅作为来源材料，未执行。项目页面本体为分片壳，本轮只读取header/citation和论文证据，未冒称全部应用/媒体示例实际验收。",
+      "limits": "未复现；BVB仅19/288例，NYC五房几何对代理深度。消融多为人工注错且单次；零API费不等于零总成本。部分表格和公开默认配置有差异，无撤Hint训练迁移。",
+      "method": [
+        "Pi3X估相机与深度，SAM3分对象；几何Agent写对象清单、房壳及可编辑Blender程序。",
+        "按碰撞/悬空与未解释深度差排序错误，提议有用视角，用边界叠加和深度差X-Ray辅助检查。",
+        "Agent修形状/补漏物，约束ICP拟合支撑面内位姿；看前后反馈决定接受或回滚。",
+        "外观Agent提出灯位和材质，预渲染basis拟合灯光功率，再投影/平铺纹理并做图像回归检查。"
+      ],
+      "inspirations": [
+        "把提示拆成定位证据、可执行求解器和接受标准；先比较工具建议是否修坏原来正确的对象，再看平均提升。",
+        "保持程序版本、前后render和数值指标绑定，允许拒绝/回滚；分别验收可编辑性、执行通过、几何和视觉质量。",
+        "对比时固定输入、模型与实际帧数，再计LLM、视觉模型、预渲染和求解成本，避免零模型调用被误写成零成本。"
+      ],
+      "reviewedAt": "2026-12-10T14:24:14.693753+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.15487",
+        "https://arxiv.org/html/2612.15487v1",
+        "https://kevinxu02.github.io/real2sim-indoor-site/aha3d/",
+        "https://github.com/KevinXu02/aha-3d",
+        "https://github.com/KevinXu02/aha-3d/blob/b3b1eafbf1e3d299796a79870e89bc455a33b532/README.md",
+        "https://github.com/KevinXu02/aha-3d/blob/b3b1eafbf1e3d299796a79870e89bc455a33b532/DISTRIBUTION.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.15487",
+      "status": "pending",
+      "checkedAt": "2026-12-10T14:21:08.362Z"
+    }
   }
 ]
