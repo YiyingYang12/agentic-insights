@@ -43717,5 +43717,327 @@
       "status": "pending",
       "checkedAt": "2026-12-10T14:21:08.362Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.11711v2",
+    "url": "https://arxiv.org/abs/2612.11711",
+    "id": "paper-adm-privileged-lookahead-2612-11711",
+    "title": "ADM：把未来动作后果变成可复用偏好",
+    "summary": "ADM让教师比较候选行动的短期后果，再训练只能看当前状态的选择器；推理选动作与训练actor分开验证。离线RPO后actor三项网页均分39.4%→45.1%，但仅模仿成功轨迹降至37.9%。",
+    "insight": "真正值得迁移的是行动之间的比较信号，不只是成功轨迹。应把保留选择器的采样增益，与训练后actor单独运行的收益分别验收。",
+    "limits": "未复现；推理五选一仍需ADM，跨环境各自训练。成功轨迹SFT有退化，未分层原可解损伤；训练/推理总成本不齐，无Opus5.5/Fable5.2实验。",
+    "dateLabel": "2026-12-07首发；2026-12-09修订v2；本轮方法解读",
+    "evidence": "实读原始论文方法、主结果与所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "Action Decision Models for Computer Use",
+    "date": "2026-12-07",
+    "checkedAt": "2026-12-10T20:31:04.933316+00:00",
+    "originalDate": "2026-12-07",
+    "paperOriginalDate": "2026-12-07T18:59:22Z",
+    "paperUpdatedAt": "2026-12-09T18:21:59Z",
+    "firstSeenAt": "2026-12-10T16:00:00Z",
+    "lastSeenAt": "2026-12-10T16:00:00Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动偏好",
+      "特权信息蒸馏",
+      "工具Agent"
+    ],
+    "authors": [
+      "Zixian Ma",
+      "Piotr Teterwak",
+      "David An",
+      "Jiayuan Yan",
+      "Qijia He",
+      "Xunmei Liu",
+      "Arijit Ray",
+      "Shaoxuan Li",
+      "Linxin Song",
+      "Bryan A. Plummer",
+      "Kate Saenko",
+      "Zihan Wang",
+      "Jason Ren",
+      "Ranjay Krishna"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.11711"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2612.11711v2"
+      },
+      {
+        "label": "HF作者摘要发现来源（本轮复核200）",
+        "url": "https://huggingface.co/papers/2612.11711"
+      },
+      {
+        "label": "Project",
+        "url": "https://raivnlab.github.io/action-decision-models/"
+      },
+      {
+        "label": "作者公开代码仓库及README",
+        "url": "https://github.com/RAIVNLab/action-decision-models"
+      },
+      {
+        "label": "arXiv v2方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.11711v2"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "未来后果训练行动偏好；actor离线RPO后三榜均分39.4%→45.1%，成功轨迹SFT反降至37.9%。",
+      "motivation": "工具行动看起来合理，不代表能推进任务；逐次向前试走成本高且难撤销，需要把训练时的未来信息压缩成当前可用的偏好。",
+      "novelty": "作者主张：未来知情的行动偏好可复用于推理和actor训练。本站判断：RPO与成功轨迹SFT的差异值得跟进，但数据/配方不同，不能全归因于损失函数。",
+      "evidenceScope": "阅读范围：实际读取原arXiv摘要/版本史、v1方法主表与附录A–D，再取v2并逐段差分复核；最终依据v2。首发2026-12-07T18:59:22Z，修订2026-12-09T18:21:59Z；本轮HF新增展示不等于新发表。v2补图、作者信息和部分环境说明，所采用核心方法/表2数值未改变。作者GitHub主页/README与HF论文页200，未执行脚本、下载权重/数据或复现实验。verified仅指公开来源核验。\n\n模型与信息：网页actor为OpenWebRL-SFT-4B（Qwen3-VL架构）；默认ADM-4B从同checkpoint加rank32 LoRA，视觉塔/投影冻结。教师为论文命名GPT-5.5与GPT-6 Luna，没有提供不可变API快照。冻结actor访问训练任务状态，在每状态采80个下一步候选（T=1），顺序组成16组五选一；丢弃全相同行动、重复组和缺失任一H=4证据的组。H包含该动作的即时结果和3步冻结actor后续，教师看未来截图/历史，未给最终答案或终局judge标签；学生ADM只看当前任务、历史、URL、截图、五个含可见推理和工具调用的候选。属于特权未来信息到当前偏好的蒸馏，不是删除自然语言Hint后重写轨迹。桌面任务生成另用Claude Opus 5，不等于Opus5.5，且只是任务生成角色；本文没有Opus5.5或Fable5.2作为Hint教师/受指导者的直接实验。\n\n数据与分布：GPT-5.5子集18786组、2112状态、806训练任务，等价最佳候选展开为32974条，混合17356条原WebArbiter文本SFT对，共50330条decoder示例；Luna另为20525组、2313状态、896任务，不能互换分母。默认decoder2epoch、lr1e-4、batch16、最长12288token；head另有20508组，任务不相交18781训练/1727验证。控制rollout子集1738状态/437任务，1390训练/348测试，其中1380训练状态标签齐；每动作8条完整续跑，前3条构造oracle，后5条留出评估并排除无效结果。训练任务来自OpenWebRL SFT/RL池且与评测榜分开。冻结旧actor采样经ADM选择产生偏好/轨迹，再作离线DPO/RPO，这不是更新后actor的严格on-policy，更不是普通原条件自采样；在线RL只相对于当时actor及其状态/采样协议，教师奖励不改变这一行为分布定义。\n\n两条应用路径：推理缩放保留ADM：actor以T1/top-p.9采五个响应而单actor只采一个，ADM选择执行，无额外未来环境试走，但仍有候选生成和选择器成本。actor学习路径用选中/拒绝且执行动作不同的响应对，DPO冻结SFT-4B作reference，RPO加成功轨迹选中响应的长度归一化NLL；失败轨迹仅偏好项，默认β=.1、λ=1。此路径部署是训练后的actor直接行动，不把推理保留ADM的结果当作撤辅助收益。在线每个被标注动作额外采4候选，随机次序合成5项，用β=.5乘以“选中已执行候选−1/5”加到outcome advantage；至少2种不同执行动作才可计奖。主奖励按候选身份，不按动作等价：即使选到同动作的另一候选也算不一致；论文另列未用于报告的等价类方案。主配方48混合轨迹组加至多8全失败组，每组5轨迹，和每状态5候选是两种分母。\n\n主结果：网页595个WebVoyager、300个OM2W、150个DeepShop，共1045题，三榜均分等权而非所有题汇总。表1本地SFT三次评测39.9→45.7（+5.8百分点），stealth单次+7.2；不能把浏览器、30/100步、judge和采样预算不同的所有行视为严格等成本比较。表2离线actor SFT39.4、DPO42.1、RPO45.1，三榜分别46.1/39.3/50.0；附录A14成功ADM轨迹SFT为37.9（−1.5），大Qwen3-VL-235B-A22B-Thinking教师成功轨迹SFT总均分不变但DeepShop46.0→41.3。附录A17另列GPT-5.5-lookahead ADM标签两次评测，RPO44.1（+4.7）、DPO43.3（+3.9），不是表2同一结果，不能择优混报。作者明确数据/训练差别妨碍将全部差异归于objective。状态分布消融单榜可上下变4.9点，均分接近不证明无损。未提供初始可解题的同题保留/损伤矩阵。\n\n在线分母与泛化：Fig9的本地迭代90固定checkpoint三次评测，用GPT-4.1 action-history judge、actor T0、30轮，success排除aborted任务，ADM较48/56组control为+8.0/+6.1点；置信区间是固定checkpoint/窗口条件下task bootstrap，不覆盖训练seed或窗口不确定性。A21另为stealth、o4-mini/AgentTrek judge、T.6、30轮、三次：全部300任务55.2→58.8（+3.6），220个Medium–Hard任务排除invalid后52.3→58.3（+6.0）；不能把有效子集增益当全300题增益。各方法历史学习曲线采集窗口/更新数不同。较少重复与成功相关，不证明因果。OSWorld-Verified Qwen3.5-9B SFT201/361→217/361（60.1%），仍有ADM五选一；桌面、ALFWorld、WebShop的ADM分别训练，不是统一模型零样本跨域迁移。\n\n效率与资源边界：Fig7同45.7%成功的head/decoder系统actor+ADM推理量1.42→.85 PFLOPs/任务，包含候选生成，约减40%；只算模型时间不含浏览器，部分成本/成功来自不同采集窗口。ADM单次474→15ms不等于整个Agent32倍加速。默认decoder实测4H200×6小时59分约28GPU小时，A3另用约24GPU小时的粗略口径；head需约1GPU小时特征提取再CPU分钟训练。A3单actor评测约4.1GPU小时，ADMhead约7、decoder约7.5，不能说比单actor整体更便宜。完整离线环境试走、教师API、actor改进训练总成本未统一闭合；论文多数五候选、短horizon（至H6），更长更大及原可解损伤仍待验证。",
+      "limits": "未复现；推理五选一仍需ADM，跨环境各自训练。成功轨迹SFT有退化，未分层原可解损伤；训练/推理总成本不齐，无Opus5.5/Fable5.2实验。",
+      "method": [
+        "冻结OpenWebRL-SFT-4B生成候选，逐个执行并续走共4步；GPT-5.5看未来截图比较行动，不给最终答案或终局标签。",
+        "用当前任务、历史、截图和五个候选训练ADM；未来截图仅供教师，另比较共享actor特征的小头与独立4B解码器。",
+        "分别测试推理保留ADM五选一，以及用选中/拒绝行动对做DPO或RPO后由actor直接行动。",
+        "在线RL对部分动作补充ADM偏好奖励，区分全失败组、重复动作、有效任务分母与总推理成本。"
+      ],
+      "inspirations": [
+        "同一批状态、候选与预算，对照直接选动作、成功轨迹SFT、偏好训练；评测分别开关ADM，不把五选一当权重迁移。",
+        "对原可解和不可解任务分别报告损伤/救活，并把无效环境、额外候选生成、离线试走和教师标注计入成本。",
+        "失败组保留动作身份与等价类两种记录，比较按候选序号奖励和按执行动作奖励，避免相同动作误判为不同。"
+      ],
+      "reviewedAt": "2026-12-10T20:31:04.933316+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.11711",
+        "https://arxiv.org/html/2612.11711v2",
+        "https://github.com/RAIVNLab/action-decision-models",
+        "https://huggingface.co/papers/2612.11711"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.11711",
+      "status": "pending",
+      "checkedAt": "2026-12-10T20:28:27.498421+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.11691v1",
+    "url": "https://arxiv.org/abs/2612.11691",
+    "id": "paper-imitation-selection-error-transfer-2612-11691",
+    "title": "教师错误怎样传递：模仿会引入，选样可能阻断纠错",
+    "summary": "论文用教师自然错误作示踪，随机互补标签文件训练双胞胎学生，再测改数字/改单个函数细节的新题。选样和GRPO可能让原有错误得不到纠正，平均准确率仍上升；模仿教师推理则能引入原未采到的错误。",
+    "insight": "对教师修轨迹或Hint筛选，不能只验总体准确率或专盯学生最不认同的答案；应检查学生部分认同、奖励会持续确认的错误，并保留配对修正/删除标签对照。",
+    "limits": "未复现；16次未采到≠零概率，理论仅当前条件下标签奖励更新。测试为教师重犯错误的筛选变式，多数单seed；总体涨分不排除局部损伤，无目标型号实验。",
+    "dateLabel": "2026-12-07 arXiv首发（v1）；本轮完成方法解读",
+    "evidence": "实读原始论文方法、主结果与所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "Imitation Imports a Teacher’s Mistakes; Selection Entrenches the Student’s Own",
+    "date": "2026-12-07",
+    "checkedAt": "2026-12-10T20:31:04.933316+00:00",
+    "originalDate": "2026-12-07",
+    "paperOriginalDate": "2026-12-07T18:54:29Z",
+    "firstSeenAt": "2026-12-10T20:31:53.363613+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "教师错误",
+      "轨迹蒸馏",
+      "选样",
+      "因果对照"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.11691"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2612.11691v1"
+      },
+      {
+        "label": "HF作者摘要发现来源（本轮复核200）",
+        "url": "https://huggingface.co/papers/2612.11691"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.11691v1"
+      },
+      {
+        "label": "作者公开代码仓库及README",
+        "url": "https://github.com/liyu2195/imitation-and-selection"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "选样可固化学生已有错误而总体准确率仍升；抽查部分认同标签，在论文RL新变式上比优先查分歧多减5.0点错误迁移。",
+      "motivation": "正确答案无法区分学生本来会做还是学自教师；追踪教师特有错误，才能看出模仿、选样和奖励监督分别传递了什么。",
+      "novelty": "作者主张：采样门槛决定错误通道，选样阻断原有错误的修正。本站判断：随机互补对照强于总体准确率，但16次未出现不等于真实概率为零。",
+      "evidenceScope": "阅读范围：原arXiv摘要/版本史、v1全文§2–6、主表1、附录A的完整训练/理论实现、B配对范围、D边界、E/F任务设置与G计算量，以及作者GitHub主页/README和HF论文页。首发2026-12-07T18:54:29Z，仅v1；此前HF摘要队列本轮补完整方法，不当作新发表。未运行训练或作者复现脚本、未下载数据归档/适配器；verified是来源核验。源码README说明有537个run目录的统计产物，未独立核压缩包完整性。\n\n精确角色与信息：主GSM8K教师Qwen/Qwen2.5-0.5B-Instruct、HuggingFaceTB/SmolLM2-1.7B-Instruct，各题8次推理取多数答案；学生Qwen2.5-1.5B/3B/7B-Instruct及microsoft/Phi-4-mini-instruct，共8教师学生对。SFT文本控制由Qwen2.5-7B-Instruct在看到题目和指定标签后写达成该答案的解，可能合理化错误，不能当真实校验器。GSM变式由Qwen2.5-14B-Instruct写新数字与答案程序，再用同模型独立求解一致性筛选。教师CoT模仿输入整段示范，选样/GRPO只用标签筛选/奖赏学生自己响应，没有外部自然语言Hint附加在评测输入。最终学生每题greedy单次，用普通step-by-step任务提示，没有教师答案/参考标签；这检验训练后的错误迁移，不是同一Hint保留/删除或逐轮修轨迹实验。无Opus5.5/Fable5.2直接公开实验，不映射别名。\n\n随机设计与目标分母：7473个GSM8K训练题，两教师原多数标签错28.4%/34.4%；各自错误随机分半，再统一稀释到每文件1062错（14.2%），两文件错误互补，其余放真值。两个训练文件不只是单一题标签不同，而是多题互补随机化；逐题exposed/unexposed及按题bootstrap估计标签效应。移除对照剩6411个全真标签题。18504个生成变式中只统计教师在8次中至少4次重复错误的teacher-error siblings；另保留两教师都对的2000变式样本。迁移定义是exposed减unexposed在这些筛选变式上给出教师确切错误答案的百分点差，非整榜正确率、非任意新题/新领域泛化。多数配对仅1个seed，150步高rate的一对4seed均值；主表8对SFT/选样、150步RL6对、450步4对，不能把不同dose当全相同分母。95%区间对训练题bootstrap，不是训练seed总体不确定性。\n\n学习配方与行为策略：LoRA rank16/alpha32/all linear/no dropout，AdamW1e-4、batch32、2epoch、仅响应token损失；GSM生成512token、MATH1024，微调截断1024/1536。拒绝选样每轮当前学生T.8/top-p.95每题8次，留正常结束且匹配标签的一条；下一轮从上轮学生采样，但每轮微调均从base重启，用累计已接纳题的最新响应，不是只对当前在线策略作一次无偏更新。GRPO每步64题×8次，T1全分布，sampler/trainer token比率截断2；标签完全匹配给1，否则0；low=3e-5/KL.04，high=1e-4/KL0，学习率与KL同时变，不能把dose差异单归因学习率。450步以后及MATH300→450续训会重置optimizer。论文报告平均sampler/trainer差.007nats、至多.05%token触cap；“on-policy”仅相对于当时学生、问题及该采样条件，而非教师分布，实际受引擎差/截断影响。蒸馏教师自己8条中能达到标签的回答；修正标签但教师没给过真值时回退外部模型文本，作者另作同教师文本子集控制。\n\n理论适用范围：命题是固定问题、当前策略下以最终答案是否等于标签为二元奖励的一次期望更新。模仿标签log-odds权重1−p；选样门控依赖是否采到，均中心化RL权重(k−1)/k×p(1−p)，标准差归一化另有公式。全零/全一reward组的标签policy-gradient为零，但KL仍可更新，别的题通过共享参数也可改变本题概率。16次里零命中只是经验alien，不证明p=0；后续训练采样可打开门，条件期望证明不保证整个训练绝不会出现新错误。拒绝选样T.8/top-p.95与温度1训练策略不同，作者明确理想公式里的采样概率/策略概率与条件拟合项需分别处理。命题不是任意process reward、工具Agent或test-by-test部分奖励的闭通道定理；代码附录把部分信用作为额外边界。\n\n结果与损伤：GSM新变式主表一轮选样reachable错误迁移+7.6点[4.9,10.4]、alien−.5[-1.2,.1]；三轮+11.2/.9；150步高rateRL+6.2/.6，450步+17.3/1.8。蒸馏教师推理+4.0/+3.7，而外部CoT SFT+.8/+.4区间含零，不能称严格等价/绝不传错。早期差异多来自真标签对照纠错、错误标签阻断纠错，不等于错误率马上高于初始。到三轮选样exposed自身+2.8点，450步RL+3.2但区间含零；900步某对错误迁移+19.4，两个seed标准测试却+3.0/+3.4。弱教师推理模仿还可降低标准测试；更强教师Phi-4-mini/Granite-3.1-8B全参蒸馏给SmolLM2-1.7B时标准测试+7.5/+8.0，仍会传递部分可达错误，而更强教师的alien在新题未显示稳定正迁移。不能概括所有教师或所有原本可解任务都会损伤，也没有工具任务保留率矩阵。\n\n审计与扩域：等10%题目审计预算按随机、分歧最大、部分认同（16次中1–7次）三策略纠正发现的错误。GSM一轮选样训练题相对于全真文件多保留的错误，部分认同审计消除79%，分歧21%；450步RL对应79%/24%。这不是全体错误率降低79%，也不是79%测试成功率。新变式450步RL部分认同比优先分歧多消除5.0点[1.8,8.4]错误迁移；真值审计是实验提供的纠正能力，未证明自动教师自审同效。MATH4916整数答案训练题，Qwen2.5-1.5B与Granite-3.1-8B教师、Qwen2.5-3B/7B/14B与Phi-4-mini学生；代码5264训练/500测试单函数、probe输出/异常签名判分，弱教师变式1551个。代码RL日志显示150步8.8%初始alien标签后来被采到，只有这类可明显迁移；采到后的分组是事后观察，不能当随机干预。closed-book无跨题程序关系不适用同一转移解释。\n\n成本与可复核性：作者统计537完成run（GSM365/MATH73/代码99），其中391有训练日志，共655GPU小时、单run最长7.6小时，每run1张A10040GB；采样、评测、载入成本另计，不能当全项目总成本或每方法等预算。训练前16次与教师8次采样也有费用，审计需真标签，不是零成本。README公开代码/计划/统计输出入口，但不含训练adapter、拒绝采样接纳的完整reply或RL文本；本轮只核主页/说明，没有验证全部重建产物。",
+      "limits": "未复现；16次未采到≠零概率，理论仅当前条件下标签奖励更新。测试为教师重犯错误的筛选变式，多数单seed；总体涨分不排除局部损伤，无目标型号实验。",
+      "method": [
+        "让小教师各题采8次取多数答案，随机把错误分成互补两份标签文件，每份保留同量错误，分别训练相同学生。",
+        "训练前学生每题采16次，将至少出现过的教师错误与未采到的错误分层；新题保留教师稳定重犯的变式。",
+        "同标签比较教师推理蒸馏、外部模型写推理SFT、学生自采样拒绝筛选及按标签给奖的GRPO。",
+        "测双胞胎在新变式上复现教师错误的差值，并用纠正、删除及等10%人工标签审计预算检查机制。"
+      ],
+      "inspirations": [
+        "先对每题无Hint学生重复采样，分层审计其部分认同的教师建议；同时记录教师错、学生原可解与被救活题的转移。",
+        "对相同题目随机分配保留、纠正、删除教师标签，再测保留结构的新变式；把无法纠错与主动增加错误分开。",
+        "同采样/更新预算比较教师轨迹模仿与学生重采，持续记录每个错误首次被采到的时刻，不能凭短期分数认定安全。"
+      ],
+      "reviewedAt": "2026-12-10T20:31:04.933316+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.11691",
+        "https://arxiv.org/html/2612.11691v1",
+        "https://github.com/liyu2195/imitation-and-selection",
+        "https://huggingface.co/papers/2612.11691"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.11691",
+      "status": "pending",
+      "checkedAt": "2026-12-10T20:28:27.498421+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.11425v2",
+    "url": "https://arxiv.org/abs/2612.11425",
+    "id": "paper-code2livedeck-2612-11425",
+    "title": "Code2LiveDeck：把修订结果蒸馏到更早的HTML动效创作",
+    "summary": "Code2LiveDeck用完整浏览器创作轨迹训练9B，再让训练教师读取阶段末修订HTML指导早期决策。80题选出的完成产物中，Total从50.3到54.5、平均轮次116.5到97.8；行为分仍仅27.6，未给全量尝试完成率。",
+    "insight": "把“训练时可见的未来修复结果”和“推理时必须自己检查的状态”分开，并用真实点击/拖动后的同步变化验收，能同时研究Hint蒸馏与代码动效可靠性。",
+    "limits": "未复现；轮次仅统计选出的完成产物，未给失败重试或总成本。外部模型预算不同，80题无多seed区间；现公开27B-SFT并非论文9B-OPSD，数据仍待发布。",
+    "dateLabel": "2026-12-07首发；12-09 v2仅作者单位修订；本轮补读方法",
+    "evidence": "实际读取v2方法、实验与附录及公开仓库文档；verified仅来源核验，未复现实验。",
+    "originalTitle": "Code2LiveDeck: Agentic Generation of Dynamic Presentations",
+    "date": "2026-12-07",
+    "checkedAt": "2026-12-10T20:28:00.882676+00:00",
+    "originalDate": "2026-12-07",
+    "paperOriginalDate": "2026-12-07T16:32:26Z",
+    "paperUpdatedAt": "2026-12-09T14:06:41Z",
+    "updatedAt": "2026-12-09T14:06:41Z",
+    "firstSeenAt": "2026-12-08T16:00:01Z",
+    "lastSeenAt": "2026-12-10T16:00:00Z",
+    "tags": [
+      "HTML动效",
+      "交互评测",
+      "CoT",
+      "Hint",
+      "OPSD",
+      "阶段后见信息"
+    ],
+    "authors": [
+      "Ruize Ma",
+      "Haosheng Zuo",
+      "Mingyu Pei",
+      "Yilei Jiang",
+      "Zheng Ma",
+      "Jiatong He",
+      "Hao Zheng",
+      "Zongpu Zhang",
+      "Bo Wang",
+      "Yi Feng",
+      "Chuanyi Li",
+      "Vincent Ng",
+      "Xin Wang",
+      "Wenxiu Sun",
+      "Xiangyu Yue",
+      "Zhen Wu",
+      "Jianbing Zhang",
+      "Xinyu Dai",
+      "Lewei Lu"
+    ],
+    "topics": [
+      "code2motion",
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.11425"
+      },
+      {
+        "label": "arXiv v2方法、主表与附录",
+        "url": "https://arxiv.org/html/2612.11425v2"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.11425v1"
+      },
+      {
+        "label": "Hugging Face论文页",
+        "url": "https://huggingface.co/papers/2612.11425"
+      },
+      {
+        "label": "作者项目与交互示例入口",
+        "url": "https://ruize-ma.github.io/Code2LiveDeck/"
+      },
+      {
+        "label": "公开推理Agent仓库",
+        "url": "https://github.com/Ruize-Ma/Code2LiveDeck"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.11425v2"
+      },
+      {
+        "label": "固定提交Agent README",
+        "url": "https://github.com/Ruize-Ma/Code2LiveDeck/blob/d3cdf60953877c08d80a9c84591933b407b06fd9/README.md"
+      },
+      {
+        "label": "固定提交LiveDeckBench README",
+        "url": "https://github.com/ZUOHS/LiveDeckBench/blob/eb9853f723f0047b1d5625780ae492b603875c4f/README.md"
+      },
+      {
+        "label": "公开27B-SFT模型卡（非论文9B OPSD）",
+        "url": "https://huggingface.co/NJURuizeMa/LiveDeck-27B-SFT"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "把阶段末修好的HTML仅给训练教师，学生学会更早做好；80题完成产物中Total50.3→54.5，创作轮次少16.1%。",
+      "motivation": "静态幻灯片好看不代表点击或动画能工作；逐页检查与修复虽有用，也会让小模型反复花轮次找同一个问题。",
+      "novelty": "作者主张：用阶段内修订结果改善更早的创作决策，并把动态行为纳入评测。本站判断：阶段对齐与去decision消融有启发，但少轮次还不是低总成本或高完成率。",
+      "evidenceScope": "阅读范围：本轮实际读取arXiv v2第2–5节及附录A.1–A.8、全部8张表与公式；核摘要版本史、作者项目公开文本、固定提交Agent和Benchmark README、HF模型元数据与模型卡。首发2026-12-07T16:32:26Z，v2于2026-12-09T14:06:41Z修订，版本注释仅更新作者单位；本轮是旧摘要队列补读，不是12月11日首发。没有运行作者代码、训练、浏览器评测或交互示例，没有下载模型权重或媒体；verified仅来源核验。\n\n产物与专题：输出D=(HTML/CSS、JavaScript、本地资产)的多页deck.html，保留演讲者可触发的点击、悬停、拖动与自动动画，属于code2motion。浏览器播放能交互不等于已输出视频，不强挂code2video、video-editing或code2-3d。表征是可修改源程序，但论文没有单独的后续编辑指令保留率，也没有报告生成尝试的全量编译/执行成功率；包含本地图像或ImageGenerate资产，不能把全部内容称纯程序从零绘制。\n\n数据构造：按六种演讲意图、20场景抽说话者/受众/主题/语言/详细度/行为，再用同一未明确型号的proprietary模型分别充当planner、writer、reviewer。意图卡把行为绑定内容对象和受众理解目标；规则检查后最多两次改写，按内容词Jaccard≥.30去近重复并平衡。请求禁止实现术语、外部附件、音频和滚动页，部分详细训练请求5–9页。30组条件的意图卡消融第一稿通过率69.0%对46.7%，按到达各评审阶段的有效run计数；不能擅认两个百分数都以完整30为分母，也不能把其10个缺行为标记当10个独立生成失败。\n\n轨迹SFT：专有教师逐页计划、写代码、渲染、看截图/运行错误、检查交互并修订，最后复核整套。LiveDeck-SFT-8k只收自然结束且在fresh browser可渲染、没有被Gemini3.5 Flash标记布局问题的轨迹；这个过滤不是全部行为都正确的认证。9B学生为Qwen3.5-9B，仅assistant输出token进SFT损失，工具结果和截图保留为上下文。全文没有充分披露SFT专有教师精确型号、所有采集尝试/淘汰数、9B SFT全配方与总训练费用；不能拿当前27B模型卡补成9B配置。\n\nOPSD机制：由当前SFT/更新后策略新采样，保留自然完成且可渲染的轨迹，再按初始结构和逐页创作划stage；stage从首次成功HTML写入开始，含后续检查/编辑及转下一stage的决策。重放文件变更获得本stage结束时完整HTML，而非整个deck最终HTML，以免后面才引入的共享函数污染早期依赖。冻结rollout策略充当教师，教师见同一因果历史+stage-end HTML+初写或过程提示；学生仅见原因果历史。无参考答案教师或外部成功轨迹，但阶段末结果是训练期未来信息，有选择保留完成轨迹的偏差。\n\n目标与掩码：监督首次成功HTML payload，以及其后分析、工具选择、检查、推进和成功编辑参数；成功只指编辑工具应用成功，不保证视觉或交互正确。失败edit调用整段不监督，但其前分析/后续恢复可监督。过程目标延到下一stage首次响应的非HTML部分，最终deck review排除。每位置候选来自rollout策略原因果条件top64，更新中固定；保留教师/学生对应概率并将其余词表合成一个tail outcome，而不是只对top64重新归一化。优化学生到教师的加权reverse-KL，teacher分布与轨迹冻结，无任务reward。\n\n权重/提示：初写与过程两个非空分支各每轨迹总权重1、系数相同。每stage过程同时有control和edit时原权重.50/.75，归一化Z=N_P+.25K；edit间按长度平方根分配，再摊到token，避免长代码吞掉控制决策。stage有至少3个完整edit→fresh render→inspection循环时，仅第二循环之后的过程评分提示加强收尾、合并修复和最小剩余验证。部署仍进行原浏览器创作流程，但不接收未来stage HTML或这套教师提示。故可称训练期后见信息蒸馏，不等同把带Hint生成轨迹删掉文本再训练，也不是部署无工具/无反馈。采样当轮源自学生，保留筛选与随后固定批次更新不应描述成对原任务总体始终严格on-policy。\n\n主设置与预算：OPSD用828训练请求、batch32、学习率1e-6，主结果和消融都第30update，作者称未用单独validation run挑checkpoint。828与80benchmark请求在原文和空白归一化后无完全同文，未证明语义近重复/题族隔离。SFT/OPSD评测温度.3、每轮最多40960输出token、262144上下文、每次生成200轮；每题选1个完成deck且不按benchmark分选。Turns是该已完成轨迹的模型响应数，不含其它失败尝试或重试；未给每题尝试数量、全部完成率、总token/模型服务+浏览器成本或多训练seed区间。\n\n外部模型预算不同：每轮输出同上限，但authoring无轮数上限；开放Qwen上下文256K，其余1M；70%上下文插收敛提醒。Anthropic adaptive thinking high、GPT5.6 Sol Responses high，其余端点温度.6/top-p.95/top-k20若支持；论文称所有模型均thinking。不能以相同80请求与评估rubric称等计算预算，也不能把Opus4.8和Sonnet5主表映射为用户关心的Opus5.5/Fable5.2教师实验，后者未测。\n\nBenchmark：80请求=20场景×4，每场景中英各2，多数8–10页、总请求716页；1604条内容要求及546条行为要求，后者409交互/137自动或持续运动。GPT5.6 Sol与Gemini3.1 Pro先出topic cards，Opus4.8选择并写请求/编译要求，人工作者审80条可读性；要求在产物生成前冻结。Chromium1280×720、6fps，逐页静止截图、4秒入场录屏与环境动画录屏；Playwright真实执行点击/悬停/拖动，DOM语义与hit-test定位，歧义由另一个有界Gemini3.5 Flash locator处理。交互响应须超过无输入自然动画baseline、定位于目标并伴随状态/文字变化，降低把背景粒子误作交互的风险；6fps和采集窗口不覆盖所有浏览器/时长/设备行为。\n\n评分分母：Gemini3.5 Flash温度0按证据与短理由二元打每criterion。每parent零错/一错/两错以上得1/.5/0；Content/Entry按页、Behavior按要求平均，Visual=.9页视觉+.1全deck领域一致性。每deck Total=100×((C+V)/2)×((B+E)/2)，最后在80个deck取均值；不是表中四个总体均值直接相乘，也不是54.5%任务执行成功。主表Qwen9B Base Total13.4→SFT50.3→OPSD54.5，SFT/OPSD Turns116.5→97.8约减16.1%，Behavior25.0→27.6仍明显低于frontier约65–67。外部最高Opus4.8 Total72.7，不以小模型54.5或参数比宣称普遍胜过大模型。\n\n消融与解释：同30updates/80题，Initial-only Behavior26.41/Turns100.08/Total54.14，Process-only26.17/98.85/53.38，初写+编辑但去decision26.13/106.43/53.95，全目标27.60/97.79/54.50。去decision增加8.64轮，支持控制决策监督在此设置的贡献；没有统计显著性或等总采样费用结论。仅用最终HTML训练一响应完整deck四维5.2/4.7/3.1/2.5，但同时改成one-shot任务，不能把差距都归轨迹信息单因子。三角形11页案例SFT146轮/OPSD48轮、初写接受6→9页只是一对演示，不能当全80平均。80条OPSD轨迹共898完整修复循环，26.8%多循环页面贡献73.8%页内循环；阶段末信息动机合理但不证明每次少检查都安全。\n\n人评边界：从20场景各选1请求、每题2模型deck，共40deck，模型只Opus4.8/GPT5.6 Sol/Qwen397B/Qwen9B Base各10，未覆盖SFT/OPSD。两人每deck评，共80reviews；5280 item的人际一致93.83%/Krippendorff α.808，10560人机比较一致96.12%/κ.878，deck Total Spearman .935、MAE5.67。不是所有80请求或每模型全套的人评，item有同deck相关性，不当独立任务数。\n\n开放范围：Agent repo固定d3cdf60953877c08d80a9c84591933b407b06fd9实际有inference agent、runtime、prompts/tests；README六工具，不含论文数据合成八工具里的WebSearch/WebFetch；默认max-rounds0不设轮上限、max-tokens131072，不是论文9B评测200/40960配置。当前公开模型LiveDeck-27B-SFT基于Qwen3.8-27B，HF API公开非gated且列12 Safetensors分片，revision a07a78cd78ef0d09d066d59bbd3eab91d75762a1，建库/改库12月9日另记录。卡片称SFT3epochs/step478、语言模型全参而视觉塔/aligner冻结、训练131072长度；明确没有该checkpoint定量benchmark主张。不能把它称论文9B OPSD权重已发布。SFT-8k README仍待发布。\n\nBenchmark repo固定eb9853f723f0047b1d5625780ae492b603875c4f实际有cases/configs/definitions/judge prompts、采集与评分代码目录；README写80固定请求与公式、Chromium149.0.7827.55/Playwright1.61.0、默认5工具且禁WebSearch/ImageGenerate，max-turns100000、max-heals2、温度.6，与9B论文设置需分别配置。代码MIT，requests/rubrics/prompts CC BY4.0；Agent代码Apache2，模型单独许可证。仅静态读取README与tree、未逐文件代码审核或跑Docker。项目页200且双向链接原arxiv，互动样例未点击执行，不把公开demo存在视作验收通过。",
+      "limits": "未复现；轮次仅统计选出的完成产物，未给失败重试或总成本。外部模型预算不同，80题无多seed区间；现公开27B-SFT并非论文9B-OPSD，数据仍待发布。",
+      "method": [
+        "按受众意图合成请求，收集逐页写HTML、浏览器检查和修订的完整轨迹，对Qwen3.5-9B做SFT。",
+        "用当前学生重新采样，保留完成且可渲染轨迹；按创作阶段重放文件，取得该阶段末HTML作训练期后见信息。",
+        "冻结当前策略作为教师，额外看阶段末HTML；学生只见因果历史，对初写和过程决策做top64加tail的reverse-KL。",
+        "更新后再采样；推理撤阶段末HTML与教师提示，仍用浏览器检查、修复和推进，不改成一次性直出。",
+        "在80个固定请求执行HTML、触发交互，分别评内容/视觉/入场/行为；逐deck合成Total并报告完成轨迹的轮次。"
+      ],
+      "inspirations": [
+        "把交互要求先冻结成“动作—目标状态—同步更新”，真实执行后与无输入动画比较，避免把好看的动图当交互成功。",
+        "让教师看阶段末产物，学生保留早期因果历史；同时对照初写、编辑payload和控制决策监督，单独测少检查带来的损伤。",
+        "发布平均质量外，加全量尝试完成率、失败重试、总token/渲染费用和原可解保留率，再判断效率收益。"
+      ],
+      "reviewedAt": "2026-12-10T20:28:00.882676+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.11425",
+        "https://arxiv.org/html/2612.11425v2",
+        "https://ruize-ma.github.io/Code2LiveDeck/",
+        "https://github.com/Ruize-Ma/Code2LiveDeck",
+        "https://github.com/Ruize-Ma/Code2LiveDeck/blob/d3cdf60953877c08d80a9c84591933b407b06fd9/README.md",
+        "https://github.com/ZUOHS/LiveDeckBench/blob/eb9853f723f0047b1d5625780ae492b603875c4f/README.md",
+        "https://huggingface.co/NJURuizeMa/LiveDeck-27B-SFT",
+        "https://huggingface.co/papers/2612.11425"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.11425",
+      "status": "pending",
+      "checkedAt": "2026-12-10T20:28:27.498421+00:00"
+    }
   }
 ]
