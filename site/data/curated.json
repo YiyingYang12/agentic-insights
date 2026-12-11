@@ -44324,5 +44324,295 @@
       "status": "pending",
       "checkedAt": "2026-12-11T12:17:18.510Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.15943v1",
+    "url": "https://arxiv.org/abs/2612.15943",
+    "id": "paper-2612-15943",
+    "title": "PLAR：把特权行动计划压入latent，部署时撤掉solver",
+    "summary": "PLAR用引擎真状态与精确solver监督连续latent前瞻，测试撤掉solver但保留latent。Qwen3-VL-4B更难谜题成功率49.1%→59.6%，三阶段后66.7%。",
+    "insight": "行动Hint可成为训练目标，而不必变成长篇推理文本；关键对照是撤掉特权来源后能否自主预测行动后果，并同时核验latent计算、原可解损伤及总预算。",
+    "limits": "未复现；只测七类离散谜题，测试仍有latent/memory。需精确solver与内部模型改造；未分层原可解损伤，非等总算力，无两目标型号迁移实验。",
+    "dateLabel": "2026-12-10首发v1；本轮方法解读",
+    "evidence": "实读原始方法、主表和所列附录；verified只指公开来源核验，未运行或复现实验。",
+    "originalTitle": "Look Ahead, Speak Once: Latent Reasoning Distilled from Privileged Solver Plans for Long-Horizon Visual Puzzles",
+    "date": "2026-12-10",
+    "checkedAt": "2026-12-11T18:23:03.990437+00:00",
+    "originalDate": "2026-12-10",
+    "paperOriginalDate": "2026-12-10T00:47:06Z",
+    "paperUpdatedAt": "2026-12-10T00:47:06Z",
+    "updatedAt": "2026-12-10T00:47:06Z",
+    "firstSeenAt": "2026-12-11T04:00:01Z",
+    "lastSeenAt": "2026-12-11T16:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动验证",
+      "特权信息蒸馏"
+    ],
+    "authors": [
+      "Amirhossein Abaskohi",
+      "Yuhang He",
+      "Neel Joshi",
+      "Peter West",
+      "Giuseppe Carenini",
+      "Vibhav Vineet"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.15943"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.15943v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.15943v1"
+      },
+      {
+        "label": "作者公开项目（论文回链已核）",
+        "url": "https://amirabaskohi.github.io/PLAR/"
+      },
+      {
+        "label": "作者GitHub仓库与README（未运行）",
+        "url": "https://github.com/AmirAbaskohi/PLAR"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "特权solver教latent预测后续棋盘，测试不再给计划；Qwen4B更难谜题49.1%→59.6%，仍保留10个latent。",
+      "motivation": "逐步文字前瞻每次动作都很长且可能累积棋盘错误；仅加latent又可能被模型绕过，未真正学到行动后果。",
+      "novelty": "作者主张：精确未来状态监督加latent瓶颈能学会便宜前瞻。本站判断：提供特权信息退出部署的路径，但不等于自然语言Hint删除训练或跨域无损迁移。",
+      "evidenceScope": "阅读范围：实际读取arXiv原摘要/版本史、v1正文§3–4、表1–2、附录A任务划分、B实现/成本、C基线、D主结果口径、E前瞻消融、G推理预算及H局限；作者项目和GitHub README本轮均HTTP200且有论文回链。首发2026-12-10T00:47:06Z，当前v1。未执行仓库、下载或运行权重，未复现结果；README声称已发布Qwen3-VL-4B三阶段权重、其他家族待补，本轮没有独立核验权重文件。来源核验时间与首发日期分开。\n\n教师与学生：教师不是强LLM，而是可读引擎真实状态的精确BFS/A*/闭式solver，提供最优动作、沿最优计划的逐步棋盘、距离及死路标记，含截图不可见状态。学生为Qwen/Qwen3-VL-4B-Thinking、Qwen/Qwen2.5-VL-3B-Instruct、Qwen/Qwen3.5-4B、google/gemma-4-E4B-it、zai-org/GLM-4.1V-9B-Thinking，冻结视觉编码器、语言模块LoRA rank64。Opus5.5只在作者LLM使用声明中承担代码/反馈，不是本文受训学生或Hint教师；没有Fable5.2效力实验，也不能据此把算法直接套到只提供文本API的闭源模型。\n\n方法与信息位置：每步输入截图、规则/图例、步数和最近行动结果，运行默认4步前瞻×每组2向量加当前状态组，共10个连续latent位置。上一步隐藏状态归一化后回灌为嵌入，每组小头监督棋盘、动作、到目标距离；最终最优动作有交叉熵。动作每层attention看latent与自身前缀，不直读图像/文本；Qwen3.5线性attention用另一个只由latent更新的状态实现同类隔离。移除特权目标或bottleneck的消融各损失大部分收益，支持结构重要性，不证明latent逐步推理机制完整可解释。测试移除solver和解码头，但仍保留latent前瞻、attention改造；有记忆任务还保留2向量memory。这是训练特权目标到自主latent行动的迁移，不是自然语言Hint直接删除或重写后做RFT，也不是完全无辅助计算。\n\n行为分布与阶段：第一阶段在5类完全可见谜题的74k步上训2epochs，约4.6k更新；轨迹按solver行动但20%步执行随机合法动作，标签仍最优，死路仅监督当前棋盘/死路。它相对于当前学生策略是solver与随机探索混合分布，不能称on-policy。第二阶段在7类98k步、28k窗口上训1epoch，窗口最多4步并把首帧作为无自身loss的anchor传memory和梯度。No-carry控制同架构/数据/窗口/更新但每步重置；Reset为训练好模型推理时重置。第三阶段去solver，以当前学生每题8条T1自走轨迹做成功0/1奖励GRPO，60轮×32题×8=15360episode；latent确定，动作采样，一批一次更新，无KL，作者因此令旧/新比率在更新点为1且clip不活跃。全同奖励组不贡献梯度，每GPU每轮至多48窗口入更新，重算4步窗口的截断记忆梯度，因此不能扩称所有训练过程无筛选、全历史精确on-policy。\n\n划分与分母：7类谜题为Sokoban、滑块、LightsOut、Hanoi、迷宫及两种只首屏全可见记忆题；仅截图离散动作，不含通用GUI/自然图像工具Agent。主表Train其实是同分布未见种子的6套题，并非训练样本再测；Harder为7套更大棋盘或更长解序列，未测试完全未见任务家族。每套100个固定测试种子、每模型3个训练seed17/137/1009，按套与seed宏平均；训练用不同种子并排除与测试相同棋盘。测试贪心动作最多12token，episode上限按题20–160步。\n\n主要结果：Qwen3-VL-4B相同数据/LoRA的阶段1Harder成功率action-only49.1%、文本世界模型32.1%、视觉feature latent54.0%、PLAR59.6%；Gemma为44.0→54.9，GLM为62.0→68.0。主文“10latent对约486token”是每步推理位置/生成文本量，不是等FLOPs、端到端latency或美元比。PLAR无privileged targets39.6、无bottleneck47.0、全部10latent只编码当前板51.3，表明监督内容和前瞻均重要；把前瞻步数设0只剩当前组2latent时低于action-only，不能说删全部辅助仍保持收益。更深但每步仅1latent在最长谜题受益、最大板上受损；附录训练9步的模型测试超过9步不再提升，不能无限外推test-time scaling。\n\n记忆/RL：Qwen记忆四套No-carry34.3、Reset32.0、阶段2携带memory71.5，阶段3到75.8；Harder阶段1/2/3为59.6/60.1/66.7，action-only加同类RL52.9。作者报告各测试集阶段3平均不降，但没有原本可解/不可解同题救活损伤矩阵，不能由套平均无降证明零遗忘。latent计划首动作与实际动作一致率>92%为诊断相关性；RL后偏离6.4→3.4而计划最优率近似不变，是作者支持“更会遵循计划”的证据，不是完整机制因果证明。\n\n预算和外推：相同数据/backbone/LoRA/epoch的基线不代表训练总算力严格匹配，Coconut另有课程，双模型文本法每步多跑一个模型。Qwen4B三阶段每seed约62 GPUh（17/25/20），另四模型分别约50/74/81/135 GPUh，硬件RTX6000Ada48GB且不同阶段用2–6卡；不把单seed成本写成整篇全部搜索/测试成本。测试无solver，但生成训练目标的工程与精确solver适用性仍是前提。训练相同谜题家族的尺寸/长度泛化不能替代真实终端跨域、自然语言Hint颗粒度、teacher建议可靠性或原可解任务保持评测。",
+      "limits": "未复现；只测七类离散谜题，测试仍有latent/memory。需精确solver与内部模型改造；未分层原可解损伤，非等总算力，无两目标型号迁移实验。",
+      "method": [
+        "用引擎状态和精确solver生成当前及未来棋盘、最优动作、距离和死路标签，训练10个latent及动作输出。",
+        "动作attention只看latent，迫使计划信息经过它；20%随机行动扩展训练状态，但标签仍来自solver。",
+        "在记忆题携带2个latent并以4步窗口训练；随后用当前学生自走episode和成功奖励做GRPO，每批各更新一次。",
+        "测试撤掉solver和解码头，保留latent与必要memory；在未见尺寸/长度谜题比较成功、消融和每步计算。"
+      ],
+      "inspirations": [
+        "固定latent数量，比较当前状态、未来状态和纯动作监督；再撤掉计划来源，区分辅助采样成功与学生自主行动能力。",
+        "对原可解与原不可解题分别记录净救活和损伤，并把solver标注、训练GPU时与部署latent时延一起计入预算。",
+        "在可控环境逐步把精确计划换成有噪声行动建议，测不同前瞻深度的容错与新题族泛化；这是待验证实验。"
+      ],
+      "reviewedAt": "2026-12-11T18:23:03.990437+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.15943",
+        "https://arxiv.org/html/2612.15943v1",
+        "https://amirabaskohi.github.io/PLAR/",
+        "https://github.com/AmirAbaskohi/PLAR"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.15943",
+      "status": "pending",
+      "checkedAt": "2026-12-11T18:24:46.874510+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.16090v1",
+    "url": "https://arxiv.org/abs/2612.16090",
+    "id": "paper-2612-16090",
+    "title": "ERB：Fable与Opus读懂案例，也可能用不好通用经验卡",
+    "summary": "ERB固定384对最小差异场景，比较案例、原则和总结。默认Fable5.2案例91.4%、团队总结62.8%；Opus5.5为83.3%与48.4%。均是推理保留经验的读取测试。",
+    "insight": "共享Hint的抽象压缩、适用条件和信息损失必须与执行模型共同评测。直接目标型号证据仅覆盖经验读取，不能据此宣称它们作教师或删Hint训练能迁移。",
+    "limits": "未复现；合成单步、推理保留经验。两目标型号仅五条件汇总，无逐题损伤或教师/撤Hint训练证据；部分总结丢信息，模型effort与预算不等。",
+    "dateLabel": "2026-12-10首发v1；本轮方法解读",
+    "evidence": "实读原始方法、主表和所列附录；verified只指公开来源核验，未运行或复现实验。",
+    "originalTitle": "ExperienceReaderBench: Diagnosing Whether Language Models Can Apply Supplied Experience",
+    "date": "2026-12-10",
+    "checkedAt": "2026-12-11T18:23:03.990437+00:00",
+    "originalDate": "2026-12-10",
+    "paperOriginalDate": "2026-12-10T04:23:02Z",
+    "paperUpdatedAt": "2026-12-10T04:23:02Z",
+    "updatedAt": "2026-12-10T04:23:02Z",
+    "firstSeenAt": "2026-12-11T04:00:01Z",
+    "lastSeenAt": "2026-12-11T16:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "经验记忆",
+      "Opus 5.5",
+      "Fable 5.2"
+    ],
+    "authors": [
+      "Heng Lu",
+      "Gang Liu",
+      "Hengtao Wu",
+      "Yuxuan Hu",
+      "Guoli Ye",
+      "Bo Ren",
+      "Xie Chen",
+      "Jian Xue",
+      "Huaming Wang",
+      "Jinyu Li"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.16090"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.16090v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.16090v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "默认Fable5.2案例91.4%、团队总结62.8%；Opus5.5为83.3%与48.4%。这是带经验的配对行动准确率。",
+      "motivation": "Agent失败可能来自没有经验，也可能已拿到经验却不会用。只看端到端分数，分不清案例归纳、共享规则适用和执行错误。",
+      "novelty": "作者主张：应把经验读取与遵循显式规则分开诊断。本站判断：直接暴露两目标型号的共享卡使用落差，但压缩缺信息与读者失误不能合并归因。",
+      "evidenceScope": "阅读范围：实际读取arXiv摘要/版本史、v1正文§3–8、主表2–7及附录B人工核验、C端到端示例、D发布/调用协议、E相关表11–22。首发2026-12-10T04:23:02Z，当前v1；未执行发布scorer、复跑API或下载完整数据。原文声称发布3840行数据及校验hash，本轮正式核验来源是论文原页，不把未独立读取的数据包说成已验真。verified仅指来源，不代表实验复现。\n\n任务和信息：128个虚构团队、8领域×4主题×4独立团队，每团队3条隐藏规则，共384对场景、768个variant。每对仅改1–2行cue但应采取不同动作。输入用户请求/观察/事实、4个可用工具和所给经验，输出Ask/Read/Write/Transfer/Stop、工具及受评分参数；action-exact要求三者全对，pair accuracy要求同对两个variant都对。memory IDs和confidence仅诊断。固定问题与gold，分别给无记忆、当前规则的3–7个案例、加2个近似干扰案例、团队原则、团队总结，共5×768=3840输入；另有显式规则、局部原则、全团队案例/规则、删理由和来源标签分析条件。所有辅助都在推理上下文中保留，模型权重不训练；不是教师Hint生成、删除再训、逐步淡出或无Hint权重迁移，on/off-policy蒸馏不适用于此冻结模型诊断。\n\n直接目标型号证据：表16实际测试Claude Fable5.2和Claude Opus5.5，通过GitHub Copilot，low/default(medium)/xhigh及服务自己的sampling设置；论文只给显示型号/服务而没有不可变后端API快照或完整采样参数，不映射别名。两模型仅跑上述5个发布条件并用发布scorer，保留汇总分数、2000次按团队bootstrap，未保留逐item预测供后续分析。不能把9模型的显式规则vs案例、来源标签实验或29个其他run的经验可解覆盖/错误归因当成两型号直接实证，也不能声称它们作为教师训练别的学生有效。\n\n表16同384对全量的直接分数：Fable medium无记忆2.9%、LocalCases91.4%、带2干扰案例93.0%、TeamPrinciples73.7%、TeamSummary62.8%；xhigh分别3.4/95.6/94.0/81.5/65.6。Opus medium为2.3/83.3/82.8/64.8/48.4，xhigh2.6/88.5/86.7/69.8/51.3。均为作者自报配对准确率，不是单variant成功率、pass@k或跨模型训练迁移。medium相比low也有负例：Opus总结51.0→48.4、干扰84.1→82.8；xhigh Fable无干扰案例虽更高，但干扰版95.6→94.0。未做这两型号逐题救活/损伤分解，不推断分数差全由同一机制或原可解保持。\n\n其余模型与主要分析：14模型总范围包括GPT-6.2 Astra/Sol、Gemini4Carbon、Grok4.7/4.6、KimiK3.1Pro、DeepSeekV4.1Flash、GPT5.2、GPT6Luna及开源本地模型；本解读不扩述与本题无关的型号。GPT5.2案例34.6对显式规则78.9，xhigh案例32.3；这些显式规则分析不包含Fable/Opus。局部原则相比显式规则下降16–54点，但措辞、信息组织和长度都变化，是两文本条件差，不是纯推理能力因果分量。相同bare rule只换“已核团队政策”vs“同事过往经验”标签，Astra90.9vs72.1，显示信任标签影响；gold固定不表示谨慎本身不合理。经验组合失败、检索路由失败、信息压缩缺失需要分开，不能从模型读懂书面规则推出能自行从案例归纳。\n\n验证与偏差：构造阶段GPT5.2五次无记忆审查会导致其无记忆分数部分受选择影响，其它模型是独立交叉核验。两外包标注者独立看gold检查384规则及相关材料、96分层题对和所有团队卡无人解出的题，非双盲且不是全部768答案由独立执行器证明。保留2个已知缺陷pair，去掉最多影响.5点。51个所有逐item run都未解出的TeamSummarypair中，18个两人都认为丢失必要条件、21个认为足够；因此团队总结低分不能全归读者。25个无人解TeamPrinciplespair都判信息足够，但卡片唯一答案判定一致性较低。这里“无人解”不包括仅存汇总的Fable/Opus。正文首轮384对全量比较不是事先全新held-out测试：发布后来把split元数据划为32团队/96对dev与96团队/288对test，提示/答案与既有runs相同；附表21重报同runs的team-disjoint子集，不能当重新调参后独立复测。\n\n鲁棒性/成本：96对做改名、换ID、重排事实及额外原样重复，其他模型多数未检出超出重跑基线的变化，不等于对两目标型号完成全部稳健性验证。一般API组T1，默认completion cap8192、最高effort16384；不同provider的lowest/default语义不同，不能把effort行当等算力。每模型每setting发布五条件3840次调用，约4.5–5.0M输入token；输出跨其它模型示例从.3M到9M，不提供Fable/Opus独立token账单或等预算准确率曲线。所给卡长度从61到1185词不等，案例/原则/总结收益不是等输入token对照。仅3种无关改动、2个干扰案例与一个prompt模板，不推成更大相似技能库、任务多轮交互或无损路由的保证。\n\n端到端示例严格边界：附录C在τ2-bench2.0 retail官方40题×3次=120对话，对GPT5.2/Astra把同题gold resolution交GPT6.2Sol生成oracle规则，推理仍给规则；这不是从别题经验蒸馏出的可泛化Hint。修正模拟器后GPT5.2平均成功72.5→92.5，Astra80.8→88.3但区间含0；原模拟器Astra61.7→65.8，说明环境因素强。pass³是同题3次全成功，不是pass@3至少一次。只有两模型一领域，不验证ERB对端到端收益的预测能力，更不构成Fable/Opus的端到端或撤Hint迁移证据。",
+      "limits": "未复现；合成单步、推理保留经验。两目标型号仅五条件汇总，无逐题损伤或教师/撤Hint训练证据；部分总结丢信息，模型effort与预算不等。",
+      "method": [
+        "构造128个虚构团队的384对场景，每对只改关键cue而正确行动不同；决策、工具、参数同时正确才算单例对。",
+        "保持任务和gold不变，换无经验、局部案例、加干扰案例、团队原则或总结；一对两例都对才计配对准确率。",
+        "Fable5.2与Opus5.5经Copilot在low/medium/xhigh评五条件；仅存汇总，其他模型才做显式规则与标签等细析。",
+        "按团队bootstrap并审查卡片信息是否充分；另列oracle规则端到端示例，明确不等于经验蒸馏或无Hint迁移。"
+      ],
+      "inspirations": [
+        "为每条共享Hint造只改一个适用条件的正反例，要求动作与工具参数都对；单独统计错误套用、应触发却未触发和原可解损伤。",
+        "固定信息覆盖与token预算，对比单题案例、方法共享卡和跨领域原则；先人工核卡片未漏必要条件，再评价读者泛化。",
+        "先用这些配对题验教师产Hint的可执行性，再独立训练学生并撤Hint留出测试；本论文没有完成后一阶段。"
+      ],
+      "reviewedAt": "2026-12-11T18:23:03.990437+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.16090",
+        "https://arxiv.org/html/2612.16090v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.16090",
+      "status": "pending",
+      "checkedAt": "2026-12-11T18:24:46.874510+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.16566v1",
+    "url": "https://arxiv.org/abs/2612.16566",
+    "id": "paper-physcoder-2612-16566",
+    "title": "PhysCoder：让代理改重建算法，用模拟反馈找回视频里的物理场景",
+    "summary": "冻结Qwen代理修改数值重建代码，把单目视频转成可模拟3D场景；100条合成短片位置误差中位数1.72→0.99，mask IoU 0.44→0.62，但22条位置误差变差。",
+    "insight": "研究Hint时可把建议绑定到可执行算法节点，并用独立物理指标检验；此文提示代理评分与真实3D改善可脱节，不能只凭更像输入的视频就认定更对。",
+    "limits": "仅100条合成刚体短片，前端漏检物体未进入主要误差指标；22条位置误差退化。30分钟不含前端与初始解，消融非等token；非Hint训练迁移，代码静态核验未复现。",
+    "dateLabel": "2026-12-10首发v1；本轮补齐方法解读",
+    "evidence": "已实读原论文方法、主表与关键附录，静态核对固定代码和项目；来源核验，未复现。",
+    "originalTitle": "PhysCoder: Monocular Video-to-Simulation via Agentic Algorithm Discovery",
+    "date": "2026-12-10",
+    "checkedAt": "2026-12-11T18:23:39.167486+00:00",
+    "originalDate": "2026-12-10",
+    "paperOriginalDate": "2026-12-10T11:27:14Z",
+    "paperUpdatedAt": "2026-12-10T11:27:14Z",
+    "updatedAt": "2026-12-10T11:27:14Z",
+    "firstSeenAt": "2026-12-11T04:00:01Z",
+    "lastSeenAt": "2026-12-11T16:00:01Z",
+    "tags": [
+      "算法搜索",
+      "数值反馈",
+      "物理重建",
+      "可执行代码",
+      "代理评估"
+    ],
+    "authors": [
+      "David Fox",
+      "Kevin Qinghong Lin",
+      "Raul Santos-Rodriguez",
+      "Mauro Comi",
+      "Philip Torr",
+      "Mengyue Yang"
+    ],
+    "topics": [
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.16566"
+      },
+      {
+        "label": "arXiv v1方法、实验及附录",
+        "url": "https://arxiv.org/html/2612.16566v1"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.16566v1"
+      },
+      {
+        "label": "作者项目与示例入口",
+        "url": "https://davidfox-66.github.io/PhysCoder/"
+      },
+      {
+        "label": "公开实现仓库",
+        "url": "https://github.com/davidfox-66/PhysCoder"
+      },
+      {
+        "label": "固定提交README与开放范围",
+        "url": "https://github.com/davidfox-66/PhysCoder/blob/f21fe76dc217f0c4a420400bf9eaa5d6c5eca94a/README.md"
+      },
+      {
+        "label": "固定提交算法编辑指令",
+        "url": "https://github.com/davidfox-66/PhysCoder/blob/f21fe76dc217f0c4a420400bf9eaa5d6c5eca94a/workspace/program.md"
+      },
+      {
+        "label": "固定提交初始重建算法",
+        "url": "https://github.com/davidfox-66/PhysCoder/blob/f21fe76dc217f0c4a420400bf9eaa5d6c5eca94a/workspace/reconstruct.py"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "让代理改数值算法而非猜场景参数：100条合成短片位置误差中位数1.72→0.99个物体尺度，但22条仍退化。",
+      "motivation": "单目视频的尺度、遮挡和物理参数相互混淆；固定重建流水线难按场景修错，需要可检查的算法改写与模拟反馈。",
+      "novelty": "作者主张：把算法本身作为代理搜索对象，以缓存和细粒度反馈改善单目物理重建。本站判断：可执行诊断比文字反思更可核验，但代理分数不能替代3D正确性。",
+      "evidenceScope": "本轮实际读取arXiv v1主文§3–7、主表1–2、附录A–H中场景/仿真接口、初始算法、前端、数据选择、指标、消融、精确输入与失败分析及模型服务设置；核对表8–10的分母和碰撞口径，静态读取固定提交README、program.md、API.md与reconstruct.py。首发2026-12-10T11:27:14Z，仅v1，checkedAt/reviewedAt为本轮核验/阅读时间。未执行代码、下载模型或示例媒体、验证网页视频视觉效果；verified指来源核验而非实验复现。\n\n表示和专题：输入单目视频，经冻结前端提取Z（分割/跟踪、非度量深度、相机、对象网格）。代理修改Python数值重建算法和函数库的实现、参数、DAG顺序，可增添步骤；最终场景包含刚体几何/碰撞形状、尺度、材料、初始位置/朝向/速度、相机与重力，由固定MuJoCo与渲染器执行。它是可修改的3D模拟算法与场景，不是直接编辑源视频时间线；本条仅归code2-3d，不因能渲染视频扩为code2video或网页code2motion。论文未评价下游交互编辑任务、机器人策略或最终写实视觉质量。\n\n方法：初始A0含静态面RANSAC、尺度/姿态搜索、联合细化、遮挡轨迹补全、碰撞分解、重力/全局尺度校准及单次前向模拟的动力学参数搜索。语言模型挑选或改写数值方法，要求场景值从Z拟合，不以语言猜测直接填参数。每个DAG节点缓存输入/输出/诊断，修改后只重算依赖节点；持久记录允许跨尝试回看，减少重复计算。代理依据逐物体逐帧mask IoU、深度、穿透/地面间隙等诊断提出更改。固定评分e把运动物体与静态物体的mask IoU均值各占一半；有观测或渲染的单元才计入，空空单元不计。结束选择e最高的提交，不访问GT；最高代理分数并不保证最小3D误差。推荐plan-edit-run流程并非强制执行。\n\n前端与信息：Qwen描述对象、SAM3 Agent分割及SAM3跟踪，VGGT-Omega估计深度/相机，SAM3D每物体生成10个网格候选并由Qwen视觉挑选。它们冻结且未为本数据调优。286个GT中移动超过0.2物体尺度的对象，前端识别为动态83%、错静态7%、漏检10%；PhysInOne漏检23%。代理不能恢复未进入Z或错误静态化的移动对象。主要3D误差只评价Z中与GT一对一mask IoU≥0.5匹配的运动对象，不能把结果说成全部物体的端到端成功率。\n\n模型与预算：全程是冻结Qwen3.8 Flash-Next FP8、medium reasoning，经vLLM0.33映射到Claude Code2.1.318所有模型档；Claude Code是runner，不代表Opus模型。每run两块GH200、262144上下文、FP8 KV cache、prefix cache及3-token speculative decoding。每视频独立bubblewrap sandbox，web/skills/外部工具关闭，30分钟代理会话，算法单次执行也有30分钟上限。A0在会话前已运行并打分，Z和网格在此前预计算；因此30分钟不是前端、模型服务、初始求解均计入的端到端预算。论文未给各中间尝试的执行成功率或多随机种子置信区间。没有模型权重训练，也没有Opus5.5/Fable5.2教师、撤Hint或跨题技能迁移实证。\n\n评估构造：100条合成刚体视频为CLEVRER33、Physion++33、PhysInOne34，另30条开发（每源10条）；用描述属性最大覆盖选择并拉开样本，非随机代表性抽样。每片截至最多2秒、约35.7fps；Physion++重渲染，PhysInOne用MuJoCo重新模拟以处理原记录的时序/状态问题后渲染，因此后者与重建共享仿真引擎。没有真实单目视频、柔体或关节体大规模测试。A0仅运行一次；video-only代理虽同模型/runner/时间，却只有视频帧与相同网格，无Z、数值库、初始A0或评分反馈，不能把差距全归因于算法搜索单一因素，也不是等总计算/同信息对照。\n\n主表分母与结果：各指标先按视频汇总，再取有结果视频的中位数；A0有3条无结果。碰撞F1仅有真实碰撞的视频，缺失结果计0，主表不计地面且不要求时间精确；附表9把地面与时间容差另列，不能互换。长度按GT物体最大尺度归一，并对相机/场景做首帧尺度对齐；位置、深度、速度是轨迹误差，Chamfer同时含形状与位姿而非纯动力学。A0→PhysCoder：位置1.72→0.99、深度0.78→0.50、速度2.65→1.76、尺度0.119→0.107、Chamfer1.13→0.56、碰撞F1 0.50→0.67、mask IoU 0.44→0.62。video-only位置2.60、Chamfer1.94、mask0.22；这些均不是任务成功率。位置较A0改进74/100却退化22/100；mask改进97/100，说明图像代理改善不保证3D准确。论文报告图像分数与3D改善的中等Spearman相关，不是因果或可辨识性保证。\n\n消融与成本边界：34条PhysInOne（碰撞分母31）中完整法位置1.10、mask0.56，但碰撞F1 0.22低于无记忆0.25、无细反馈0.31、两者皆去0.40；完整法也非所有深度/速度指标最优。去初始算法会少一个预计算起点，去结构同时改变直接场景赋值和记忆条件，不能单独归因于某条提示。速度8.9分钟是达到每视频特定阈值的中位时间：从A0分数向六方法最佳分数中位值前进90%，未达按30分钟；不是端到端平均完成时间。直接场景搜索约12.5M session tokens、完整法5.3M，仍非同token预算；每次提交token也不是完整法在所有对照中最低。含地面的碰撞AUC在CLEVRER由video-only领先，不能称各域物理指标全胜。\n\nOracle与失败：另100条exact-Z实验用GT mask/depth/camera/mesh、度量深度及GT规则的动静标签，并告知代理输入精确；位置0.99→0.35、Chamfer0.56→0.17、mask0.62→0.78，85/100位置改善，但19/100仍超过一个物体尺度。此为特权输入上界诊断，不是部署收益，也不能单独证明所有误差来自前端。25个最显著失败的定向分析包括漏物体/错静态、深度、全局尺度、相机漂移、接触/互穿；其中18次添加接触约束、13次跳过细化等仅该选择子集，非全体频率。图像投影存在歧义，也会出现让物体离开视野等代理得分问题。无完整人评画质、写实材质或动作语义成功率评价。\n\n开放范围：作者项目与arXiv双向回链，公开仓库固定f21fe76dc217f0c4a420400bf9eaa5d6c5eca94a有算法、仿真/渲染API、harness、评估与服务配置，MIT许可；README只明确每数据源1个打包示例，共3个，不将仓库可读称为全100测试数据或全流水线已经复现。静态入口调用数值重建再submit()；评估/服务脚本存在不证明依赖、硬件、模型、示例实际运行成功。HF论文页本轮404，未将其列作已核实来源。",
+      "limits": "仅100条合成刚体短片，前端漏检物体未进入主要误差指标；22条位置误差退化。30分钟不含前端与初始解，消融非等token；非Hint训练迁移，代码静态核验未复现。",
+      "method": [
+        "冻结前端提取mask、深度、相机和对象网格，建立数值重建算法A0及可修改Python函数库。",
+        "代理按误差诊断改数值方法、参数或DAG顺序，由这些方法拟合场景值，不直接猜写最终参数。",
+        "缓存每步输入、结果和诊断；只重算改动后的依赖节点，保留历次尝试供代理回看。",
+        "固定MuJoCo模拟并渲染，以运动/静态mask各半的IoU打分；30分钟会话后选代理分数最高提交。",
+        "在100条合成短片对比一次A0和video-only代理，另做34条消融、GT输入诊断与3D/碰撞评价。"
+      ],
+      "inspirations": [
+        "把行动Hint落到具体数值节点和诊断字段，分别保留mask改善、物理误差与原可解退化账本，防止只优化可见代理分数。",
+        "研究持久记忆时对齐前端、初始解与总token预算，再比较给建议、改代码和撤辅助；本论文尚未证明训练后的无Hint迁移。",
+        "同时报告漏检对象和未完成尝试；用真实视频、未见场景与含地面时序碰撞复核，避免只在前端成功子集看提升。"
+      ],
+      "reviewedAt": "2026-12-11T18:23:39.167486+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.16566",
+        "https://arxiv.org/html/2612.16566v1",
+        "https://davidfox-66.github.io/PhysCoder/",
+        "https://github.com/davidfox-66/PhysCoder",
+        "https://github.com/davidfox-66/PhysCoder/blob/f21fe76dc217f0c4a420400bf9eaa5d6c5eca94a/README.md",
+        "https://github.com/davidfox-66/PhysCoder/blob/f21fe76dc217f0c4a420400bf9eaa5d6c5eca94a/workspace/program.md",
+        "https://github.com/davidfox-66/PhysCoder/blob/f21fe76dc217f0c4a420400bf9eaa5d6c5eca94a/workspace/reconstruct.py"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.16566",
+      "status": "pending",
+      "checkedAt": "2026-12-11T18:24:46.874510+00:00"
+    }
   }
 ]
