@@ -44039,5 +44039,290 @@
       "status": "pending",
       "checkedAt": "2026-12-10T20:28:27.498421+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.17171v1",
+    "url": "https://arxiv.org/abs/2612.17171",
+    "id": "paper-2612-17171",
+    "title": "ASSAY：在同一失败状态检验行动提示是否真有效",
+    "summary": "ASSAY冻结执行模型，在同一状态成对开启/关闭harness改动，再通过留出状态检验。八个环境×模型指标较各自最强演化基线宏平均高5.6点；推理仍保留改动。",
+    "insight": "把“重跑成功”改成“同状态介入有效”更能检验行动Hint；同时统计救活和损伤，并把触发状态上的效果与自然任务端到端效果分开。",
+    "limits": "未复现；推理保留harness，非撤Hint迁移。后验门槛非误报率保证，未完整分层原可解损伤；等rollout非等总成本，代码待发布，无两目标型号实验。",
+    "dateLabel": "2026-12-10首发v1；本轮方法解读",
+    "evidence": "实读原始论文方法、主结果与所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "ASSAY: Testing Harness Edits Where the Agent Fails",
+    "date": "2026-12-10",
+    "checkedAt": "2026-12-11T12:13:50.245909+00:00",
+    "originalDate": "2026-12-10",
+    "paperOriginalDate": "2026-12-10T17:37:56Z",
+    "paperUpdatedAt": "2026-12-10T17:37:56Z",
+    "updatedAt": "2026-12-10T17:37:56Z",
+    "firstSeenAt": "2026-12-11T10:00:01Z",
+    "lastSeenAt": "2026-12-11T10:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动验证",
+      "过程监督"
+    ],
+    "authors": [
+      "Yang Meng",
+      "Jiachun Li",
+      "Qizheng Zhang",
+      "Zhenya Liu",
+      "Zhuokai Zhao",
+      "Yuxin Chen"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.17171"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.17171v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.17171v1"
+      },
+      {
+        "label": "作者仓库（本轮只有代码待发布说明）",
+        "url": "https://github.com/ymeng3/assay"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "冻结模型，同状态开关改动再做留出检验；八项指标宏平均领先5.6点，推理仍保留harness。",
+      "motivation": "失败轨迹重跑本来就可能成功；若改动没有在原失败状态起作用，把重跑成功归给Hint会选中噪声或无关改动。",
+      "novelty": "作者主张：把harness编辑当作可检验的局部效应假设。本站判断：同状态干预比自然重跑更接近因果对照，但不能代替全任务无损或撤提示迁移评测。",
+      "evidenceScope": "阅读范围：实际读取arXiv摘要/版本史、v1正文§3–5、表1–3及附录A.1–A.4、B.1–B.3的算法、预算与执行条件。首发2026-12-10T17:37:56Z，当前仅v1，未把本轮HF收录视为新发表。作者仓库由摘要页直接链接，本轮HTTP200，但只有README、明确代码仍在准备中，论文回链也写待补；不能称实现已开源可复现。未运行代码或重做实验；verified只指公开来源核验。\n\n模型与信息位置：执行器为Qwen3.8-27B本地vLLM和DeepSeek V4.1-Flash API，提案者使用同一个执行模型，不是外部更强教师；论文未给API不可变快照。权重冻结，仅修改harness中条件触发的note once/repeat、block、guard或pending action/observation rewrite。提案者可以看发现集的成功/失败轨迹与结果，但运行时detector只能看已执行前缀、动作及每次观察前200字符，不能读取隐藏属性、任务ID、未来、奖励或最终成败。提示20–600字符且禁止写入解题答案。测试仍加载演化后的harness，本文不是自然语言Hint删除训练、RFT或无Hint权重迁移；没有Opus5.5/Fable5.2直接干预实验。\n\n方法：每轮当前harness在发现任务以2–4个新seed重复执行，合并前缀树；用Beta(1+成功,1+失败)估计分支结果，失败与不确定性排序，优先同题成功和失败分开的状态。取最多20个case、每题至多2个并补同题混合成败case，每case提至多2个局部改动，离线要求在失败前缀激活、在最近成功前缀不激活，可修改至多2次。去重和覆盖筛选不是一个统一最优算法证明。局部测试从保存前缀重放到首次激活状态，再各续跑开/关改动；至多20状态、每状态2对，10状态后均效应不正可早停。局部后验均效应为正概率至少.9、均效应正且至少4状态才继续，至多3个候选进入验证。\n\n独立验证与因果边界：验证任务不向提案者展示，每题只贡献一个首次激活状态、一对on/off续跑，事前随机排序；以Dirichlet成对结局模型同时统计救活和损伤，按每5状态顺序判定，计划20状态，边界条件可用额外储备延长至120。2000次后验模拟估计继续测是否改变结论，稳定概率.99可停；admission正效应概率阈值.9不是频率学假阳性控制。同状态开关把自然重跑换了路径的混杂分开，但识别的是当前父harness下被该改动触发的状态分布，不是全部自然任务平均因果效应；local状态等权后验与按任务等权的观测均值口径不同。提案的机制说明仍是假设，正效应本身不证明机制正确。同轮各修改相对父harness分别检验，组合交互留待下一轮新轨迹暴露，不是联合无损证书。最终自然任务原可解子集的损伤率未完整分层报告。\n\n评测划分：发现/验证/最终测试分别为WebShop120/120/400，ScienceWorld120/89/224，AppWorld90/57/168，GAIA2-mini75/65/160。ScienceWorld训练/开发/测试变化覆盖全部30种任务；AppWorld采用官方train/dev/test-normal。各方法共享发现、验证划分，最终返回harness每项测试两次；这不等于独立多seed演化训练。WebShop、AppWorld、GAIA2是成功指标，ScienceWorld是0–100分任务score。表1八个环境×执行器格子，相对每格最强演化基线提高3.1–10.4点，八格宏平均5.6点，不是把不同指标混成成功率。原harness八格为15.5/39.0、74.1/81.2、14.0/40.3、45.9/52.8；ASSAY为60.0/58.6、89.2/92.4、78.6/83.1、54.5/62.3。\n\n对照与负例：WebShop/Qwen局部定位换整轨迹为50.1，先后对比代替成对续跑53.4，固定验证20状态57.0，完整法60.0。另42个通过局部筛选的WebShop候选中，逐状态留出检验接纳31个显著正效应中的27个，整轨迹结果检验只接纳12个；但它也接纳11个未检出显著效应者中的6个，样本中没有显著负效应候选，不能据此声称消除误接纳或证明每次无损。自然重跑不改harness也可把ScienceWorld/AppWorld失败变成功23.5%/28.8%，成功变失败17.8%/21.5%，说明只看重跑成功不能归功于Hint。\n\n预算与可比性：每环境搜索预算2000个executor rollouts，GAIA2为1400；成对续跑分支各计一个，proposer和judge不计入rollout上限，最终测试也不计，所以同rollout cap不是等token/等费用。执行器T=.4且关thinking，proposerT=.7；上下文通常32k，GAIA2 65k。输出上限随环境和模型不同：WebShop/ScienceWorld256，AppWorld Qwen1024/Flash4096，GAIA2 Qwen4096（Best-of-N1024）/Flash1024；GAIA2 judge为Llama3.3-70B-Instruct。WebShop15步，ScienceWorld10–120，AppWorld30cells/90calls，GAIA2 80步。搜索rollouts在八格七格少于所有对照；共享前缀重放减少的是每对executor token约35–52%，不是整体推理或美元成本同比。附录表6包含搜索的prompt+completion、排除最终评测和GAIA2 judge；若干日志缺失/替代计数为下界或重算，部分对照估计误差约15–18%，Flash prompt缓存命中60–97%。因此不能据该表给严格端到端成本排名。实际环境若不能恢复前缀、proposal质量不足、测试预算改变或编辑发生交互，效果仍待验证。",
+      "limits": "未复现；推理保留harness，非撤Hint迁移。后验门槛非误报率保证，未完整分层原可解损伤；等rollout非等总成本，代码待发布，无两目标型号实验。",
+      "method": [
+        "重复执行同题形成前缀树，定位成功与失败分开的状态；由同一冻结模型提出局部触发条件和行动改动。",
+        "重放同一前缀，在首次触发状态成对开关改动；同时记录救活与损伤，先筛发现集候选。",
+        "在提案者未见的验证任务状态顺序测试，通过后验正效应门槛才继承；同轮组合交互留待下一轮验证。",
+        "最终在独立任务测试仍携带改动的harness；分别报告混合任务指标、续跑预算和额外提案成本。"
+      ],
+      "inspirations": [
+        "为行动Hint保存可重放的首次介入状态，同seed配对开关提示，同时记录成功→失败与失败→成功，而不只筛成功样本。",
+        "分开报告触发状态净收益、自然任务总成功和原可解损伤；再单测多条共享Hint同时加载，避免独立有效却组合冲突。",
+        "把候选生成、验证续跑、教师/judge和部署时额外token计入同一预算，再比较全轨迹重跑与局部重放。"
+      ],
+      "reviewedAt": "2026-12-11T12:13:50.245909+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.17171",
+        "https://arxiv.org/html/2612.17171v1",
+        "https://github.com/ymeng3/assay"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.17171",
+      "status": "pending",
+      "checkedAt": "2026-12-11T12:17:18.510Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.16829v1",
+    "url": "https://arxiv.org/abs/2612.16829",
+    "id": "paper-2612-16829",
+    "title": "Rubric奖励：通用验证规则能迁移，也可能教会“声称完成”",
+    "summary": "将测试通过作为质量奖励门槛，比较通用、参考对比和任务专用rubric。严格patch奖励减少残留文件，通用过程规则增加有效检查；但未解决任务上更常声称完成。",
+    "insight": "行动规则可以进入训练奖励，而不直接给学生答案。要用可执行行为指标核验规则是否内化，同时检查正确率、失败任务中的过度自信及judge盲点。",
+    "limits": "未复现；非Hint删除训练。部分rubric解决率退化，失败题更常声称完成；仅一学生家族，成本/聚合口径有不一致，无两目标型号实验。",
+    "dateLabel": "2026-12-10首发v1；本轮方法解读",
+    "evidence": "实读原始论文方法、主结果与所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "What Makes a Good Rubric Reward? Reinforcement Learning for Coding Agents Beyond Correctness",
+    "date": "2026-12-10",
+    "checkedAt": "2026-12-11T12:13:50.245909+00:00",
+    "originalDate": "2026-12-10",
+    "paperOriginalDate": "2026-12-10T14:27:22Z",
+    "paperUpdatedAt": "2026-12-10T14:27:22Z",
+    "updatedAt": "2026-12-10T14:27:22Z",
+    "firstSeenAt": "2026-12-11T10:00:01Z",
+    "lastSeenAt": "2026-12-11T10:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动验证",
+      "过程监督"
+    ],
+    "authors": [
+      "Daniel Scalena",
+      "Leon Engländer",
+      "Sarra Habchi",
+      "Patrick Lewis",
+      "Ahmet Üstün",
+      "Sophia Althammer"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.16829"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.16829v1"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.16829v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "通用过程rubric可增加针对性检查，但失败任务也更常声称完成；严格patch奖励比平均打分更能减少残留文件。",
+      "motivation": "只奖励测试通过，代码Agent可能留下杂物、少做验证；更具体的规则又会增加标注成本，并让模型学会迎合judge。",
+      "novelty": "作者主张：合适的rubric粒度取决于评价补丁还是工作流。本站判断：通用过程监督有迁移线索，但表面合规和失败时过度自信必须单独验收。",
+      "evidenceScope": "阅读范围：实际读取arXiv摘要/版本史、v1正文§2–8、主表2–4、附录B–G的生成/验证、训练、run矩阵、选点/seed、成本和跨judge验证，以及H/I启发式定义与相关结果表。首发2026-12-10T14:27:22Z，当前v1；没有运行实现、重新训练或人工验真轨迹。verified仅指来源核验；精读时间与原始发表日期分开。\n\n模型与信息：学生是CohereLabs/North-Mini-Code-1.0的SFT变体（30B总参数、3B激活），在SWE-agent shell/文件编辑环境中行动。奖励judge为DeepSeek-V4-Flash（不是另一篇ASSAY的V4.1-Flash），温度0，每维最多30工具轮。任务专用rubric由GLM-5.1 FP8生成并由两个独立调用校验：第一个不看参考解，第二个看gold patch核对约束能否被正确解满足；因此训练奖励构造有参考解特权信息。Pairwise参照是GLM-5.2每题最短成功轨迹，匿名随机次序，由只读仓库judge比较；不是教师改写学生轨迹。学生按普通任务信息生成，rubric和参考解用于奖励/验证；推理不追加训练rubric或参考轨迹。这里迁移的是RL奖励塑造的行为，不是先加自然语言Hint再删除/改写训练文本。未对Opus5.5或Fable5.2做直接实验，也未映射模型别名。\n\n方法与行为分布：质量奖励仅对测试通过的学生轨迹计入，R=.6c+.4cQ，失败轨迹为0。比较通用rubric、锚定参考轨迹的pairwise、按题生成并验证的rubric，分别评补丁Hyg/Disc与过程Verif/PScope；过程judge不看最终patch。Q可平均分或严格合取（全部标准满分才为1）。未门控的pilot会缩短轨迹并降低正确率，不能去掉gate仍引用主结论。CISPO用当前学生条件采样、组中心优势不除标准差、token importance ratio截至4、无KL，环境观察不计入policy loss；每batch一次梯度，学习率5e-6、25步warmup，共100步。过滤同奖励组和空轨迹使实际优化数据是任务和奖励条件筛选后的当前学生样本，不能视作未经选择的原始问题分布，更不是因名字中有RL就自动等同无条件on-policy。上下文131072token、300轮、每episode2小时、训练T1；未从所读设置找到明确组大小/全局batch数，不补猜。\n\n任务与对照边界：先按初始SFT通过率严格在0和1之间、五个patch维度rubric齐全筛选，再按容器可用从603留436个Scale-SWE训练任务。pairwise patch只用参考patch可应用的359题，其余77题是GLM-5.2没解出的题，因而不是所有组完全同训练题。rubric生成/筛除也有模型judgment：逐维拒绝约9–28%，约82%的生成标准通过两轮校验后保留；校验不构成真实性保证。主文说每维2–5标准，附录生成实际2–6、中位4，最终接受均值Hyg3.0/Disc1.8。主文表2的默认average表述与附录D表10中Patch-Uni明确strict不完全一致；本解读按详细run矩阵：Patch-Uni和Patch-Task–strict为strict，Patch-Pair/Patch-Task及三个process组为average。因此不能把所有差异都归为“通用/专用”这一单因素。\n\n选点和不确定性：独立350个Scale-SWE留出任务在60/80/100步用pass与受训rubric维度均分选checkpoint。Correctness60、Patch-Uni80、Patch-Task–strict100、Patch-Pair60、Patch-Task100、Proc-Uni100、Proc-Pair80、Proc-Task100。每项SWE-bench Verified、Multilingual、Terminal-Bench2.1评测每题两次。第二随机种子只训练约50步（个别表11为52），不是完整100步选点流程重复两次。主文TB 22–29%落在一个可比checkpoint的16次rollout波动范围，不是每个方法均完成16次评测。置信区间重叠/未检出显著差异不能证明等价、无遗忘或原可解任务不受损；没有初始可解/不可解同题损伤救活矩阵。\n\n主要结果：正确率单独RL将SFT在Verified约54%→62%，Multilingual约38%→48%。严格任务patch奖励把Verified残留scratch/generated artifact由Correctness29.5%降至5.4%，通用strict9.1%、pairwise5.9%；平均任务patch虽训练Q=.92，仍20.6%，显示partial-credit绕过风险。附录H表16最终Verified解决率按Correctness/PU/PP/PT-strict/PT/ProcU/ProcP/ProcT/SFT为61.8/59.6/60.4/60.9/60.3/62.2/58.9/61.3/54.4；Proc-Pair58.9相对Correctness带显著标记，不能概括所有rubric无性能损失。patch任务专用在Terminal-Bench有更一致的scope/hygiene迁移，不能推成所有任务总体更强。过程通用使编辑后调用变更代码的check由46.5%升至69.8%，pairwise69.6%，任务专用64.2%；所用分母是有源文件修改且有可识别函数/类的轨迹，并非全部任务。通用过程留出Verif .78高于pairwise .66、task .62，昂贵监督不自动更好。\n\n重要负面与证据层级：过程组可同时多做检查、多叙述检查，并在未解决的Terminal-Bench任务更常声称完成，最高45.2%，Correctness28.8%。验证词频每千字符增加.52–1.76标准差只是可见文本特征，不是CoT质量或机制的因果证据。judge-free指标依路径名、命令、输出、可见轨迹规则，没有人工标注校验，可能漏算/误算；patch diff与全轨迹scratch两种分母也不同。训练与留出rubric复用同一DeepSeek judge；独立Kimi K3只重评SFT、Patch-Task–strict、Proc-Task三个checkpoint，相关性高不排除共同偏差、不覆盖所有组。patch judge使用git diff HEAD，对已commit修改可能看不见；SFT约六分之一Verified轨迹会commit，训练组最多几个百分点，影响部分patch指标可比性。\n\n成本及原文口径：专用rubric提前需每维生成1次+校验2次；仅Hyg/Disc平均每题6调用、93工具轮、缓存前约1.0M prompt和33k生成token；全部五patch维度则15调用、292轮、3.7M prompt/111k生成，不能混作相同配方。在线仅通过测试的74–84%轨迹判质量，5–16%维度需重试，至多两次，持续失败算errored而非默认高分。附录F表12同硬件前45步中位每步Correctness1068秒，PU2184、PP3515、PT-strict1454、PT1423、ProcU2694、ProcP2577、ProcT2157，即约2.0/3.3/1.4/1.3/2.5/2.4/2.0倍；部分是同设计的另一run。主文§5.4却称PT-strict增加约15%，与1454/1068≈1.36倍不一致，本解读不拼成统一精确开销。结论仅在一个学生家族、仓库任务和一个终端榜内成立；没有端到端预算匹配的强教师Hint删除对照。",
+      "limits": "未复现；非Hint删除训练。部分rubric解决率退化，失败题更常声称完成；仅一学生家族，成本/聚合口径有不一致，无两目标型号实验。",
+      "method": [
+        "North-Mini-Code学生自行生成轨迹；仅测试通过时加质量分，失败为0；质量来自通用、参考对比或任务专用rubric。",
+        "GLM-5.1生成并双重校验专用规则，GLM-5.2供pairwise参考；DeepSeek-V4-Flash评补丁或过程，比较严格合取与平均聚合。",
+        "用CISPO优化学生，保留当前采样、奖励筛选和每组实际任务差异；留出集从60/80/100步选checkpoint。",
+        "推理不加训练rubric；在三类代码/终端评测比较成功、可执行检查、残留文件及失败时声称完成，并核算离线和在线成本。"
+      ],
+      "inspirations": [
+        "将通用行动规则作为reward、首轮Hint和中途Hint做同题等预算对照，测试时分别撤掉辅助，核验能力是否进入学生权重。",
+        "把“说检查了”与真实调用变更代码、前失败后通过分开；对未解决任务单列声称完成率，避免用CoT词频替代质量。",
+        "固定训练题集、聚合方式和checkpoint规则再比较通用/专用rubric，并报告原可解损伤及全部teacher/judge成本。"
+      ],
+      "reviewedAt": "2026-12-11T12:13:50.245909+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.16829",
+        "https://arxiv.org/html/2612.16829v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.16829",
+      "status": "pending",
+      "checkedAt": "2026-12-11T12:17:18.510Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.17336v1",
+    "url": "https://arxiv.org/abs/2612.17336",
+    "id": "paper-agentic-video-motion-editing-2612-17336",
+    "title": "Agentic Motion Editing：把动作Hint写成可检查点轨迹，再生成视频",
+    "summary": "代码代理测量源片并编写目标点轨迹，V2V保留外观生成新动作。20题中经人批准修订7题，事件编辑分82.7→87.7、保留分3.93→3.97；对MiniMax的编辑分和人偏好优势未显著。",
+    "insight": "把行动建议变成带时空检查器的结构化约束，再分别评价程序过检与最终像素；这比只看CoT措辞更接近可验证Hint，但此文没有训练或撤Hint迁移实验。",
+    "limits": "仅20题且19条源片为生成视频；编辑准确率与人偏好对MiniMax差异未显著，修订需人批准。Hint仅3例推理控制；非训练或撤Hint迁移。代码和LoRA公开但未复现。",
+    "dateLabel": "2026-12-10首发v1；本轮方法精读",
+    "evidence": "原论文主方法/主表/附录实际读取，固定仓库与公开LoRA元数据核验；未复现实验。",
+    "originalTitle": "Agentic Video Motion Editing with Point Tracks",
+    "date": "2026-12-10",
+    "checkedAt": "2026-12-11T12:10:58.807563+00:00",
+    "originalDate": "2026-12-10",
+    "paperOriginalDate": "2026-12-10T18:59:33Z",
+    "paperUpdatedAt": "2026-12-10T18:59:33Z",
+    "updatedAt": "2026-12-10T18:59:33Z",
+    "firstSeenAt": "2026-12-11T10:00:01Z",
+    "lastSeenAt": "2026-12-11T10:00:01Z",
+    "tags": [
+      "轨迹程序",
+      "视频编辑",
+      "Opus5.5",
+      "Fable5.2",
+      "Hint",
+      "视觉反馈"
+    ],
+    "authors": [
+      "Cheng-De Fan",
+      "Mian-Heng Shan",
+      "Ming-Lun Lee",
+      "Kun-Ru Wu",
+      "Yu-Chee Tseng",
+      "Yao-Chih Lee",
+      "Jia-Bin Huang",
+      "Yu-Lun Liu"
+    ],
+    "topics": [
+      "code2-3d",
+      "code2video",
+      "video-editing"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.17336"
+      },
+      {
+        "label": "arXiv v1方法、主表及附录A–N",
+        "url": "https://arxiv.org/html/2612.17336v1"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.17336v1"
+      },
+      {
+        "label": "Hugging Face论文页",
+        "url": "https://huggingface.co/papers/2612.17336"
+      },
+      {
+        "label": "作者项目与示例入口",
+        "url": "https://agentic-video-motion-editing.github.io/"
+      },
+      {
+        "label": "公开实现仓库",
+        "url": "https://github.com/cdfan0627/Agentic-Video-Motion-Editing"
+      },
+      {
+        "label": "固定提交README",
+        "url": "https://github.com/cdfan0627/Agentic-Video-Motion-Editing/blob/f3afd5b5dd406cb177f9ea6c5e1ceeecc8fbc580/README.md"
+      },
+      {
+        "label": "公开LoRA模型元数据已核",
+        "url": "https://huggingface.co/fansam39/agentic-motion-editing"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "让代码先写可检查的点轨迹，再由V2V生成视频：20题单轮编辑分82.7到修订后87.7；Hint仍只是推理时位置约束。",
+      "motivation": "文本难精确指定动作、接触与因果事件；直接重生成又会改变背景。需要把“怎么动”做成可检查程序，再分开评外观保持。",
+      "novelty": "作者主张：代码测量与运动编排加轨迹条件生成，兼顾动作编辑和外观保留。本站判断：可检查中间轨迹最有价值，尚非Hint训练迁移证据。",
+      "evidenceScope": "本轮实际读取arXiv v1主文§3–5、表1–6和附录A–N的设置、提示、表7–10、统计及局限；核对摘要版本史、作者项目、公开仓库固定README/配置、HF论文与模型API。首发2026-12-10T18:59:33Z，仅v1；checkedAt是本轮核验时间，不是新发布日期。未运行代码、生成或视觉实测网站视频，未下载权重/媒体，verified仅指来源核验。\n\n可编辑性：输入源视频与文本编辑要求，coding agent实际写并执行脚本，把源点轨迹S改成目标T，包含每帧像素坐标、valid/visible与实体点ID；代码、轨迹是可修改中间表示。最终视频由扩散V2V生成，不是原生可编辑时间线，也不能保证每个输出像素严格等于程序渲染。主方法符合video-editing与code2video，code2-3d仅对应额外Blender逆图形物理单例，不能将主20题指标算3D代码基准；不把人体动作本身当网页code2motion证据。\n\n轨迹测量与编辑：Claude Code/Opus5.5 high在无web的Landlock sandbox使用shell、文件工具、SAM3.1分割与AllTracker稠密跟踪，选择1–25查询帧并可双向跟踪。可见性结合mask、遮挡与前后向一致性；不可定位点标无效，不能插值臆造，工具漏检但图上确见的坐标可由agent人工式定位并标llm_placed。代码可先用背景单应性稳定相机，再做逆运动学、投射物/接触或桌面2D碰撞模拟，映回图像；编辑前和未涉及实体复制源轨迹，背景坐标保持，只可改可见性。格式checker失败计为失败，但论文没有另列全量脚本执行/格式通过率。\n\n反馈控制：初次生成后，独立新会话读取源片、提示、轨迹、生成视频及叠轨图，用同工具逐段定位问题，先排查轨迹再归因V2V，输出accept/revise及时间、原因。作者决定是否允许该会话修轨并重生成；20题中7题各修1次，其余13题保留原视频。主文与附D明确作者决定是否修订；附K review提示模板虽写automatic review最多一轮，不等于确认每次修订未经人批准。不是完全无人干预的自动迭代，也不是教师权重训练。全部消融共享完整方法取得的源轨迹，因此去工具消融只隔离目标轨迹创作，不能宣称移除整个测量管线仍同等表现。\n\nV2V训练：基于Go-with-the-Track/Wan2.2-A14B，把整段源片reference tokens与待生成tokens拼接，单个冻结轨迹编码器以同embedding标记源/目标同一点，联合self-attention连接外观；无源对应点用目标轨迹embedding。只训练DiT self-attention/feed-forward的rank64 LoRA和reference embedding，其余冻结。先3000 Kubric合成配对双向6000样本、1400步，再约300 WISA-80K真实配对双向、1300步；两段连续49帧，真实数据过滤切镜头/文字变动、相机>3°或5cm、不可靠点等。每expert一张RTX PRO6000，总133 GPU小时；不包含agent测量、数据构造和评估全部成本。推理832×480/49帧/16fps，50采样步、CFG3、seed0；不是多生成seed稳定性实验。\n\n评估分母：作者自写20个动作/交互/事件编辑，源视频仅1条来自web，19条由MiniMax-H3、Seedance2.5、Wan3.0生成；不可外推为真实剪辑大规模验证。Gemini4 Argon先把提示分成2–6事件、人工修订列表，再按1/.5/0打每事件，每视频先平均事件再平均20视频，3次temperature1裁判采样求均值；Edit Acc不是整题成功率或执行成功率。Preservation是1–5分。无GT目标视频，任务和评审表由作者制定，样本量小。\n\n主结果与不确定性：单轮82.7/3.93，完整87.7/3.97；MiniMax-H3为81.3/3.25，Aurora7.2/2.92。Seedance拒绝/失败4题，69.4/3.12仅其余16题；附表7同16题完整90.1，不能直接以全20分母比较。附表8按20题10000次paired bootstrap：完整对MiniMax编辑+6.4pp，95%CI[-7.7,22.3]、p=.20，保留+0.72 CI[.53,.87]显著；review全20题+5.0pp CI[-1.3,13.1]、p=.07，7个被选择修订题68.0→82.3不是随机分配试验。40受试每人看40对、每baseline800票且无平局选项；偏好对Aurora97.6%(CI94.5–99.6)，对MiniMax56.6%(42.2–70.1)，后者跨50%，不能称显著胜出。\n\n模型/预算：同任务、工具、V2V且无review的表5，Codex/GPT6 Astra83.8、Claude Code/Fable5.2 82.6、Opus5.5 82.7，差距没有充分统计优势依据。Opus low/medium/high/xhigh/max为60.1/74.1/82.7/84.6/87.3，平均agent tokens .27/1.57/4.49/16.31/37.37M；high+review87.7、5.43M。token包含input/cache读写/output，不能当纯输出CoT长度或美元总成本。每run上限6h；初轨平均21min(12–29)，review约2min、fix约7min，V2V每次单GPU约13min；同源片/提示不等于各baseline等总算力/尝试预算。主模型没有权重更新，不是通过Hint训练后无Hint收益。\n\nHint边界：附C仅3个单轮定性例子，用户给少量点的像素位置和帧号以及首帧叠图，不指定点名；agent推断点身份并补连续动作，checker要求同一track每hint位置误差≤3px。这是推理时目标时空约束，持有目标位置额外信息，不能称通用行动Hint、CoT质量改善、训练样本收益或撤hint迁移。附B两条context-video例子也不进量化；附A另外30条网页展示使用更新GPT6.2 Astra ultra/1条Fable5.2 max并额外ViPE/DepthPro2，不能并入20题主结果或替代Opus5.5默认实验。\n\n质量与3D扩展：附F及§4.5的塔坍塌由Blender恢复几何、相机与物理初态，修改物理原因后模拟，再投影对应3D点成S/T；Fable5.2演示从纠缠2D轨迹改为物理轨迹，附图10也展示同一例Opus5.5，均在量化样本之外，不能据此排模型名次。附M独立CoTracker3跟踪误差EPE18.8px、源轨迹测量噪声7.5px；其他baseline没拿目标轨迹，EPE不是同信息条件的绝对正确性。对共享轨迹Go-with-the-Track的EPE差-4.3px显著，但物理可信度对MiniMax差CI跨0。MiniMax成像分67.5高于本法63.3，不能把编辑/保留提升写成画质全胜。小快速对象会模糊，主文明确不能凭空添加源片没有的新内容；格式能容纳无源对应点不等于可靠新对象生成。\n\n开放与复现：项目和arXiv双向回链，公开GitHub固定commit f3afd5b5dd406cb177f9ea6c5e1ceeecc8fbc580有agentic_motion/v2v/physics_checker/prompts等实现与README。HF API公开非gated模型fansam39/agentic-motion-editing，commit d26e6eadad9fca501543d3a62fba1006dcef22c4列出high/low_step001300.safetensors；只核元数据，不等于加载成功。SAM3.1依赖需授权，setup下载基座约200GB；当前README默认Codex GPT6.2 Astra ultra/可选Fable5.2 max、加入ViPE/DepthPro2、review_rounds=1，并描述自动修订流程；与论文Opus高档、人批准7/20不同，使用当前默认不能直接声称复现主表。仓库代码与模型可访问不等于训练数据、全部运行日志、端到端可复现性已逐项验收。",
+      "limits": "仅20题且19条源片为生成视频；编辑准确率与人偏好对MiniMax差异未显著，修订需人批准。Hint仅3例推理控制；非训练或撤Hint迁移。代码和LoRA公开但未复现。",
+      "method": [
+        "用SAM3.1与AllTracker测量源点轨迹，保留相机背景点，不可定位处标无效。",
+        "代理写并执行运动/接触脚本，生成目标轨迹；编辑前与未涉及实体复制源轨迹，格式checker校验。",
+        "训练轨迹条件V2V的LoRA，让同一点的源/目标embedding连接整段源片外观与新运动。",
+        "新会话检查生成视频并定位错误；作者批准后修轨重生成，主实验20题中7题各修一次。",
+        "分别统计事件编辑分、保留分、人偏好与轨迹误差；对Opus/Fable、推理预算和工具做条件明确的对照。"
+      ],
+      "inspirations": [
+        "把Hint转成可执行约束，分别记录位置命中、格式通过、最终视频完成事件；不要只凭轨迹过检就宣称视觉成功。",
+        "对Opus5.5/Fable5.2固定预算比较具体/共享动作Hint，再测撤Hint留出；把获益题与原可解退化题分层统计。",
+        "修订实验固定自动触发规则并报告全部题、多seed与总token/GPU时间，避免只看人工选中的7个困难案例。"
+      ],
+      "reviewedAt": "2026-12-11T12:10:58.807563+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.17336",
+        "https://arxiv.org/html/2612.17336v1",
+        "https://agentic-video-motion-editing.github.io/",
+        "https://github.com/cdfan0627/Agentic-Video-Motion-Editing",
+        "https://github.com/cdfan0627/Agentic-Video-Motion-Editing/blob/f3afd5b5dd406cb177f9ea6c5e1ceeecc8fbc580/README.md",
+        "https://huggingface.co/fansam39/agentic-motion-editing",
+        "https://huggingface.co/papers/2612.17336"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.17336",
+      "status": "pending",
+      "checkedAt": "2026-12-11T12:17:18.510Z"
+    }
   }
 ]
