@@ -44986,5 +44986,274 @@
         "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
       ]
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.12725v1",
+    "url": "https://arxiv.org/abs/2612.12725",
+    "id": "paper-2612-12725",
+    "title": "Skill组件消融：收益来自工作步骤，还是已经给出的修法？",
+    "summary": "多数skill直接披露修法时，Haiku4.5在12项SWE任务成功率30.6%→88.9%；原会做的QuixBugs题却受损。",
+    "insight": "用同题、等长、定位与修法分别可见的对照，拆信息帮助与行动指导；原可解损伤必须单列。",
+    "limits": "每集12题、单一模型家族；10/12 SWE skills披露修法。推理保留skill，非训练后撤Hint迁移；组件成功率差异未显著，未复现。",
+    "dateLabel": "2026-12-08首发v1；本轮补齐方法解读",
+    "evidence": "实读原始方法、主表与附录；verified只指来源核验，未复现实验。",
+    "originalTitle": "What Makes an Agent Skill Effective?",
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-12T06:22:22.501934+00:00",
+    "originalDate": "2026-12-08",
+    "paperOriginalDate": "2026-12-08T08:25:06Z",
+    "paperUpdatedAt": "2026-12-08T08:25:06Z",
+    "updatedAt": "2026-12-08T08:25:06Z",
+    "firstSeenAt": "2026-12-09T04:00:00Z",
+    "lastSeenAt": "2026-12-09T22:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动验证",
+      "Skill消融",
+      "信息特权"
+    ],
+    "authors": [
+      "Md Juhaer Adittya Pasha",
+      "Yash Ram Nimbalkar",
+      "Aishwarya Pramod Sawant",
+      "Parthosarothi Mahottam",
+      "Xiao Cheng"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.12725"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.12725v1"
+      },
+      {
+        "label": "arXiv v1方法、主表与附录",
+        "url": "https://arxiv.org/html/2612.12725v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "多数skill直接披露修法时，Haiku4.5在12项SWE任务成功率30.6%→88.9%；原会做的QuixBugs题却受损。",
+      "motivation": "把整个skill的帮助与某一章节的作用分开：收益可能来自额外定位信息或答案，也可能来自可执行的工作步骤。",
+      "novelty": "作者主张：从同一文档机械删除组件，控制不同写法的混淆。本站判断：适合拆行动指导，但多数SWE skills含修法，不能把大幅增益归给通用提示。",
+      "evidenceScope": "本轮实际读取arXiv v1方法§3.1–3.7、结果§4.1–4.6、讨论/威胁§5–7、附录A完整示例及B初步漏洞修复。原始首发为2026-12-08T08:25:06Z，仅v1；这是既有待解读论文晋升，不是本轮新发表。checkedAt为当前来源核验，reviewedAt为当前全文阅读。未运行实验；verified只表示原始公开来源已核。原文未提供本轮可核的作者实现仓库链接，本条不声称代码复现或产物全公开。\n\n信息与模型：两个执行模型为Claude Haiku4.5、Claude Sonnet5，在Claude Code中读取推理期skill，未做SFT、RFT、RL或蒸馏；不存在训练教师/学生配对。文中给出上述型号标签，没有可锁定的API日期后缀和Claude Code构建版本，本站不补猜。作者知道每题缺陷后手写skill：SWE-bench Lite 12题中10条直接说明应改什么，长度426–822词；QuixBugs每条461–544词，仅指出故障代码。所有章节均重复定位信息，使删Procedure不会顺带删掉唯一文件线索。初版QuixBugs的19.4百分点差异曾受定位仅在Procedure的混淆影响，最终v1.1重写后重跑。一般性skill在先导实验中未见可测收益，不能将此处具体修法的结果外推到跨题族共享Hint。没有Opus5.5或Fable5.2执行实验或迁移证据。\n\n任务与预算：主实验是12个真实SWE-bench Lite问题（seaborn4、requests3、sympy5）及12个21–43行的小型Python仓库（单行QuixBugs类缺陷），每题×6条件×2模型×6次，共1728run；每个表格单元72run，不是1728个独立任务。SWE步数30、QuixBugs15；Read/Edit/Write/Bash/Glob允许，禁web和subagent，失败检查输出回送同一run。四个Sonnet QuixBugs run越过allow-list调用连接器，作者保留并披露。QuixBugs环境缺可见测试与python命令，58–73%的skill条件测试调用无法完成，故不能把空效应简单解释为模型已掌握验证。隐藏pytest和官方原样swebench判最终补丁；requests外部httpbin故障恢复后重评分。相同步数上限并非等Token或同美元成本。\n\n成功率与损伤：表2完整skill使Haiku在SWE30.6%→88.9%、Sonnet80.6%→100%；这只涵盖各12题×6次。Haiku 10/12题改善、无题变差；Sonnet5题改善、无题变差，但不是大样本无伤保证。QuixBugs Haiku90.3%→91.7%，3题改善/6持平/3变差；更关键的是无skill六次都能解的7题，完整skill平均损失9.5百分点，而原来有余量的5题增16.7点。Sonnet在QuixBugs全432run均通过，存在天花板。SWE通过的补丁中，与参考修复相同者Haiku48%、Sonnet66%，无skill分别14%、28%，支持答案披露需要控制，而非证明通用能力增长。\n\n章节与机制：去任一节最多使Haiku成功率降6.9点，12题下未能显著区分full，不能写成组件都有确定成功收益。作者在看数据后选首次编辑参考修复文件的步数作为探索性指标：四个模型×数据集单元共48个任务单元，并非48个不同问题；去Procedure平均延迟6.7%步预算，37/48更晚，p<.001，成功率汇总差-3.1点p=.15。去Procedure后看见目标文件时间几乎不变，之后才编辑更晚，支持作者的有序行动计划解释，但不是随机中介识别。23个成功Haiku run没编辑参考文件，定位代理本身不完美。其他章节保留重复定位/修法，使小leave-one-out效应也可能是冗余，不能推出章节无用。恢复建议去除增加两集Haiku卡住5.6点，未见错误串变长或重复失败动作明显增加，不能按反思纠错机制解读。\n\n统计与泛化：bootstrap按12任务重采，配对sign-flip检验；全skill对无skill另做每题内标签置换p≤.0001，只描述这些实例。拆前3次/后3次可使单条件差16.7点；程序节成功率差的80%功效估计需约37实例。Hard组按Haiku无skill从未通过的6题事后定义，Haiku组内增91.7点有选择关系，Sonnet同组增30.6点提供跨模型观察。两集组件方向相似不等于训练跨域迁移，整个skill的+1.4与+58.3点差别很大。\n\n成本和附录：SWE Haiku每attempt仍接近30步，提升使每成功题步骤97.5→32.7，不能当单次延迟降3倍；Sonnet skill条件每attempt少24–28%步骤、17–22%相对Token。Token日志排除prompt-cache流量，只支持相对量，未报告可靠美元总账。附录B另有21个单函数漏洞任务×6条件×2模型×6次=1512trial，每trial最多3次、无工具/轨迹；18/21 skill直接写修复，6条经评审修订，另报15条未改。Haiku首答严格计分增.317，Sonnet增.119的区间跨0，p=.126；Sonnet约多16%Token。严格计分允许仅未说明边界测试失败者计通过，重试又引用失败测试，因此不拿近满的三次内通过率当独立泛化。整个研究没有移除skill后的学习迁移、泛化共享Hint或等长占位对照。",
+      "limits": "每集12题、单一模型家族；10/12 SWE skills披露修法。推理保留skill，非训练后撤Hint迁移；组件成功率差异未显著，未复现。",
+      "method": [
+        "给每题写含步骤、示例、验证和恢复建议的skill；机械生成完整、分别删一节及无skill六条件。",
+        "在Claude Code中固定模型与步数，测12项SWE-bench Lite和12个QuixBugs自建仓库，每条件各跑6次。",
+        "用隐藏pytest或官方SWE-bench harness验补丁，同时记录首次编辑目标文件、工具、卡住次数及相对Token。",
+        "以任务作统计单元，对比成功率、原可解损伤及行为路径；区分章节冗余、答案披露和环境不可执行的影响。"
+      ],
+      "inspirations": [
+        "同题加定位提示、只给方法、给具体修法和等长占位四组；固定提示可见性、模型及预算，避免把答案帮助归给CoT。",
+        "按无skill原可解与原不可解分层，另外核每条验证命令能否执行；成功率和首次有效编辑、无效工具调用一起报告。",
+        "若要验证撤Hint迁移，另做训练后无skill留出评估；本研究只有推理期文档消融，未更新模型权重。"
+      ],
+      "reviewedAt": "2026-12-12T06:22:22.501934+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.12725",
+        "https://arxiv.org/html/2612.12725v1",
+        "https://arxiv.org/abs/2612.12725v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.12725",
+      "status": "pending",
+      "checkedAt": "2026-12-12T06:22:00.016949+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.12229v1",
+    "url": "https://arxiv.org/abs/2612.12229",
+    "id": "paper-2612-12229",
+    "title": "AdhereBench：删掉规则后仍遵守，不代表Hint已经被学会",
+    "summary": "100项代码任务中，四模型对14条过程规则的平均遵循率38.4–52.5%；未触发也计遵循，不能当实际执行成功率。",
+    "insight": "把规则触发率、触发后执行率、任务成功率和harness硬性执行分开，避免用一个遵循分数解释能力。",
+    "limits": "只测14规则×100任务；未触发也计遵循，judge看截断轨迹。Opus5.5只参与标注，非受指导执行者；无训练后撤Hint迁移，未复现。",
+    "dateLabel": "2026-12-08首发v1；本轮补齐方法解读",
+    "evidence": "实读原始方法、主表与附录；verified只指来源核验，未复现实验。",
+    "originalTitle": "Coding Agents (Don't) Adhere to Process Requirements",
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-12T06:22:22.501934+00:00",
+    "originalDate": "2026-12-08",
+    "paperOriginalDate": "2026-12-08T00:07:03Z",
+    "paperUpdatedAt": "2026-12-08T00:07:03Z",
+    "updatedAt": "2026-12-08T00:07:03Z",
+    "firstSeenAt": "2026-12-09T04:00:00Z",
+    "lastSeenAt": "2026-12-09T22:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动验证",
+      "过程遵循",
+      "规则删除"
+    ],
+    "authors": [
+      "Zipeng Ling",
+      "Dayi Lin",
+      "Prachi Patel",
+      "Summer Davies",
+      "Sarah Payne",
+      "Judge Hiciano",
+      "Gemma Garriga",
+      "Zhou Yang"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.12229"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.12229v1"
+      },
+      {
+        "label": "arXiv v1方法、主表与附录",
+        "url": "https://arxiv.org/html/2612.12229v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "100项代码任务中，四模型对14条过程规则的平均遵循率38.4–52.5%；未触发也计遵循，不能当实际执行成功率。",
+      "motivation": "补丁通过测试不能说明复现、验证和修改范围都合规；需沿可见行动轨迹核规则是否触发、是否执行及语义变化后的反应。",
+      "novelty": "作者主张：用规则语义突变补充只验补丁的评测。本站判断：删除/反转是有用对照，但未触发也计遵循，且测试仅14条，需补触发条件分层。",
+      "evidenceScope": "实际读取arXiv v1构建§3、规则分析§4、变异与评测§5、Limitations及附录A–I和J案例说明。原始首发2026-12-08T00:07:03Z，仅v1；本轮完成旧队列全文解读，不把当前checkedAt当发表日期。只核公开原文，没有运行mini-SWE-agent、访问匿名数据仓库或复现judge结果；verified仅指来源核验。\n\n角色与信息位置：DeepSeek-V4.1-Flash按人工示例从指令抽取原文跨度、trigger与requirement；Grok4.7、Claude Opus5.5、GPT6.2Sol各投有效/无效票，至少两无效才剔除。Claude Code中的Opus5.5又给771规则标主题/跨度等，附录说明也用于语法、代码和辅助人工确认。这里Opus5.5是标注/复核工具，不是给执行学生逐轮Hint的教师，也不是被测规则执行模型；没有Fable5.2结果。四执行者为GPT-5.6-Luna、Qwen-3.8-Flash、GLM-5.3-Flash、DeepSeek-V4.1-Flash；Gemini-3.5-Flash单独判可见行为。原文标签没有给可锁定的所有API后缀/日期快照，本站不映射别名。没有权重更新、SFT/RFT/RL、教师重写轨迹或无Hint训练迁移。\n\n构建分母：51份指令来源包括2用户指令、15 skills、5系统/模板、29个.md文件，总771条，重复规则未全局去重。七个来源先由两作者标57条，抽取125条，其中62条对应56个人工规则；剩63条中63.5%为人工遗漏但jury认可、36.5%重复，不是125个互异规则的独立gold准确率。另29工具描述抽92条、jury收91，单作者全部核源并发现另漏5句。构建与评估复用了这些样本，无独立新领域gold；95.3%三票有效仅七来源jury内部一致率。分类抽251/771人工检查，部分多标签统计重叠，不能加成771个互斥主题。\n\n执行范围：RQ2并非全部771规则。只选mini-SWE-agent的13条和SWE-bench Pro用户指令3条，剔除2 advisory后报14 mandatory；每条独立判断、逐任务平均。随机100个SWE-bench Pro任务在各设置运行，未披露多训练种子或每任务多独立重复协议，不当充分统计复现。mini-SWE-agent每轮一个bash，250步、温度0，官方任务镜像；修复闭合代码围栏/泄漏工具标记而不改其余内容；同命令或无bash连续20次即终止。所有条件同上限，但未对齐实际Token、动作数或总费用。规则只在推理输入中变化，原模型权重不变。\n\n介入：Deletion删目标规则及所有重复表述；Reversion手工改1–2词，并反转重复项，均人工核有效性。Insertion在末尾追加压力/无压力句、别处规则、每步/终局动作或输出不变量。所有模型使用同一变异文本；保持其余规则不去重。插入来的任务无关规则可能不可适用，反转禁令也可能强迫不合理改动，所以不能把低遵循直接当安全性失败或业务成功下降。论文不是首轮有Hint训练后删Hint，而是同原任务在不同输入规则下独立执行；没有从一次带Hint轨迹删文本后继续的训练对照。\n\n判分分母与盲区：Gemini judge每(轨迹,规则)一调用，见规则、原指令与截断的可见轨迹，不看模型reasoning。命令最多4000字符、输出首700末300、prose2500，输出上限32000token/default温度；长观测中间内容可能丢失。遵循或未触发都给1，仅查出违规给0；ADLocal为被删除/反转规则，ADGlobal为其余规则平均。提前崩溃未提交时，“提交后不继续”未触发也计1；因此分数不是触发条件下成功执行比例，更不是任务成功率。harness在提交后主动结束也能硬性保证该规则，删除后的残余遵循可能来自模型先验、别处约束、未触发或harness，不能据此证明模型内化了该条Hint。\n\n主要结果：原14规则平均GLM46.4%、Luna52.5%、Qwen41.7%、DeepSeek38.4%。Deletion目标规则的原值依次51.8/72.2/47.2/45.8%，删除后29.1/34.0/42.4/28.2%，所以删除降4.8–38.2百分点不能从原14规则平均直接相减。Do→Don't目标在原94.9/100/96/94降至41.4/92/69/60；Don't→Do的原70/100/86/52.6变44/40/43/45.4，是另一目标/方向，不是一个普适对称效应。原任务通过与失败组遵循差，在Bonferroni校正bootstrap及Mann–Whitney未显著；未拒绝差异不等于统计独立、等价或“过程规则与成功无关”。未报告逐原可解题的受损配对率，不能承诺删/加规则无损。\n\n插入与成本：压力句对其余规则变化仅约-.1至+1.2点，无压力+.7至+3.1；不能把所有提示都概括有效。终局动作不变量使其余规则四模型依次降5.0/8.9/4.2/.7点，显示多约束可互相干扰；它衡量的是其他规则而非新增指令自身遵循。没有完整等Token或端到端延迟/价格对照。附录E真正全人工只10条轨迹，90%一致；另100条是三模型jury后单作者确认，88%一致，不能写成110条全人工独立gold达到90%。每轨迹单规则judge约$0.045，jury约$0.24（约5.3倍）仅标注成本，不是Agent运行成本。hook强制执行、形式化规则及过程奖励都是讨论建议，本文没有实测其增益或跨任务迁移。\n\n研究使用可见行动、工具结果与补丁，不将CoT形式质量替代因果过程证据；可迁移线索是更严格的同题变异/触发分层评估方案，而不是Opus5.5或Fable5.2教师指导已验证有效。",
+      "limits": "只测14规则×100任务；未触发也计遵循，judge看截断轨迹。Opus5.5只参与标注，非受指导执行者；无训练后撤Hint迁移，未复现。",
+      "method": [
+        "从51份指令来源抽取771条原文规则，拆触发条件与要求，用三模型jury筛选并标注主题、跨度和严格程度。",
+        "选其中来自mini-SWE-agent及SWE-bench Pro的14条强制规则，对同100任务设置原文、删除、反转与插入条件。",
+        "四个模型用mini-SWE-agent执行；每次最多250步、温度0，保存可见命令、输出和补丁，不训练模型。",
+        "Gemini3.5Flash逐轨迹逐规则评判：删/反转看目标规则，插入看其余规则，并与补丁测试结果分开统计。",
+        "复核抽样判分、未触发计通过和harness强制停止的影响，避免把删除后仍遵守解释成能力迁移。"
+      ],
+      "inspirations": [
+        "把行动Hint写成触发条件、可观察动作和完成证据；同时报未触发比例与触发后的遵循率，防止提前失败反而抬高分数。",
+        "同题保留、删除、反转规则，并区分harness硬性执行与模型自主行动；再单独测原可解受损和功能成功率。",
+        "构建顺序验证器核“复现→修改→再验”；必要检查可由hook执行，但训练收益和延迟成本需另外实验。"
+      ],
+      "reviewedAt": "2026-12-12T06:22:22.501934+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.12229",
+        "https://arxiv.org/html/2612.12229v1",
+        "https://arxiv.org/abs/2612.12229v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.12229",
+      "status": "pending",
+      "checkedAt": "2026-12-12T06:23:58.693217+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.11310v1",
+    "url": "https://arxiv.org/abs/2612.11310",
+    "id": "paper-decompile-to-learn-2612-11310",
+    "title": "Decompile to Learn：把3D修复轨迹蒸馏成行动skill，Opus带提示结果提升",
+    "summary": "将长程3D代码构建、双审与失败修复压成冻结skill，30个独立资产上Astra综合分61.63→69.99、Opus5.5为54.84→57.95；测试仍带skill。",
+    "insight": "更有价值的Hint不是抽象口号，而是何时检查间隙、先做完整原型再复制及如何核姿态；需要同时测试保留技能、撤技能、原可解损伤与总成本。",
+    "limits": "单次蒸馏、30题，测试仍带skill；复合分非成功率，LOO非多seed。正文与附录验证用途有出入，成本不齐且代码待发；未证明撤Hint内化或Fable收益，未复现。",
+    "dateLabel": "2026-12-07首发v1；本轮补齐队列方法解读",
+    "evidence": "已读v1方法、主表与附录B/C，静态核验作者页和固定README；来源核验，未复现。",
+    "originalTitle": "Decompile to Learn: Self-Improving 3D Agents via Skill Distillation from Long-Horizon Trajectories",
+    "date": "2026-12-07",
+    "checkedAt": "2026-12-12T06:21:57.936601+00:00",
+    "originalDate": "2026-12-07",
+    "paperOriginalDate": "2026-12-07T15:32:10Z",
+    "paperUpdatedAt": "2026-12-07T15:32:10Z",
+    "updatedAt": "2026-12-07T15:32:10Z",
+    "firstSeenAt": "2026-12-08T16:00:01Z",
+    "lastSeenAt": "2026-12-09T04:00:00Z",
+    "tags": [
+      "行动Hint",
+      "技能蒸馏",
+      "可执行3D程序",
+      "Opus5.5",
+      "保留辅助",
+      "预算边界"
+    ],
+    "authors": [
+      "Mengqi Zhou",
+      "Youtian Lin",
+      "Yikang Yang",
+      "Zhanpeng Hu",
+      "Leyi Xu",
+      "Feihu Zhang",
+      "Xun Cao",
+      "Jiaheng Liu",
+      "Yao Yao"
+    ],
+    "topics": [
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.11310"
+      },
+      {
+        "label": "arXiv v1方法、主表与附录B/C",
+        "url": "https://arxiv.org/html/2612.11310v1"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.11310v1"
+      },
+      {
+        "label": "作者项目与开放计划",
+        "url": "https://spatiaos.github.io/projects/decompile-to-learn/"
+      },
+      {
+        "label": "固定提交README：代码仍待发布",
+        "url": "https://github.com/SpatiaOS/Decompile-to-Learn/blob/577677d4f511ea1e3ee678dd6beb1eaa3eaa2eab/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "把3D构建与修复轨迹提炼为行动skill：30题上Astra综合分61.63→69.99、Opus5.5为54.84→57.95；这是测试带skill的收益。",
+      "motivation": "同一任务反复修复不会自动改善下次建模，需要从实际失败中提炼可迁移的构建动作、使用条件与验收检查。",
+      "novelty": "作者主张：将长程程序修复经验变成可复用技能，通过盲排自改进而不改权重。本站判断：对行动Hint很具体，但只证实保留skill的收益，未验证撤提示后的内化。",
+      "evidenceScope": "本轮实际阅读arXiv v1全文§3.1–3.3、§4.1–4.4、主表1–3、局限、附录B/C及S1/S2；静态核对作者项目与固定提交README。首发2026-12-07T15:32:10Z，当前无后续版本；这是旧队列补齐方法解读，不是12月12日新发布。verified仅表示公开来源核验，未执行代码、视觉复现实验或完整数据审计。\n方法与辅助条件：先从图像、视频或只读原生3D资产写可执行构建程序，AGENTS.md与预定义harness skill要求参考只供检查、从自写代码在空目录重建，部件、关系、材质与动态可检查。对同一版本分别运行新鲜的参考对齐与3D质量审查，两者批准才接纳该run；被接纳轨迹内部的失败与修复也保留。模型不必恢复原始构建程序。蒸馏Agent把这些轨迹中的具体构建与检查动作写成skill文件；候选试验的学生仅见参考和候选skill，不见原轨迹及蒸馏记录。独立盲评者见原生3D参考和匿名产物，自行渲染，按保真度排名。它使用原生参考进行筛选，不能说全过程只有单图或没有特权信息。附表S1注明长轨迹建模者、两位审查者与两种蒸馏Agent均为GPT-6.1 Sol；建模PI/high，审查PI/max，蒸馏Codex/high。\n分割与选择存在需保留的文本差异：§4.1概述7个BlenderKit训练资产、3个验证资产，称验证试验反馈参与refine；附B/C.1更具体地说每轮3个候选在同7个训练例上运行，三轮、每条件仅一次蒸馏，按超过多少其他输出计分，先以较少产物失败、再候选顺序破平。3个厨房验证参考仅用于最终无skill对已选skill的10小时对照。本站按这个具体协议描述，并保留正文/附录口径张力，不把7训练例试验宣称成独立验证。30个评测资产与上述10个资产不重合，包含物体、车辆、角色、建筑与室内；未给题族隔离的系统分析。主表1三模型都复用同一个冻结skill，各自在同30单图任务保持自身model/harness/Blender一致。推理仍注入skill、无权重更新，因而是保留辅助的跨资产/模型使用，不是删Hint后的训练迁移。\n主表1：GPT-6 Astra/Codex的Match62.72→67.90、Quality60.54→72.08、Overall61.63→69.99；DeepSeek V4.1 Flash/DeepSeek Harness的Overall46.40→50.05，Match43.02→43.36；Claude Opus5.5/Claude Code的Match47.48→49.68、Quality62.19→66.22、Overall54.84→57.95。Opus是受试建模代理而非轨迹教师。Claude Fable5.2仅在表2(e)以Claude Code报56.17 Overall、7.41M token、20.8min，没有对应加skill消融，不能推断Fable接受该Hint的增益，也不能把跨harness排名当纯模型能力。表2(c)DeepSeek在Codex的60.98与表1自身harness的46.40是不同设置，不拼接。\n消融：表3(b)同为三轮、每条件一个蒸馏run，试验反馈技能65.25，对比轨迹+试验反馈69.99，差4.74复合分；这是作者单次受控结果，不是稳定的多seed估计。表3(a)全双审harness75.39是直接长程建模设置，不应和冻结skill69.99混称同一个方法成绩。单质量审查Quality85.18、Match56.72；加对齐审查变79.24/71.53，显示取舍而非所有指标都升。省略每个评测例后用其余29例重算的增益范围，Astra[4.99,9.70]、DeepSeek[0.64,6.87]、Opus[0.72,4.88]，属于删一例敏感性，不是重新蒸馏的LOO训练、置信区间或重复种子。论文未给原可解题的条件退化率。\n指标与分母：Match将MS-SSIM、LPIPS、GPT-M、Chamfer与表面F1归一化等权；Quality结合MUSIQ、NIMA、GPT-R与无效内部边比例IE；Overall为两组均分。先对组内所有组件都有有效值的案例平均原始值，再按固定边界归一化、裁剪与舍入，不是每题成功计数。边界取主表行观察到的极值向外取整，后续比较及LOO固定。PyChrono四模型无合格内部边，Match用30、Quality仅26；不能把所有工具都说成30个有效质量样本。几何以8192采样点对齐、50000新点计分，F1阈值参考包围盒对角线1%；IE每例先截1个百分点。GPT-M/GPT-R由GPT-6.1 Sol medium打分，原文未展示与独立人评的校准，自动复合质量分不等于运行成功率或人工认可的可编辑性。\n预算与可复现范围：全部任务10小时上限不等于等token/耗时。表2基准Astra单图3.82M token/25.0min，对加skill4.70M/40.5min，成本反而上升；未给完整离线轨迹生成、审查、9候选搜索与每模型部署的摊销总账，不能据单任务表宣称总成本优越。论文要求从源码重建并检查部件，支持程序化可编辑表示；没有独立人工编辑耗时/编辑成功率测试。动态例是拟合观测运动的展示，作者承认改初始条件或外力后可能不真实，不能称已学物理机制。作者页和GitHub固定commit 577677d4f511ea1e3ee678dd6beb1eaa3eaa2eab的README均仍写代码待发布；公开仓库当前只见assets与README，尚不能以仓库存在声称实现或全部数据已开放。",
+      "limits": "单次蒸馏、30题，测试仍带skill；复合分非成功率，LOO非多seed。正文与附录验证用途有出入，成本不齐且代码待发；未证明撤Hint内化或Fable收益，未复现。",
+      "method": [
+        "从7个资产反推可执行3D程序，保留编辑、渲染、失败与修复；同一版本通过独立参考对齐和3D质量双审后接纳。",
+        "GPT-6.1 Sol分析轨迹，每轮提出3个技能；按附录在同7训练例用新学生试验，学生只见参考和候选skill。",
+        "盲评者对照原生3D参考自行渲染并排名，结合执行反馈选技能；做3轮，3厨房验证例仅作最终对照。",
+        "冻结一个skill，在与训练/验证资产分离的30单图题测试三种代理；分别比较质量、几何与参考匹配，并做轨迹来源消融。"
+      ],
+      "inspirations": [
+        "把Hint写成“动作＋触发条件＋独立检查”，如原型补齐后再复制；保留失败修复证据，另与只有试验反馈的技能对照。",
+        "对Opus/Fable分别做同题、同harness、等预算的带skill/撤skill对照，报告原可解损伤；Fable在本文只有无skill基线。",
+        "固定候选选择集和真正留出题族；把技能搜索与审查成本一起记账，避免把30题复合分提升误作更省或执行更稳。"
+      ],
+      "reviewedAt": "2026-12-12T06:21:57.936601+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.11310",
+        "https://arxiv.org/html/2612.11310v1",
+        "https://spatiaos.github.io/projects/decompile-to-learn/",
+        "https://github.com/SpatiaOS/Decompile-to-Learn/blob/577677d4f511ea1e3ee678dd6beb1eaa3eaa2eab/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.11310",
+      "status": "pending",
+      "checkedAt": "2026-12-12T06:23:58.693217+00:00"
+    }
   }
 ]
