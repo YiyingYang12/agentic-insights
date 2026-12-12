@@ -44614,5 +44614,377 @@
       "status": "pending",
       "checkedAt": "2026-12-11T18:24:46.874510+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.14114v1",
+    "url": "https://arxiv.org/abs/2612.14114",
+    "id": "paper-2612-14114",
+    "title": "RGSP：自博弈增能力时，保留已经会遵守的约束",
+    "summary": "RGSP用当前Solver已能解的验证参考题约束自博弈梯度。Qwen API-Bank的avg@8从56.55%到61.16%，但原可解题仍会退化。",
+    "insight": "将“难题被救活”和“原会做的题受损”分层报告；参考答案NLL及局部梯度约束不能替代逐题成功保持。",
+    "limits": "每配置仅一次训练；avg@8非pass@8。局部NLL约束不保证无遗忘，预算只匹配输入组数；未验证Opus5.5/Fable5.2，未复现。",
+    "dateLabel": "2026-12-09首发v1；本轮方法解读",
+    "evidence": "实读公开原始方法、主表和所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "Preserving Task Principles in Recursive Self-Play",
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-12T00:27:41.801454+00:00",
+    "originalDate": "2026-12-09",
+    "paperOriginalDate": "2026-12-09T00:15:44Z",
+    "firstSeenAt": "2026-12-12T00:32:03.390283+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "约束保留",
+      "自博弈",
+      "原可解退化"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.14114"
+      },
+      {
+        "label": "规范原文入口",
+        "url": "https://arxiv.org/abs/2612.14114v1"
+      },
+      {
+        "label": "HF作者摘要（保留既有队列来源）",
+        "url": "https://huggingface.co/papers/2612.14114"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.14114v1"
+      },
+      {
+        "label": "作者代码仓库与发布状态",
+        "url": "https://github.com/yurunsheng1/RGSP"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "用已能解的验证参考题约束更新，Qwen工具题均值提高4.61个百分点；原可解退化减少但未消失。",
+      "motivation": "自博弈总体成功率上升时，模型仍可能忘掉格式、对象绑定和规则；需要同时保护已掌握行为。",
+      "novelty": "作者将动态参考库和梯度投影用于约束保留；本站认为损伤分层比总体均值更有价值，且不能把一阶约束解释为无遗忘保证。",
+      "evidenceScope": "阅读范围：实读arXiv摘要/版本史、v1正文§3–5、表1–11、附录B.2–B.5、C.1–C.5、D.1–D.9及E参考模板关键设置。首发2026-12-09T00:15:44Z，当前v1；本轮精读不当成新首发。作者GitHub原页HTTP200，README仍写正在准备发布、端到端复现尚待验证，不能把可访问仓库等同完整可复现交付。HF作者摘要本轮重核并保留旧队列来源；不使用HF生成总结作为证据。未运行代码、权重或重现实验。\n\n模型与信息位置：论文实验骨干是Qwen3-4B-Instruct-2507与Gemma-4-E4B-it，Questioner与Solver在递归自博弈框架中用GRPO交替训练；没有外部Opus5.5/Fable5.2教师的效力实验。Questioner收到任务规则、生成提示及技能示例，另有不带技能的探索流；生成任务x与验证信息c，Solver只看x，c仅供正确性验证。技能在这里主要指导出题，不是给测试Solver逐轮插入Hint。保留分支用完整参考答案做teacher-forced NLL，API/逻辑答案来自通过验证的Questioner，数学来自经验证的当前Solver回应；因此存在训练目标的答案监督，但不把答案作为测试提示。测试使用任务原提示，不读取保留库；这是约束保留的权重训练，不是自然语言Hint直接删除/改写RFT。\n\n方法与行为分布：原Skill Self-Play在当前Solver反馈下产生中等难度课程，GRPO响应来自生成该批次的rollout策略，求导时固定旧策略和样本；这只是该轮生成/筛选课程条件下的策略学习，不等于原始题目分布全程on-policy。新增保留库只准入当前Solver贪心已能解且通过任务验证的合成任务；API/逻辑各256条，数学5类各64共320条，跨轮替换部分并优先保留后来失分的旧题，轮内库固定。参考答案前缀上的NLL是离策略teacher forcing，不因使用当前Solver做准入就变成无条件on-policy采样。每步计算主任务梯度g与参考NLL梯度h，g·h<0时投影到h·d≥0半空间，否则不改。该约束只保证所采参考NLL在局部一阶下降方向不冲突，不是逐题成功率、全库有限步更新或AdamW参数更新后无遗忘定理；正文另给一个API运行每轮起末全库NLL下降的经验日志，未证明每一步/每一题单调。\n\n验证与数据边界：API参考校验schema、类型、唯一操作及参数与请求/观察绑定，需修正答案的候选被拒；逻辑由隐藏网格及约束生成，经满足性/唯一性检查，NLL目标为reasoning空字段的规范JSON网格。数学检查有效性、条件绑定、计数、精确表达及存在/确定性。准入排除benchmark和当前主任务prompt标识，但不能据标识过滤声称语义级完全无泄漏。数学每轮最多替换每类16条、保留至少48条，失败旧项保留原目标。主课程和保留库随各自Solver反馈演化，后续对照不再是完全相同任务轨迹的固定数据消融。\n\n主结果与分母：每配置仅1次训练run；每题温度1采8答，avg@8是八组单答准确率的平均，误差条为解码采样SD，不是pass@8或训练种子方差。API-Bank共597题（399/67/131级别），每系统4776答；Qwen Skill Self-Play 56.55%→RGSP61.16%，Gemma64.91→65.41%，Gemma Level2却61.01→60.82%。ZebraLogic1000题×8，完整网格评分：Qwen76.91→79.76%，Gemma62.66→63.78%。MATH512题、DeepMath128题，Qwen97.58→97.66和84.47→84.86，Gemma96.09→96.78和81.93→84.08；小幅改善无多种子稳健性证明，数学难度/题型分层仍有下降。Qwen DeepMath难度8.0组43题，88.37→86.63%，不能概括全部题族都受益。\n\n原可解损伤与校验覆盖：Gemma ZebraLogic按Base8/8全对先选194题，在1552答中普通自博弈失败16、RGSP仍失败14；所覆盖线索违规分别4与1，RGSP的违规出现在另一题，并未消除遗忘。线索检查器只覆盖988题中的7090/10388条线索。另一个归一化评分检查统计相对Base正确答数下降题数为34与29，区别于主表原完整网格评分。Qwen全1000题的Protocol违规率8.26→5.99%分母8000答；Grounding8.23→6.19%仅两模型均可评的6915个题-样本位置，Representation14.31→14.15%分母7312，不能直接把三者当同分母总体错误率。\n\n外部迁移：API训练后的Qwen在BFCL v4 multiple/live_multiple各100题、每题8答共1600回应，协议通过88.13→96.25%（+8.12个百分点），原call准确85.69→86.25%（+0.56），两者不是同一指标。参数错误168→165仅在恰有一个且工具名正确的1539/1545条中计数，不能把计数差当等分母改善；该实验仅调用阶段，不等于完整长程工具任务成功。另117题数学有效性留出三系统都936/936，存在饱和，不能证明新泛化收益。\n\n预算与消融：均5轮，API每轮Questioner5/Solver15更新，逻辑3/10，数学1/10；数学Questioner64prompt×4回应、主任务组5回应；使用8张H200、学习率1e-6和KL0.01。API/逻辑普通自博弈每步128主任务组，RGSP112组+16参考；数学40组对32组+8参考。匹配的是主任务加参考的输入数量和更新安排，主任务组有5采样而参考仅teacher forcing，另有出题/准入/重查和额外梯度，因此非等生成token、总计算或墙钟成本。Qwen API/逻辑响应上限8192/12288。固定/动态库×NLL相加/投影的API消融：59.63/57.64与59.74/61.16%；固定库投影甚至差于固定NLL。Gemma另一个无family配额的逻辑消融动态投影65.29不同于主表63.78，不能混作同配方结果。未实测跨模型教师Hint、闭源接口可实施性或生产环境成本。",
+      "limits": "每配置仅一次训练；avg@8非pass@8。局部NLL约束不保证无遗忘，预算只匹配输入组数；未验证Opus5.5/Fable5.2，未复现。",
+      "method": [
+        "Questioner生成任务与验证答案，仅将当前Solver也能正确完成的候选纳入参考库。",
+        "跨轮补充新题并优先保留后来失分的旧题；轮内固定参考库。",
+        "主任务做GRPO；参考答案做teacher-forced NLL，梯度冲突时投影，兼容时不改。",
+        "五轮后测留出成功率、原可解题损伤及BFCL协议；测试Solver不读取保留库。"
+      ],
+      "inspirations": [
+        "对每轮学生保留同题配对账本：原可解、救活、受损分别计数，避免新增难题收益掩盖旧能力下降。",
+        "比较动态参考库、固定库、NLL相加与投影，另匹配总采样token和参考梯度成本，检测是否只是预算转移。",
+        "将共享行动Hint转成可自动检查的行为参考，验证准入误判及题族覆盖；这是建议实验，不是本文已验证的Hint方案。"
+      ],
+      "reviewedAt": "2026-12-12T00:27:41.801454+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.14114",
+        "https://arxiv.org/html/2612.14114v1",
+        "https://github.com/yurunsheng1/RGSP",
+        "https://huggingface.co/papers/2612.14114"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.14114",
+      "status": "pending",
+      "checkedAt": "2026-12-12T00:27:14.262238+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.16400v1",
+    "url": "https://arxiv.org/abs/2612.16400",
+    "id": "paper-2612-16400",
+    "title": "B-MEM：先核技能是否适用，再把它变成当前行动指导",
+    "summary": "B-MEM根据当前belief检查检索技能的前提与剩余价值。它提升带技能执行与RL成绩，但少检索趋势不能当作强制撤Hint后的迁移实证。",
+    "insight": "将技能适用性和任务进度显式核对，保留“不确定”的前提；再做强制关检索与保留流程的独立对照。",
+    "limits": "推理仍保留belief和技能流程；少检索不等于强制撤Hint留出测试。WebShop score非成功率，成本不含检索；无目标两型号直接实验，未复现。",
+    "dateLabel": "2026-12-10首发v1；本轮方法解读",
+    "evidence": "实读公开原始方法、主表和所列附录；verified仅指来源核验，未运行或复现实验。",
+    "originalTitle": "B-MEM: Belief-Grounded Procedural Knowledge Use for LLM Agents",
+    "date": "2026-12-10",
+    "checkedAt": "2026-12-12T00:27:41.801454+00:00",
+    "originalDate": "2026-12-10",
+    "paperOriginalDate": "2026-12-10T09:19:34Z",
+    "paperUpdatedAt": "2026-12-10T09:19:34Z",
+    "updatedAt": "2026-12-10T09:19:34Z",
+    "firstSeenAt": "2026-12-11T04:00:01Z",
+    "lastSeenAt": "2026-12-11T22:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动验证",
+      "技能适配",
+      "信念状态"
+    ],
+    "authors": [
+      "Minsung Kim",
+      "Nakyeong Yang",
+      "Kang-il Lee",
+      "Seunghyun Yoon",
+      "Minbeom Kim",
+      "Kyomin Jung"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.16400"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.16400v1"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://huggingface.co/papers/2612.16400"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/kms0805/B-Mem"
+      },
+      {
+        "label": "arXiv v1方法、实验与附录",
+        "url": "https://arxiv.org/html/2612.16400v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "先核当前状态与技能前提再行动，带技能执行更可靠；“检索变少”尚不能证明撤掉全部Hint后的能力迁移。",
+      "motivation": "检索到相似技能后直接照做，可能重复已完成步骤或执行不满足前提的动作；相似度不等于当前可用。",
+      "novelty": "作者把显式belief引入技能适配；本站判断关键是前提核验，而非把共享Hint直接删去，内化主张仍需强制撤辅助对照。",
+      "evidenceScope": "阅读范围：实际读取arXiv摘要/版本史、v1正文§3–4、表1–3、附录A.1–A.3与表4–7、B共享库/暖启动对照、C行动错误与两个轨迹例子、D CLI配置/案例、F提示全文和局限。首发2026-12-10T09:19:34Z，当前v1；本轮核验时间不是首发。正文图3趋势和图4汇总数采用正文说明，未据图形估读未列出的精确数值；未运行代码、模型或环境，来源核验不是实验复现。\n\n模型角色：推理框架比较GPT-6-luna（附录指定low reasoning effort）、Qwen3-235B-A22B（附录API为Qwen3-235B-A22B-2507）及Qwen2.5-7B-Instruct；前两者仅提示，7B按各框架分别SFT以遵循交互协议，不能把三者平均写成纯prompting收益。GPT-6-luna同时提供成功示范；Qwen3-235B-A22B从AgentTraj-L的训练任务专家轨迹提取技能，正文没有把提取调用明确锁到同一不可变API快照。CLI评估是GPT-6-luna与GPT-6-sol，未给不可变快照/全部effort设置。没有Opus5.5或Fable5.2的直接效力实验，不能映射成这两型号教师或学生效果。\n\n信息位置与方法：固定ALFWorld174条/WebShop85条技能，由BGE-M3描述嵌入检索top3。每步同一策略先生成自然语言belief，分开已知状态、完成/剩余工作与待核假设，决定是否查询；若检索，同一模型另一次调用结合目标、当前观察、belief和技能逐项检查适用性/剩余价值，可保留、改写或丢弃内容，再将执行指导交给行动策略。belief是模型估计而非真实环境后验/隐藏状态oracle。专家轨迹及成功教师示范提供训练经验，但测试不读取测试答案或真实隐藏状态。部署仍保留belief、检索入口及技能适配流程；CLI在加载skill文件后用PostToolUse hook插入B-MEM指令。两个核心消融均让行动策略保留belief，只改变适配是否存在/适配调用能否看到belief，不能说是整段CoT有无的因果比较。\n\nSFT与行为分布：每框架从相同200个来源训练任务分别收集教师示范，只留成功且协议合格轨迹。ALFWorld ReAct/ExpRAG/ReMem/MemHarness/B-MEM教师成功数111/136/124/154/171，最终保留101/118/111/136/130；来源任务预算相同不代表相同轨迹、token、成功覆盖或有效样本数。7B框架比较均100步、batch16、lr1e-5、maxlen4096，适配输出也监督。教师成功筛选SFT是相对于学生的离策略条件数据。RL以当前7B在带belief/技能的交互条件下采每任务8episode、每轮16任务组，温度1，以成功10/失败0、格式0.1、非法行动-0.1形成回报并做GRPO；ratio对生成该批次的rollout策略，KL参照SFT初始化。不能称原问题无技能条件分布on-policy。ALFWorld RL起点为两epoch的B-MEM SFT，WebShop用表1SFT；主文技能适配回应使用同episode优势，附录具体为该轨迹agent回应优势均值，并与agent回应按token均值合并。环境观察和注入到主流程的指导副本仅作context无loss，适配调用自身生成的token参与学习，不能误写所有Hint token均mask。lr1e-6、clip0.2、KL0.01、两张H200全参数；正文未提供完整总训练/标注成本核算。\n\n撤辅助证据：作者在ALFWorld训练曲线观察成功上升同时查询接近0，称为skill internalization；另用查询数不在2–5则扣1的奖励维持检索。该相关趋势不等于随机强制关闭检索、删除belief和适配hook后的独立留出测试，也未证明跨环境知识内化。表3仍按B-MEM交互设置评估，不能将98.8/90.3宣传成完全无Hint学生成绩。未提供按原本可解/被救活任务的完整配对损伤率。\n\n推理结果和分母：表1 ALFWorld使用140个ID游戏，框架平均是三模型不加权平均：ExpRAG72.9%→B-MEM82.1%，平均环境步24.4→21.3；WebShop26.0%→33.6%，11.5→10.8步。WebShop框架评估称使用官方协议，所读配置未独立明确完整题目ID清单，不能由百分比反推出固定分母。7B WebShop B-MEM42.8%/8.5步对ReMem41.2%/8.2步，说明不是每个模型都更省步。各框架历史只保留最近两轮、温度0.4；ALFWorld最多50行动、WebShop15。共享MemHarness库的ALFWorld消融中B-MEM均值86.4对最佳基线79.8，支持优势并非仅由原先不同库造成，但主表MemHarness确实使用不同的已发布库。\n\nRL结果的可比边界：表3 ALFWorld平均成功率B-MEM98.8%，WebShop score90.3而SR82.0%；score是属性/选项/价格匹配的平均奖励，不能当90.3%全成功。Skill1的WebShop SR82.9%高于B-MEM82.0%，虽然score89.7低于90.3；因此不是所有指标SOTA。表3既有RL-only基线直接从预训练模型起步、技能方法多有暖启动，不能单凭主表隔离机制。附录同来源任务暖启动对照使GRPO77.6→89.3、GiGPO90.8→92.1%，B-MEM98.8仍更高；前两者用ReAct示范，B-MEM用自己的成功示范，初始化数据内容并不相同。没有完整多训练seed置信区间与跨任务留一域训练证据。\n\n成本与CLI迁移：7B ALFWorld适配消融，B-MEM相对保留belief但无适配变体成功72.9→82.9%，环境步24.9→20.2；全部policy+adaptation输入输出token28.5k→29.1k，估计forward TFLOPs382→390（约+2%），不是免费或token减少。估计无prefix cache且不计retrieval embedding，不能推为实测API费用/延迟；额外适配占约14%计算，少行动抵消大部分。CLI为Codex0.155.1、Harbor0.23.0默认agent，84个SkillsBench任务，排除人工技能、从34k公共技能库取固定top5，各条件给同五条但实际加载可不同。B-MEM的GPT-6-luna/GPT-6-sol平均verifier reward0.348/0.513，分数在0–1，不能写通过率34.8/51.3%。该实验证明另一harness的提示适配线索，不是从ALFWorld训练的7B无Hint跨域迁移；技能仍在推理上下文。原文只举两个成功修复案例，未给总体成本/重复运行区间或全部受损任务统计；仅文本环境，视觉/机器人泛化未测，适配也不等于技能安全审查。\n\n附表4还显示组件收益并非逐模型成立：GPT-6-luna在ALFWorld完整B-MEM为90.7%成功率、17.8步，低于移除adaptation但保留belief的93.6%、16.2步；不能据三模型宏平均改善推断适配对每个模型都有效。",
+      "limits": "推理仍保留belief和技能流程；少检索不等于强制撤Hint留出测试。WebShop score非成功率，成本不含检索；无目标两型号直接实验，未复现。",
+      "method": [
+        "同一模型从行动和观察更新belief，区分已证实状态、剩余工作与待核假设。",
+        "按需检索top3技能，另一次调用核适用性和价值，保留、改写或丢弃步骤。",
+        "行动策略读belief与适配指导；7B先学成功教师示范，再在该交互条件下做GRPO。",
+        "比较成功、损伤线索与总调用成本；CLI通过加载技能后的hook保留同类适配流程。"
+      ],
+      "inspirations": [
+        "给共享Hint增加“所需前提、已完成步骤、待验证假设”，对比只按题目相似度检索，统计错误套用与遗漏。",
+        "同一checkpoint随机关闭检索、关闭belief或保留完整流程，在留出题测救活/受损，区分内化与少调用。",
+        "把适配调用、输入token、检索和训练示范成本都计入；成功率、环境步数和总费用分开报告。"
+      ],
+      "reviewedAt": "2026-12-12T00:27:41.801454+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.16400",
+        "https://arxiv.org/html/2612.16400v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.16400",
+      "status": "pending",
+      "checkedAt": "2026-12-12T00:27:14.262238+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.14340v1",
+    "url": "https://arxiv.org/abs/2612.14340",
+    "id": "paper-agenticvbench-pro-2612-14340",
+    "title": "AgenticVBench Pro：交得出视频，不等于剪得好",
+    "summary": "53项真实后期任务中，领先四代理97%应用run交齐工程与成片，但最佳品牌/创作者与短片工艺分仅0.39/0.29；需要区分文件交付、可编辑工程与专业剪辑质量。",
+    "insight": "对行动Hint最有价值的是把建议落到可独立测量的剪点、音效和锁定约束；本论文的明确剪点子集更高分并非同题随机Hint实验，CLI增益也受运行时间和工具条件影响。",
+    "limits": "评的是模型加harness，工艺分非成功率；不同输入/预算不能归因模型。CLI消融次数前后矛盾，公开仅5/53任务；精确剪点提示非因果Hint实验，未复现。",
+    "dateLabel": "2026-12-09论文首发v1；项目另署12月7日发布",
+    "evidence": "已实读方法、主结果与关键附录，静态核对固定README和公开数据卡；来源核验，未复现。",
+    "originalTitle": "AgenticVBench Pro: Can AI Agents Deliver Real Post-Production Jobs in Professional Apps?",
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-12T00:28:08.423660+00:00",
+    "originalDate": "2026-12-09",
+    "paperOriginalDate": "2026-12-09T05:01:43Z",
+    "firstSeenAt": "2026-12-12T00:32:03.390283+00:00",
+    "tags": [
+      "专业剪辑",
+      "原生工程",
+      "交付验收",
+      "Opus5.5",
+      "Fable5.2",
+      "工具反馈"
+    ],
+    "topics": [
+      "video-editing"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.14340"
+      },
+      {
+        "label": "arXiv v1方法、主表与附录",
+        "url": "https://arxiv.org/html/2612.14340v1"
+      },
+      {
+        "label": "作者项目与排行榜",
+        "url": "https://agenticvbench.com/"
+      },
+      {
+        "label": "Hugging Face论文页",
+        "url": "https://huggingface.co/papers/2612.14340"
+      },
+      {
+        "label": "固定提交README与开放范围",
+        "url": "https://github.com/PhiloLabs/agentic-vbench/blob/c74118e41184c002317c4c5bb20beeb18d83c095/README.md"
+      },
+      {
+        "label": "固定提交五项任务协议与校准限制",
+        "url": "https://github.com/PhiloLabs/agentic-vbench/blob/c74118e41184c002317c4c5bb20beeb18d83c095/tasks/agentic_vbench_pro/README.md"
+      },
+      {
+        "label": "固定提交运行与独立评分接口",
+        "url": "https://github.com/PhiloLabs/agentic-vbench/blob/c74118e41184c002317c4c5bb20beeb18d83c095/docs/PRO_RUNTIME.md"
+      },
+      {
+        "label": "公开五任务数据卡",
+        "url": "https://huggingface.co/datasets/philo-labs/agentic-vbench-pro"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "53项真实后期任务同时看工程与成片：领先四代理97%交齐应用产物，最佳工艺分仍仅0.39/0.29；能交付不等于剪得好。",
+      "motivation": "只判文件是否存在会漏掉剪点、叙事、混音和锁定画面的错误，需要原生工程、最终音视频与专业判断相互核验。",
+      "novelty": "作者主张：把真实客户项目、专业软件、可复查工程和连续工艺分结合起来。本站判断：能分开交付与质量，但不能由混合模型/harness排名推导单一工具或Hint的因果收益。",
+      "evidenceScope": "实际读取arXiv v1方法§2–3、结果§4、分析§5.1–5.4、人评§6、讨论§8、附录B任务表、C技能分组与D动作空间消融；静态阅读固定提交README、五项公开任务协议、PRO_RUNTIME以及Hugging Face数据卡和匿名可读API元数据。arXiv首发2026-12-09T05:01:43Z，仅v1；仓库News另署12月7日项目发布，不能把项目发布日期改写成论文首发。checkedAt/reviewedAt记录本轮访问/阅读。未安装、运行代码、下载视频或模型，未亲自听看样例或复现实验；verified仅指一手来源核验。\n\n任务与可编辑性：53项真实后期制作任务=20项creator/brand（四应用各5）+21项短片（Resolve15，Kdenlive生成素材片6）+12项app-independent。前20项来自15个付费制作项目；短片来自两部实拍短片、餐厅广告及一部生成素材短片。41个应用任务必须返回原生工程与渲染视频，可交给编辑继续改；剪辑、锁画面后的包装/调色/混音、首版粗剪和端到端制作有不同起点。12个无应用任务是另写brief/另配grader的独立任务集，并不是同41题切换CLI；只要求edit list与render，没有原生工程交付要求。因此本条主要归video-editing；不能把各通道比较视作同题同信息的代码创作迁移证据，也不因出现生成片或3D字样扩大到code2-3d。\n\n动作和模型：应用任务用截图、鼠标、键盘编辑；CLI仅可检查文件、抽帧、转写或测量，不准渲染或写工程。Premiere是允许MCP编辑接口的例外；无应用任务可用ffmpeg、melt、HyperFrames、Python等。12个模型在各自harness最高reasoning档运行，包含Fable5.2/Sonnet5.5/Opus5.5的Claude Code、GPT6.2 Astra/Sol的Codex，另含Gemini4 Neon/Hydrogen、Grok4.7、KimiK3.1 Pro、Muse Wonder/Ember1.0、MistralLarge4；Muse Wonder借Claude Code。论文称API代理锁定版本，但标签不构成所有后端不可变版本与环境完全一致的保证。Windows运行CapCut/Resolve/Premiere，Kdenlive在Linux。作者按任务预设65–310分钟期限，无花费上限；无产物且剩至少2分钟时最多3次继续提示。环境故障弃置重跑，代理失败保留；到期限还在渲染的文件不计交付。相同截止时间不等于等token、总费用、工具能力或硬件。\n\n评分：以客户实际发布版本为1、未改starter必须≤0.05；精确文字/响度/锁定边界直接核验，剪点/节奏等给部分分。上线前用故意缺陷阶梯校准；随后film人类QA发现不一致会对所有run修订同一check，因此不是完全不看模型输出后固定的grader。没有交付均0，只工程无render仅有限分，违反规则归0，grader错误另记。≥0.70及违规run另由人核看。20个creator/brand应用任务不使用VLM；film与无应用部分用Gemini4 Hydrogen音视频裁判，它也在被评代理中，存在裁判重合。参考仅一名专业编辑的一种完成版本；替代可接受作品来自代理，并非第二名专业编辑独立制作。Craft score是0–1相对工艺综合分，不是二值任务成功率。\n\n主结果：主图说明每任务3次、按20/21/12任务分别平均并给95%区间。Fable5.2、Astra、Sonnet5.5、Opus5.5四者合计97%的应用run同时交工程和render，但最佳creator/brand仅0.39、短片仅0.29；97%不是全部12模型的成功率，更不表示质量已合格。所有应用run约42%低于0.01。四者和其余八者的平均分别为creator/brand0.34/0.08、film0.24/0.10、无应用0.39/0.20。不能从这组模型+harness结果给裸模型通用剪辑能力排名。\n\n技能分析的分母：只保留按时render的run，技能先按任务均衡汇总，前四者音频规范0.85、锁定约束0.77、图文动效0.66、结构/选材0.56、节奏/变速0.52、剪点0.34。响度85%、音效位置且可听14%、精确修剪8%按相关graded items达到0.5算，非任务完成率。附C精确指示剪点只有3个check/3任务，自己挑剪点22个check/12任务，均分0.79对0.33是不同内容子集；不能据此声称Hint因果增益。餐厅广告7条导演具体notes与开放brief评分差同样不是随机、同预算Hint对照。无权重训练、去Hint评估或保留原可解题的迁移实证。\n\n感知与交付：作者观察这些受测harness不能把自己的render作为视频/音频回放给模型；这是受测接口边界，不是所有当前工具的永久能力断言。抽帧、响度、转写不等于听看完整成片。38%应用run看过自己render的帧；无应用run都测音频仍48%交付音效不可听。无应用edit list与实际视频15%不一致，说明文本自述不能替代工程/像素验收。前四者选生成素材take得0.08仍限对应检查项，不能解释为生成模型本身的视觉质量。\n\nCLI消融：同15个Windows任务、三种模型/runner、期限和grader，Opus5.5的0.26→0.36，Sol0.20→0.28，MuseWonder0.22→0.22；只是增加检查通道，不能编辑代码。Muse在Resolve额外检查拖慢，20%run没及时render，0.31→0.17，显示工具也消耗预算。论文附D正文写GUI-only每题2–3次、GUI+CLI每题2次，表5caption却写两边各3次，末段又称3次；此重复次数冲突未解释，本条不任选口径。两组还在不同日期运行，作者将小于约0.05视作run波动，无法称严格等总算力或稳定因果效应。Premiere弱模型较好又混有finishing题型，因此MCP优势仅关联。\n\n视频产品对照：Luma/Runway/Underlord只测同12个无应用任务，均分0.31/0.24/0.08，Opus Claude Code0.36，最佳coding agent0.41。Luma/Runway收到720p、最多30/20文件且音效/图片打包、无字体，长3小时源片无法上传的一题计0；两叙事任务还有内容过滤删素材。Runway实际Opus5.5或约三分之一Sonnet5.5，Luma模型不披露，Underlord选Opus5.5。输入、产品交互、模型和可核验步骤不同，不能把差距单独归因harness；也未评价人工多轮review收益。\n\n人评：7位专业编辑交51页、覆盖47/53任务，匿名随机展示每代理render和未标记参考，按页标准化。Spearman0.97是15种agent setup平均排名的一致，不是每题0.97准确率。另5位编辑film两两比较与grader90%一致；正文未给可重建全部配对的逐题样本数。Gemini裁判选择匹配人类0.77对编辑彼此0.71也不证明客观金标准或无偏。\n\n开放范围与版本差异：作者项目经web可读并双向回链论文，GitHub固定c74118e41184c002317c4c5bb20beeb18d83c095公开运行/评分说明，只开放5/53项任务；其余可联系作者测试。代码Apache2.0，数据卡CC BY-NC4.0，不把影片授权扩大到任意商业用途。本轮HF元数据private=false/gated=false，revision a73e21e0fd6662cbd1899715c61feb9e057cbb7a；未下载媒体或核完1772文件。公开README仍有私有阶段HF_TOKEN说明，不能当当前必需授权；HF viewer报schema失败，也不等于底层文件缺失。数据卡仍写50任务和论文coming soon，与原文/仓库53不一致，任务计数依原论文而保留此差异。公开Kdenlive任务表预算60分钟，论文族表65分钟；不能称仓库即完全相同复现协议。公开校准表Resolve dinner18/19、kitchen50/54在预期带内，作者明确judge敏感边界，不写成所有controls全部通过。当前裁判每问3次取中位、Kdenlive26.08.1跨Linux/Windows已由作者验、macOS预期但未测；这些是作者说明而非本站运行验收。",
+      "limits": "评的是模型加harness，工艺分非成功率；不同输入/预算不能归因模型。CLI消融次数前后矛盾，公开仅5/53任务；精确剪点提示非因果Hint实验，未复现。",
+      "method": [
+        "从真实制作拆出20项品牌/创作者、21项短片和12项独立无应用任务，保留客户brief与发布参考。",
+        "41项应用任务主要用GUI编辑（Premiere可MCP）；CLI只检查。交原生工程及render；另12项可代码编辑，交edit list及render。",
+        "用参考、未改starter和故意缺陷校准部分分；核文字、时序与音频，部分film/CLI项再由视频裁判评分。",
+        "让12模型在各自harness和任务期限内交付，另比3个视频产品，并在15题考察增加CLI检查的影响。",
+        "分别报告交付、工艺分与技能缺陷；7名编辑对47题盲评，检验15种agent setup的排名一致性。"
+      ],
+      "inspirations": [
+        "把行动Hint写成可核验的剪点/响度/锁定约束，并另设随机同题、等总预算对照；“被告知剪哪儿”不同子集不能直接当提示增益。",
+        "保留工程与render双验收：文字edit list自述、数值音量和静帧各有盲区，需独立测真实可听音效、时序和复开可编辑性。",
+        "研究Opus5.5/Fable5.2时分别统计原可解退化、交付率和工艺分，固定runner与感知工具；此文没有训练后撤Hint迁移。"
+      ],
+      "reviewedAt": "2026-12-12T00:28:08.423660+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.14340",
+        "https://arxiv.org/html/2612.14340v1",
+        "https://agenticvbench.com/",
+        "https://huggingface.co/papers/2612.14340",
+        "https://github.com/PhiloLabs/agentic-vbench/blob/c74118e41184c002317c4c5bb20beeb18d83c095/README.md",
+        "https://github.com/PhiloLabs/agentic-vbench/blob/c74118e41184c002317c4c5bb20beeb18d83c095/tasks/agentic_vbench_pro/README.md",
+        "https://github.com/PhiloLabs/agentic-vbench/blob/c74118e41184c002317c4c5bb20beeb18d83c095/docs/PRO_RUNTIME.md",
+        "https://huggingface.co/datasets/philo-labs/agentic-vbench-pro"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.14340",
+      "status": "pending",
+      "checkedAt": "2026-12-12T00:27:14.262238+00:00"
+    }
+  },
+  {
+    "sourceType": "official",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "id": "openai-gpt-6-3-astra-20261211",
+    "title": "GPT‑6.3 Astra：原生音频、片段级视频取证与24小时执行",
+    "summary": "OpenAI于12月11日发布GPT‑6.3 Astra，提供原生音频、video_read片段取证与persistent长时执行；开发者指南新增行动完成及代码动画提示。",
+    "insight": "可分别测额外预算、反馈取证和行动提示的贡献，并把允许继续与禁止继续配对测试；固定失败集分数不等于未知任务泛化。",
+    "limits": "官方评测未复现；24h与max非同预算。视频经video_read工具；仅动态API文档，无权重/训练细节。安全项有升有降；无撤Hint训练证据。",
+    "organization": "OpenAI",
+    "dateLabel": "2026-12-11 · 官方模型发布",
+    "evidence": "原始来源已核验；官方结果未独立复现",
+    "date": "2026-12-11",
+    "checkedAt": "2026-12-12T00:27:39.288155+00:00",
+    "firstSeenAt": "2026-12-12T00:32:03.390283+00:00",
+    "tags": [
+      "OpenAI",
+      "模型更新",
+      "Agent",
+      "行动提示",
+      "长程执行"
+    ],
+    "topics": [
+      "code2motion"
+    ],
+    "featured": false,
+    "sources": [
+      {
+        "label": "官方发布与评测表",
+        "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+      },
+      {
+        "label": "官方系统卡",
+        "url": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+      },
+      {
+        "label": "系统卡：对齐及评测边界",
+        "url": "https://deploymentsafety.openai.com/gpt-6-3-astra/safety-overview"
+      },
+      {
+        "label": "API迁移与提示指南",
+        "url": "https://developers.openai.com/api/docs/guides/latest-model"
+      },
+      {
+        "label": "Persistent beta执行协议",
+        "url": "https://developers.openai.com/api/docs/guides/persistent-reasoning"
+      },
+      {
+        "label": "音频输入协议",
+        "url": "https://developers.openai.com/api/docs/guides/audio-understanding"
+      },
+      {
+        "label": "video_read工具协议",
+        "url": "https://developers.openai.com/api/docs/guides/tools-video-understanding"
+      },
+      {
+        "label": "API模型发布记录",
+        "url": "https://help.openai.com/en/articles/9624314-model-release-notes"
+      },
+      {
+        "label": "ChatGPT分阶段开放记录",
+        "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      }
+    ],
+    "projectBrief": {
+      "tldr": "GPT‑6.3 Astra新增原生音频、可回看片段的视频工具和24小时persistent模式；同时给出行动与代码动画提示建议。",
+      "motivation": "长程任务需要把工具反馈、声音和运动证据接回执行过程；研究重点是延长工作时间能否带来可验证进展，以及何时应停止或征求授权。",
+      "novelty": "作者主张：加强端到端代码、视觉与专业任务，并引入原生音频和长时执行。本站判断：可检验增量在取证与迭代控制，不把宣传样例当通用领先。",
+      "evidenceScope": "已读官方发布全文、当前latest-model/音频/视频/persistent API指南，以及系统卡§4.1跟踪评测、干预变更与留出评测部分；未声称读完整PDF所有能力章节或运行模型。发布日期依据RSS pubDate=2026-12-11T19:00:00Z、Help两份release notes的December11及系统卡发布日；搜索引擎“11个月前”相对时间不采用。官方表报告Terminal-Bench4.1为67.3%/$4.40，Opus5.5为65.8%/$14.30、Fable5.2为65.8%/$49.98；这些是该表作者报告的分数/每任务成本，发布正文未完整列出全部harness和effort协议，不能外推一般任务十倍省钱。FrontierCode-AA2.0的48.4%低于Fable5.2的48.8%，AAIndex64.0亦低于64.8，不概括全面领先。网站偏好是855个prompt中接近4/5比较偏好新模型；没有本站独立盲评。Persistent内部数学评测78.5%对普通max67.3%、KernelGen1P76.5%对60.8%，前者各题最多24小时，属于额外推理时间非等预算训练收益。API beta仅支持24h、需clock且与effort互斥；等待计时，压缩不重置截止时间，不支持Responses多Agent/Conversations/truncation，可能增加token与费用。视频API由video_read请求片段、帧率和音频；原生理解能力不意味着一次把完整视频全读入。官方代码动画提示明确WebGL/Blender只是示例并建议检查帧间运动，因此只标code2motion，未扩散到泛视频生成。系统卡AgentReplay误行为12.30%→30.25%，作者将其主要归因于移除曾按该评测迭代的SFT干预、怀疑分布过拟合；这不是撤Hint因果实验。RespectingWarnings错误17.41%→29.28%，配对允许绕行任务失败28.21%→23.67%；完全留出的部署模拟整体确认误行为略降，但绕限制0.10%→0.23%，不能笼统说安全全面退化或改善。所有数字为官方报告；未复现、未核账号可用性或模型权重/训练语料。",
+      "limits": "官方评测未复现；24h与max非同预算。视频经video_read工具；仅动态API文档，无权重/训练细节。安全项有升有降；无撤Hint训练证据。",
+      "method": [
+        "通过Responses或Agents使用gpt-6.3-astra；保留任务契约逐项迁移，API文档明确不支持Pro和Ultrafast模式。",
+        "音频作为输入直接理解；视频通过video_read按时间段、帧率取证，允许重看细节，核验实际调用而非假定全片均被读过。",
+        "Responses的persistent beta设24h并带clock、留空effort；排队和工具等待计入截止时间，不能与固定effort同时设置。",
+        "按官方提示逐条删减泛化要求，固定任务和设置对照；代码动画同时检查帧间运动与渲染结果，保留必需规范和交付格式。"
+      ],
+      "inspirations": [
+        "把24h模式与普通effort做同预算及自然预算两组对照，分别记录成功率、实际成本、回看片段和失败重试；不要只比最终分数。",
+        "建立成对行动提示：允许换路继续与明确禁止继续，检查停止、授权和交付；再用全新任务检验泛化，防止只优化固定错误集。",
+        "代码动画用同一工程做局部修改，保存源码、渲染帧与运动约束；区分画面偏好、可编辑性和执行成功率。"
+      ],
+      "reviewedAt": "2026-12-12T00:27:39.288155+00:00",
+      "sourceUrls": [
+        "https://openai.com/index/introducing-gpt-6-3-astra/",
+        "https://deploymentsafety.openai.com/gpt-6-3-astra",
+        "https://deploymentsafety.openai.com/gpt-6-3-astra/safety-overview",
+        "https://developers.openai.com/api/docs/guides/latest-model",
+        "https://developers.openai.com/api/docs/guides/persistent-reasoning",
+        "https://developers.openai.com/api/docs/guides/audio-understanding",
+        "https://developers.openai.com/api/docs/guides/tools-video-understanding",
+        "https://help.openai.com/en/articles/9624314-model-release-notes",
+        "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+      ]
+    }
   }
 ]
