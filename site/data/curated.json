@@ -45255,5 +45255,276 @@
       "status": "pending",
       "checkedAt": "2026-12-12T06:23:58.693217+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.13552v1",
+    "url": "https://arxiv.org/abs/2612.13552",
+    "id": "paper-lore-orchestrate-2612-13552",
+    "title": "LOrE：把行动方向编排训练成能力，后期明确纠错仍难摆脱旧思路",
+    "summary": "先合成“选方向而非代做题”的编排示范，再做多轮RL；9B在120题TCSBench的归一化rubric分由26.7升至34.2。推理仍需执行者，晚期oracle纠错也不能消除僵化。",
+    "insight": "行动Hint应交代下一条探索方向、已有证据与放弃条件；评估时既看正确率和成本，也在同一状态比较继续旧路、明确指出错误与重新起跑。",
+    "limits": "测试仍依赖编排与执行者；TCS分非成功率，百万token增益仅两榜。异步旧rollout与buffer非全程严格on-policy；oracle干预只测弃错，未报原可解损伤，未复现。",
+    "dateLabel": "2026-12-08首发v1；本轮补齐队列方法解读",
+    "evidence": "已读v1方法、主表及数据/异步训练/预算/评测附录；仅公开来源核验，未复现。",
+    "originalTitle": "Training Language Models to Orchestrate Their Own Exploration",
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-12T12:28:04.159Z",
+    "originalDate": "2026-12-08",
+    "paperOriginalDate": "2026-12-08T17:24:48Z",
+    "paperUpdatedAt": "2026-12-08T17:24:48Z",
+    "updatedAt": "2026-12-08T17:24:48Z",
+    "firstSeenAt": "2026-12-09T16:00:01Z",
+    "lastSeenAt": "2026-12-10T04:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "探索编排",
+      "合成轨迹",
+      "多轮RL",
+      "纠错边界"
+    ],
+    "authors": [
+      "Ian Wu",
+      "Yuxiao Qu",
+      "Amrith Setlur",
+      "Shilun Li",
+      "Xuandi Ren",
+      "Satyaki Chakraborty",
+      "Venkatesan Guruswami",
+      "Aviral Kumar"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.13552"
+      },
+      {
+        "label": "arXiv v1方法、主表与附录",
+        "url": "https://arxiv.org/html/2612.13552v1"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.13552v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "训练模型先编排不同方向、再汇总冻结执行者结果；9B的TCS归一化rubric分26.7→34.2，但推理仍用多Agent，晚期纠错依旧困难。",
+      "motivation": "长CoT后段常重复既有思路；直接加编排harness或换更大模型，也可能自己做题、重复委派或提前结束。",
+      "novelty": "作者主张：编排探索是可独立训练的能力，能延缓探索收缩。本站判断：行动方向与角色拆分有价值，但并非把教师Hint删掉后获得单模型能力。",
+      "evidenceScope": "实读arXiv v1 §3–6、主表1/2/4/6–12、附A/B、G/H、L/M/N/O及关键提示配置；主要数字按HTML主表读取，未把未逐点核图的曲线宣传转为精确数值。首发2026-12-08T17:24:48Z，仍v1，是已有队列补读；verified仅来源核验，未运行代码、训练或复现实验。\n角色和信息位置：LOrE用编排器π依问题和累积上下文提出最多K个方向，各执行者μ并行执行；只把方向与简短结果加入后续上下文，不携带完整内部CoT。停止时换最终回答指令，编排器据已收集结果作答。推理仍依赖这些方向提示、执行者和摘要，不是一个删Hint后独立作答的权重迁移结果。没有Opus5.5/Fable5.2在该机制中的直接实验。\n合成阶段：附B候选由GPT-5.6-luna xhigh、GPT-5.6-Sol medium或DeepSeek-V4-Flash-0731 high提出；GPT-5.6-luna xhigh判断重叠与预期用途，最多5选3，不按方向最终是否答对挑选。DeepSeek-V4-Flash-0731 high执行、汇总并参与最终答案生成；完成判断能看ground-truth答案。附B明确默认8轮普通探索后可有3轮参考答案引导续跑，并允许有限延期，11轮不是统一硬上限；最终轨迹按默认归一化分≥0.75及完成检查保留。因此并非无特权、无筛选采样。回填编排示范只看当轮已有上下文、候选和筛选理由，不看后轮结果，也不用原提议者隐藏CoT；保留的是DeepSeek显式生成在结束标签之后的示范文本。可见过程文本是合成目标，不构成真实因果思维证据。还剔除代做题过多的编排文本。\n训练：约30k编排、50k执行、6.5k答案例中训Qwen3.5-9B与Qwen3.6-27B；附B的69,921行及4,481采集轨迹属于诊断快照，不等于最终扩增V5全集。27B附M为6epoch、65,536长度、batch128、AdamW峰值5e-6。再以冻结对应MidT模型作执行者，用CISPO训练编排与最终答案，最多8轮、每轮K=5、每题8条系统轨迹、约200步。前100步每个被Luna判为progress且非冗余方向加0.05，每轮封顶0.25，之后撤掉奖励；不是撤掉推理时方向提示。训练含与中训划分隔离的TCSTraining/FineProofs问题及ArxivMath-Training；参考rubric由GPT-5.6 Luna high评分。buffer可保存≤3轮历史，rollout起点从深度0–2抽样。\n行为分布不能笼统称严格on-policy：采样条件含旧buffer上下文，续跑由当时rollout编排策略和固定执行者生成；附N 27B为全异步，2优化步同步权重、最多滞后6步，使用SGLang生成时logprob而非重新actor前向。CISPO处理的旧策略概率有明确来源，不能说所有数据始终来自更新后的当前π或原问题空上下文分布。执行者/奖励器也不是单一“教师”。\n评测与分母：TCSBench是60篇2026 STOC/FOCS论文转出的120题，证明与策略题各半，7分rubric归一化平均；训练TCS约3,500题来自更早SODA2024–2026/FOCS2025。题目、答案、rubric主要由LLM抽取审核，论文年份隔离不保证模型从未见相近内容。IMO ProofBench也是rubric评分；ArxivMath-0626、FrontierScience Olympiad、HLE用最终答案判定；HLE剔除图像和知识类后347题。不同榜分不能统称pass@1。主表4最多12轮：9B MidT→RL，TCS26.7→34.2、ArxivMath29.9→40.6、IMO51.7→62.2、FrontierScience62.3→66.7、HLE12.4→13.3；27B的IMO83.6→82.5为负向，其余例如TCS52.9→56.7。未报告原本可解样本配对损伤率。\n预算：文中“超过1M生成token继续改善”具体对应TCS与ArxivMath；中间深度会对未自然终止轨迹强制答题，增加MidT允许轮数作近似实现token对齐，但因提前停机不能总能精确匹配。附G/H按总生成token比较RC/RSA等，不等于输入token、美元、墙钟和离线训练总成本相同。表15 LOrE9B的IMO62.2/1.01M、ArxivMath40.6/1.46M、TCS34.2/1.34M是各自分数与平均生成token；不是百万token单条CoT或部署提速。附N27B分别配置训练2节点、编排rollout2、执行rollout12；未得完整GPU小时与采集账本。\n对照及负结果：表6直接CoT时LOrE9B的TCS21.2低于MidT+标准RL28.6和同约1.8B训练token的DeepSeek-SFT+标准RL27.7；只有在编排harness中LOrE9B34.2高于30.2/30.8，说明主要是特定角色/系统能力。无buffer对照训练5轮而非8轮以近似生成预算，不能当只改buffer的同horizon消融。表10buffer下TCS34.2略低于无buffer34.5、IMO相同62.2。表11保持调用分配、将方向换成重复方向时，9B TCS34.2降至31.8或29.0，支持所测多样性贡献但不隔离所有语言/长度影响。\nHint干预：§6.2从仍沿错路、未显式拒绝该路的中间状态续跑最多3轮，oracle只指出当前approach不成立，不给正确路线；相对无干预更易弃错，但晚期有Hint的弃错仍低于早期无Hint。该图目标是弃错行为，不等于证明最终成功、无辅助迁移或全部失败由识别不足导致。错误路线类型由GPT-6.1-Sol结合参考解判定；因果机制是作者解释而非已证明的内部机制。整条轨迹独立重采pass@k还能提升，不能与增加同一轨迹轮次混为一个干预。\n评估器：Luna high为TCS、Gemini3.1Pro high为IMO，其他最终答案Luna medium；有180份IMO答卷跨judge校准及TCS重评分，但不是人类校准或排除所有reward hacking。附L重评分9B RL的Luna32.86与主表34.2不完全相同，原文未在所读处对齐该批次口径，本站不拼接为完全同一结果。未见跨训练seed稳定性与逐题原可解损伤的完整报告；短字段均为作者报告、未复现。",
+      "limits": "测试仍依赖编排与执行者；TCS分非成功率，百万token增益仅两榜。异步旧rollout与buffer非全程严格on-policy；oracle干预只测弃错，未报原可解损伤，未复现。",
+      "method": [
+        "用混合模型提方向，Luna筛选去重；DeepSeek执行并汇总，参考答案参与完成判断与必要的引导续跑。",
+        "丢弃原提议CoT，再按当轮可见信息合成接受/拒绝方向的示范；连同执行与答案数据中训Qwen9B/27B。",
+        "冻结中训模型作执行者，用CISPO更新编排器；前100步奖励有用且不重复的方向，之后仅用结果奖励，并复用历史上下文。",
+        "测试保留方向与执行摘要、最多12轮；另做相近生成token、重复方向、角色交换，以及同状态指出错路的继续探索对照。"
+      ],
+      "inspirations": [
+        "把Hint拆成方向、已有依据和停止/转向条件，单独训练“该探索什么”；与相同生成token的重复方向及无编排对照。",
+        "在早、中、晚同状态比较无干预、指出错路和重启，分别报告弃错率、最终答对率、原可解损伤及额外工具/token。",
+        "保留每段轨迹的模型版本、条件和采样时概率；buffer历史与异步旧策略单列，避免将名称为RL的更新自动称on-policy。"
+      ],
+      "reviewedAt": "2026-12-12T12:28:04.159Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.13552",
+        "https://arxiv.org/html/2612.13552v1",
+        "https://arxiv.org/abs/2612.13552v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.13552",
+      "status": "pending",
+      "checkedAt": "2026-12-12T12:23:28.517058+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.13587v1",
+    "url": "https://arxiv.org/abs/2612.13587",
+    "id": "paper-skillopt-gdp-2612-13587",
+    "title": "SkillOpt-GDP：无答案批评也能改技能，但错误验收和领域模板会反噬",
+    "summary": "不向技能优化器提供答案标签或rubric，改用双向批评与换序成对验收。Gemini执行者带skill在GDPval加权分79.4→84.4、JobBench35.9→40.2；其他教师/学生组合会退化。",
+    "insight": "共享Hint需要同时控制漏掉的行动和错误的规则，并让验收器识别无差别；“本题有效的交付模板”不应自动成为全领域无条件规则。",
+    "limits": "推理保留skill、无权重训练；无参考仅指进化阶段，最终仍用rubric。部分JobBench组合退化，未报原可解配对损伤/总成本；Opus5.5只作独立judge，无Fable验证，未复现。",
+    "dateLabel": "2026-12-08首发v1；本轮补齐队列方法解读",
+    "evidence": "已读v1方法、主表、诊断评测及实现/退化附录；仅来源核验，未复现。",
+    "originalTitle": "Reference-Free Skill-Based Self-Evolution for Professional Work",
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-12T12:28:04.159Z",
+    "originalDate": "2026-12-08",
+    "paperOriginalDate": "2026-12-08T17:45:43Z",
+    "paperUpdatedAt": "2026-12-08T17:45:43Z",
+    "updatedAt": "2026-12-08T17:45:43Z",
+    "firstSeenAt": "2026-12-09T16:00:01Z",
+    "lastSeenAt": "2026-12-10T04:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动技能",
+      "轨迹批评",
+      "验收器",
+      "跨领域退化"
+    ],
+    "authors": [
+      "Ziru Chen",
+      "Ramya Sree Boppana",
+      "Linfeng Song",
+      "Mehran Khodabandeh",
+      "Nanyun Peng",
+      "Huan Sun",
+      "Florian Luisier",
+      "Honglong Cai"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.13587"
+      },
+      {
+        "label": "arXiv v1方法、主表与附录",
+        "url": "https://arxiv.org/html/2612.13587v1"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.13587v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "把无标签职业任务轨迹写成行动skill，并用成对验收筛选：最佳所测配置GDPval加5.0分、JobBench加4.3分，但换教师/学生会退化，测试仍带skill。",
+      "motivation": "职业任务产物难用二元对错筛选；批评者可能写出有害规则，验收者也可能把无变化误判为退步，挡住有效更新。",
+      "novelty": "作者主张：无标准答案也可进化职业技能，关键瓶颈是自验证。本站判断：把批评和验收分开诊断很有用，但无参考筛选不等于无标准评测或撤Hint迁移。",
+      "evidenceScope": "本轮实读arXiv v1 §3–5、表2–5、附A.1–A.7相关诊断/负例、附B实现与评测定义及提示配置；首发2026-12-08T17:45:43Z，仍v1，是旧队列完整解读。未运行公开实现、训练、任务或人评；verified仅指来源核验。\n核心条件：SkillOpt-GDP优化外置SKILL.md，不改模型权重。当前skill指导执行轨迹；每条无标签轨迹都走成功/失败两路批评，生成自然语言行动规则，再层次合并、择最多4编辑。候选在held-out验证任务重跑，用LLM看指令、轨迹和多模态产物，两次交换展示顺序；判定分歧作平局，候选胜/平/负计1/0.5/0，22题平均≥0.5即接受。无ground-truth/rubric的是批评与在线验收，不是最终离线评估、诊断数据构造或绝对无信息。测试仍加载学习到的skill，未进行撤Hint内化训练；模型采样依当前外部技能条件，前后条件分布不同，这不是OPD/RFT权重更新。\n模型角色严格区分：执行者为Gemini3.7Flash或Claude Sonnet5，256K上下文、64K输出上限、每次≤250步；Gemini high、Claude max。批评者四种是Gemini3.7Flash、Gemini3.1Pro、Claude Sonnet5和Claude Opus5，主表固定Sonnet5作验收者，另做Flash/无验收消融。主批评者Opus5不应映射成Opus5.5。Opus5.5只在附A.6作独立离线rubric/对齐审计，不是本表生成Hint的教师或受Hint指导执行者。无Fable5.2实验；所读正文仅系列名/effort，未给全部日期固定的API版本。\n划分与预算：220GDPval任务分44训练、22反复验证、154最终测试，JobBench65任务全部跨基准留出。4epoch、8优化步、rollout batch22、批评mini-batch4、11并行分析worker，每worker最多4编辑，最终候选最多4；失败批评可见5条近期被拒编辑。每epoch抽20条比较旧/新技能，按退化/持续失败/改善/稳定成功反思并更新慢速区域及META_SKILL。22验证集被反复用于选择，不是每轮新的独立测试；论文未证明所有题族/职业无语义重叠。\n执行环境含隔离Docker及shell/Python、网页搜索、浏览、恢复和提交工具。上下文超过256K的70%触发额外总结；只剩一步时注入提交提醒。轨迹每个工具动作有简短意图叙述，供批评可读；本方法不要求取得受限隐藏think。程序超时300秒。批评/验收每条表示128K上限，必要时头尾截断；每文件40k字符、每rollout最多10渲染页；最终评测每文件200k字符、最多20页。音视频仅支持模型直读，否则退回元数据，不可称所有judge看到同等完整证据。\n主表2是三独立run均分（括号标准差），评分为满足rubric条目的加权分，不是pass率。Gemini3.7Flash无skill GDP79.4(1.1)/Job35.9(0.8)，Sonnet5批评+Sonnet5验收后84.4(0.9)/40.2(3.5)，+5.0/+4.3。执行者换Sonnet5时，无skill77.5/30.6；同Sonnet批评变81.6/29.6，Job负1.0；Pro批评78.8/28.7，Job负1.9；Opus5批评81.6/31.9。因此不是所有组合、所有跨域都迁移。按Gemini执行者分行业，Opus5技能令GDP批发+14.7而Job批发−4.6；附A.7具体展示单页报价/不得拆项的局部规则，在需要多供应商架构与多年成本拆分的任务中造成遗漏。没有给原来可解题的配对保留/损伤率。\n验收负结果：表5固定Gemini执行者、Flash批评时，不验收83.7/38.1，Flash验收80.6/34.7，Sonnet验收81.8/37.6，两个门都不如无门；Sonnet批评时无门82.7/38.3，Sonnet门84.4/40.2更优。故不能说验收一律有益。GDP诊断中Flash胜负准确率49.7高于Sonnet37.6，而平局准确率25.5低于44.6，单一胜负准确率不预测在线好坏。正文相关分析NGC与增益r=.31、平局准确与增益r=.13，是分职业加权关联而非因果充分条件。\n诊断构造与分母：每任务按真实rubric分布12.5/37.5/62.5/87.5分位选4轨迹，构造6成对比较；44训练题轨迹用于离线批评。非自然线上样本分布；附A.2用5组Random-4对照保留主要排序，但不能说明所有质量/任务分布都无偏。NGC以任务全部rubric数为分母，分子为被正确识别且实际未满足的要求，减去矛盾要求数；不是CoT质量或通用因果评分。Decisive accuracy仅不等分对，Tie accuracy仅等加权分对；等总分不必同标准通过向量。附A.5离线322个平局对中63.3%完全同标准向量、标准级平均一致96.5%；在线176平局对80.1%完全一致。原文离线总对数1,330与简述220×6=1,320、附A.6的213题856轨迹/1,288对并不直接整齐对应，所读处未解释筛选/重复口径，本站不自行补分母或称全集完美对齐。\n最终评分主judge为Gemini3.1Pro，见任务、真实rubric与产物；每标准3次判定多数票。附A.6 Opus5.5独立审计220题批评对齐及213个无音视频GDP任务的产物，分别报告三类对齐平均一致92.7%/κ.63，原子标准一致90.8%/κ.71；它只是跨模型judge一致性，不是独立人类真值或证明所有偏差已排除，音视频7题未覆盖。附A.4在相同保存轨迹的反事实重评中，Sonnet较Flash错拒有利候选从8/14降至3/14；这些是门控重放分母，不是重新部署任务成功率。\n成本：附A.1意图叙述通常少工具步/token，但例如Flash在JobBench分35.9低于无叙述36.9；该独立消融不能替代端到端技能演化成本。正文未给所有训练rollout、反复验证、批评/合并、epoch反思和部署的统一token/美元总账。A.3 ReasoningBank用同4epoch在线轨迹，简单摘要仅44条离线单遍，预算不完全相等；不能把收益全部归因于提示结构。跨模型审计、局部例子和相关性不足以证明通用自验证机制。",
+      "limits": "推理保留skill、无权重训练；无参考仅指进化阶段，最终仍用rubric。部分JobBench组合退化，未报原可解配对损伤/总成本；Opus5.5只作独立judge，无Fable验证，未复现。",
+      "method": [
+        "用当前skill完成训练任务，同时从有效与失败行为两侧批评每条无标签轨迹，提出通用、行业及职业层级规则。",
+        "每批层次合并去重、解决冲突并最多选4条编辑；每epoch再反思退化与未解决问题，更新慢速及meta技能。",
+        "在22题验证集重跑候选，与当前技能产物双顺序盲比；胜/平/负记1/0.5/0，均分至少0.5才保留。",
+        "以154题GDPval留出集和65题JobBench测试带skill表现；另用隐藏rubric诊断批评覆盖/矛盾及验收分胜负、识别平局能力。"
+      ],
+      "inspirations": [
+        "把教师Hint审核拆成“补上真实漏项”与“引入矛盾规则”，按未满足的具体要求计覆盖，不用语言流畅度替代任务成效。",
+        "固定同一批候选轨迹，对比无验收、不同验收器与含平局选项；同时统计错拒改进、错收退化和总成本。",
+        "共享提示加明确适用条件与反例；按原可解、被救活及跨职业留出分层，另做撤skill测试，避免把领域模板当通用策略。"
+      ],
+      "reviewedAt": "2026-12-12T12:28:04.159Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.13587",
+        "https://arxiv.org/html/2612.13587v1",
+        "https://arxiv.org/abs/2612.13587v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.13587",
+      "status": "pending",
+      "checkedAt": "2026-12-12T12:23:28.517058+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.15179v1",
+    "url": "https://arxiv.org/abs/2612.15179",
+    "id": "paper-agentreconarena-2612-15179",
+    "title": "AgentReconArena：拆开3D重建的行动提示、工具与追加算力",
+    "summary": "把3D重建的提示、工具和多花算力分开测：8场景增强组合综合分0.607→0.781，但API成本$5.2→69.2，纯流程提示多未超越追加迭代。",
+    "insight": "本轮更值得跟进的是组件归因：通用流程提示不一定比多迭代好，测量工具与分对象建模更有效；仍须用总预算、覆盖率与留出场景复核。",
+    "limits": "主榜20场景、组件8场景且每配置每场景一次，无时间/token上限；分数非成功率，API成本不含工具GPU。推理保留辅助，Fable未做组件对照；代码待发、数据受限，未复现。",
+    "dateLabel": "2026-12-09首发v1；本轮补齐队列方法解读",
+    "evidence": "已读v1方法、全部主表及附录A，核作者页与HF数据卡；来源核验，未运行或复现。",
+    "originalTitle": "AgentReconArena: Benchmarking VLM Agents on 3D Reconstruction",
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-12T12:27:11.167394+00:00",
+    "originalDate": "2026-12-09",
+    "paperOriginalDate": "2026-12-09T15:45:46Z",
+    "paperUpdatedAt": "2026-12-09T15:45:46Z",
+    "updatedAt": "2026-12-09T15:45:46Z",
+    "firstSeenAt": "2026-12-10T10:00:01Z",
+    "lastSeenAt": "2026-12-11T04:00:01Z",
+    "tags": [
+      "行动Hint",
+      "Blender",
+      "可编辑3D",
+      "组件消融",
+      "Opus5.5",
+      "Fable5.2",
+      "预算边界"
+    ],
+    "authors": [
+      "Haoxuan Li",
+      "Ziya Erkoç",
+      "Sebastian Schwarz",
+      "Lei Li",
+      "Angela Dai",
+      "Matthias Nießner"
+    ],
+    "topics": [
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.15179"
+      },
+      {
+        "label": "arXiv v1方法、主表和附录A",
+        "url": "https://arxiv.org/html/2612.15179v1"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.15179v1"
+      },
+      {
+        "label": "作者项目与代码开放计划",
+        "url": "https://agentreconarena.github.io/paper/"
+      },
+      {
+        "label": "作者数据卡与访问条款",
+        "url": "https://huggingface.co/datasets/lihcxr/AgentReconArena"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "把3D重建的提示、工具和多花算力分开测：8场景增强组合综合分0.607→0.781，但API成本$5.2→69.2，纯流程提示多未超越追加迭代。",
+      "motivation": "只看渲染好不好，会漏掉物体遗漏、布局和物理问题；比较整套Agent也无法判断收益来自Hint、工具还是更多计算。",
+      "novelty": "作者主张：用真实场景五维指标拆出基础模型与harness组件贡献。本站判断：有助辨别行动Hint与工具价值，但提升同时伴随额外预算，不是撤Hint训练迁移。",
+      "evidenceScope": "本轮实际阅读arXiv v1的§3.1–3.4、§4.1–4.3、表2–6、附录A.1–A.4及表A.1–A.8；读取作者项目静态正文、HF数据卡与公开API元数据。首发2026-12-09T15:45:46Z，版本史仅v1；本轮是补齐旧队列方法解读，并非12月12日新发布。verified指公开来源核验，未运行论文代码、下载受限场景、检查交互展厅或进行视觉复现实验。\n任务与程序证据：输入是实拍图、相机内参与真值位姿，代理通过shell/Python及Blender MCP编写、执行Blender Python，交scene.blend，要求每个可见物体具名、部件分组、真实尺度、材质和灯光；支持结构化可编辑产物，不是把最终图片称为工程文件。Codex CLI0.154.0、Blender5.2.2、MCP1.8.3被裁为5个工具，默认移除资产集成；另有独立检索/生成组件可导入资产。除GPT-6 Astra外的模型经兼容Responses接口、272k上下文和245k自动压缩。每配置每场景运行一次，代理结束turn即交付，无time/token上限；原文不报告独立的工程加载/编辑成功率或人工编辑耗时。\n数据分母：人工挑选20个ScanNet++真实场景，单/多房间×简单/复杂各5个；主模型榜9个基础模型、15个思考档配置。组件研究取其中8个，每类2个，并非另一个完全独立的真实场景留出集；另外8个Physicl合成场景验证。按物体可见表面覆盖贪心选稀疏输入，平均8视图达到90%覆盖，并非每场景固定8图；评测从剩余且远离输入的视图选到95%的输入可见区域覆盖。密度比较的4/8/16/50均是平均视图数，统一用稀疏设置的评测区域；单图则另选评测区域，且按真值深度缩放预测场景，不能当相同评测条件或无尺度辅助的横比。\n五维指标：几何是在输入可观测区域与激光扫描比较5cm阈值F-score；物体匹配借SAM3跟踪到渲染、按置信度加权，排除建筑结构；布局和视觉分别为DINOv3 patch/全局相似度。物理稳定只针对已匹配的自由放置物体，逐个在其余场景固定时做10秒MuJoCo重力模拟，质心位移小于5cm为稳定；分母不是所有GT物体，也不是所有物体同时动力学成功。空场景或无匹配可模拟物体记0；需同时看覆盖率，例如Opus5.5 low稳定分0.782但覆盖0.131、平均只匹配4.5个可模拟物体。五项等权均值是质量复合分，不是任务通过率；未测关节、变形、材质/灯光参数恢复，也不证明可用机器人仿真。\n组件与行动Hint：以GPT-6 Astra high在同8场景对21个单组件及3种组合做对照，类别为追加计算、多代理组织、纯指令、工具。指令是在测试user prompt后附加工作指南，技能/工具在推理中保留，无权重训练或撤Hint迁移。表4默认Overall0.607/$5.2，通用建模指南0.608/$6.2，逐物体提示0.601/$5.8，逐区域0.589/$5.7，几何→材质→灯光提示0.584/$5.3；不能把所有流程提示都概括为有效。参考几何由输入图的BLASt3R点云/深度提供，而非把激光GT直接交代理；render-check用SAM3及MoGe-3先验；逐物体建模者提高物体匹配和外观，几何检查提高稳定度。作者把组件与同基础代理持续改进1–10轮的累计API成本曲线比较，认为多数组织/指令没有超额性价比；这是一组作者观察曲线，而非严格等总计算预算的随机实验。\n主要结果与代价：参考几何+逐物体建模者+几何检查组合把几何0.451→0.840、物体0.503→0.710、布局0.726→0.814、视觉0.673→0.750、稳定0.683→0.791，Overall0.607→0.781，API价格$5.2→69.2。10轮持续改进0.673/$32.1，best-of-10为0.626/$47.7；组合不能只报提分不报成本。逐物体建模+生成组合0.708/$219.5，明显更贵。表6在同8真实场景Opus5.5 high为默认0.632/$14.1、增强0.761/$80.9；它包含多项工具和组织变化，不能归因于一条Hint或纯模型能力。合成8场景0.756→0.863/$5.6→52.9；Qwen3.8 27B xhigh0.301→0.413/$3.4→14.5，也保留辅助。生成点云或3DGS的非代理参照在几何/外观仍常较高，但没有独立物体/刚体，未定义物体、物理和总分；不应擅补0或统一排名。\nOpus/Fable范围：表3的20场景默认harness中Opus5.5 xhigh为Overall0.699、$46.88、73.0M token、143min；这与表6的8场景Opus high组件实验不是同一行。附表A.7新增三型号仍在20场景默认harness：Fable5.2 xhigh Overall0.755/$75.71，GPT-6.2 Astra max0.791/$14.61，GPT-6.2 Sol max0.747/$2.93。Fable没有对应增强harness、特定Hint教师或撤提示配对实验；价格与思考档不同，不能从排名推出Hint反应。Opus还与GPT-6 Astra high一起作为无工具VLM裁判，须与其被测代理角色区分。\n评测与统计边界：32位人类做715次配对，覆盖20场景和105种配置对中的104种；两VLM双左右顺序共8400次配对并等权拟合Elo。15配置层级相关系数≥0.95，并不是逐任务准确率；人类逐对感知一致约83–86%。受控删/移/变形只展示一真一合成两场景。附A.4.2用默认GPT-6 Astra high在8场景各10次独立run估计方差，Overall单run标准差0.037、8场景均值0.015，20场景0.009由sqrt(8/20)缩放估算；这不是所有增强组件/型号均重复10次，也不是其逐项显著性检验。真实8场景既用于选有效组件也用于报告组合，未展示新的真实场景留出或原可解损伤率。\n成本与开放状态：美元按OpenRouter列价和Codex报告的输入/缓存/输出token计，仅基础模型token，不含BLASt3R、SAM3、MoGe-3、Hunyuan3D等GPU成本；工具等待计墙钟，多代理并行时间只计一次，best-of-N把各run及选择相加。作者项目Code及Arena仍标coming soon；页面GitHub链接是Nerfies网页模板，不是实现仓库。HF卡称20个场景为arena隐藏测试split，公开元数据gated=auto、commit fae5cbbddfe37688e82ad461817d0168be2cb711，列出输入图、cameras及工作区/日志脚本；原始README匿名请求401，公开卡可读，但本站未接受条款或下载文件，也未确认这20个隐藏测试scene与论文实验20场景的对应关系。数据卡明确仅非商业研究/评估、不得训练调参或再分发；不能写代码与完整数据已无条件开放。",
+      "limits": "主榜20场景、组件8场景且每配置每场景一次，无时间/token上限；分数非成功率，API成本不含工具GPU。推理保留辅助，Fable未做组件对照；代码待发、数据受限，未复现。",
+      "method": [
+        "取20个真实室内场景，输入稀疏实拍图和真值相机；代理用Blender Python交具名、分组的可编辑场景。",
+        "按几何、物体匹配、布局、视觉和物理稳定五维评分；用留出视角及人类/VLM配对判断核验感知指标。",
+        "固定Astra high在其中8场景逐项加入21种计算、组织、指令和工具组件，与持续改进的成本曲线对照。",
+        "组合参考几何、逐物体建模与几何检查，并在Opus、Qwen及合成/不同视图条件重测；所有辅助在测试保留。"
+      ],
+      "inspirations": [
+        "测试工作流Hint时加入“继续改进同等成本”基线，单列纯指令、额外工具、多代理与组合，避免把全部收益归给提示。",
+        "同时记录物体覆盖、几何误差、渲染质量和已匹配物体的稳定率；稳定分高可能只覆盖少量物体。",
+        "Opus与Fable分别做配对带辅助/撤辅助和预算曲线；本文只验证Opus组合，不能由Fable默认榜单外推收益。"
+      ],
+      "reviewedAt": "2026-12-12T12:27:11.167394+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.15179",
+        "https://arxiv.org/html/2612.15179v1",
+        "https://agentreconarena.github.io/paper/",
+        "https://huggingface.co/datasets/lihcxr/AgentReconArena"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.15179",
+      "status": "pending",
+      "checkedAt": "2026-12-12T12:27:13.098033+00:00"
+    }
   }
 ]
