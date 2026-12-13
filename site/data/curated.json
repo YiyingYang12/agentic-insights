@@ -46418,7 +46418,7 @@
       "provider": "幻觉翻译",
       "url": "https://hjfy.top/arxiv/2612.09310",
       "status": "pending",
-      "checkedAt": "2026-12-13T14:05:00.522750+00:00"
+      "checkedAt": "2026-12-13T18:21:42.512Z"
     }
   },
   {
@@ -46492,7 +46492,7 @@
       "provider": "幻觉翻译",
       "url": "https://hjfy.top/arxiv/2612.01081",
       "status": "pending",
-      "checkedAt": "2026-12-13T14:05:00.522750+00:00"
+      "checkedAt": "2026-12-13T18:22:05.389Z"
     }
   },
   {
@@ -46597,7 +46597,306 @@
       "provider": "幻觉翻译",
       "url": "https://hjfy.top/arxiv/2612.14445",
       "status": "pending",
-      "checkedAt": "2026-12-13T14:05:00.522750+00:00"
+      "checkedAt": "2026-12-13T18:22:26.444Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.09708v1",
+    "url": "https://arxiv.org/abs/2612.09708",
+    "id": "paper-zgcm-2612-09708",
+    "title": "ZGCM：删掉采样skill后仍有收益，但工具开销与跨域损伤并存",
+    "summary": "Qwen3.8-27B学带skill成功轨迹，训练/评测移除显式skill；220题金融rubric宏平均48.37→58.15，但工具调用49.36→129.69。联合模型另有终端与金融留出退化。",
+    "insight": "将提示本身、采样选择和权重迁移分开验收；保留原可解题与新救活题，按同题工具/token预算测无skill收益及损伤，别只看目标榜单。",
+    "limits": "目标榜单参与开发；无skill收益伴约2.63倍工具调用，跨域有退化，缺完整总成本/原可解损伤。非on-policy、目标型号未验，未复现。",
+    "dateLabel": "2026-12-06首发v1；本轮30天回看补齐方法解读",
+    "evidence": "已读原始v1方法、实验主表及相关附录；来源核验，不代表实验复现。",
+    "originalTitle": "ZGCM-1.5-27B: A Fully Open Study of the Gains and Limits of Benchmaxxing in Post-Training",
+    "date": "2026-12-06",
+    "checkedAt": "2026-12-13T18:27:55.167609Z",
+    "originalDate": "2026-12-06",
+    "paperOriginalDate": "2026-12-06T13:17:17Z",
+    "firstSeenAt": "2026-12-13T18:28:14.646844+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "skill撤除",
+      "自蒸馏",
+      "教师兼容性",
+      "工具预算",
+      "负迁移"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.09708"
+      },
+      {
+        "label": "arXiv v1全文（方法与实验已读）",
+        "url": "https://arxiv.org/html/2612.09708v1"
+      },
+      {
+        "label": "保留历史来源或本轮核验公开资源",
+        "url": "https://huggingface.co/papers/2612.09708"
+      },
+      {
+        "label": "保留历史来源或本轮核验公开资源",
+        "url": "https://github.com/zgcagi/ZGCM-1.5"
+      },
+      {
+        "label": "保留历史来源或本轮核验公开资源",
+        "url": "https://github.com/zgcagi/ZGCM-1.5/blob/8b2157c025fae70f083f632edfb286cbff1131a1/README.md"
+      },
+      {
+        "label": "保留历史来源或本轮核验公开资源",
+        "url": "https://huggingface.co/zgcagi/ZGCM-1.5-27B"
+      },
+      {
+        "label": "保留历史来源或本轮核验公开资源",
+        "url": "https://huggingface.co/datasets/zgcagi/ZGCM-1.5-Data"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "删采样skill后，220题金融rubric宏平均48.37→58.15；工具调用49.36→129.69，联合模型另有跨域退化。",
+      "motivation": "强教师能做对，不保证学生学得会；流程Hint能救活难题，但删除Hint训练后是否留下可迁移行动能力、是否付出冗长执行代价，需要分别验证。",
+      "novelty": "作者主张：技能辅助轨迹可内化为无需skill的学生能力。本站判断：价值在删提示后的行动证据与成本/损伤并列，仍缺等预算、同题分层的因果拆解。",
+      "evidenceScope": "已读arXiv v1主文2–6、表1–8及附9.5/9.11/9.12的任务构造、去重与导出细节；另读当前作者仓库和固定README、HF模型/数据元数据。首发2026-12-06T13:17:17Z，当前只有v1；本轮补读旧队列，不把12月9日HF收录当首发。基座、各领域SFT和最终联合SFT均从原Qwen3.8-27B开始；领域迭代累积数据后重训，不是每轮权重连续叠加。普通教师按数据集选DeepSeek-V4.1-Flash或Qwen3.8-Max；skill辅助教师主要Qwen3.8-Flash；自蒸馏用基座Qwen3.8-27B，扩池时部分轨迹来自早先SFT checkpoint。SkillOpt-Lite先优化三epoch后冻结procedural skill，追加到rollout prompt；学生SFT输入和评测均移除显式skill。行为轨迹来自带skill教师/基座或历史checkpoint，经接受筛选；删文字不会消除条件分布偏移，不是当前无Hint学生重采的on-policy训练，也未定义为在线奖励优化RFT。\n公开benchmark失败驱动新任务/环境构造；构造者可看参考答案、测试与失败分析，采样solver不能读参考解、隐藏测试或评分证据包。新材料经文本/文件/结构重叠检查，仍保留题族与工作流，目标榜单反复参与开发，不是完全未见领域留出。工作区导出按实际上下文删skill，并mask直接引用skill的assistant轮，其他assistant内容监督，system/user/tool作上下文；压缩后按实际边界切段，超过53,248token整段丢弃，未全面重写后续推理。Toolathlon附录主数据分支使用Qwen3.8-Max，应与主文单独自蒸馏pilot区分。\nFrontierFinance技能教师产生425条合成rollout，407条通过结构校验且Terra/V5 R_all>40%，并非407条全项成功。220个原benchmark评价题按题宏平均rubric通过比例，无回答计0，R_all不是整题通过率。无skill基座48.37/56.38，普通教师蒸馏54.59/61.43，skill辅助蒸馏后无skill58.15/64.72（R_all/R_must-have），相对基座+9.78/+8.34百分点。基座直接带skill51.39/59.65，Qwen3.8-Flash带skill64.08/71.73。学生微调前后同评价题平均工具调用49.36→129.69，约2.63倍；缺完整构造、skill搜索、拒样总成本和严格等总token训练对照，不能把得分增益说成免费或等预算。\nWorkspace-Bench-Lite是单独早期pilot：36个新任务117条成功训练轨迹（103带skill、14不带），另6条验证；100评价题做4次配对，无skill成功率14.00→16.50%，rubric55.77→60.28，后者差4.51百分点，95%区间[1.60,7.64]。带最佳skill基座20.00/66.66是另列参考，未证明学生达到它。Toolathlon用六个skill版本池，混合以前可解与失败题族的新变体成功轨迹；100多条近1:1的初始池最佳run69.4，扩到300多条并混入早先SFT checkpoint数据后70.3，对照无skill基座65.7、最佳skill基座70.3。严格配方以前可解指三次基座均成功，其他配方只用单次成功集；初始挑最佳run，扩池方差未完整量化。未给原可解/新可解逐题损伤，平衡混合不能代替无遗忘证据。\n最终23,996为训练窗口而非独立任务，481.98M监督token、1.08B全部token；一般数据占窗口64.0%、监督token27.2%。最终冻结视觉encoder和merger、262,144上下文、64GPU FP8三epoch。基础设施固定数据混合/监督mask/批成员，40h58m→12h41m的3.23倍仅训练段，不含任务构造、采样、搜索。MXFP4的3.16倍是两GPU各一个低精度副本对跨两GPU BF16单副本、96并发128输入/256输出合成请求，不是整任务端到端速度。\n最终模型16目标设置均优于基座，但受控留出TerminalWorld51.03→46.04、BankerTool20→16退化；OfficeQA-Pro V2 33.33→43.33、ALE pass17.14→21.50提高。HLE/SWE-Pro仅固定216/110题。APEX领域专家在1.0相对基座Mean/Pass@1为+5.73/+4.10，在1.1为−12.87/−9.58；版本间任务/评估规格有变，不能跨版本直接减绝对分数，也不单凭此确证rubric过拟合。外部GLM/Kimi分数harness/预算/题集不同，不作统一排名。作者从执行轨迹观察重复工具、长思考及上下文耗尽，这不是CoT表面分数或单一因果消融。没有Opus5.5/Fable5.2直接Hint实验。\n当前GitHub及固定README列fp8-training等源码；HF元数据列11个模型safetensors分片及各任务jsonl.gz/资产且非gated。核列表/说明不等于逐文件下载或复现完整pipeline。GitHub API首次403后未重试该接口，改核公开仓库原页；未下载权重/大数据包、安装、训练或执行。",
+      "limits": "目标榜单参与开发；无skill收益伴约2.63倍工具调用，跨域有退化，缺完整总成本/原可解损伤。非on-policy、目标型号未验，未复现。",
+      "method": [
+        "用公开任务失败构造新材料与可执行变体，经重叠检查后采样；构造者可看参考，solver不看参考解或隐藏评估包。",
+        "按题族或多个版本给教师/基座加procedural skill，筛选合格轨迹；删显式skill，工作区还mask直接引用它的assistant轮。",
+        "从原Qwen3.8-27B做SFT；混合已可解与skill救活题族轨迹，累积领域数据后再与一般数据联合训练。",
+        "无额外skill评测原benchmark与留出集，同时检查rubric、整题成功、工具调用及评估器更新后的退化。"
+      ],
+      "inspirations": [
+        "对同题比较带skill采样、删skill SFT与重新无skill采样；固定成功轨迹数和总生成token，区分提示、筛选和训练收益。",
+        "保留原可解/新救活题分层与更新后的评估器；同时记工具调用、未交付和上下文耗尽，不用混合比例代替无遗忘证据。"
+      ],
+      "reviewedAt": "2026-12-13T18:27:55.167609Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.09708",
+        "https://arxiv.org/html/2612.09708v1",
+        "https://huggingface.co/papers/2612.09708",
+        "https://github.com/zgcagi/ZGCM-1.5",
+        "https://github.com/zgcagi/ZGCM-1.5/blob/8b2157c025fae70f083f632edfb286cbff1131a1/README.md",
+        "https://huggingface.co/zgcagi/ZGCM-1.5-27B",
+        "https://huggingface.co/datasets/zgcagi/ZGCM-1.5-Data"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.09708",
+      "status": "pending",
+      "checkedAt": "2026-12-13T18:24:46.352Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.03077v1",
+    "url": "https://arxiv.org/abs/2612.03077",
+    "id": "paper-compact-planner-opd-2612-03077",
+    "title": "Compact Planner OPD：在学生走到的状态上指导，部署撤教师但保留记忆",
+    "summary": "冻结教师在学生当前观察/动作prefix上给分布监督。4B在Pro800次成功率57.375→65.125%，Plus700例55.14→59.57%；部署不调教师，但仍用目标benchmark专用memory。",
+    "insight": "将教师指导对齐到学生实际进入的失败状态，而不是只模仿教师成功路径；另做统一解码和memory构造留出的对照，才能分离训练收益与辅助资产。",
+    "limits": "仅仿真且评测保留专用memory；SFT/OPD训练量、更新模块和解码惩罚不同，部分条件退化。3.15倍是请求重放；无原可解分层，未复现。",
+    "dateLabel": "2026-12-02首发v1；本轮30天回看补齐方法解读",
+    "evidence": "已读原始v1方法、实验主表及相关附录；来源核验，不代表实验复现。",
+    "originalTitle": "On-Policy Distillation for Compact VLM Planners in Physical Harnesses",
+    "date": "2026-12-02",
+    "checkedAt": "2026-12-13T18:27:55.167609Z",
+    "originalDate": "2026-12-02",
+    "paperOriginalDate": "2026-12-02T03:33:02Z",
+    "firstSeenAt": "2026-12-13T18:28:14.646844+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "OPD",
+      "闭环行动",
+      "机器人规划",
+      "部署记忆",
+      "预算边界"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.03077"
+      },
+      {
+        "label": "arXiv v1全文（方法与实验已读）",
+        "url": "https://arxiv.org/html/2612.03077v1"
+      },
+      {
+        "label": "保留历史来源或本轮核验公开资源",
+        "url": "https://arxiv.org/abs/2612.03077v1"
+      },
+      {
+        "label": "保留历史来源或本轮核验公开资源",
+        "url": "https://github.com/LilRodriguez/opd4phyAgent"
+      },
+      {
+        "label": "保留历史来源或本轮核验公开资源",
+        "url": "https://github.com/LilRodriguez/opd4phyAgent/blob/390550044be115292b72d67cd7d30ca4e4e8db6d/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "4B在Pro800次成功率57.375→65.125%，Plus700例55.14→59.57%；推理撤教师，却保留benchmark专用memory。",
+      "motivation": "只学教师成功路径，会漏掉学生错误动作引出的新状态；让教师在学生当前观察和回复prefix上指导，可能更贴近实际闭环失误。",
+      "novelty": "作者主张：让蒸馏覆盖学生诱导的视觉状态与文本prefix。本站判断：是闭环行动指导线索；保留memory、异解码和异更新量限制了纯训练因果解释。",
+      "evidenceScope": "已读arXiv v1主文3–5、表1–5与附A记号/交互层级，当前HTML只有附A；本轮核abs、GitHub和固定README。首发2026-12-02T03:33:02Z、当前v1，30天回看补读。主要Qwen3.6-27B教师→Qwen3.5-4B学生，扩展Qwen3.8-27B→Qwen3.5-9B，分开比较，不从9B初始较低推参数因果。执行器固定为πRLinf的pi05_libero130_fullshot（π0.5基础）及感知/运动/记忆tools，只训练planner，不是真机或底层VLA动作训练。\nSFT来自成功教师交互，仅当前response（含analysis/tool-call）计loss，历史/图像/tool返回mask。OPD在固定harness/执行器/训练memory下，用当前θ_k学生每批采64完整episodes，成败及有response的长度截尾均留。冻结教师只读同一图像、反馈、检索文本和学生prefix给next-token分布，不额外检索/执行，无未来参考答案。失败学生token用于构造prefix而非正确标签；每生成token只在原位置监督一次，不因重用历史再计loss。按response-token平均，无成功加权或任务reward。on-policy限于每批采样时θ_k及实际带memory、温度/过滤条件诱导的状态和文本分布，不是无任何上下文辅助的原问题分布；每批targets/prefix固定、更新一次后新采样。\n式1是top32截断forward-KL代理：teacher/student先全词表归一化，loss温度1.0/.7、log-prob地板−50，top32不重归一；部分和可负，逐token裁到[0,10]。梯度仅student。SFT冻结视觉encoder而更新merger/LM，OPD三者全更新，存在可训练模块差别。\n原LIBERO130（90+40），初态0–39训练、40–49验证；prompt/超参/checkpoint均用原LIBERO验证选，同一checkpoint用于Pro/Plus。SFT baseline400步；OPD是200步SFT+50步OPD即3200新episodes，非同训练token/总GPU预算。SFT批64 target turns、OPD批64 episodes分母不同。SFT AdamW lr1e−5、626步cosine调度中取200/400，OPD lr1e−6、wd.01。采样温度.7/top-p.8/top-k20、engine seed42、thinking=false；关闭专门thinking模式不表示输出analysis被mask。初始prompt32768、后续episode流95000包含masked上下文/图片/tool，context127769；95000不是每次response输出cap。\n推理不调用教师，却继续检索显式memory，不能写完全撤Hint/撤教师信息。训练memory由教师在原训练rollout预先建，SFT/OPD/验证共享只读。Pro共享RPent官方GPT-5.5生成memory；Plus共享Qwen3.6-27B在Plus场景先行rollout建立的专用memory。Plus场景未进权重训练/checkpoint选择，却进memory，因此非严格零接触目标场景迁移。正式评价memory固定；teacher-free与memory-free必须分开。没有Opus5.5/Fable5.2直接Hint实验；外部HarnessVLA榜单的Opus4.7/GPT5.5不能映射目标型号。\nPro80 Task/Swap配置×10初态/seed=800episodes，每格100；4B SFT459/800=57.375→OPD521/800=65.125，+7.75百分点。Plus只是CaPtain固定700case（7扰动×4套×25），初态0、seed11，每例一次；4B386/700=55.14→417/700=59.57，+4.43百分点，成功取环境完成信号。4B Plus Language64→63、Layout61→58退化；9B Pro Spatial Swap82→80、Object Task94→93也退。9B整体Pro65.1→68.6、Plus65.71→68.71。未给原可解题逐例损伤或独立多训练seed置信区间。每episode100planner轮/7200秒，每response32768输出token，禁reset；planner轮不是底层机器人动作步。OPD presence penalty在Pro1.1/Plus1.3，而SFT/initial默认0，是异解码比较。\n输出成本含失败/超时，Pro仅seed2的80次：SFT42.76→38.85轮、12.736k→9.682k输出（−9.1%/−24.0%）。Plus全700次20.882k→12.285k（−41.2%），轮42.98→42.86几乎不变，response485.90→286.64变短，不能称少四成工具交互。Plus不含基础设施retry；9条取消teacher请求无token记录，所以teacher总输出为下界。速度是32个相同Pro多模态请求、2×A800/TP2/并发8、无prefix cache重放：4B94.68token/s对27B30.02即3.15倍，含队列/prefill但排除环境、加载和warmup；不是OPD相对SFT的端到端加速。\n当前GitHub已有在线交互、simulator桥、top-k梯度patch等核心实现，不能沿用摘要代码待发。固定README明确非完整实验包：无训练日志、数据manifest、memory语料、权重和原实验配置，未声称端到端重跑。本轮仅核README和列表，未装依赖/跑仿真，不能由公开代码推定复现。",
+      "limits": "仅仿真且评测保留专用memory；SFT/OPD训练量、更新模块和解码惩罚不同，部分条件退化。3.15倍是请求重放；无原可解分层，未复现。",
+      "method": [
+        "先用成功教师轨迹SFT；固定物理执行器、工具和训练memory，当前学生每批自走64个episodes，成败都保留。",
+        "冻结教师读取完全相同图像、工具反馈、记忆与学生prefix，给next-token分布；不另执行，不把失败token当正确答案。",
+        "在教师top32候选做裁剪的forward-KL代理，每批更新一次后重新采样；只监督当前生成的analysis与tool-call tokens。",
+        "部署不调用教师但继续检索memory；在800次Pro与700例Plus评测环境成功、轮数/token，并单测32请求推理速度。"
+      ],
+      "inspirations": [
+        "按相同初态配对比较教师成功轨迹和学生失败状态监督，固定memory、解码、更新模块及总token，同时统计原可解任务损伤。",
+        "分开验教师撤除与memory撤除：用未接触目标场景的训练memory做留出，再记录规划轮、真实执行步、输出token和总时延。"
+      ],
+      "reviewedAt": "2026-12-13T18:27:55.167609Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.03077",
+        "https://arxiv.org/html/2612.03077v1",
+        "https://arxiv.org/abs/2612.03077v1",
+        "https://github.com/LilRodriguez/opd4phyAgent",
+        "https://github.com/LilRodriguez/opd4phyAgent/blob/390550044be115292b72d67cd7d30ca4e4e8db6d/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.03077",
+      "status": "pending",
+      "checkedAt": "2026-12-13T18:25:05.430Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.38648",
+    "url": "https://arxiv.org/abs/2611.38648",
+    "id": "paper-evoskill3d-2611-38648",
+    "title": "EvoSkill3D：把3D返工经验变成可检索行动skill，迁移与组合并非总获益",
+    "summary": "11月28日首发、12月1日v2的补读：100个训练资产提炼行动skill，900个留出资产按技能访问条件测迁移与组合。Codex几何改善，DeepSeek组合退化；测试仍带技能，非撤Hint迁移。",
+    "insight": "用同一留出任务分别开放、屏蔽对应技能树，可以检查指导的复用范围；还要核共享工具是否保留同类做法，把有效样本几何质量、执行失败和原可解任务损伤分开报告。",
+    "limits": "固定权重、测试仍带技能；禁本类树不等于未学本类技能。质量仅配对有效任务，DeepSeek组合退化；现行代码预算与论文不同，缺全流程成本/多seed及撤Hint迁移，未复现。",
+    "dateLabel": "2026-11-28首发；2026-12-01 v2；本轮补读",
+    "evidence": "已读v2主方法、主表2–5与指标/协议/技能结果/成本附录；核固定源码文档与HF划分，来源核验非运行复现。",
+    "originalTitle": "EvoSkill3D: Benchmarking Skill-Centric Recursive Self-Improvement in 3D Coding Agents",
+    "date": "2026-11-28",
+    "checkedAt": "2026-12-13T18:27:12.357997Z",
+    "originalDate": "2026-11-28",
+    "paperOriginalDate": "2026-11-28T08:43:29Z",
+    "paperUpdatedAt": "2026-12-01T12:37:40Z",
+    "updatedAt": "2026-12-01T12:37:40Z",
+    "firstSeenAt": "2026-12-01T04:00:01Z",
+    "lastSeenAt": "2026-12-13T16:00:00Z",
+    "tags": [
+      "Agent skills",
+      "Hint",
+      "Blender",
+      "Skill transfer",
+      "Recursive self-improvement"
+    ],
+    "authors": [
+      "Bolong Feng",
+      "Tianyu He",
+      "Pengfei Zhou",
+      "Zeyu Liang",
+      "Wenbo Yuan",
+      "Yihan Ma",
+      "Guanfei Duan",
+      "Kaixing Li",
+      "Ruizhi Qiu",
+      "Dakai Wang",
+      "Yuanfan Yang",
+      "Wei Wang",
+      "Wangbo Zhao"
+    ],
+    "topics": [
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原文与版本史",
+        "url": "https://arxiv.org/abs/2611.38648"
+      },
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2611.38648v1"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2611.38648v2"
+      },
+      {
+        "label": "v2全文与附录",
+        "url": "https://arxiv.org/html/2611.38648v2"
+      },
+      {
+        "label": "作者代码仓库",
+        "url": "https://github.com/Fabulous1496/EvoSkill3D"
+      },
+      {
+        "label": "固定提交README",
+        "url": "https://github.com/Fabulous1496/EvoSkill3D/blob/b83de97a598d4e1cddec60caa596d7c4e67e4f2e/README.md"
+      },
+      {
+        "label": "固定提交RSI协议（与论文预算有差异）",
+        "url": "https://github.com/Fabulous1496/EvoSkill3D/blob/b83de97a598d4e1cddec60caa596d7c4e67e4f2e/docs/rsi.md"
+      },
+      {
+        "label": "公开数据集及划分",
+        "url": "https://huggingface.co/datasets/Fabulous1496/EvoSkill3D-Bench"
+      },
+      {
+        "label": "固定版本数据卡",
+        "url": "https://huggingface.co/datasets/Fabulous1496/EvoSkill3D-Bench/raw/aa56752f2e52ead615351cc502e9950d0af4ba57/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "EvoSkill3D从100个3D任务提炼行动skill，再在900个留出任务测复用；Codex几何改善，DeepSeek组合退化，测试仍保留技能。",
+      "motivation": "单题反复返工变好，不等于学到可跨题复用的做法；需要把同类技能、跨类复用和复杂组合分开检验，并识别局部几何失败。",
+      "novelty": "作者主张：用结构化技能记忆与三种访问协议研究3D递归改进。本站判断：价值在可审查的行动经验与负迁移；关某棵树不等于撤所有Hint或严格未学该技能。",
+      "evidenceScope": "实际阅读范围：arXiv v2主文§3–4、主表2–5，附录A.1/A.3–A.5的任务、指标、资源和人评协议，B/C的模型集成、技能更新与检索，E的统计口径，F各技能RSI表10–15及G token表16；另读固定提交README、RSI文档与公开数据卡/划分索引。v1首发2026-11-28 08:43:29 UTC，v2修订2026-12-01 12:37:40 UTC；本轮为30天窗口内已有摘要队列的完整补读，不是最近7天新发表。verified表示来源核验，不是实验复现。\n\n任务与可编辑产物：1,000个资产重建任务、7,700张校准RGB图（每资产2–20张），涵盖五类基础建模技能和Hard组合任务。代理看到图像、相机与标准指令，生成完整Blender Python；独立执行器保存prediction.blend，使用程序化/内置材质，在第1帧构建静态场景。因此有可执行代码及原生可编辑场景证据，归code2-3d；没有时间线或动画编辑实验，不归code2video/code2motion。几何成功不等于编辑后正确性，论文未给自然语言后续编辑的成功率。生成代理不接触GT、资产名、来源元数据或人工技能标签。生成环境没有Blender运行时；提交后才由独立执行器运行，因此训练反馈循环与测试代理自己反复渲染不同。\n\n划分与信息条件：100训练任务为每类20，900留出含S1–S5的768题和132 Hard。Acquire/Transfer在同一768题分别只开放本类Tree、关闭本类Tree而开放其余四棵；Composition在132 Hard开放全部Tree，合计1,668次协议运行覆盖900唯一任务，不是1,668道独立题。冻结HF索引实际为100/900，ID与family标签交集均为0，且与固定仓库配置ID一致；未下载资产，未独立做网格近重复、语义题族或预训练污染检查。训练所有五类均可向任意Tree及共享工具写入；Transfer关本类树不是从未见过本类训练任务，也不能排除相关做法存在其它树/共享工具。检索ID仅证明选中，实际使用须看代码或轨迹。\n\n机制：固定模型参数，以Actor—Evaluator—Evolver组织20批×5题。训练Evolver先按公开观察检索，Actor生成程序，Evaluator用确定性Blender/数值计算给六全局指标、局部表面/细节分、空间位置及渲染预览；这些训练期GT派生数值与区域坐标是额外指导信息。Evolver查看代码、日志、参考/预测预览并发返工指令；论文每批每轮最多选2题、每题至多3次计分尝试，报告最后一次而非最好一次。技能包含适用条件、反例、可执行代码、依赖与训练证据；Library、五棵Tree、关联Graph与代码依赖DAG分开。更新要过结构、Python语法、依赖和证据/容量检查，低分并不自动否决，未设置留出质量通过门槛。Graph关联可以是content_prior，不能当成组合收益实测。\n\n测试时冻结库与工具，Actor仍用原生工具循环检索技能；无单独测试Evolver、不自动扩Graph邻居，也不给测试评分或允许提交后返工/记忆更新。论文写检索与代码共享5个正常模型请求、最多3次错误重试；它限制请求数，不等于token、工具计算或离线建库成本相等。这里测的是保留技能的固定权重推理系统，不是学生删除Hint后的权重迁移。RSI实验只有Codex+GPT-6 Astra与DeepSeek Harness+DeepSeek V4.1 Flash；Opus5.5/Claude Code和Fable5.1出现在基础模型对照，未做其RSI、教师Hint或Fable5.2实验。\n\n指标与分母：主榜16配置及reasoning扩展共26配置在1,000任务比较；执行率分母是所有尝试，质量仅均值有限且适用的结果，失败不记作质量0。F1是预测/GT双向面积匹配在GT包围盒对角线1%阈值的调和均值，非任务成功率；只平移中心对齐，不优化旋转或尺度。Detail组合尖边和曲率覆盖，Local-F1用更小的区域阈值，局部分低不能仅归因模型而忽略阈值更严格。RSI表4/F仅使用双方都有有效结果的配对题，各指标有效配对数可不同，按有效计数汇总；没有提供统一端到端成功增益，也不能拿主榜全样本均值直接倒算每个RSI基线。\n\n结果与负例：Codex的Acquire F1=73.84、相对无RSI+4.29%，Transfer=73.82/+4.73%；Composition F1=64.43/+10.36%、Detail=33.84/+15.31%、Local-Detail=12.13/+23.89%。这些加号是相对百分比，不是百分点。DeepSeek Composition F1=41.65/相对-1.12%、Detail=17.80/-0.76%，S5 Transfer F1相对-2.21%、Local-F1 -10.44%，不能声称跨任务与技能组合全都改善。主榜高代码执行率也不保证几何好：GPT-6.1 Sol执行95.7%，全局F1/Detail68.8/39.9，局部36.0/18.0；Claude Code+Opus5.5局部Detail19.1仍低。未见多次独立RSI训练seed或这些收益的显著性区间；没有Library/Tree/Graph逐一等预算消融，不能归因某种存储结构。\n\n人评与成本：50题×5候选由6人各评全部题，共300次排序任务；不是全1,000题人评。人评与F1/Detail/nCD/DINOv2的逐题Spearman宏平均为0.651/0.594/0.683/0.706，审阅者一致性Kendall W均值0.560，95%CI0.515–0.604。执行器限1,800秒、32GiB；固定相机渲染上限14,400秒，总评估上限21,600秒，均是上限不是实测平均耗时。成本图以F1/Detail/Uni3D/DINOv2四项等权均值作质量；附G token只计最终成功建模尝试正常请求中记录完整的重建，输入含缓存、输出含reasoning。Codex67.121k对直接Astra13.826k约4.9倍而质量仅约+0.7点，不能外推为全流程成本倍率；未完整计RSI Evolver/建库、失败请求和渲染/几何评估总账。\n\n开放性与协议差异：作者仓库当前固定b83de97a598d4e1cddec60caa596d7c4e67e4f2e包含src/scripts/tests，README说明源码/例配置公开，学习后Library、结果/日志及encoder权重为另备运行输入。HF公开非gated，固定aa56752f2e52ead615351cc502e9950d0af4ba57列11个约11GB压缩包、100/900索引、逐资产许可与GT描述；仅核元数据/卡片与索引，未下载压缩包、安装或运行。GT虽公开分发，协议要求隔离到private区域而不进入模型上下文。当前docs/rsi.md与论文v2预算不完全一致：Codex测试8正常请求+2重试（论文5+3），训练Evolver每session最多24正常请求、最多6个session且可选5题返工（论文每角色5请求、每轮至多2题）；DeepSeek文档仍测试5+3、首轮最多2返工。当前README还允许Codex/Claude配置请求上限，故不能把现行默认仓库视作原表严格复现配置。这是已读文字差异，未运行验证实现是否一致。",
+      "limits": "固定权重、测试仍带技能；禁本类树不等于未学本类技能。质量仅配对有效任务，DeepSeek组合退化；现行代码预算与论文不同，缺全流程成本/多seed及撤Hint迁移，未复现。",
+      "method": [
+        "构造1000个多视角重建任务；100训练、900留出。代理输出Blender Python与原生场景，GT仅供独立执行评分。",
+        "固定模型权重，按5题一批运行Actor—Evaluator—Evolver；用GT派生几何/区域反馈指导返工，每题最多3次，取最后一次。",
+        "把方法、适用条件、反例、代码依赖与证据写入Library和技能树，Graph关联另存；更新过结构与语法检查，不以高分自动验收。",
+        "冻结记忆，在同768题只开本类树或关本类树，在132复杂题开放全库；测试仍检索skill，隐藏评分且提交后不返工。",
+        "比较Codex/Astra与DeepSeek的无RSI系统；质量只计双方有效配对题，并分别看执行、全局/局部几何、语义和组合退化。"
+      ],
+      "inspirations": [
+        "把Hint存成做法、适用条件、反例和可执行检查，保留失败证据；比较同类、跨类、全库与错配访问，记录具体哪些行动被采用。",
+        "固定同一留出题并单列原可解损伤、执行失败和几何质量；测试撤全部skill/工具的迁移，并把建库、重试及渲染计入预算。"
+      ],
+      "reviewedAt": "2026-12-13T18:27:12.357997Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.38648",
+        "https://arxiv.org/html/2611.38648v2",
+        "https://github.com/Fabulous1496/EvoSkill3D",
+        "https://github.com/Fabulous1496/EvoSkill3D/blob/b83de97a598d4e1cddec60caa596d7c4e67e4f2e/README.md",
+        "https://github.com/Fabulous1496/EvoSkill3D/blob/b83de97a598d4e1cddec60caa596d7c4e67e4f2e/docs/rsi.md",
+        "https://huggingface.co/datasets/Fabulous1496/EvoSkill3D-Bench",
+        "https://huggingface.co/datasets/Fabulous1496/EvoSkill3D-Bench/raw/aa56752f2e52ead615351cc502e9950d0af4ba57/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.38648",
+      "status": "pending",
+      "checkedAt": "2026-12-13T18:25:24.521Z"
     }
   }
 ]
