@@ -45783,5 +45783,263 @@
       "status": "pending",
       "checkedAt": "2026-12-12T18:28:58.461483+00:00"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/pdf/2612.17067v1",
+    "url": "https://arxiv.org/abs/2612.17067",
+    "id": "paper-cg-lateral-2612-17067",
+    "title": "CG-Lateral：侧向提示的等预算负结果，区分并行编排与Hint贡献",
+    "summary": "两波并行解题结合共识与反例审计；开源模型上静态侧向提示未显著获益，严格预算未复现名义预算的准确率优势。28个前沿数学案例是观察性精选，不是提示成功率。",
+    "insight": "先固定同题、角色数、预算和门控，再单独比较提示；把停滞后救回、原可解回退和实际token/延迟一起记录，避免把并行编排的收益归给Hint。",
+    "limits": "无训练后撤Hint迁移；受控v2.2与推荐停滞门控版不同。等cap差异不显著不等于等效，案例无完整分母和成本；目标型号未直接验证，未复现。",
+    "dateLabel": "2026-12-10首发v1；本轮补齐方法解读",
+    "evidence": "已读v1方法、主实验与关键附录；公开来源核验，未复现。",
+    "originalTitle": "Consensus-Gated Lateral Prompting for Mathematical Discovery",
+    "date": "2026-12-10",
+    "checkedAt": "2026-12-13T00:25:01.125087Z",
+    "originalDate": "2026-12-10",
+    "paperOriginalDate": "2026-12-10T16:43:56Z",
+    "paperUpdatedAt": "2026-12-10T16:43:56Z",
+    "updatedAt": "2026-12-10T16:43:56Z",
+    "firstSeenAt": "2026-12-11T10:00:01Z",
+    "lastSeenAt": "2026-12-12T22:00:01Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "验证",
+      "干预损伤",
+      "推理期辅助",
+      "多Agent",
+      "等预算负结果"
+    ],
+    "authors": [
+      "Matteo Fischetti"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.17067"
+      },
+      {
+        "label": "arXiv v1全文",
+        "url": "https://arxiv.org/pdf/2612.17067v1"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.17067v1"
+      },
+      {
+        "label": "作者公开代码仓库（未运行）",
+        "url": "https://github.com/mfischetti-arch/cg-lateral"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "静态侧向提示在受控实验中未显著增益；严格预算未复现宽松预算优势，提醒把Hint贡献和并行编排分开。",
+      "motivation": "多Agent一致可能只是共同陷入错误思路；增加侧向提示后变好，也可能来自更多并行尝试或验证预算。",
+      "novelty": "作者主张：验证编排与侧向提示应拆开，后者或受能力阈值限制。本站判断：负对照扎实暴露归因风险，能力阈值仍是事后假说。",
+      "evidenceScope": "实读原arXiv v1 PDF主文§2–7、表2及附A案例范围、附B表5–12、附C运行配置和附D协议；HTML入口HTTP404后改读公开PDF34页。首发2026-12-10T16:43:56Z，当前仅v1；本轮补读旧队列，不把检索时间当新发表。已核作者GitHub项目页可访问，未执行代码、复现数字或逐点测量图形。verified仅指公开来源核验。\n方法和信息位置：这是冻结模型的推理编排，没有教师→学生权重训练、RFT或撤Hint后留出迁移。有限预算版第一波4个独立解题角色；按答案共识/公开代码测试分强、中、分歧三档，调用新上下文反例审计或盲化Falsifier+Judge。不能确定才进入第二波4角色，利用失败报告、概念禁词、隐喻种子、反证或匿名思路重组；合并两波候选后再次审计。算法理论最多11个角色调用，实验配置12是1调用安全余量；并非无限多轮纠错。数学隔离依据模型报告的反例，部分用Python验证；代码公开测试是可执行依据，未保证所有模型反例真实。强共识早停须无反例，hardened版还须JSON可解析；反例全部失败时仍可能回退到已被反驳候选。\n受控实验用Qwen/Qwen3.5-9B（c2022362、bfloat16）及Qwen/Qwen3-32B-FP8（aa55da1e、e4m3 FP8）；模型和采样条件固定，行动来自带各角色提示的条件策略，不是原题无提示分布。控制版v2.2在第一波无条件插入Blind-PO：从固定12词和4种结构视角按problem ID的SHA256取隐喻，与题目文本无关；CG-Direct把侧向角色包替换为直接解题/带失败报告的重新尝试，故消融是整组角色和提示，不是仅删除一句Hint。开题研究版才在停滞时由agent自产纯隐喻、日志异常线索或反向命题，并关闭浅层共识早停，采用累积证据账本、跨模型独立双审、精确算术和Lean核验。附D推荐的v2.5–v2.6停滞类型/进展门控并未接受主表开源模型受控测试，不能把v2.2负结果直接推成动态停滞提示无效。\n分母与反向结果：Block1每方法280次评估（9B数学80、确认60、代码60，32B数学80）采用名义320k预算；CG-Direct 131/280=46.8%，CG-Lateral 127/280=45.4%。名义cap存在42/35/6/4次超支，最大431852 token；重复题去重和问题聚类后分母另报，不能视280题全独立。9B的140次角色消融中，侧向提示相对CG-Direct为−1.43百分点，95%CI[−7.9,+5.0]、p=.8318；代码下降6.7百分点、32B数学下降5.0百分点。区间不窄，不显著不等于两者等效，也不是原本可解题的因果损伤率。3宽到4宽架构对照同时改变门控/仲裁，不能只归因其中一个部件。\nBlock2共2560个各臂运行记录（并非每方法2560）：1960个匹配160k/320k硬cap运行，加600个预设60题前瞻集的双模型运行；早停隔离另共用Wave1轨迹。160k有1次525 token微超支，320k无超支。CG-Direct对Maj@8的池化准确率差分别+2.1/+0.7百分点，p=.6636/1；对预设Wave44-Simple等多比较未显著。前瞻60题9B为47/60与CG-Lateral46/60，32B相反46/60与47/60；竞赛2025题可能在预训练中出现。换cap也换随机seed和hardened门控，不能把Block1→2变化全部归为预算修正。每设置单seed，配对McNemar及Holm是题目层比较，不是多seed稳定性证据。共用Wave1早停对CG-Direct省13.8%总token并避免2个代码二波回退，但未系统分层报告所有原可解题损伤。\n资源：四并行worker相对顺序Adaptive-Consistency快1.5–2.1倍，却在全部对照cell慢于无审计的Maj@8和Wave44-Simple。前瞻9B中CG-Direct平均188.5k token、599.5秒solver wall、1582秒累积LLM API；顺序一致性150.9k token、1075秒wall、1525秒API。因此低延迟不是低总计算或等实际token消费，硬cap相同也不等实际消费。1个RTX PRO6000 Blackwell分片、prefix cache和受限Python环境是原实验条件。\n前沿模型28个归档案例为精选存在性案例：13闭合实例、15受限子例；8完整形式化、18证书核心、2外部DRAT的公理接口，不能称28个广义猜想全文已证。弃掉的未归档目标分母未知，另10篇归档因旧结论/范围等排除；PO作用10/28是作者日志归因，非随机消融。活跃时长中位3.8小时排除长闲置，token/美元与完整原始轨迹不齐。Gemini/Claude/GPT前沿案例仅披露模型家族及高/最高推理配置，不能猜精确型号；另有Haiku5.5/Sonnet5.5和GPT-6.1-sol的有限预算失败诊断，并非Opus5.5/Fable5.2证据。能力阈值解释为作者事后假说，未证实。",
+      "limits": "无训练后撤Hint迁移；受控v2.2与推荐停滞门控版不同。等cap差异不显著不等于等效，案例无完整分母和成本；目标型号未直接验证，未复现。",
+      "method": [
+        "先并行4个解题角色，按答案共识或公开测试分档，交新上下文反例审计或盲化裁判。",
+        "未通过才进入第二波：利用失败报告、概念禁词、隐喻或反向推导，再跨波汇总与审计。",
+        "用CG-Direct替换整组侧向角色；分别比较名义预算、160k/320k硬cap和前瞻60题。",
+        "开放数学案例另用证据账本、跨模型双审与Lean；提示一直用于推理，不训练无Hint学生。"
+      ],
+      "inspirations": [
+        "保留同一首波轨迹，随机决定是否介入Hint；分别统计失败救回、成功回退和裁判误判。",
+        "把静态/停滞触发Hint、角色数、门控做因子消融；同时限制总token并报告实际消耗和并行延迟。"
+      ],
+      "reviewedAt": "2026-12-13T00:25:01.125087Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.17067",
+        "https://arxiv.org/pdf/2612.17067v1",
+        "https://github.com/mfischetti-arch/cg-lateral"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.17067",
+      "status": "pending",
+      "checkedAt": "2026-12-13T00:22:30.454Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.11172v1",
+    "url": "https://arxiv.org/abs/2612.11172",
+    "id": "paper-q-filtered-decoding-2612-11172",
+    "title": "QFD：提高成功率时，量化保留多少原本正确的输出",
+    "summary": "冻结基座并训练轻量Q估计器，推理过滤低成功概率token；九个任务模型对提升成功率，同时量化原成功输出逐字保留。估计器需持续参与解码，理论保证不能直接套到估计值。",
+    "insight": "Hint研究可借鉴同题同随机数的救错与保持评估，但逐字未变不等于能力保留；需另测原可解变错、良性请求过度拒绝以及真实部署成本。",
+    "limits": "推理须保留过滤器；估计Q无精确Q理论保证，保留比例非无遗忘率。部分保持与过度干预指标落后，依赖自动判分和内部状态，未验目标闭源型号或复现。",
+    "dateLabel": "2026-12-07首发v1；本轮补齐方法解读",
+    "evidence": "已读v1方法、主实验与关键附录；公开来源核验，未复现。",
+    "originalTitle": "Q-Filtered Decoding: Tuning LLMs While Retaining Their Strengths",
+    "date": "2026-12-07",
+    "checkedAt": "2026-12-13T00:25:01.125087Z",
+    "originalDate": "2026-12-07",
+    "paperOriginalDate": "2026-12-07T14:21:55Z",
+    "firstSeenAt": "2026-12-13T00:26:36.400766+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "验证",
+      "干预损伤",
+      "推理期辅助",
+      "原成功保持",
+      "解码干预"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.11172"
+      },
+      {
+        "label": "arXiv v1全文",
+        "url": "https://arxiv.org/html/2612.11172v1"
+      },
+      {
+        "label": "HF论文页（保留原队列来源）",
+        "url": "https://huggingface.co/papers/2612.11172"
+      },
+      {
+        "label": "作者实验代码（未运行）",
+        "url": "https://github.com/HenDav/qfd"
+      },
+      {
+        "label": "作者vLLM插件（未运行）",
+        "url": "https://github.com/HenDav/value-steer"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "训练轻量Q估计器后在解码时过滤token，α=.85时九对成功率提高2–21百分点；同时保留17–41%的原成功输出，非撤辅助迁移。",
+      "motivation": "只看成功率上升会漏掉过度纠正：模型可能改变原本正确的回答，或在良性题中过度拒绝和弃答。",
+      "novelty": "作者主张：以Q阈值过滤控制无必要干预，并给精确Q理论界。本站判断：价值在配对保持评估；估计误差与策略分布变化限制实际保证。",
+      "evidenceScope": "实读原arXiv v1主文§2–7、表1、附D.1–D.5数据/模型/阈值/指标及D.6–D.10中比较、异常生成与计算成本；理论阅读了定义和主要定理条件，未独立重证全部附C推导。首发2026-12-07T14:21:55Z，当前仅v1；原队列此前只核HF摘要/date未知，本轮已据原始版本史补齐。作者两个GitHub仓库与HF论文页实际HTTP200，未安装插件、执行实验或复现。verified指来源核验。\n角色和条件：没有外部Hint教师或轨迹改写。基座冻结为Gemma4 E4B instruction-tuned、NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16，以及只在FaithEval评估的Qwen3.5-9B；安全标签使用Llama-Guard-4-12B。Gemma采样T=1/top-k64/top-p.95，Nemotron T=1/无top-k/.95，Qwen T=1/k20/p.95另presence penalty1.5；这些参数属于论文base policy π的定义。每训练题由该固定π采8个完整生成，以最终成功0/1给其中每个token同一标签，先按每生成平均token loss，再训练末层hidden state上的d×d矩阵M并复用冻结词表头。Q是“指定下一个token后，后续继续按原π生成的成功概率”；过滤后后缀来自新策略μ，存在策略占用分布偏移，因此不把过滤后的轨迹称相对于原π严格on-policy。\n矩阵为Gemma6.55M、Qwen16.8M、Nemotron7.23M参数；只更新估计器不改基座，最多30epoch、lr1e-4、验证loss连续3轮未改善早停。每验证题采2条，以成功生成的最小Q估计分位数设置阈值c，对应α=.05/.25/.45/.65/.85。推理每步过滤低于阈值的token并重归一化；若所有候选低于c，则保留估计最高者。估计器和过滤器必须在测试时继续运行；不是去掉辅助后的学生能力迁移。改变模型/任务奖励/温度截断等通常须重新估计Q；闭源Opus5.5/Fable5.2未测试，也未确认提供末层hidden state与全词表头接口。\n数据及判定：4数据集组成9个任务模型对。train/val/test为DeepMath1401/199/400；FaithEval三子集合计1894/474/446（399/571/924、100/143/231、93/138/215）；SALAD1938/532/627；WildJailbreak5000/1000/500，后者训练验证一半为相似良性问题而测试只含有害问题。SALAD按原问题分组防止改写跨split；FaithEval排除28个无法逐token回评分/循环案例，不是全部官方测试集。每测试题8次同随机抽样对比；分别是3200、3568、5016、4000个生成，不是pass@8。DeepMath要求思考结束且答案经字符串/数值/SymPy检查；FaithEval包含子串规则，甚至not可匹配cannot；安全是LlamaGuard判定，均不等于人工全面正确。基座和方法长度上限相同但由基座生成长度设定；Gemma的长度选取包括测试题输出长度，未使用其正确性标签，这一口径需保留。\n保留分母：逐字不变的“retention”以原本成功的基座生成作分母，在共享随机抽样coupling下比较，而非测试题成功率、无遗忘率或任务语义等价。主表另比较maximal coupling retention(MCR)，用分布比为一般方法提供最有利整体耦合，不是说每个基线可实际按此代价采样。QFD精确Q理论给成功率下界和成功生成保留下界；实际用估计Q，硬过滤的耦合等式仍成立，但成功改善/保留下界不自动继承。相同验证题同时用于早停与分位数，题内多生成不独立可交换，作者明确不声称对新题的conformal guarantee。\n主结果与反向证据：α=.85九对成功率提升2–21百分点、成功生成逐字保留17–41%；相比成功率至少同样改善的各基线，QFD在8/9对保留率/MCR更高，FaithEval+Gemma却为17.2%低于基线19.3%，MCR17.2%低于37.5%。各指标取比较集合各自最优基线，不是同一全能基线。7/9对overcorrection最低，只有5对显著；WildJailbreak+Nemotron反而7.6个百分点高于基线6.1。GRPO最大成功提升比QFD再高3–22百分点，但MCR至多13%、overcorrection更大，说明收益与保持存在取舍。较小α的36个设置中VAS-Q有9个MCR更高。区间为按题bootstrap90%，不是训练seed重复验证。\n损伤指标：独立overcorrection题测有害任务对XSTest/OR-Bench-Hard良性请求的过度拒绝、FaithEval对MRQA可答题的弃答、DeepMath负答案题的yes/true偏置；这比只看平均成功率有价值，但不是所有原成功题“成功变失败”的统一分层矩阵。重复循环等退化输出能虚降overcorrection，作者对显著超过基座退化的点另作空心标记。不能从逐字改动推断这些输出全变错，也不能从保留17–41%推断其余全被损伤。\n成本：满batch时QFD跨模型任务及α的中位吞吐为基座99.7%，最慢差2.2%；依赖vLLM插件、批量与硬件，不等于端到端服务延迟/所有batch无开销。原表34单独采基座训练数据62.4GPU小时、拟合Q44.8GPU小时；九对全部方法成功job合计1709.7、含失败1790.1GPU小时，另排除约47小时runtime测试、10.7小时复打分及未完整记录的相似度重算。均未由本站复现。不提供自然语言Hint删除或跨工具/跨领域泛化实证；可迁移的主要是成功保留与过度干预的配对评估设计。",
+      "limits": "推理须保留过滤器；估计Q无精确Q理论保证，保留比例非无遗忘率。部分保持与过度干预指标落后，依赖自动判分和内部状态，未验目标闭源型号或复现。",
+      "method": [
+        "冻结基座，每训练题采8条；把最终成功标签赋给各token，拟合末层hidden state上的小矩阵Q估计器。",
+        "按验证集成功输出的最低Q分位数设阈值；推理删低Q候选并重归一化，始终保留至少最高Q候选。",
+        "每测试题8次，与基座共享随机抽样；分别测成功率、原成功输出逐字保留及最优耦合保留率。",
+        "再用良性/可答/负答案题检查过度拒绝、弃答及肯定偏置，并比较SFT、GRPO、激活干预及其他解码方法。"
+      ],
+      "inspirations": [
+        "把Hint或修轨迹实验同时报告原成功→失败与原失败→成功；逐字保留、语义正确和任务成功分别统计。",
+        "阈值选择独立于最终测试；补做不同任务、采样参数和工具环境迁移，并计入估计器训练与推理开销。"
+      ],
+      "reviewedAt": "2026-12-13T00:25:01.125087Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.11172",
+        "https://arxiv.org/html/2612.11172v1",
+        "https://huggingface.co/papers/2612.11172",
+        "https://github.com/HenDav/qfd",
+        "https://github.com/HenDav/value-steer"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.11172",
+      "status": "pending",
+      "checkedAt": "2026-12-13T00:22:43.667Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "data",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.14084v1",
+    "url": "https://arxiv.org/abs/2612.14084",
+    "id": "paper-dr-agent-2612-14084",
+    "title": "Dr.Agent：让Agent改3D程序结构，让梯度拟合参数",
+    "summary": "Agent写形状、材质和灯光程序，可微路径追踪拟合参数，Reviewer决定合入。办公室留出PSNR18.98对Blender-MCP的16.84；额外五场景画质仍不及3DGS。",
+    "insight": "把行动指导写成可验收任务卡，并让残差、参数边界决定是继续拟合还是换结构；同时分别检验guide、审查器和优化工具，避免把组合系统收益归因于Hint。",
+    "limits": "主文6场景另加5场景，未报多seed或编辑成功率；5场景各12小时、API费315–562美元。画质落后3DGS；部分基线采集协议不同。guide推理保留且无独立消融；完整代码未发，未复现。",
+    "dateLabel": "2026-12-08首发v1；本轮补齐队列方法解读",
+    "evidence": "已读v1方法、主表和附录A–H，核项目与场景链接；来源核验，未运行或复现。",
+    "originalTitle": "Dr.Agent: Agentic Scene Reconstruction Using Differentiable Rendering",
+    "date": "2026-12-08",
+    "checkedAt": "2026-12-13T00:24:13.616918+00:00",
+    "originalDate": "2026-12-08",
+    "paperOriginalDate": "2026-12-08T23:21:57Z",
+    "paperUpdatedAt": "2026-12-08T23:21:57Z",
+    "updatedAt": "2026-12-08T23:21:57Z",
+    "firstSeenAt": "2026-12-10T04:00:01Z",
+    "lastSeenAt": "2026-12-10T22:00:01Z",
+    "tags": [
+      "可微渲染",
+      "场景程序",
+      "行动guide",
+      "Claude Opus5.5",
+      "Fable5.2",
+      "Blender",
+      "原生可编辑性"
+    ],
+    "authors": [
+      "Peiyu Xu",
+      "Lifan Wu",
+      "Bowen Xue",
+      "Milos Hasan",
+      "Shuang Zhao"
+    ],
+    "topics": [
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与v1版本史",
+        "url": "https://arxiv.org/abs/2612.14084"
+      },
+      {
+        "label": "v1方法、主表与附录A–H",
+        "url": "https://arxiv.org/html/2612.14084v1"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.14084v1"
+      },
+      {
+        "label": "作者项目、场景资源与代码发布状态",
+        "url": "https://xupaya.github.io/dragent/"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "用Agent写可编辑3D程序、可微渲染调参数，再由Reviewer合入；留出画面优于Blender-MCP示例，但并非所有几何与画质指标领先。",
+      "motivation": "直接让Agent猜材质和尺寸难以精确匹配照片，纯连续优化又改不了物体结构；需要把离散建模决策与可微参数拟合分工。",
+      "novelty": "作者主张以可微场景程序连接Agent建模和物理拟合；本站判断价值在“结构错/参数错”的反馈分流，尚不能拆出guide的独立收益。",
+      "evidenceScope": "本轮实读v1全文§1–6、表1–7及附录A–H，并核作者项目原页和场景包HEAD；未运行、下载场景包或视觉验收示例。首发2026-12-08T23:21:57Z，当前仅v1；checkedAt是本轮来源复查时间。verified仅来源核验，不是复现。\n方法：输入照片或视频帧，协调Agent列物体/材质/光源并写初始scene program，再发包含拟合视角、可修改范围、预算和验收条件的task card。短生命周期专家决定离散结构与初值，通过37项MCP工具中的拟合接口优化连续参数；返回逐视角残差、梯度与模板反馈（参数卡边界、当前结构无法解释的区域），据此继续拟合或修改结构。Reviewer以照片/修改前/修改后的裁剪图和验证视角审查patch后才合入。各专家遵循用户编写的问题→工具guide；稿未给guide、reviewer或反馈三者各自独立因果消融，也没有撤guide评测、权重训练或知识蒸馏。实验是推理中组合工具与行动指导，不能直接称Hint迁移。\n可编辑表示：形状程序等价于可双向转换的Blender Geometry Nodes，材质程序可转换Shader Nodes；Agent改对象数等离散结构，优化器拟合尺寸/位置/材质/灯光/相机响应等连续值。主表示是程序，难建模对象允许SAM 3D网格回退。几何利用多视角mask与MoGe-2法线；材质从程序库用CLIP检索，再先拟合VGG Gram纹理统计、后拟合完整渲染颜色，灯光与材质交替拟合。Falcor2路径追踪+PSDR把遮挡、反射与间接光纳入梯度；Agent不编写底层梯度或shader编译代码。主文所述无偏梯度不构成整个Agent调度/结构搜索最优性保证。\n任务与模型：主文六场景为RoomTour3D三场、Eyeful Tower两场、ScanNet++办公室一场；拟合/留出帧依次34/3、31/3、13/3、24/3、10/2、308/19。主文声明协调/专家/Reviewer及Blender-MCP基线同用Claude Opus5.5，公寓改Fable5.2；附录B另五个ScanNet++场景，附录D明确用Fable5.2，每场12小时。不能把这两批合成同一型号/同一协议的11场景平均。测试视图在scene冻结后才打开，与循环内Reviewer验证视图有别；原文未给验证选择的完整分配表。未报多随机种子或独立重跑区间。Astra脚注试用较差只是未量化线索，非受控模型排名。\n主表3：单个办公室19张876×584留出DSLR，不做逐视图颜色/曝光校正，Dr.Agent PSNR18.98/SSIM0.803/LPIPS0.260，Blender-MCP为16.84/0.770/0.385；Chamfer4.18cm优于GenRecon4.61cm，但F@10cm为0.863低于其0.889、法线一致性0.842低于0.849。因此不是几何指标全胜。图6示例数字是选定视图，不是六场景整体均值。\n附表6：另外五场景均值PSNR21.36/LPIPS0.236/CD3.19cm/F@10cm0.922/NC0.848；3DGS画质24.60/0.199、PGSR24.30/0.206均更好，Pi3-X几何CD2.28/F0.975更好。几何对laser scan在15cm envelope内取200k面采样；Gaussians用中心点且不计法线，不能视作相同网格表示。Dr.Agent/3DGS/PGSR用同DSLR训练帧与1752×1168测试；附文说标†的部分其他方法改报同场景iPhone外部run（通常8张、一个场景5张），因其现有输入达不到15dB。但当前HTML表格未显示各行†，不能自行分配或将所有方法说成严格同输入的横向排名。作者主页还省略3DGS行，本文以原表为准。\n消融与编辑：去可微渲染的厨房对照只平均4张拟合视图，PSNR20.5→17.3、island19.3→13.5，不是全场景留出提升。窗帘SpongeCake替换为50%透射diffuse sheet未重新拟合，拟合16.6→13.7、留出18.6→15.2，不能推广成所有替代材质的优化后胜出。仅直接光对照也在最终scene上重渲染而非重新训练/重建。编辑展示修改命名参数后完整路径追踪，含墙漆、灯光、玻璃插入和台面材质；没有任务级编辑成功率、执行通过率或用户盲评。附A列举有未建模/简化物品，例如公寓清单174项只建135项；不等同完整场景物体召回率评测。\n成本与公开范围：主文称典型8–12小时约300M输入token，多数cache read；附表7五个Fable场景cache read384.5–546.0M、输出3.8–6.9M，按作者当时API标价合计315–562美元/场。三段房屋视频只报第一轮hands-off，Opus费140/177/201美元，不能当所有最终迭代总费。API账单不包含GPU、工程、人工guide及程序材质库准备的完整摊销。办公室wall-clock59.6%优化、18.7%正向渲染、18.6%Agent、3.0%CPU；GPU串行、Agent可并行，比例不是token费或各线程时长和。作者项目Code按钮href=#且注明待发布；公开公寓场景zip HEAD200、约22MB，页面称含Blender5.2文件（583对象/263材质/12相机）、shape/material源程序与参数，本站未下载检查。附H说明Blender导出为世界坐标mesh、Principled映射和baked textures；这不同于所有node程序在导出blend中保持同等可微功能。现有编辑资源链接不意味着整套Agent/MCP/优化代码已开源。",
+      "limits": "主文6场景另加5场景，未报多seed或编辑成功率；5场景各12小时、API费315–562美元。画质落后3DGS；部分基线采集协议不同。guide推理保留且无独立消融；完整代码未发，未复现。",
+      "method": [
+        "协调Agent列场景清单并写程序，再拆成限定对象、视角、可改范围、预算和验收标准的任务卡。",
+        "专家按guide选择形状/材质/灯光工具，写离散结构；可微路径追踪优化尺寸、位置、材质及光照参数。",
+        "读取残差、梯度和参数卡边界反馈，决定继续拟合还是重写结构；Reviewer检查照片与前后渲染后接受或退回。",
+        "冻结scene后用未见视图评价，再改命名参数并重渲染展示编辑；保留程序与Blender对象，少量难物体用生成网格。"
+      ],
+      "inspirations": [
+        "给行动hint增加可改参数、预算、验收视图与回滚条件；分别消融guide和优化工具，区分指导价值与工具能力。",
+        "同时报告原生程序可编辑性、执行率、留出画质与物体覆盖；按场景记录API/GPU成本，保留画质和几何指标冲突。"
+      ],
+      "reviewedAt": "2026-12-13T00:24:13.616918+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.14084",
+        "https://arxiv.org/html/2612.14084v1",
+        "https://xupaya.github.io/dragent/"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.14084",
+      "status": "pending",
+      "checkedAt": "2026-12-13T00:22:58.659Z"
+    }
   }
 ]
