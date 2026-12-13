@@ -46336,5 +46336,268 @@
       "status": "pending",
       "checkedAt": "2026-12-13T06:23:17.451Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.09310v1",
+    "url": "https://arxiv.org/abs/2612.09310",
+    "id": "paper-ecos-2612-09310",
+    "title": "ECOS：限制教师目标过强压缩探索，稳定性改善仍有反例",
+    "summary": "以有答案EMA教师监督无答案学生轨迹，对过强压缩整段生成熵的外推目标做最小校准。Physics五seed均值40.5→52.2、最差25→45；Chemistry最差seed略退，不能概括为普遍稳定。",
+    "insight": "先把教师目标强度与学生探索损失分开测；比较全局减弱教师、按轨迹校准和原目标，在同预算多seed下同时看均值、最差seed及原可解损伤。",
+    "limits": "一阶熵估计、仅Qwen3离线单回答；稳定性与强度仍有负结果，未分层原可解损伤。118步1.5%开销非总成本，目标型号未验证，未复现。",
+    "dateLabel": "2026-12-06首发v1；本轮补齐方法解读",
+    "evidence": "已读原始v1方法、实验主表与相关附录；来源核验，不代表实验复现。",
+    "originalTitle": "ECOS: Exploration-Calibrated On-Policy Self-Distillation",
+    "date": "2026-12-06",
+    "checkedAt": "2026-12-13T12:40:29.318689Z",
+    "originalDate": "2026-12-06",
+    "paperOriginalDate": "2026-12-06T02:11:37Z",
+    "firstSeenAt": "2026-12-13T14:05:42.580716+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "OPSD",
+      "特权信息蒸馏",
+      "探索熵",
+      "稳定性",
+      "负结果"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.09310"
+      },
+      {
+        "label": "arXiv v1全文（方法与实验已读）",
+        "url": "https://arxiv.org/html/2612.09310v1"
+      },
+      {
+        "label": "保留历史来源或本轮实际核验资源",
+        "url": "https://huggingface.co/papers/2612.09310"
+      },
+      {
+        "label": "保留历史来源或本轮实际核验资源",
+        "url": "https://github.com/AMAP-ML/ECOS"
+      },
+      {
+        "label": "保留历史来源或本轮实际核验资源",
+        "url": "https://github.com/AMAP-ML/ECOS/blob/5127495c26d4b2e54795ab71656f4bb5d4b5ff0e/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "Physics五seed中，熵校准使均值40.5→52.2、最差25→45；Chemistry最差seed略退，尚无多轮行动迁移证据。",
+      "motivation": "更强教师监督可能快速压缩探索，造成短而近确定的退化输出；只看平均任务分数，会遗漏某些随机种子突然崩溃。",
+      "novelty": "作者主张：用教师相对熵预算校准外推目标，抑制探索坍缩。本站判断：重点是监督强度的局部控制与最差seed验收，不是自然语言Hint删改。",
+      "evidenceScope": "已读arXiv v1主文3–7、表1–5与附A数值/训练设置；本轮另核作者GitHub当前README及固定提交README。首发2026-12-06T02:11:37Z，当前仅v1；本轮补齐已有队列，不把HF的12月9日收录当新发表。学生为Qwen3-1.7B/4B/8B；教师为同架构学生参数的EMA副本，每次optimizer更新后按ρ=.01更新，非外部强教师。学生仅看问题，自行采样单条completion；教师看问题、经验证的参考答案与同一学生prefix，输出全词表分布，不另生成教师轨迹。答案属于训练时教师特权信息，学生推理不接答案或教师Hint；是基于学生当前无答案条件轨迹的OPSD，不是先带自然语言Hint重roll再删文本的RFT。on-policy只指每批采样时学生及该问题条件分布，不表示教师目标也来自学生分布或更新后旧样本仍严格on-policy。\n基础目标为全词表forward-KL；外推目标q_ext∝p_teacher^(1+ω)/p_student^ω，放大teacher–student log-prob差。ECOS用当前token熵梯度项及未来prefix/终止对后续熵的影响估计整条completion的熵变化；leave-one-out位置baseline跨DP microbatch求，不按题分组，别的样本无有效位置时用0。教师相对下限为(1+ω)min(教师目标估计熵通量,0)，故允许与教师一致的负熵变化，并非强制熵不下降。通过则保留原目标；不通过则沿估计方向指数倾斜，以整条轨迹共享的单个乘子做最小forward-KL投影，二分求可行乘子。定理只针对固定估计量、detached全词表目标和一阶局部logit响应；无截尾、action-independent baseline等条件下的估计性质，不保证实际共享参数/有限步优化的真实熵不降或训练永不崩溃。1024上限的截尾轨迹仍保留，操作性熵只累计实际生成到cap，存在右删失；EOS计入，之后padding不计。匹配稳定性设置温度1、top-p1、每题一条、前3个completion token不计loss。\n主表五任务为SciKnowEval四科及ToolAlpaca派生ToolUse，后者只判完整输出中的工具名、参数键值和调用顺序，不是执行真实多轮工具Agent。三种规模共15设置，主表三seed均值；ω按任务/模型设定，范围.05–.30，不是统一强度的普适保证。ECOS在12/15设置第一或并列、15/15前二；相对ExOPSD在14/15不低，Material-4B低0.3百分点；五任务均值为62.5/69.1/70.3，较ExOPSD分别高2.3/1.6/3.2百分点。另五seed稳定性实验不能与主表三seed数字混用：Physics-1.7B在ω=.05下ExOPSD40.5±13.3、最差25.0，ECOS52.2±4.7、最差45.0；Chemistry-4B在ω=.06下均值75.6→75.7，但标准差0.7→1.6、最差75.0→74.5，稳定化并非处处成立。删未来prefix项的Physics54.6→29.2；去baseline的Chemistry75.2→75.5反而略高。敏感性表Physics-1.7B在ω=.05/.10/.15/.20为54.6/28.8/49.4/26.2，仍强依赖外推强度。\n早期预警是13条observe-only Physics训练中10条发生崩溃，报告在这10条中熵通量全检出且平均提前3.3步；不是10/10无条件预测准确率，也不提供跨任务假阳性保证。平均只校准Physics8.9%、Chemistry1.7%的目标。匹配Qwen3-8B的118步时间测量增加1.5%wall-clock、报告峰值显存均73.5GB；不新增模型调用或rollout，不等于全部训练、教师初始化、数据和评估成本只增加1.5%。未给原可解/新可解逐题损伤分层，生成熵和长度不是因果CoT质量指标。没有Opus5.5/Fable5.2直接实验，闭源接口若无全词表log-prob不能直接套用。\n本轮GitHub实际已有训练、评估、配置及CPU校准测试代码，不能沿用旧搜索索引“代码待发”。固定提交5127495c26d4b2e54795ab71656f4bb5d4b5ff0e的README说明论文为8GPU、每GPU一题、累积4步即每更新32题，训练后评估最后checkpoint；原GPU环境未归档，依赖约束是本次源码发布环境。源码可读不等于复现；本轮未安装、下载模型、运行测试或训练，亦未确认所有任务原始数据可直接下载。固定提交的配置与数据说明两次GET因TLS握手超时未读到，不将README目录描述当作实际核验文件内容。",
+      "limits": "一阶熵估计、仅Qwen3离线单回答；稳定性与强度仍有负结果，未分层原可解损伤。118步1.5%开销非总成本，目标型号未验证，未复现。",
+      "method": [
+        "学生仅看问题采样；同架构EMA教师额外看参考答案，在学生prefix上给全词表概率，再放大双方log-prob差。",
+        "估计目标对整段生成熵的局部影响，合并当前token与未来prefix效应；用教师目标本身定义允许的熵下降范围。",
+        "合规目标原样保留；过强目标按最小forward-KL指数倾斜，用整条轨迹共享乘子二分校准，再更新学生与EMA教师。",
+        "按同采样/更新预算比较五任务三规模，并另做五seed稳定性、消融和118步开销测量；推理不加答案或教师提示。"
+      ],
+      "inspirations": [
+        "对同一批学生轨迹比较原目标、整体减弱和熵校准，同时记录成功率、长度、熵、最差seed和原可解题损伤。",
+        "把“带答案教师更准”和“学生探索被压缩”分开测；迁移到行动Hint前，另加真实工具执行、无Hint留出与等总token预算。"
+      ],
+      "reviewedAt": "2026-12-13T12:40:29.318689Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.09310",
+        "https://arxiv.org/html/2612.09310v1",
+        "https://huggingface.co/papers/2612.09310",
+        "https://github.com/AMAP-ML/ECOS",
+        "https://github.com/AMAP-ML/ECOS/blob/5127495c26d4b2e54795ab71656f4bb5d4b5ff0e/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.09310",
+      "status": "pending",
+      "checkedAt": "2026-12-13T14:05:00.522750+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.01081v1",
+    "url": "https://arxiv.org/abs/2612.01081",
+    "id": "paper-ssa-2612-01081",
+    "title": "SSA：保护已正确学生轨迹，原可解退化下降但没有归零",
+    "summary": "仅在学生最终答对且教师压低其所采token时软化负监督。8B-RL→1.7B的七榜原已掌握题退化率9.5%→6.9%，获取率6.7%→8.8%；这是无教师评测的数学迁移，仍有损伤。",
+    "insight": "教师概率更高不等于每步都值得模仿；对正确学生轨迹采用条件性软保护，并以同题原可解/原不可解两层和等推理预算评价得失。",
+    "limits": "只测关闭think的Qwen3数学；损伤按12次阈值仍有噪声且未归零。大模型收益伴随更长输出，未等总token或跨域验证，未复现。",
+    "dateLabel": "2026-12-01首发v1；本轮补齐方法解读",
+    "evidence": "已读原始v1方法、实验主表与相关附录；来源核验，不代表实验复现。",
+    "originalTitle": "Student Decisions Also Matter in On-Policy Distillation",
+    "date": "2026-12-01",
+    "checkedAt": "2026-12-13T12:40:29.318689Z",
+    "originalDate": "2026-12-01",
+    "paperOriginalDate": "2026-12-01T06:25:24Z",
+    "firstSeenAt": "2026-12-13T14:05:42.580716+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "OPD",
+      "学生能力保留",
+      "条件门控",
+      "数学推理",
+      "损伤分层"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.01081"
+      },
+      {
+        "label": "arXiv v1全文（方法与实验已读）",
+        "url": "https://arxiv.org/html/2612.01081v1"
+      },
+      {
+        "label": "保留历史来源或本轮实际核验资源",
+        "url": "https://arxiv.org/abs/2612.01081v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "8B-RL→1.7B时，原已掌握题退化9.5%→6.9%、新掌握6.7%→8.8%；学生独立数学评测提升，损伤没有消失。",
+      "motivation": "教师会压低某些学生已能答对的行为；无差别蒸馏可能同时获取新知识并破坏旧能力，初始模型锚定又可能阻碍新学到的行为。",
+      "novelty": "作者主张：正确终局门控加冲突比例软锚定，兼顾保留和学习。本站判断：原可解损伤分层很有价值，但正确终局不足以证明每个token都该保护。",
+      "evidenceScope": "已读arXiv v1主文2–4、主表1–5、附A训练配置、附B/C跨训练集与损伤定义、附D同架构分析、附E教师质量及附G限制；文字中的案例与解释只当作者证据，不声称已逐图复现。首发2026-12-01T06:25:24Z，当前仅v1；属于30天回看补读，不是本周新发布。所有模型为论文所称Qwen3-Instruct系列，学生1.7B/4B/8B；教师4B/8B/32B先在对应训练集做3epoch GRPO后冻结评分。训练和推理均关闭think mode；论文未给可替代的Opus5.5/Fable5.2结果，不能映射型号。教师并不在每步给自然语言Hint或重写轨迹，按与学生相同问题/已采样prefix提供token概率；方法定义未加参考答案到教师上下文。最终答案verifier用于正确性门控，属于训练反馈；评测时无需教师、门控或答案提示。它是无辅助学生留出数学表现，非自然语言Hint直接删除/改写训练的因果对照。\n每轮由当前学生按问题采样一条完整回答。普通reverse-KL的token信号为log p_teacher−log p_student；仅当该回答最终答案验证正确、且所采token的学生概率高于教师时，SSA令δ=log p_student−log p_teacher>0、β=δ/(δ+τ)，把负信号改为−τδ/(δ+τ)，默认τ=1。仍为负且不翻转，不是硬屏蔽、额外奖励正确token或锚定初始模型。其余token及错误轨迹全部保留标准OPD。正确终局不证明每个中间token都有因果贡献，概率冲突也不证明教师在真值意义上错误；作者将冲突称风险位置，本站按条件性启发理解。on-policy相对于每批采样时当前学生及原问题条件，正确性只决定信号调整而非仅保留成功轨迹；没有证明多次参数更新后旧轨迹仍严格on-policy。\n训练为DAPO-Math17K（17000题）或DeepMath最高Level6；教师GRPO3epoch、学生蒸馏3epoch，4×H200、bf16、AdamW、学习率1e-6、256prompt mini-batch。教师每prompt8条，学生每prompt1条；最大prompt分别2048/1024，训练response cap8192。测试AIME24/25/26、HMMT25、MATH500、AMC23与去证明题OlympiadBench七榜，温度1/top-p1，每题12回答、最大32768tokens。avg@12是12次采样平均正确率，modal@12是众数答案正确率，都不是pass@12。主表是七榜宏平均；本文未充分披露多训练seed不确定性、checkpoint选择细则及总GPU时/推理token账单，因此不能仅凭三epoch称等总成本。\nDAPO训练、4B-RL→1.7B时OPD七榜27.6/40.4，SSA33.1/41.6；8B-RL→1.7B为27.5/33.6→31.6/40.1；32B-RL→1.7B为28.2/34.9→29.9/37.7。虽然宏平均更高，单榜并非全胜：4B-RL→1.7B的AMC modal从OPD65.0降到SSA60.0，MATH500 modal84.8→83.4；其他基线在若干单榜更好。固定8B-RL教师时，4B学生OPD37.7/45.3→SSA41.8/52.0，8B学生42.6/50.6→58.4/65.7；教师自身42.7/52.4。更大教师并不单调更好，32B-RL自身七榜弱于8B-RL，不能将所有退化全归分布差距。\n损伤分母必须区分：训练集图3按初始有非零正确率/零正确率两集合统计平均正向分数损失/增益，不是题目跨阈值比例。独立七榜表4把初始至少10/12答对定义为已掌握，退化为这组降到10/12以下的题目比例，获取为初始未掌握组跨到阈值的比例；4B/8B/32B教师下OPD→SSA退化6.4→6.1、9.5→6.9、12.0→10.8%，获取9.2→9.7、6.7→8.8、5.7→6.2%。损伤仍非零；只用12次经验采样划分，没有重复划分误差/置信区间保证，不能把作者“非随机波动”表述当已完成统计排除。\n消融去正确性门控会保护错误轨迹；全硬挡、锚定初始学生亦较差。SPOD对照是将并发论文多轮forward-KL机制改写为本研究token reverse-KL，不是对完整原SPOD协议的结论。大τ使保护趋零，同架构时性能明显回落。DeepMath重复数学训练源趋势，并非跨领域迁移；附D 8B同架构在DAPO/DeepMath为58.4/70.2 avg@12，伴随更长输出、自验证和回溯，错误/重复行为不能仅靠文本cue判定。DeepMath出现孤立结束think标记及第二次解答；未提供严格固定推理token预算下同幅提升。局部消融支持门控影响，未单独因果分离长度增加、额外计算与能力保护。数学可验证终局之外的长时工具任务、开放创作、真正Hint教师及跨模型家族迁移均未验证；本轮未复现。",
+      "limits": "只测关闭think的Qwen3数学；损伤按12次阈值仍有噪声且未归零。大模型收益伴随更长输出，未等总token或跨域验证，未复现。",
+      "method": [
+        "先用对应数学集GRPO训练教师；当前学生在普通问题条件下采样单条回答，计算最终答案正确性及双方token概率。",
+        "仅在回答正确且学生更偏好所采token时，按log-prob冲突幅度软化负监督；信号仍为负，不硬挡或反向奖励。",
+        "错误轨迹和其余token保留标准OPD，以当前学生作参照；学生训练三epoch后独立推理，不加载教师或额外Hint。",
+        "在七数学榜各采12次，分别看平均正确率、众数正确率，以及初始至少10次正确题的损伤和未掌握题的获取。"
+      ],
+      "inspirations": [
+        "固定同题与采样预算，分别统计已掌握、偶尔可解和从未可解题；报告损伤与获取并给阈值敏感性和重复采样区间。",
+        "比较错误轨迹不保护、正确轨迹硬挡和软保护；对长输出收益再做固定token对照，避免把多想得分当成免费能力迁移。"
+      ],
+      "reviewedAt": "2026-12-13T12:40:29.318689Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.01081",
+        "https://arxiv.org/html/2612.01081v1",
+        "https://arxiv.org/abs/2612.01081v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.01081",
+      "status": "pending",
+      "checkedAt": "2026-12-13T14:05:00.522750+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "data",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.14445",
+    "url": "https://arxiv.org/abs/2612.14445",
+    "id": "paper-artisan3d-2612-14445",
+    "title": "Artisan3D：用物理案例skill指导Opus重建，编辑正确性与高成本并存",
+    "summary": "12月9日论文的本轮完整解读：Opus5.5按26条物理案例skill和独立核验重建可编辑Blender场景。10场景感知指标较好，去skills后的部分质量下降，但未证明撤指导迁移。",
+    "insight": "把Hint落实为“多个解释—区分性实验—验收条件”可检查指导是否改变了行动。应分开验收像素相似、物理分解和编辑后正确性，并保留单场景负结果与高额推理预算。",
+    "limits": "仅10场景、每消融1次；删skill同时删流程，部分变体继承完整几何。665编辑由脚本执行且仅2场景。推理保留指导、无撤Hint迁移；约6–24小时且费用未完整计，代码只静读未复现。",
+    "dateLabel": "2026-12-09 首发；本轮补充方法解读",
+    "evidence": "已读v1方法、主表1–7与关键实现/实验附录，静态核作者固定代码及双向项目链接；来源核验非实验复现。",
+    "originalTitle": "Artisan3D: Reconstructing 3D Indoor Scenes with Agents that Disambiguate Geometry, Materials, and Lighting",
+    "date": "2026-12-09",
+    "checkedAt": "2026-12-13T12:43:17.901160Z",
+    "originalDate": "2026-12-09",
+    "paperOriginalDate": "2026-12-09T06:47:30Z",
+    "paperUpdatedAt": "2026-12-09T06:47:30Z",
+    "updatedAt": "2026-12-09T06:47:30Z",
+    "firstSeenAt": "2026-12-10T04:00:01Z",
+    "lastSeenAt": "2026-12-10T22:00:01Z",
+    "tags": [
+      "3D reconstruction",
+      "Agent skills",
+      "Hint",
+      "Opus5.5",
+      "Editable scene"
+    ],
+    "authors": [
+      "Yu Fu",
+      "Mohana Kannan Ravikumar",
+      "Tanishq Singh Rathore",
+      "Sunghyun Cho",
+      "Ravi Ramamoorthi",
+      "Manmohan Chandraker"
+    ],
+    "topics": [
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原文与版本史",
+        "url": "https://arxiv.org/abs/2612.14445"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2612.14445v1"
+      },
+      {
+        "label": "原论文HTML全文",
+        "url": "https://arxiv.org/html/2612.14445v1"
+      },
+      {
+        "label": "作者项目",
+        "url": "https://fyrichie.github.io/Artisan3D/"
+      },
+      {
+        "label": "作者代码仓库",
+        "url": "https://github.com/FYRichie/Artisan3D"
+      },
+      {
+        "label": "固定提交README",
+        "url": "https://github.com/FYRichie/Artisan3D/blob/c234a7478efc92a8c4e236b1aafee51e2f6117c3/README.md"
+      },
+      {
+        "label": "固定提交Blender导出代码",
+        "url": "https://github.com/FYRichie/Artisan3D/blob/c234a7478efc92a8c4e236b1aafee51e2f6117c3/export_blend.py"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "Artisan3D让Opus5.5按26条物理案例skill重建可编辑室内场景；去skills后质量下降，但仅10场景、推理仍带指导且成本很高。",
+      "motivation": "同一亮斑可能来自材质、反光或灯光；只让渲染像照片，错误解释仍会在换材质、移动物体或改光照时暴露。",
+      "novelty": "作者主张：把物理歧义诊断放进可调用的skills、工具与自适应核验闭环。本站判断：价值在可检验的竞争解释；这证明带指导系统的效果，不是撤Hint后的训练迁移。",
+      "evidenceScope": "实际阅读范围：arXiv v1主文§3–5、表1–7，以及附录§6.1–6.4的表示/规划器/预处理/skills、§6.6–6.7核验与隔离、§7.1–7.9全部实验协议/表13–15；查看§6.5工具说明和固定提交的导出实现。首发为2026-12-09 06:47:30 UTC，本轮属于已有摘要队列补读，不是新的论文发布或版本更新。来源核验不等于运行或实验复现。\n\n方法与产物：输入稀疏多视角LDR照片，VGGT-Ω估计相机/深度、MoGe-2提供统一尺度、MVInverse给初始材质。规划器与五类阶段Agent使用Claude Opus5.5 high，核验judge为Claude Sonnet5.5 low。阶段Agent每次是新上下文、串行启动且不能再启动Agent；通过BlenderMCP执行Python，网格、空间变换、PBR UV贴图、UV发光、HDRI与太阳分别存储，几何改变后相关位姿/贴图失效需重做。部分工具是可复制修改的示例脚本，因此归code2-3d；不归视频剪辑或代码动画。\n\n26条案例skill来自作者人工追踪1个评测外场景，含症状、竞争解释、操作/修复及check和不适用条件。阶段skill正文每次注入，案例描述常驻、正文按症状或规划器点名载入；工具、skills、核验代码在一次运行中不可修改。未训练新的模型权重，未测撤skills后的学生迁移、Fable5.2或不同教师。物理案例库与工具的人工作业成本未量化；“评测外1场景”不能当作大规模题族泛化证明。\n\n数据与比较：5合成场景（Hypersim3、Bitterli2）+5手机实拍；合成每场景10输入视角，真实为11/14/20输入视角；各场景测试视角10–90。运行沙箱不许读测试图。Hypersim三场景位于MVInverse及部分基线预训练使用的训练划分；Kitchen的10测试视角从15个验证视角中按VGGT相机估计最好选出。故不能宣称全流程无预训练重叠或不经筛选的外部留出。IRIS/IIF直接得到Artisan3D最终几何，并调整优化轮数/室外光表示；LR-Agent替换LiDAR布局输入与图像生成器，能设置模型的Agent统一Opus5.5，另2个固定模型沿用原实现。所有方法输入一致不等于工具、模型、计算量完全相同。\n\n主结果：表5先均值每场景测试视角、再均值场景，Artisan3D PSNR16.78、SSIM0.627、LPIPS0.365、DISTS0.167、DreamSim0.136，感知指标优于所比方法；IRIS在1个实拍场景发散，只均值其余9场景，PSNR17.55/SSIM0.651仍更好，不能写全指标领先。表2歧义80%是“渲染已匹配输入的案例中，原因解释正确”的比例；本方法仅54%的全部候选案例匹配，其他方法的匹配集合也不同，不是80%任务/执行成功率。匹配门槛为各通道相差不超过较大值的30%；每类每视角至多30例、0.25m空间格去重，未报告此表所有有效例的绝对总数。整体表3材质/大多数光照仅2个Bitterli场景，几何和shading为5合成场景；室外irradiance误差并非最优。\n\n编辑实验：表4仅Kitchen/WhiteRoom两个可编辑GT场景的665次编辑，含265材质、265灯光、135物体。相同脚本施于各方法和GT，阶段中无Agent参与；每次选择受影响最多的3测试视角，只计GT画面变化处，去除在各方法中不对应单一物体的目标和8个GT脚本移动对象错误的Kitchen编辑。方法的物体缺失时画面保持不变。DreamSim分别为0.100/0.126/0.098，PSNR17.79/20.36/17.92；含原重建误差，因此是重建分解支持后续编辑的证据，不是自然语言编辑Agent端到端成功率，也不是665个独立场景。\n\n消融：每变体每场景1次，表6仅4场景、附表15列全10场景。去skills/工具/核验3变体都从完整运行的最终几何开始，只运行纹理与灯光；去skills同时删除26案例和两阶段workflow说明，保留工具接口。去工具同时移除拟合/区域/填补工具、MVInverse初估及说明引用，仍有Blender和TRELLIS.2。去核验同时删除两阶段完成性门、光度报告和停止阈值。去自适应规划则从头按五阶段顺序固定跑两遍，停止阈值关闭。故消融不是纯单句Hint、等预算或完全同起点对照。4场景去skills PSNR16.78→15.89、DreamSim0.131→0.148；附表15有反例：Real2去skills DS0.170优于完整0.182，Kitchen去核验PSNR17.80/DS0.107优于完整17.73/0.115，不能称每场景每指标均获益。未报重复随机种子或显著性检验。\n\n人评及成本：重渲染17人×20视角问题（每题四个维度），编辑15人×30编辑问题；是同题多方法选择，不是成对胜率或全部665编辑。表7每方法分母为实际展示该方法的问题，IRIS在Real3缺席，本方法整体重渲染票占75.3%，三类编辑64.0/65.3/64.0%。单场景运行约6–24小时，附录精确口径为输入token中位225M、输出1.8M，约95%输入是重复读取的缓存上下文；不含judge token，运行时间排除暂停后续跑的间隔。LR-Agent中位80M/0.9M，BMCP仅5场景均值18M/0.13M；不能把这些混合统计量当等预算成本比，未给统一美元总账或离线构建摊销。\n\n当前开放状态：v1写code will be released，但本轮作者项目真实回链GitHub，固定commit c234a7478efc92a8c4e236b1aafee51e2f6117c3已见Agent/skills/tools/hooks、设置与导出代码，README明确12月代码已发布。静态读取export_blend.py确认加载场景、打包图片并保存.blend，另记录未打包文件；未执行，所以不证明所有资源都可独立打开或完整复现。README要求Linux/Landlock、CUDA12.8、Claude Code登录及6个需要授权的HF依赖，合计约80GB权重；本轮未申请权限或下载权重。作者浏览器展示说明玻璃不显示，未操纵3D演示或验证视觉效果。固定config提供PSNR16/SSIM0.4/LPIPS0.45停止阈值，但不据当前默认值反推论文所有运行配置。",
+      "limits": "仅10场景、每消融1次；删skill同时删流程，部分变体继承完整几何。665编辑由脚本执行且仅2场景。推理保留指导、无撤Hint迁移；约6–24小时且费用未完整计，代码只静读未复现。",
+      "method": [
+        "先估计多视角相机、深度、尺度和材质；由Opus5.5规划器串行调度物体、背景、位姿、纹理、灯光五类Agent。",
+        "26条人工案例skill写明症状、竞争解释、区分它们的操作和验收；阶段说明常驻，案例正文按需载入。",
+        "Agent在Blender执行Python，调用区域选择、物理拟合和生成工具；网格、PBR贴图、物体位姿与光源分别保存。",
+        "独立代码核验全部输入视角，返回几何误差、渲染指标与Sonnet5.5点评；规划器据此返工，完成性与图像阈值共同约束停止。",
+        "在10场景留出视角测重渲染；另对2场景做665次脚本编辑，并比较去规划、skills、工具或核验的变体。"
+      ],
+      "inspirations": [
+        "把行动Hint写成“观察→至少两种解释→区分性操作→验收”，并记录命中哪种错误；比只给工作步骤更容易检查是否真正用到了指导。",
+        "分别测图像相似、结构分解和编辑后正确性；设计撤skill、错配skill与等预算对照，并保留逐场景退化，避免把组合系统增益归给Hint。"
+      ],
+      "reviewedAt": "2026-12-13T12:43:17.901160Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.14445",
+        "https://arxiv.org/html/2612.14445v1",
+        "https://fyrichie.github.io/Artisan3D/",
+        "https://github.com/FYRichie/Artisan3D",
+        "https://github.com/FYRichie/Artisan3D/blob/c234a7478efc92a8c4e236b1aafee51e2f6117c3/README.md",
+        "https://github.com/FYRichie/Artisan3D/blob/c234a7478efc92a8c4e236b1aafee51e2f6117c3/export_blend.py"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.14445",
+      "status": "pending",
+      "checkedAt": "2026-12-13T14:05:00.522750+00:00"
+    }
   }
 ]
