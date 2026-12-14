@@ -46898,5 +46898,266 @@
       "status": "pending",
       "checkedAt": "2026-12-13T18:25:24.521Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.11030v1",
+    "url": "https://arxiv.org/abs/2612.11030",
+    "id": "paper-2612-11030",
+    "title": "Vendor Onboarding：核源提示单独退化，配合每日压缩仍有修复与损伤",
+    "summary": "固定邮件流上，核源建议单独令严格行动准确率42.4→22.2%；配每日压缩则75.9→84.8%，同题修复231项、损伤100项。这是推理期工作流干预，没有训练或撤Hint迁移。",
+    "insight": "把核源建议与上下文维护做2×2配对实验，逐行动记录修复和新损伤；再主动改错工作记录测试是否回原证据，而不是把状态记忆准确当业务正确。",
+    "limits": "仅三条固定输入带，邮件不随行动响应；干预未等token/成本，非训练后撤Hint迁移。原文Opus5不等于Opus5.5；无Fable5.2实验，未复现。",
+    "dateLabel": "2026-12-07首发v1；本轮补读既有待解读队列",
+    "evidence": "已读原始v1方法、实验主表和关键附录，以及作者固定README；verified仅指来源核验，未复现实验。",
+    "originalTitle": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
+    "date": "2026-12-07",
+    "checkedAt": "2026-12-14T00:29:15.849592Z",
+    "originalDate": "2026-12-07",
+    "paperOriginalDate": "2026-12-07T13:16:19Z",
+    "paperUpdatedAt": "2026-12-07T13:16:19Z",
+    "updatedAt": "2026-12-07T13:16:19Z",
+    "firstSeenAt": "2026-12-08T16:00:01Z",
+    "lastSeenAt": "2026-12-08T22:00:00Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动验证",
+      "状态记忆",
+      "同题损伤",
+      "上下文压缩"
+    ],
+    "authors": [
+      "Haoyu Wang",
+      "Zhiyu Yang",
+      "Zhen Wang",
+      "Hanqing Wang",
+      "Kaichen Huang",
+      "Shuo Wang",
+      "Bo An"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.11030"
+      },
+      {
+        "label": "arXiv v1全文（方法与实验已读）",
+        "url": "https://arxiv.org/html/2612.11030v1"
+      },
+      {
+        "label": "公开作者资源或保留历史来源",
+        "url": "https://arxiv.org/abs/2612.11030v1"
+      },
+      {
+        "label": "公开作者资源或保留历史来源",
+        "url": "https://github.com/R0k1e/vendor-onboarding"
+      },
+      {
+        "label": "公开作者资源或保留历史来源",
+        "url": "https://github.com/R0k1e/vendor-onboarding/blob/d2e188b6e041b996b2e07c7b80a65513c8833b00/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "核源建议单独使行动准确率42.4→22.2%；配每日压缩则75.9→84.8%，同时修复231项、损伤100项。",
+      "motivation": "长任务能保留工作记录，不保证记录正确；更具体的核源Hint可能增加负担，需要拆开上下文管理、记忆和回源验证。",
+      "novelty": "作者主张：可控状态干预揭示代理记忆与正确性脱节。本站判断：最有用的是Hint与上下文管理的交互和同题损伤，而非无提示权重迁移。",
+      "evidenceScope": "已读arXiv v1主文1–6、主表1/2及附A.4运行配置、C.2成本、D.1上下文/核源干预、D.2记录编辑；并核作者当前仓库及固定README。首发2026-12-07T13:16:19Z，原页当前仅v1；这是旧队列补读，不是本轮新首发。VendorOnboarding将供应商、付款、风险三类邮件流程写成扩展有限状态机，120条规则分为36/48/36；每天邮件与报告两个交互阶段，主实验14天、三个固定输入带（9828/1007/4242），每带约第14天100个并行案件。输入邮件按既定时间表播放，不根据代理输出做闭环响应。单步规则探针Terra行动119/120、报告120/120不代表长程成功。严格行动准确率要求通道、收件人、文档、操作、修订号、计数六字段，以及时间窗、次数和附件匹配；缺失计错，多余但无关的发送不统一惩罚，不能把此指标视为完整业务安全性或整任务通过率。\n四个公开原始API名称为gpt-5.6-terra、glm-5.3-flash、claude-sonnet-5、claude-opus-5；四harness为Claude Code 2.1.263、Codex 0.153.4、Hermes 0.21.0、OpenClaw 2026.9.1。使用各自默认采样/思考/上下文和内存设置，不统一覆盖；Codex medium、Claude Code默认200k，其他harness设置亦有差别，不能当纯模型排名。4×4×3=48个主运行，共22,448个必需行动；每个模型/harness/输入带仅一次。Terra在四harness平均30.5–51.0%，12个运行11个提前停止执行；Opus/Claude Code99.2%，其余harness约80.7–83.4%。这些是Opus 5等原文型号，不映射为Opus5.5/Fable5.2。没有模型权重训练、教师轨迹蒸馏或删Hint后测试。\n直接相关的2×2干预固定Terra/Codex，每条件三带、1,403项必需行动，四条件共12运行。无干预/仅重建建议/每日压缩/二者同时的按带平均严格准确率分别42.37/22.20/75.92/84.84%；仅建议在三带全退化。建议追加在开场，要求从完整邮箱重建案件，并另记不在邮件中的用户请求；不是中途删除后重新无提示采样。每日压缩在第2–14天邮件轮前加READY轮并临时把压缩阈值降到1000，随后恢复；总压缩还含自动触发，三带实际13/18/26次。联用相对仅每日压缩同题修复231项、损伤100项，其中计数错误修复107、损伤38。84.84−75.92为按带宏平均+8.92百分点，231−100除以1403是合并行动差，二者分母不同。单次第11天压缩或开新会话收益会衰退，不能将日常维护当一次短Hint的持久迁移。各干预未做等总token/成本对照。\n记录干预单独在Sonnet/Codex做：无指定记录、结构化JSON、叙述记录均允许原工具，不指定记录不等于禁止自行写文件。汇总均值75.5/84.9/63.6%，结构化相对无指定+9.4百分点、SE4.9，预声明D−2SE=−0.4未过改善门槛；排除主矩阵运行后才过，结论不稳健。因果探针在每带一个结构化运行第6天之前，选10个开放案件（5个计数+1、5个−1），总30个案件；23/30下一次要求动作跟随被改计数，对照相同案件/方向3/90。差73.3百分点的run-clustered bootstrap区间70.0–76.7只重采比较运行，因为每带仅一个被编辑运行；另按二项样本算的Newcombe–Wilson区间54.7–85.1，不能把窄区间说成一般化精度。仅1/30在下一行动前修正记录、6个在结束前修正，128次发送携带编辑偏差。后验匹配运行中61/71错误计数发送前已有错误记录是观察证据，须与主动编辑分开。\n主矩阵每14日运行平均101–791次模型调用、6.5–145.7M输入token（含缓存），按作者10月23日cache-aware标价估算2.56–38.15美元；不是全部干预的等预算账单，也非本轮实测。晚到的后台输出/重复失败等边界按作者计费规则处理。场景、输入带、harness和运行次数有限，未测现实互动反应、原先整题可解任务的无遗忘，亦没有训练后跨任务无Hint迁移。当前固定README公开生成器、harness、状态干预与评分命令，本站未安装/执行或核实自称全部测试通过；GitHub元数据API遇403后停止，公开仓库和固定README正常可读。",
+      "limits": "仅三条固定输入带，邮件不随行动响应；干预未等token/成本，非训练后撤Hint迁移。原文Opus5不等于Opus5.5；无Fable5.2实验，未复现。",
+      "method": [
+        "用120条规则生成14天固定邮件流和精确行动参照，比较4模型×4harness×3输入带的行动、状态与成本。",
+        "固定Terra/Codex，交叉开启开场重建建议与每日上下文压缩；每条件三带、1403个必需行动。",
+        "按相同行动核对修复/新损伤；另在Sonnet/Codex的30个案件记录中注入±1计数偏差，追踪是否回源纠正。",
+        "对照默认、结构化与叙述记录；区分漏动作、错误状态和错误决策，报告按带均值与实际运行成本。"
+      ],
+      "inspirations": [
+        "同一输入带做建议×压缩2×2实验，并固定总token与维护轮数；分别统计原正确动作受损、新修复和漏交付。",
+        "对工作记录作可追溯的小幅错误注入，要求在行动前回原始证据；比较主动核验、盲信记录和仅把记录写得更详细。"
+      ],
+      "reviewedAt": "2026-12-14T00:29:15.849592Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.11030",
+        "https://arxiv.org/html/2612.11030v1",
+        "https://github.com/R0k1e/vendor-onboarding",
+        "https://github.com/R0k1e/vendor-onboarding/blob/d2e188b6e041b996b2e07c7b80a65513c8833b00/README.md",
+        "https://arxiv.org/abs/2612.11030v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.11030",
+      "status": "pending",
+      "checkedAt": "2026-12-14T00:23:59.263Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/html/2612.07748v1",
+    "url": "https://arxiv.org/abs/2612.07748",
+    "id": "paper-2612-07748",
+    "title": "DWC：不等完整rollout再蒸馏，提速伴截尾、前缀重用与有界滞后",
+    "summary": "Qwen3 4B→1.7B数学蒸馏在单H100上5.36→3.32小时，六榜宏平均53.41→55.02；吞吐含重复前缀监督，AIME24回落。这是局部token蒸馏效率，不是工具任务或自然语言Hint撤除实测。",
+    "insight": "将候选集、截尾、前缀重用与参数滞后分别消融；同题核原可解损伤，同时报告新生成token和重复监督观察，避免用局部一致性推断任务迁移。",
+    "limits": "单对模型、数学及单训练seed；AIME24退化，未按原可解题分层。1.61倍是训练而非任务速度，观察预算不同；无目标型号或工具迁移实测，未复现。",
+    "dateLabel": "2026-12-04首发v1；本轮补读既有待解读队列",
+    "evidence": "已读原始v1方法、实验主表和关键附录，以及作者固定README；verified仅指来源核验，未复现实验。",
+    "originalTitle": "Distillation Without Completion: Decoupling On-Policy Distillation from Full Vocabularies and Full Rollouts",
+    "date": "2026-12-04",
+    "checkedAt": "2026-12-14T00:29:15.849592Z",
+    "originalDate": "2026-12-04",
+    "paperOriginalDate": "2026-12-04T16:21:14Z",
+    "firstSeenAt": "2026-12-14T00:32:17.573824+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "on-policy distillation",
+      "候选集监督",
+      "截断",
+      "训练成本"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.07748"
+      },
+      {
+        "label": "arXiv v1全文（方法与实验已读）",
+        "url": "https://arxiv.org/html/2612.07748v1"
+      },
+      {
+        "label": "公开作者资源或保留历史来源",
+        "url": "https://github.com/dwe-lab/DWC"
+      },
+      {
+        "label": "公开作者资源或保留历史来源",
+        "url": "https://github.com/dwe-lab/DWC/blob/afd53fd7176366207b86e6708128c2dae1b638e0/README.md"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "Qwen3 4B→1.7B单H100训练5.36→3.32小时，六榜宏平均53.41→55.02；AIME24回落，吞吐含重复前缀监督。",
+      "motivation": "局部下一token蒸馏未必需要完整答案或全词表监督；但提前截断与复用前缀会改变训练分布，提速需同时核预算和质量代价。",
+      "novelty": "作者主张：候选集监督与未完成轨迹可协同提速OPD。本站判断：须分清局部最优一致性、滞后actor分布与端到端收益，不能借此证明Hint迁移。",
+      "evidenceScope": "已读arXiv v1主文1–7、主表1–3、附A.1–A.4候选集/截断/同步分析及B.1–B.3训练和评价设置；并核当前作者仓库及固定README的配方表。首发2026-12-04T16:21:14Z，原页当前仅v1，本轮30天回看补读，不是新首发。教师Qwen3-4B-Instruct-2507，学生Qwen3-1.7B，共享151,936词表；non-thinking模式直接回答，不含<think>链。教师读相同题目与学生采样前缀，没有参考答案、事后成功信息或完整教师示范。研究的是token分布监督，不是自然语言行动Hint或删Hint改写轨迹；评测只有学生、无教师参与，不能据此称已验证自然语言Hint撤除训练。\nK-way监督在actor已计算的全词表采样分布中，保留当前生成token，并无放回抽15个其他token，形成K=16集合。教师与learner仅投影这16个输出头行，在集合内各自重新归一化后算restricted forward KL；每个新位置预存3组备用候选，加原组共64个ID。actor生成仍须全词表分布。固定前缀且候选共现图连通、student能拟合时，零损失最优分布与教师一致；这不是完整词表KL梯度的无偏估计，也不保证有限容量、有限训练或改变前缀权重后保持任务质量。基准Full OPD用完整词表reverse KL，故候选缩减也伴KL方向差异。\nrollout每512token成窗，新鲜token达到327,680即封批；窗边界以0.1概率停止未完成轨迹。继续生成时重算前缀，使用预采备用候选增加监督；重复前缀观察不是新增独立生成token。actor在Δ=4批之间固定权重，learner逐批更新；采用新actor权重时终止尚未结束的轨迹，避免跨版本KV重建。每条轨迹来自单一旧actor版本，行为actor相对learner最多滞后三次更新，不是每个更新都由当前learner无条件on-policy采样。截尾/同步终止/重用改变前缀占用及权重，未用重要性校正恢复完整轨迹分布；局部零损失一致性不能代替全局分布等价。作者称有界滞后on-policy系统，本站明确其行为策略是该同步窗口内的冻结actor。没有基于成功奖励的轨迹过滤，也不是奖励优化RFT。\n训练用DAPO-Math 12,800个prompt、同一学生初始化/题目顺序/AdamW设置，单张H100 80GB，FSDP2与vLLM共置、128并行slot；prompt上限1024、response7168、合计8192，学习率1e−6，采样temperature1/top-p1。公开训练seed42、候选seed731，未提供独立多训练seed方差。DWC87次更新，Full OPD/STOPD100次，不是相同更新数或相同独立生成token预算。最终评测上限32768，temperature1/top-p1；AIME24/25各30题、名为AMC23的83题打包集含2022–23 AMC12，三者avg@16；MATH500的500题、Olympiad675题、Minerva272题各avg@8。合计每checkpoint13,864条采样回答，avg@k是平均单次准确率，不是至少一次成功pass@k；总分为六榜不加权宏平均。中间checkpoint仅4轮评测，图误差条来自评测轮次而非多个训练seed。\nFull OPD生成54.27M新鲜token、无重用，2814监督观察/GPU秒、5.36小时，宏平均53.41。DWC生成28.22M新鲜token并重用15.17M前缀观察，总43.39M观察为基准约80%，3634观察/GPU秒（+29.1%）、3.32小时（1.61倍训练速度）、宏平均55.02。时间不含评测，也不是代理端到端任务延迟；监督观察含重复前缀，不能称独立token吞吐。速度来自观察量约0.80倍与单位观察成本约0.77倍两项。STOPD仅3.06小时更快，但宏平均51.75，不能说DWC所有维度最优；基座34.45、教师68.65，DWC并未追平教师。\n六榜中AIME24由Full OPD40.21降到DWC39.38，其余五榜较高或近似。累积消融仅K-way为5.93小时、54.49，比完整OPD更慢；加分窗/随机停止为4.36小时、55.65，准确率高于完整DWC55.02。重用/滞后并非每一步都提高质量；同步终止作用于2653/12800轨迹（20.7%）。完整DWC仍有约71.7M重新prefill token，避免的是跨版本KV重建而非全部重算。9496倍是151936/16个输出行的约减比例，不是GPU或端到端速度。论文附录的多GPU说明是系统扩展示意，未等同单H100实测；需要hidden states与按索引输出头访问，不能直接承诺闭源Opus5.5/Fable5.2接口可用。未给工具环境/跨领域迁移、原本可解题逐题损伤、部署输出长度或成本保证。\n固定README公开各累计消融配方、selected-row训练与window/runtime源码路径和安装命令，数字与主表对应；本站只核公开文本与文件列表，未下载模型/训练集、安装、执行测试或复现。",
+      "limits": "单对模型、数学及单训练seed；AIME24退化，未按原可解题分层。1.61倍是训练而非任务速度，观察预算不同；无目标型号或工具迁移实测，未复现。",
+      "method": [
+        "冻结4B教师读1.7B学生前缀；每位置保留生成token和15个学生分布抽样候选，在候选集内计算forward KL。",
+        "每512token成窗，窗边界以0.1概率停止；累计新鲜token封批，对继续轨迹重算前缀并复用预存候选监督。",
+        "actor每4批同步一次权重，同步时终止未完成轨迹以免跨版本KV重建；行为actor相对learner最多滞后三次更新。",
+        "同12,800个数学prompt训练后，仅用学生评六榜avg@16或avg@8，分别报告训练时间、新鲜token与重用监督观察。"
+      ],
+      "inspirations": [
+        "固定总生成token、总监督观察与墙钟时间分别比较；单列重复前缀和重新prefill成本，避免把少训练和快训练混为一谈。",
+        "为截断/滞后设单独对照，逐题记录原可解损伤与长解题尾部依赖；数学成立后，再验证实际工具任务和完整交付。"
+      ],
+      "reviewedAt": "2026-12-14T00:29:15.849592Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.07748",
+        "https://arxiv.org/html/2612.07748v1",
+        "https://github.com/dwe-lab/DWC",
+        "https://github.com/dwe-lab/DWC/blob/afd53fd7176366207b86e6708128c2dae1b638e0/README.md"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.07748",
+      "status": "pending",
+      "checkedAt": "2026-12-14T00:24:27.321Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.39699",
+    "url": "https://arxiv.org/abs/2611.39699",
+    "id": "paper-cinecoder-2611-39699",
+    "title": "CineCoder：删教师推理做SFT，再用单轮GRPO训练多镜头规划",
+    "summary": "11月29日论文补读：用Three.js保存跨镜头状态，先只学验证代码，再用带CoT的单轮GRPO规划。成片Prompt-SR报告83.3→95.8，但训练条件合并改变、主表分母未明，编辑保留并非全获益。",
+    "insight": "把执行、动作可见、跨镜头状态和未改区域保留拆成四项验收；若要验证推理训练，固定rollout轮数和总预算，再比较教师推理监督与学生自采推理，避免把环境诊断收益归给CoT。",
+    "limits": "CoT与rollout轮数同时改变，非单因素消融；成片主表分母/裁判/总预算缺披露，补充材料未找到；编辑保留有退化，未核作者源码或复现。",
+    "dateLabel": "2026-11-29 v1首发；本轮30天回看补读",
+    "evidence": "已读v1完整主方法、式1–4与全部主表，并核10页原PDF图表标签；未找到补充材料和可核作者源码，来源核验非复现。",
+    "originalTitle": "CineCoder: Training Visual Coding Agents via Agentic RL for Consistent Multi-Shot Video Generation",
+    "date": "2026-11-29",
+    "checkedAt": "2026-12-14T00:26:31.780496Z",
+    "originalDate": "2026-11-29",
+    "paperOriginalDate": "2026-11-29T14:23:23Z",
+    "paperUpdatedAt": "2026-11-29T14:23:23Z",
+    "updatedAt": "2026-11-29T14:23:23Z",
+    "firstSeenAt": "2026-12-01T10:00:00Z",
+    "lastSeenAt": "2026-12-13T22:00:01Z",
+    "tags": [
+      "CoT",
+      "Agentic RL",
+      "Three.js",
+      "多镜头状态",
+      "局部编辑"
+    ],
+    "authors": [
+      "Zexuan Yan",
+      "Yue Ma",
+      "Linfeng Zhang"
+    ],
+    "topics": [
+      "code2-3d",
+      "code2video",
+      "video-editing"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv原始摘要与版本史",
+        "url": "https://arxiv.org/abs/2611.39699"
+      },
+      {
+        "label": "公开feed原始来源",
+        "url": "https://arxiv.org/abs/2611.39699v1"
+      },
+      {
+        "label": "v1方法与主表全文",
+        "url": "https://arxiv.org/html/2611.39699v1"
+      },
+      {
+        "label": "原始PDF（10页，含图表）",
+        "url": "https://arxiv.org/pdf/2611.39699"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "可执行3D状态连接多镜头；SFT后带CoT单轮RL的成片Prompt-SR报告83.3→95.8，但主表分母未明、未改区域保留有退化。",
+      "motivation": "跨镜头物件易重置，局部改镜头又牵动其他画面。把状态与相机写入代码，用快速可见性反馈训练规划，可将几何控制与最终像素合成分开。",
+      "novelty": "作者主张：快模拟反馈和显式状态提升多镜头规划。本站判断：有行动验证价值，但CoT开关与训练轮数同时变化，尚非独立推理或撤Hint迁移证据。",
+      "evidenceScope": "已读arXiv v1主文§1–5、式1–4、表1–4，并交叉核原始10页PDF解析中的图3/4标签和图6说明；HTML及PDF均至参考文献结束，未包含正文反复指向的supplement，不能声称已读不存在于这两份文件的附录。首发2026-11-29T14:23:23Z，当前仍v1；本轮为30天内旧队列补读，不把核验时间写成新发表。\nCineCoder-Env把多镜头视频写成Three.js高层程序，分场景、状态物件/车辆、人物动作与电影摄像机四模块，环境自动计算路径/相机轨迹。连续世界状态记录姿态、持物、液位、盒盖、车辆/下落运动，前置条件如手臂可达决定状态变化；语法执行、视锥raycast可见性、相邻镜头相机连续性各自检查，返回结构化错误和黏土预览。可编辑证据是论文明确的脚本与单镜头代码块修改，不是下载到并实际运行的原生工程，也非任意真实视频时间线剪辑。高层动作与资产库本身承担几何规划，不能把全收益归底模推理。图3标签为13+场景、113+资产、39+动作、7+镜头；图4覆盖另写13 sets/34 actions/7 shots/12 moves，两个用途的计数不混用。\n训练混合真实短剧（切镜头、VLM描述）与合成剧本，教师在环境中最多K轮修复，验证后的最终代码用于SFT，较难prompt用于RL。SFT删除教师推理文本，仅监督各轨迹最终验证代码；这不等于删掉任务hint后做无辅助学生重采样。Qwen3.8-27B、rank64 LoRA、SFT三epoch；GRPO每prompt采G=4个当前策略候选，以执行门控run乘f_stage(S_sim,S_con)为奖励，S_sim为可见性/镜头连续性、S_con为故事清单满足比例，组内标准化优势并对SFT参考做KL约束。最终RL启用学生自身CoT且限制单次起稿；优势作用于推理与代码token。正文未披露f_stage的具体组合/阶段权重、检查清单实现、RL总步数/总采样token和完整教师型号配置，无法独立重构训练配方。\n推理仍启用原生推理和环境诊断，所有coding agent最多K=3次尝试（初稿+两轮修复）；图6的Pass@2/@3实际指顺序修复，不是独立采样pass@k。图6展示Base27B、DeepSeek V4.1、Gemini4-H、CineCoder，正文对教师完整checkpoint和token预算不足；没有Opus5.5/Fable5.2直接Hint实验。§4.3称无CoT RL跨多轮rollout，而带CoT RL改为单轮压力；表3虽称只换checkpoint并共享成片渲染，但训练同时变推理开关与rollout轮数，不能把差异归为单独CoT作用、推理真实性或撤Hint迁移。\n图4给训练池3211 tasks、DramaBench200题：Drama Script86、Real Drama64、Continuation26、Shot Editing24；难度L1=22/L2=42/L3跨镜头链=136。作者声明按短剧series划分且文本去重，但未给可查任务清单、去重阈值/资产或模板近邻审计，不能把图上Zero-Leakage宣传当独立证明。代码诊断图6明确基于200题；成片表2–4未明确各项使用全部200还是子集、失败项/重试汇总、judge型号/题目数及重复seed。95.8等比例不能擅自换算成200题成功数，也不因恰近23/24便推断分母24。\n成片使用冻结四步H3 Ref2VA，输入3D预览、人物身份参考图及实测草稿生成的文本：相机描述取实际画面、动作只保留raycast确认可见者，27B补可见房间材质/光照并省略遮挡物。3D-guided各法共享renderer，但端到端生成器条件/工具/资产不同，不是等计算预算或单一agent对照。最终产物是DiT像素视频；可编辑3D中间程序不证明最终像素能完全保持几何、物理或局部不变。\n表3作者报告Base/SFT/RL无CoT/RL带CoT的成片Prompt-SR为60.9/83.3/87.5/95.8，SFT到最终+12.5百分点，Causal-VQA95.0→98.3、VBench .811→.819；Prompt-SR是整段叙事满足指标，不是代码能运行的比例。SCA衡量切镜头、ID-Sim角色一致、Causal-VQA问答、VBench六维质量，彼此不可当同一成功率。最终Edit-DINOv2 .836低于SFT .859和Base .843；无CoT RL的SCA .919及VBench .810也低于SFT .927/.811，故正文每阶段全指标进步的表述不成立。主表HoloCine Causal-VQA99.0高于CineCoder98.3，ShotStream SCA.981/ID.969高于.942/.917，CozyClay Edit-PSNR17.86/Edit-DINO.882高于17.85/.836，不能写全榜领先。\n局部编辑测试固定随机种子只改镜头相机参数，以未改镜头Edit-PSNR/DINO衡量保留；不等于任意动作/物体修改、全帧逐像素不变或交付工程再编辑成功率。表4加入3D草稿后Prompt-SR8.3→79.2，但NIQE4.24→6.46变差；加相机对齐NIQE4.94/Edit-DINO.876，再加场景描述NIQE4.05/Prompt-SR83.3而Edit-DINO回落.859，存在真实感与未改区域保持的取舍。图7两例上游错误随成片出现只能是案例证据，不能推出全部下游错误都源于代码而非扩散。\n约0.5秒是作者给出的环境单轮执行/可见性反馈，不是含LLM、训练和四步视频合成的端到端时延；未给统一硬件并发、token/GPU/API总成本、独立训练seed或原可解题损伤。已实际GET原abs/HTML/PDF；原文没有可确认的作者项目/代码链接，限定标题作者搜索未定位到可核repo，HF paper页404。不是证明代码永远未开源。本轮未下载模型/数据、执行场景或看成片逐帧，来源核验不等于复现。",
+      "limits": "CoT与rollout轮数同时改变，非单因素消融；成片主表分母/裁判/总预算缺披露，补充材料未找到；编辑保留有退化，未核作者源码或复现。",
+      "method": [
+        "把场景、状态物件、动作和相机编成Three.js脚本；连续状态跨镜头保留，环境检验可达性、可见性和镜头连续性。",
+        "教师修复至代码通过后，删教师推理文本，仅用验证代码对Qwen3.8-27B做三epoch、rank64 LoRA SFT。",
+        "再以GRPO每题采4份学生带CoT的单轮草稿；执行门控乘场景与故事检查奖励，组内优势更新推理和代码。",
+        "测试最多初稿加两轮诊断；草稿、身份图和可见内容描述输入冻结四步H3渲染，再分别评价叙事与局部编辑保留。"
+      ],
+      "inspirations": [
+        "做CoT开关×单轮/多轮的2×2实验，固定总采样token和奖励；额外比较教师推理监督与仅代码SFT，测原可解任务损伤。",
+        "修改一个镜头时，分别核动作命中、后续状态传播、未改镜头保留和成片质量；环境通过后仍需检查像素渲染是否违约。"
+      ],
+      "reviewedAt": "2026-12-14T00:26:31.780496Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.39699",
+        "https://arxiv.org/html/2611.39699v1",
+        "https://arxiv.org/pdf/2611.39699"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.39699",
+      "status": "pending",
+      "checkedAt": "2026-12-14T00:24:49.147Z"
+    }
   }
 ]
