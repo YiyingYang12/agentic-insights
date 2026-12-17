@@ -1,5 +1,66 @@
 [
   {
+    "sourceType": "official",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://github.com/BryceOB13/cutscene",
+    "url": "https://github.com/BryceOB13/cutscene",
+    "id": "project-cutscene-editable-video-20261217",
+    "title": "Cutscene：用可复现的 EDL 与文件检查驱动 Agent 视频剪辑",
+    "summary": "这是一个非生成式剪辑工具：Agent 先读取媒体摘要与联系表，再写可读、可差异比较的 JSON 编辑决策列表（EDL）；工具校验后用 FFmpeg 渲染，并为输出做交付检查、逐帧来源记录和编辑器格式导出。官方 README 的演示记录包含两段约 8 秒短片，硬性检查通过，但软风格目标未全部达成。",
+    "insight": "值得借鉴的是把“创作意图”与“执行产物”分开：模型负责提出可编辑时间线，确定性渲染器执行，独立检查器核对交付文件，来源表可追溯每帧。可将这种结构用于代码生成视频/剪辑评测，把局部修改保持、导出保真与渲染成功分开统计。",
+    "limits": "证据来自项目自述与可读 README 演示记录，本轮未安装或运行。示例素材小、分辨率低且只覆盖短片；语音剪辑路径有测量说明但没有可运行演示或已记录 Agent 会话。检查器不能判定审美，最终剪辑仍需人工审阅；没有独立 benchmark 或跨模型对照结论。",
+    "dateLabel": "仓库创建/发布日未核实；README 标注演示测量日 2026-11-25，演讲日期 2026-12-01；本轮核验 2026-12-17。",
+    "evidence": "来源核验：已阅读公开 GitHub README 的工具说明、演示日志、工作流、工具清单与限制；verified 不代表本站复现。",
+    "originalTitle": "cutscene: Video editing for Claude Code, Codex and other AI agents",
+    "date": null,
+    "checkedAt": "2026-12-17T12:25:46Z",
+    "originalDate": null,
+    "paperOriginalDate": null,
+    "paperUpdatedAt": null,
+    "updatedAt": "2026-12-17T12:25:46Z",
+    "tags": [
+      "video-editing",
+      "Agentic editing",
+      "EDL",
+      "FFmpeg",
+      "MCP",
+      "可编辑工程",
+      "产物验证"
+    ],
+    "topics": [
+      "video-editing"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "官方仓库 README、demo、工具与限制说明",
+        "url": "https://github.com/BryceOB13/cutscene"
+      }
+    ],
+    "projectBrief": {
+      "tldr": "Agent 写可编辑 JSON EDL，Cutscene 验证结构、调用 FFmpeg 渲染并检查导出文件，同时记录逐帧来源；项目不生成画面、语音或音乐。",
+      "motivation": "Agent 剪辑需要把镜头选择与时间安排交付为可检查、可局部修改、可重复渲染的工程文件，避免只有最终视频而无法追踪来源或复现修改。",
+      "novelty": "作者将重点定位为 Agent 可调用的非生成式剪辑流程，强调 EDL 可读可复现、逐帧 provenance 与文件级检查。本站判断：更有研究价值的是这种“编辑计划—确定性渲染—独立验收”的可审计分层；是否提升叙事质量仍需盲评验证。",
+      "evidenceScope": "已读官方 GitHub README 的工作流、工具、导出、演示日志与限制；项目解读，不是论文全文或独立实测。README 将示例运行记录日期标为 2026-11-25。",
+      "limits": "示例只覆盖短小样片，演示中的尺寸为 CI 速度而降低；README 明确风格目标是软检查，且不能评判审美。语音流程未展示已记录的 Agent 实际会话。开源仓库自述不等于独立评测，跨客户端/素材泛化和编辑器导出保真尚需复测。",
+      "method": [
+        "先探测视频/音频元数据，并用转写、节拍网格或联系表提取紧凑上下文。",
+        "Agent 按素材与剪辑目标编写 JSON EDL；工具一次性校验结构和引用错误。",
+        "校验通过后由 FFmpeg 渲染一个或多个规格，逐帧写入来源记录。",
+        "对渲染文件执行交付/内容/需求检查，再导出至 OpenTimelineIO、FCP XML、字幕或 Remotion 等格式，并报告近似或丢失项。"
+      ],
+      "inspirations": [
+        "将剪辑任务拆成 EDL 结构正确、引用素材有效、渲染成功、局部改稿未误伤和人评视觉质量五类独立指标。",
+        "同一素材/目标固定预算，比较无验证、仅 EDL 校验、渲染后检查三种流程的错误发现率、重试数、耗时与费用。"
+      ],
+      "reviewedAt": "2026-12-17T12:25:46Z",
+      "sourceUrls": [
+        "https://github.com/BryceOB13/cutscene"
+      ]
+    }
+  },
+  {
     "sourceType": "arxiv",
     "category": "training",
     "verified": true,
