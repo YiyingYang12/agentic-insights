@@ -3,6 +3,67 @@
     "sourceType": "official",
     "category": "models",
     "verified": true,
+    "originUrl": "https://openai.com/index/meet-skydive/",
+    "url": "https://openai.com/index/meet-skydive/",
+    "id": "update-openai-skydive-20261214",
+    "title": "Skydive：把语音和文字变成可中途引导的桌面操作",
+    "summary": "OpenAI 将 Skydive 描述为 macOS ChatGPT 桌面端的实时电脑操作界面：用户用语音或文字交代任务，代理观察屏幕并点击、输入、切换应用；用户可边看边改方向，也可让它在屏幕上绘图或标注。官方称其速度超过现有 ChatGPT computer use 10 倍，并于12月14日开始分层开放。",
+    "insight": "值得观察的是交互节奏：代理可在用户仍在描述时先开始第一步，执行过程可被持续观察、纠正和停止。评测应把首个动作延迟、任务完成率、用户介入次数、改向后的恢复率与误操作分开记录，不能只用“更快”概括可用性。",
+    "limits": "10倍速度是发布方比较性主张，本轮未找到独立复测或统一任务集数据。公告称先在 macOS 桌面端按订阅与地区开放，额度仍从 ChatGPT/Codex 使用限额扣除；未证明可用在其他系统，也不是视频编辑专用工作流。本站未实际操作产品。",
+    "dateLabel": "2026-12-14 · OpenAI 官方产品发布",
+    "evidence": "已核验 OpenAI 官方发布页和产品更新目录；来源核验不代表本站复现。公告明确 Skydive 基于 GPT-6 model family 的电脑操作改进，但本文不把产品发布等同于模型基准结果。",
+    "originalTitle": "Meet Skydive",
+    "date": "2026-12-14",
+    "checkedAt": "2026-12-17T18:19:19Z",
+    "originalDate": "2026-12-14",
+    "paperOriginalDate": null,
+    "paperUpdatedAt": null,
+    "updatedAt": "2026-12-17T18:19:19Z",
+    "tags": [
+      "computer-use",
+      "desktop agent",
+      "voice interaction",
+      "human steering",
+      "official product"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "OpenAI 官方公告：Meet Skydive",
+        "url": "https://openai.com/index/meet-skydive/"
+      },
+      {
+        "label": "OpenAI 产品更新目录：公告日期",
+        "url": "https://openai.com/news/product-releases/?display=list"
+      }
+    ],
+    "projectBrief": {
+      "tldr": "Skydive 为桌面代理提供语音/文字指令、屏幕观察、鼠标键盘操作、即时用户纠正和画面标注；官方主张比既有电脑操作快10倍以上。",
+      "motivation": "减少传统逐轮“提出指令—等待—检查”的交互停顿，让代理在持续可见的协作会话中边执行、边接受用户修正。",
+      "novelty": "作者将其定位为更快的实时电脑操作交互层，并报告与既有能力相比的速度主张。本站判断：对 Agent 评估更值得关注的是持续 steer/stop 与状态反馈是否降低恢复成本；仅凭发布描述无法确认完成率或可控性提升。",
+      "evidenceScope": "仅基于 OpenAI 2026-12-14 官方公告及其产品更新目录，记录功能、开放范围、额度与发布方速度比较；未接入产品或独立复测。",
+      "limits": "官方公告没有提供可复现的任务集、逐任务成功率、延迟分布或独立对照。开放范围按公告所述为 macOS 与特定订阅/地区；额度计入现有使用限额。用户体验、纠错质量和跨应用泛化仍需独立验证。",
+      "method": [
+        "用户以语音或文字描述任务；系统可在完整描述尚未结束时启动第一步。",
+        "代理实时观察屏幕，在桌面应用中点击、输入和导航，用户同步观看执行状态。",
+        "用户可随时补充指令、改变方向或停止；代理也可用屏幕覆盖层文字、图形与标注解释操作。"
+      ],
+      "inspirations": [
+        "同一桌面任务对照逐轮交互和持续会话，记录首动作延迟、总耗时、任务成功、用户纠正次数及纠正后恢复率。",
+        "把用户打断、撤销、改向和立即停止纳入安全评测，检查误点击、未授权动作与长任务中的状态告知。"
+      ],
+      "reviewedAt": "2026-12-17T18:19:19Z",
+      "sourceUrls": [
+        "https://openai.com/index/meet-skydive/",
+        "https://openai.com/news/product-releases/?display=list"
+      ]
+    }
+  },
+  {
+    "sourceType": "official",
+    "category": "models",
+    "verified": true,
     "originUrl": "https://github.com/BryceOB13/cutscene",
     "url": "https://github.com/BryceOB13/cutscene",
     "id": "project-cutscene-editable-video-20261217",
