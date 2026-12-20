@@ -1,6 +1,79 @@
 [
   {
     "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.21469v1",
+    "url": "https://arxiv.org/abs/2612.21469v1",
+    "id": "paper-hinttrees-2612-21469",
+    "title": "HintTrees：用无提示反事实续跑给行动Hint分配信用",
+    "summary": "HintTrees针对“提示后成功”无法区分Hint贡献与状态自然恢复的问题：在同一失败轨迹的可恢复工具状态，比较有Hint续跑和配对无Hint重试，并用回报差训练Hint选择/执行。作者的理论推导已写入v1，但主实验表标注结果待发布，因此目前只能作为方法设计线索。",
+    "insight": "它把行动Hint的增量价值定义为“恢复后有Hint续跑回报−相同状态无Hint续跑回报”，比只奖励指导后成功更能避免把天然易恢复状态误当成好Hint。复用时要共享状态、工具预算和验证器，并把新增分支成本单列；当前论文没有实测数字可支持收益结论。",
+    "limits": "arXiv v1的主结果和多项消融仍为PRE-RELEASE/待评估；不应声称已有性能提升。方法基于同一策略自我指导，不是Opus 5.5或Fable 5.2外部教师验证。推理与训练涉及多条续跑，可能增加成本；成本和跨域效果尚无可用结果。本站未复现。",
+    "dateLabel": "2026-12-14 · arXiv v1首发；v1实验结果待发布",
+    "evidence": "已核验arXiv v1元数据和HTML全文方法/实验设置/附录；来源核验不代表独立实验复现。",
+    "originalTitle": "HintTrees: Counterfactual Credit Assignment for Self-Guided Agent Reinforcement Learning",
+    "date": "2026-12-14",
+    "checkedAt": "2026-12-20T18:28:00Z",
+    "originalDate": "2026-12-14",
+    "paperOriginalDate": "2026-12-14T04:32:34Z",
+    "paperUpdatedAt": null,
+    "updatedAt": "2026-12-20T18:28:00Z",
+    "firstSeenAt": "2026-12-20T18:28:00Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动提示",
+      "反事实信用分配",
+      "多轮Agent",
+      "工具调用",
+      "失败恢复",
+      "实验结果待发布"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv v1摘要与版本记录",
+        "url": "https://arxiv.org/abs/2612.21469v1"
+      },
+      {
+        "label": "arXiv v1 HTML全文",
+        "url": "https://arxiv.org/html/2612.21469v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "HintTrees把失败后的自我指导拆成两个耦合树：在同一可恢复状态分别执行有Hint重试与无Hint对照，用回报差估计Hint的增量价值。它是方法与理论提案；v1实验表标注预发布，尚无可报告的任务效果数字。",
+      "motivation": "只奖励有提示后成功，会把“提示有效”与“这个状态本来就容易自行恢复”混在一起，并可能选中自然恢复概率高的干预点。论文尝试以同一失败状态的无提示续跑作反事实基线。",
+      "novelty": "作者主张：把自我指导写成反事实信用分配问题，利用同状态无Hint重试校正自然恢复概率，并用共享control减小多个Hint之间的比较方差；在固定重试预算的线性无偏control中，推导重试均值的最小方差性质。本站判断：该配对估计让“Hint带来的增量”定义清楚，尤其适合行动/工具修复；但v1实验结果尚未发布，理论推导与计划评测不证明实际收益。",
+      "evidenceScope": "核验arXiv v1摘要、提交日期，并阅读HTML全文§1–5及附录A–D（方法、实验设置、预算与限制）。本文以同一策略生成初始执行、指导前缀和Hint，并恢复同一工具状态做多分支续跑；没有单独外部教师。实验设置列出Qwen3.5/Qwen3.6/Qwen4若干计划比较，软件修复训练默认G=8、b=2、K=M=2，单个Hint上限96 token；但主表/消融表多处明确标“PRE-RELEASE / RESULTS COMING SOON”，共享前缀采样实验也标记待评估。当前证据是方法与数学推导，不是实测增益。没有Opus 5.5或Fable 5.2直接结果，也不据此推断型号映射。",
+      "limits": "v1主要结果和消融仍未发布，不能判断任务成功率、难题救活、原可解题退化、跨领域迁移或真实成本。指导树与执行树增加多次采样、回看及状态恢复，预算虽有设计表但没有实际性能/成本结果。具体初始模型比较含计划配置，不能等同已完成训练。仅来源和方法核验，未复现。",
+      "method": [
+        "当前策略先在同一道任务采样多条初始轨迹；只扩展有成功样本、且有符合条件失败轨迹的任务，回看一条成功与一条失败。",
+        "指导树在失败轨迹上选择可恢复的工具调用前缀，生成多个推理/位置前缀与多个行动Hint；所有Hint在看分支结果前产生。",
+        "执行树恢复对应工具状态，给每条Hint各采一条续跑，并对同一状态另采无Hint续跑；这些分支使用相同执行策略、工具接口、停止条件与验证器。",
+        "用有Hint回报减去配对无Hint回报计算干预增益，再分别向干预位置选择、Hint内容和执行轨迹分配策略梯度；每轮重新采样，评估时不做回看或Hint生成。"
+      ],
+      "inspirations": [
+        "在同一失败前缀及恢复后的相同环境快照上配对有Hint与无Hint续跑，固定工具、验证器、停止条件和总Token上限；分别报难题救活、原本可解题回退与每次教师/Hint调用成本。",
+        "把干预点选择和Hint文本内容拆开消融，并加入随机位置、同题无信息Hint、普通retry；按基线自行恢复概率分层，看策略是否只偏向容易自救的状态。",
+        "报告每任务新增分支数、复用/重置工具状态、模型精确版本、Hint可见位置与是否含参考答案；当前论文是单策略自我指导，不把它写成外部强教师蒸馏。"
+      ],
+      "reviewedAt": "2026-12-20T18:28:00Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.21469v1",
+        "https://arxiv.org/html/2612.21469v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.21469",
+      "status": "pending",
+      "checkedAt": "2026-12-20T18:28:00Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
     "category": "distillation",
     "verified": true,
     "originUrl": "https://arxiv.org/abs/2612.17933",
