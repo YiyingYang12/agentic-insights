@@ -1,5 +1,78 @@
 [
   {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.17933",
+    "url": "https://arxiv.org/abs/2612.17933",
+    "id": "paper-2612-17933-mincpsd",
+    "title": "MinCPSD：黑盒教师提示下的最小对比自蒸馏",
+    "summary": "MinCPSD 先让黑盒教师针对学生失败轨迹给出不泄露答案的行动Hint，再让学生在提示下重采样，并用同题错误方向提示作对照训练自蒸馏。作者报告撤掉Hint后，Qwen3-4B在41道困难题上的通过数由2升至13，但此前至少一次可解的109题中保持数由109降至101；Qwen3-8B困难题由6升至14，保持数由104升至106。",
+    "insight": "这篇论文直接区分“提示条件下采样变好”和“训练后无提示仍能做对”：学生训练/测试时都不带Hint，报告的是后者。复用时应按基线可解性配对统计救活与回退，控制教师调用、重采样和Token预算；仅看总分或CoT质量分会漏掉能力迁移的取舍。",
+    "limits": "难题救活不是整体无损提升：4B存在原本可解题的回退，且多轮结果波动。提示生成、轨迹筛选与对比蒸馏共同变化，尚不能把效果单独归因于Hint文本。证据限于作者使用的Qwen学生、GPT-6 Luna教师及公开基准；没有Opus 5.5或Fable 5.2的直接结果，不能推断型号映射或对其有效。未独立复现。",
+    "dateLabel": "2026-12-11 · arXiv v1首发；无后续修订记录（截至核验）",
+    "evidence": "已核验arXiv摘要、v1版本信息及论文HTML方法/实验内容；verified表示来源核验，不表示本站复现。",
+    "originalTitle": "MinCPSD: Distillation of a Black-Box Model into a Thinking Model with Minimal Contrastive On-Policy Self-Distillation",
+    "date": "2026-12-11",
+    "checkedAt": "2026-12-20T12:45:10Z",
+    "originalDate": "2026-12-11",
+    "paperOriginalDate": "2026-12-11T03:45:24Z",
+    "paperUpdatedAt": null,
+    "updatedAt": "2026-12-20T12:45:10Z",
+    "firstSeenAt": "2026-12-20T12:45:10Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "行动提示",
+      "黑盒教师",
+      "对比自蒸馏",
+      "无提示迁移",
+      "难题救活",
+      "易题保持"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本记录",
+        "url": "https://arxiv.org/abs/2612.17933"
+      },
+      {
+        "label": "arXiv v1 HTML全文",
+        "url": "https://arxiv.org/html/2612.17933v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "MinCPSD 用教师针对错误点给出不泄露答案的行动提示，再以同题错误方向作为对照做最小对比自蒸馏；学生训练和测试时撤掉提示。作者报告难题更常被救活，但部分原本可解题目的保持率下降。",
+      "motivation": "黑盒教师不能提供logits时，普通答案蒸馏难以向小型思考模型传递“下一步该怎么做”。论文尝试把教师提示变成可训练的行为信号，并检查学生是否能在没有提示时使用它。",
+      "novelty": "作者主张：在黑盒教师条件下，用教师提示引导学生重采样，再用学生自身对提示/安慰剂条件的分布差做对比自蒸馏；其报告显示少量训练轮次可改善困难题无提示通过率。本站判断：学生训练和测试时撤掉提示，是区分提示条件下成功与训练后迁移的关键；但提示条件、轨迹选择和训练分布同时变化，不能单独证明行动Hint文本是增益唯一原因。",
+      "evidenceScope": "已核验arXiv v1摘要、版本日期与HTML全文方法/实验页面。作者设置为Qwen3-4B/8B thinking学生、GPT-6 Luna黑盒教师；论文报告一轮后4B困难题通过数2→13/41、原本至少一次可解题保持109→101；8B困难题6→14/41、保持104→106。更多轮次有波动，故不把单轮结果概括为稳定单调收益。作者报告的是其公开基准实验；本站未复现。论文没有Opus 5.5或Fable 5.2的直接验证，也不能据此推断这些名称与文中模型存在映射。",
+      "limits": "结果来自作者所选数学/代码基准、指定Qwen学生和GPT-6 Luna教师，不能证明跨教师、跨领域或长程工具任务泛化。难题收益伴随4B原本可解题保持数下降，需报告配对样本转移矩阵而非只看总分。多轮训练结果波动；提示、筛选、重采样与蒸馏目标尚需等预算消融。来源核验不等于实验复现。",
+      "method": [
+        "以教师审阅学生失败轨迹，定位最早的计算错误或缺失策略，写成不直接给出答案的具体行动提示；另生成同题、错误方向的安慰剂提示。",
+        "学生在提示条件下重采样并迭代修正；按提示执行情况筛选轨迹，构成成功提示与安慰剂的同题对比。",
+        "冻结学生副本作为自教师，对比两种提示条件下的token分布，以最小对比on-policy self-distillation目标更新学生；训练学生本身不保留提示。",
+        "以多次无提示rollout评估难题救活与原本可解题保持，并报告多轮训练波动及LiveCodeBench结果。"
+      ],
+      "inspirations": [
+        "配对同一失败题的具体行动Hint、同题错误方向/无信息Hint和不加Hint条件；训练后统一在无Hint下测试，分别报告救活的难题与受损的易题。",
+        "把教师建议、提示遵循、学生重采样和蒸馏目标做消融，并按问题难度分层；控制教师调用数、rollout数与训练Token，避免额外采样预算冒充提示策略收益。",
+        "记录工具调用与步骤数、总Token、教师/学生版本及每轮策略分布；以任务成功率和成本为主，CoT表面质量只作辅助分析。"
+      ],
+      "reviewedAt": "2026-12-20T12:45:10Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.17933",
+        "https://arxiv.org/html/2612.17933v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.17933",
+      "status": "pending",
+      "checkedAt": "2026-12-20T12:45:10Z"
+    }
+  },
+  {
     "sourceType": "official",
     "category": "models",
     "verified": true,
