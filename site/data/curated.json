@@ -47702,5 +47702,74 @@
       "status": "pending",
       "checkedAt": "2026-12-22T00:17:21Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.26329v1",
+    "url": "https://arxiv.org/abs/2612.26329v1",
+    "id": "paper-stir-2612-26329",
+    "title": "STIR：用状态引导的轨迹修复补足 Agent RL 的失败组信号",
+    "summary": "STIR 从失败轨迹的结构化执行状态切入，由教师定位问题并给出行动指导，再让学生在沙箱中继续、验证修复，并将学生自己的修正轨迹纳入 GRPO。作者在 Qwen3-14B 上报告 SWE-bench Verified 20.4%，高于同论文 GRPO 对照的17.0%；参考信息更强的指导提高了带指导训练奖励，但在一个局部检查点的无辅助评测中反而少解任务。",
+    "insight": "这篇论文把“Hint 能让学生当下修好”与“学生训练后独立完成”分开测量。尤其值得注意的是：参考信息更强的指导控制器，批次装配后平均 reward 更高（24.10% 对19.76%），但 update 100 时无辅助解题数更少（137/640 对143/640）。这提示指导信号强度与独立迁移可能存在张力；这是该设置下的观察，不足以证明一般因果机制。",
+    "limits": "作者主结果是单一学生 Qwen3-14B 与代码修复任务；SWE-bench Verified、InterCode Python、AIME 的结果不能替代目标任务上的复测。强指导对训练 reward 与无辅助能力方向不一致的比较来自具体训练检查点和控制器，不等于跨种子稳定结论。公开材料没有 Opus 5.5 或 Fable 5.2 作为教师的验证。本站核验论文方法与结果，不代表复现。",
+    "dateLabel": "2026-12-16",
+    "evidence": "已读取 arXiv HTML 全文方法、实验设计及结果；来源核验，不代表实验复现。",
+    "originalTitle": "STIR: State-Guided Trajectory Intervention and Repair for Agentic Reinforcement Learning",
+    "date": "2026-12-16",
+    "checkedAt": "2026-12-22T06:21:28Z",
+    "updatedAt": "2026-12-16T00:00:00Z",
+    "firstSeenAt": "2026-12-22T06:21:28Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "轨迹修复",
+      "Agentic RL",
+      "SWE-bench",
+      "特权信息",
+      "无提示迁移"
+    ],
+    "topics": [],
+    "sources": [
+      {
+        "label": "arXiv 原文（摘要）",
+        "url": "https://arxiv.org/abs/2612.26329v1"
+      },
+      {
+        "label": "arXiv 原文（HTML全文）",
+        "url": "https://arxiv.org/html/2612.26329v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "STIR 在失败组中用结构化状态和教师行动提示定位可修复点，让学生从沙箱分叉状态继续并执行验证，再把学生修复轨迹用于在线相对策略学习；作者报告代码任务收益，但更强参考指导并未同步带来更好的无辅助结果。",
+      "motivation": "GRPO 的全失败组缺少组内奖励差，稀疏成功组也缺少足够正例。直接从根状态重采样可能重复昂贵失败，纯离线模仿则未必适配学生自己访问的状态。",
+      "novelty": "作者主张：把状态结构化、教师诊断、沙箱恢复和学生自产修复连接成在线 RL 学习信号，既处理稀疏成功组，也补充全失败组。本站判断：对 Hint 研究最有用的是它同时记录指导下恢复与移除辅助后的表现；强参考指导提升批次 reward、无辅助表现却较低，说明应将 teacher-visible information 和 student deployment condition 分开报告。",
+      "evidenceScope": "已读取 arXiv HTML 全文方法和结果。主训练使用 Qwen3-14B，3,938 个训练任务、640 个本地任务；SWE-bench Verified 比较覆盖500题、贪心单次尝试。作者报告 STIR 20.4% 对 GRPO 17.0%，且参考指导的 batch reward 更高但一个无辅助检查点少解6题。这些是论文报告值，不代表本站复现。",
+      "limits": "仅一个主要学生模型和代码修复场景；不能据此声称 Opus 5.5/Fable 5.2 教师有效。强指导对训练 reward 与无辅助分数的差异取自具体控制器/检查点，并非完整跨种子因果验证。公平迁移需对齐教师/学生版本、可见信息、轨迹来源、预算和无 Hint 推理条件。",
+      "method": [
+        "以 Qwen3-14B 为学生，在 R2E-Gym 代码任务中采样 GRPO 原始 rollouts，并保留结构化执行状态。",
+        "针对稀疏成功组或全失败组，从失败轨迹选择分叉点，向教师提供状态包、文件位置与执行证据以定位修复。",
+        "让学生在恢复的沙箱状态继续执行教师指导下的修正；通过测试和编辑完整性检查，筛出可验证的学生修复。",
+        "把通过验证的修复替换进组并参与相对策略更新；另对比参考信息强度不同的指导，以及三轮修复轨迹 SFT。",
+        "在无教师 Hint、从普通根状态启动的检查点评测中报告独立性能，并统计训练时间、交互轮数和动作 token。"
+      ],
+      "inspirations": [
+        "给同一失败轨迹做配对分叉：学生仅见公开执行证据，或额外见更强参考信息；保持修复次数与 token 上限一致。",
+        "分别报告即时修复成功、训练奖励和无 Hint 留出成功，并按初始可解性/难度分层，查看救活难例与损伤易例。",
+        "记录教师指导插入位置及学生实际工具动作，验证 Hint 是否改变了后续行动，而不只改善 CoT 文本或批次 reward。"
+      ],
+      "reviewedAt": "2026-12-22T06:21:28Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.26329v1",
+        "https://arxiv.org/html/2612.26329v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.26329",
+      "status": "pending",
+      "checkedAt": "2026-12-22T06:21:28Z"
+    }
   }
 ]
