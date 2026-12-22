@@ -47771,5 +47771,74 @@
       "status": "pending",
       "checkedAt": "2026-12-22T06:21:28Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.30546v1",
+    "url": "https://arxiv.org/abs/2612.30546v1",
+    "id": "paper-inscribe-2612-30546",
+    "title": "InScribe：在强化学习中逐步撤下脚手架，让学生内化工作流与提示",
+    "summary": "InScribe 分两阶段训练 9B 学生：先让策略为每题临时改写工作 harness；再只训练第一阶段仍无法解决的任务，并将能查看 verifier 的教师诊断作为上下文，与同题无提示副本配对。教师 Hint 不作为预测目标，部署评测固定 harness 且关闭 Hint。作者报告 Terminal-Bench 2.0 上 InScribe 31.09%，Stage I 26.22%，Stock RL 17.23%；SWE-bench Verified 上为60.67%、58.47%、49.67%。",
+    "insight": "这是很贴近“先用 Hint 救题、再看学生能否独立做题”的公开设计：提示只给第一阶段仍失败的 residual tasks，并且训练时配无提示同题副本；评测时不生成 harness、不显示教师提示。迁移实验时应把 verifier 可见的教师诊断标成特权信息，并把固定 harness 的无提示结果作为迁移指标。本文只验证 Qwen3.5-9B 学生等设置，没有 Opus 5.5/Fable 5.2 教师结果。",
+    "limits": "论文主要结果是在代码/终端任务上用 Qwen3.5-9B；作者指出强教师诊断提高了某些批次奖励，但教师信息更强不必然提高无提示能力。跨模型、其他任务族及教师型号尚不能由此推断。三次评测均值和固定接口对照支持该实验设置下的比较，不是独立复现。",
+    "dateLabel": "2026-12-18",
+    "evidence": "已读取 arXiv HTML 全文的方法、实验设置与结果；来源核验，不代表本站复现实验。",
+    "originalTitle": "InScribe: Internalizing Scaffolds through Agentic Reinforcement Learning",
+    "date": "2026-12-18",
+    "checkedAt": "2026-12-22T18:17:34Z",
+    "updatedAt": "2026-12-18T00:00:00Z",
+    "firstSeenAt": "2026-12-22T18:17:34Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "脚手架内化",
+      "on-policy RL",
+      "教师诊断",
+      "无Hint迁移",
+      "代码Agent"
+    ],
+    "topics": [],
+    "sources": [
+      {
+        "label": "arXiv 摘要",
+        "url": "https://arxiv.org/abs/2612.30546v1"
+      },
+      {
+        "label": "arXiv HTML 全文",
+        "url": "https://arxiv.org/html/2612.30546v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "InScribe 先让策略学会按题改写工作 harness，再对仍无法解决的 residual tasks 使用 verifier-informed teacher diagnosis 做在线 RL；训练中的 harness 与 Hint 在部署评测时都撤掉。",
+      "motivation": "GRPO 中全失败组没有可用的相对解题信号。作者先观察到一些失败在固定权重时可被不同 harness 或教师诊断救回，再研究这些外部支撑能否转化成训练后独立能力。",
+      "novelty": "作者主张：把 harness 选择/编写当作策略动作，并将教师对 verifier 可见的诊断作为 residual-task 训练上下文，通过在线 RL 内化脚手架效果。本站判断：设计最有价值之处是明确区分特权教师提示训练与无提示部署评测；但论文结果不能证明强提示普遍迁移，也不能直接外推到其他教师型号。",
+      "evidenceScope": "已读取 arXiv HTML 全文方法、实验和结果。学生为 Qwen3.5-9B；作者报告 Terminal-Bench 2.0、SWE-bench Verified 等固定接口评测。主表均值基于三次评测运行；评测禁用 harness generation 和 teacher hints。论文报告的具体数值未经本站复现。",
+      "limits": "仍主要是单个学生模型和代码/终端任务；教师身份不等于 Opus 5.5 或 Fable 5.2。文中教师可见 verifier 的诊断含有学生原始上下文之外的信息，应视作特权监督。结果无法证明 Hint 具体类型、跨领域泛化或不同预算下的因果收益。",
+      "method": [
+        "在 Qwen3.5-9B 上以 on-policy rollouts 做 Stage I；每个任务写出并执行一次候选 harness，同时保留 stock harness 作为对照锚点。",
+        "策略优化分开计算解决任务的 verifier reward 与 harness 相对 stock 的改进 credit，并惩罚无效 harness。",
+        "冻结 Stage I 检查点，以 stock 加八个 harness 候选探测训练任务；仅将所有九次均有效且失败的任务放入 Stage II residual pool。",
+        "对 residual task 生成 verifier-informed teacher diagnosis；将同题提示与无提示副本配对训练，让模型同时学习提示下修复和无提示行为。",
+        "在固定 harness、关闭生成 harness 与 teacher Hint 的条件下评测，并报告终端、代码、函数调用和交互任务结果。"
+      ],
+      "inspirations": [
+        "把任务分成原策略可解、换 harness 可解、只在教师诊断后可解和始终失败四层，分别报告救活率与无提示迁移。",
+        "教师可见 verifier 或参考答案时明确标记为特权信息；同题提示/无提示副本应控制采样数和 token 预算。",
+        "教师更强导致更高带提示 reward 时，同时检查固定 harness 下无 Hint 留出表现，避免把训练批次奖励当作学生独立能力。"
+      ],
+      "reviewedAt": "2026-12-22T18:17:34Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.30546v1",
+        "https://arxiv.org/html/2612.30546v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.30546",
+      "status": "pending",
+      "checkedAt": "2026-12-22T18:17:34Z"
+    }
   }
 ]
