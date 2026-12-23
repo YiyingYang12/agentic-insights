@@ -47840,5 +47840,73 @@
       "status": "pending",
       "checkedAt": "2026-12-22T18:17:34Z"
     }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.37194v1",
+    "url": "https://arxiv.org/abs/2612.37194v1",
+    "id": "paper-hi-opd-2612-37194",
+    "title": "HI-OPD：用事后逐轮信用调节 on-policy 蒸馏中的教师模仿",
+    "summary": "HI-OPD 在学生自己采样的长程轨迹上结合教师 token 级蒸馏和教师事后评估每轮动作对任务完成的贡献，并动态调节各轮模仿权重。作者使用 Qwen3-30B-A3B 教师蒸馏到 0.6B、1.7B、4B 学生，在 ALFWorld、WebShop、ScienceWorld 上报告整体优于所比较的 RL/OPD 基线，4B 学生超过教师。",
+    "insight": "方法把逐轮教师信号从全程照抄改为按结果回看动作贡献：正向信用降低模仿权重，负向信用提高权重。值得借鉴的是在学生实际访问的前缀上监督，并分 seen/unseen/hard 任务看表现；论文没有验证 Opus 5.5 或 Fable 5.2。",
+    "limits": "结果限于指定 Qwen 模型族和三个长程任务，不能推出代码任务、其他教师或跨域泛化。训练同时使用教师 token 分布和事后评估，增加教师调用成本。本站未复现实验。",
+    "dateLabel": "2026-12-22",
+    "evidence": "已读取 arXiv HTML 全文方法与实验；来源核验不代表本站复现。",
+    "originalTitle": "HI-OPD: Hindsight-Informed On-Policy Distillation for Long-Horizon LLM Agent",
+    "date": "2026-12-22",
+    "checkedAt": "2026-12-23T18:23:48Z",
+    "updatedAt": "2026-12-22T00:00:00Z",
+    "firstSeenAt": "2026-12-23T18:23:48Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "on-policy distillation",
+      "逐轮信用",
+      "长程Agent",
+      "无Hint迁移"
+    ],
+    "topics": [],
+    "sources": [
+      {
+        "label": "arXiv 摘要",
+        "url": "https://arxiv.org/abs/2612.37194v1"
+      },
+      {
+        "label": "arXiv HTML 全文",
+        "url": "https://arxiv.org/html/2612.37194v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "HI-OPD 用学生自身采样的 on-policy 轨迹，叠加教师 token 级模仿和教师事后逐轮信用；根据每轮信用动态调节模仿力度。",
+      "motivation": "标准 OPD 对所有前缀无条件贴近教师，可能压制学生探索、复制冗余行为；学生部分上下文上的教师前向分布也可能传播错误。",
+      "novelty": "作者主张：将教师逐轮 hindsight credit 与 token-level OPD 联合，动态调节模仿权重以兼顾学习和探索。本站判断：对 Hint 蒸馏的启发是把教师信用与学生访问前缀、动作和最终成功联系起来；尚不能证明该信用在其他任务或教师上稳定。",
+      "evidenceScope": "已读取 arXiv HTML 全文方法与实验。Qwen3-30B-A3B 教师及 0.6B、1.7B、4B 学生，在 ALFWorld、WebShop、ScienceWorld 评估；作者报告 4B 学生超过教师，未由本站复现。",
+      "limits": "仅特定模型族和长程任务；教师 token 分布与 hindsight evaluator 同时参与监督，未验证 Opus 5.5/Fable 5.2。总体领先不能替代成本和跨域泛化判断。",
+      "method": [
+        "学生策略为每个任务采样自身轨迹，并记录教师在学生 token 和前缀上的分布，形成 on-policy 蒸馏信号。",
+        "任务结束后，冻结教师作为评估器，对轨迹各轮状态估计完成概率并计算相邻轮的 hindsight credit。",
+        "把逐轮信用与 OPD advantage 合并；正信用轮降低模仿权重，负信用轮提高权重。",
+        "以 Qwen3-30B-A3B 为教师训练 0.6B、1.7B、4B 学生，在 ALFWorld、WebShop、ScienceWorld 与 RL/OPD 基线比较。",
+        "通过消融及 seen/unseen/hard 分层分析任务分数、成功率和交互轮数。"
+      ],
+      "inspirations": [
+        "报告带教师监督行为与无 Hint 留出成功率，避免把教师分布拟合当成迁移。",
+        "按 seen/unseen/hard 分层，同时报告轮数与成功率，检查救活难题还是牺牲易题。",
+        "在等教师 token 预算下比较全程模仿、只指导失败轮和信用调节模仿。"
+      ],
+      "reviewedAt": "2026-12-23T18:23:48Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.37194v1",
+        "https://arxiv.org/html/2612.37194v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.37194",
+      "status": "pending",
+      "checkedAt": "2026-12-23T18:23:48Z"
+    }
   }
 ]
