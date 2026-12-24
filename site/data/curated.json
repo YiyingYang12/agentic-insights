@@ -3,6 +3,140 @@
     "sourceType": "arxiv",
     "category": "distillation",
     "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.36522",
+    "url": "https://arxiv.org/abs/2612.36522",
+    "id": "paper-mopd-benchmark-2612-36522",
+    "title": "多教师蒸馏：单轮接近的模型在多轮Agent上可能分化",
+    "summary": "研究在相同任务序列与训练步数下，比较十种多教师蒸馏方法。六个领域的单轮成绩接近教师组合参考值时，三类多轮任务仍出现明显分化。",
+    "insight": "合并教师能力时，除了终点准确率，还应按领域记录多轮成功、早期收敛和计算量。对不同提示策略可固定学生采样条件与教师路由，再检验无提示留出任务。",
+    "limits": "论文比较的是六个冻结领域教师与Qwen3.5学生，未直接验证特定外部教师的Hint效果。相同步数不等于相同计算量；本站未复现。",
+    "dateLabel": "2026-12-22 · arXiv首发",
+    "evidence": "已核验arXiv元数据与HTML方法及实验；未独立复现。",
+    "originalTitle": "Benchmarking Multi-Teacher On-Policy Distillation for Practical Capability Consolidation",
+    "date": "2026-12-22",
+    "checkedAt": "2026-12-24T18:22:53Z",
+    "originalDate": "2026-12-22",
+    "updatedAt": "2026-12-24T18:22:53Z",
+    "firstSeenAt": "2026-12-24T18:22:53Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "多教师",
+      "OPD",
+      "能力合并"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本",
+        "url": "https://arxiv.org/abs/2612.36522"
+      },
+      {
+        "label": "arXiv HTML全文",
+        "url": "https://arxiv.org/html/2612.36522"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "多教师合并的单轮相似分数可能掩盖多轮任务上的分化。",
+      "motivation": "多领域教师蒸馏需要同时比较效果、训练稳定性和实际成本。",
+      "novelty": "作者主张：相近的单轮结果不足以说明多轮能力已合并。本站判断：固定训练序列同时记录计算量，有助于定位目标函数与预算的影响。",
+      "evidenceScope": "阅读arXiv HTML §3–6及附录A–D的设置、计算账本和诊断。教师为六个冻结GRPO领域检查点，学生为Qwen3.5 2B/4B/9B；论文报告匹配步骤与计算预算分析。",
+      "limits": "限于论文的模型规模和循环单域训练；没有直接进行外部自然语言Hint迁移实验。不同方法在固定步数下成本可能不同。",
+      "method": [
+        "为Qwen3.5的2B、4B、9B学生配置六个冻结领域教师。",
+        "在共享任务序列和解码设置下比较标准OPD、单教师方法扩展及专用多教师方法。",
+        "在15个检查点评估14个基准，并记录训练计算量。",
+        "分开分析单轮与多轮任务、收敛速度和路由失败。"
+      ],
+      "inspirations": [
+        "把多轮工具任务与单轮推理分层，逐检查点报告成功率和遗忘。",
+        "比较提示或教师路由时同时匹配采样预算，并单独报告教师打分开销。"
+      ],
+      "reviewedAt": "2026-12-24T18:22:53Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.36522",
+        "https://arxiv.org/html/2612.36522"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.36522",
+      "status": "pending",
+      "checkedAt": "2026-12-24T18:22:53Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.33415",
+    "url": "https://arxiv.org/abs/2612.33415",
+    "id": "paper-opd-generalization-2612-33415",
+    "title": "OPD的Pass@1与Pass@k可能背离：前缀覆盖的影响",
+    "summary": "论文分析训练前缀覆盖和分布偏移对蒸馏泛化的影响，并给出精确KL近端更新提高Pass@1却降低Pass@k的构造。作者用合成策略和Qwen3数学实验考察相关现象。",
+    "insight": "提示使常见题更稳定时，困难题的正确路径可能变少。对照应同时报告Pass@1、Pass@k、分难度成功率及采样预算，避免均值掩盖覆盖下降。",
+    "limits": "理论界依赖假设，有限样本估计不构成高置信总体保证；实验不能直接证明任意Hint干预会出现同样权衡。本站未复现。",
+    "dateLabel": "2026-12-20 · arXiv首发",
+    "evidence": "已核验arXiv元数据与HTML方法及实验；未独立复现。",
+    "originalTitle": "Theoretical Analysis of On-Policy Distillation: Generalization and Pass@k",
+    "date": "2026-12-20",
+    "checkedAt": "2026-12-24T18:22:53Z",
+    "originalDate": "2026-12-20",
+    "updatedAt": "2026-12-24T18:22:53Z",
+    "firstSeenAt": "2026-12-24T18:22:53Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "OPD",
+      "Pass@k",
+      "泛化"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本",
+        "url": "https://arxiv.org/abs/2612.33415"
+      },
+      {
+        "label": "arXiv HTML全文",
+        "url": "https://arxiv.org/html/2612.33415"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "蒸馏降低目标误差时，单次成功与多次采样覆盖仍可能背离。",
+      "motivation": "学生训练时看到的前缀与评估分布不同，低训练损失未必保证泛化。",
+      "novelty": "作者主张：教师偏好可能压低难题正确响应概率，造成指标背离。本站判断：应把难题覆盖与平均单次成功分开观察。",
+      "evidenceScope": "阅读arXiv HTML §3–5及附录A–D的理论条件、合成与模型实验；OPD指在学生生成响应上接收教师反馈。",
+      "limits": "理论最坏情形不等于实际普遍发生；真实实验限于所用模型和数学设置，没有直接验证特定外部教师Hint。",
+      "method": [
+        "在学生生成前缀上定义教师反馈和蒸馏误差。",
+        "推导有限样本上界，并用未观察前缀构造下界。",
+        "分析KL近端更新对Pass@1和Pass@k的影响。",
+        "用有限响应空间模拟及Qwen3数学实验检查现象。"
+      ],
+      "inspirations": [
+        "按无提示基线可解性分层，配对报告Pass@1与Pass@k。",
+        "固定采样温度和总Token预算，检查正确路径概率与前缀覆盖。"
+      ],
+      "reviewedAt": "2026-12-24T18:22:53Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.33415",
+        "https://arxiv.org/html/2612.33415"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.33415",
+      "status": "pending",
+      "checkedAt": "2026-12-24T18:22:53Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
     "originUrl": "https://arxiv.org/abs/2611.16064",
     "url": "https://arxiv.org/abs/2611.16064",
     "id": "paper-privileged-guidance-audit-2611-16064",
