@@ -1,6 +1,210 @@
 [
   {
     "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.16064",
+    "url": "https://arxiv.org/abs/2611.16064",
+    "id": "paper-privileged-guidance-audit-2611-16064",
+    "title": "特权解答能救题，能否教会无提示学生？四阶段自蒸馏审计",
+    "summary": "论文将特权解答对自蒸馏的作用拆成来源、编码、传递和表达四环。作者发现带解答教师能解决部分难题并恢复错误，但教师不一定识别错误，学生也未必在无解答生成中表达学到的修正。",
+    "insight": "把带提示续跑成功、教师识错、学生拟合与无提示留出表现分别测量。设置仅题目、匹配解答和打乱解答对照，并独立控制教师与学生的思考模式，避免将模式收益误判为Hint迁移。",
+    "limits": "作者主要研究Qwen3数学设置，部分扩展实验涉及代码；结论依赖模型、模式与训练协议。未验证其他教师版本或工具任务，本站未复现。",
+    "dateLabel": "2026-11-11 · arXiv首发",
+    "evidence": "已核验arXiv元数据及HTML方法和实验协议；来源核验不代表独立复现。",
+    "originalTitle": "Privileged Information Does Not Guarantee Privileged Guidance: Auditing On-Policy Self-Distillation for Reasoning Models",
+    "date": "2026-11-11",
+    "checkedAt": "2026-12-24T12:27:58Z",
+    "originalDate": "2026-11-11",
+    "updatedAt": "2026-12-24T12:27:58Z",
+    "firstSeenAt": "2026-12-24T12:27:58Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "OPSD",
+      "特权信息",
+      "行动纠错"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本",
+        "url": "https://arxiv.org/abs/2611.16064"
+      },
+      {
+        "label": "arXiv HTML全文",
+        "url": "https://arxiv.org/html/2611.16064"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "有特权信息的教师表现更好，并不保证其监督能转化为学生无提示能力。",
+      "motivation": "OPSD中教师额外看到解答，收益可能来自思考模式而非解答本身。",
+      "novelty": "作者主张：增益常随教师思考模式变化，仅题目教师也可匹配或超过特权教师。本站判断：四阶段审计有助于定位Hint从可用到迁移的断点。",
+      "evidenceScope": "阅读arXiv HTML §3–7及附录D–G，包含Qwen3 1.7B/4B/8B、OpenThoughts和MATH设置及匹配对照；结论为论文报告，未复现。",
+      "limits": "训练条件及思考模式影响结果；未提供其他教师版本的直接验证，不能外推到任意Agent。",
+      "method": [
+        "在Qwen3不同规模上设置有解答、无解答及打乱解答教师，对比思考模式。",
+        "筛选难题与含错误前缀，分别检查教师解题、恢复和显式识错。",
+        "审计教师目标分布和分支选择，再比较学生训练后的目标拟合与生成表现。",
+        "用留出题和匹配控制检验局部修正能否在无特权输入时表达。"
+      ],
+      "inspirations": [
+        "固定教师版本和思考模式，只改变Hint是否含解答，再测无Hint留出成功率。",
+        "在同一错误前缀比较识错、修正续跑与最终无提示表现，按原始可解性分层。"
+      ],
+      "reviewedAt": "2026-12-24T12:27:58Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.16064",
+        "https://arxiv.org/html/2611.16064"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.16064",
+      "status": "pending",
+      "checkedAt": "2026-12-24T12:27:58Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.36125",
+    "url": "https://arxiv.org/abs/2612.36125",
+    "id": "paper-ve-coder-2612-36125",
+    "title": "VE-Coder：让代码Agent根据视频证据迭代剪辑",
+    "summary": "VE-Coder让通用代码Agent协调生成、媒体处理、记忆与验证工具，记录素材版本并检查渲染结果。在CoVEBench和IVEBench上，作者报告部分配置优于直接调用生成模型。",
+    "insight": "将素材父子关系、带时间戳的观察与格式检查绑定到每个版本，可在局部修改后追查内容是否被误改。评估时固定生成后端，单独记录工具调用与人工可编辑性。",
+    "limits": "结果依赖生成后端、代码Agent和评估器；抽帧视觉检查可能漏掉时间连续性缺陷，输出质量提升不等于已交付可编辑工程。本站未复现。",
+    "dateLabel": "2026-12-22 · arXiv首发",
+    "evidence": "已核验arXiv元数据及HTML方法和实验协议；来源核验不代表独立复现。",
+    "originalTitle": "VE-Coder: Harnessing Coding Agents for Video Editing",
+    "date": "2026-12-22",
+    "checkedAt": "2026-12-24T12:27:58Z",
+    "originalDate": "2026-12-22",
+    "updatedAt": "2026-12-24T12:27:58Z",
+    "firstSeenAt": "2026-12-24T12:27:58Z",
+    "tags": [
+      "视频编辑",
+      "代码Agent",
+      "视觉反馈"
+    ],
+    "topics": [
+      "video-editing",
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本",
+        "url": "https://arxiv.org/abs/2612.36125"
+      },
+      {
+        "label": "arXiv HTML全文",
+        "url": "https://arxiv.org/html/2612.36125"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "用持久素材状态、执行和多种检查组成可迭代的视频编辑工作流。",
+      "motivation": "单次生成难以同时满足编辑要求、原素材保留和交付约束。",
+      "novelty": "作者主张：持久状态与互补评估帮助代码Agent组织视频编辑。本站判断：版本血缘和时间定位值得独立于生成模型复用。",
+      "evidenceScope": "阅读arXiv HTML §2–4的工具、实验与成本分析；比较Seedance后端及Codex、Claude Code编排。证据限于论文所用基准和配置。",
+      "limits": "抽帧不能覆盖全部时序缺陷；不同后端成本与能力影响比较，未独立复现。",
+      "method": [
+        "导入素材并采样带时间戳的帧，结合指令确定局部编辑目标。",
+        "代码Agent按需调用生成或媒体处理工具，登记输出与父素材。",
+        "结合视觉检查、交付格式和内容保留检查，针对反馈修订。",
+        "在相同生成后端下与直接调用比较，并进行组件消融。"
+      ],
+      "inspirations": [
+        "对每个素材版本保存时间坐标和父素材，修复时只重算受影响片段。",
+        "将帧级视觉检查与时序、音轨及格式检查分开，记录等预算成功率和工具成本。"
+      ],
+      "reviewedAt": "2026-12-24T12:27:58Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.36125",
+        "https://arxiv.org/html/2612.36125"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.36125",
+      "status": "pending",
+      "checkedAt": "2026-12-24T12:27:58Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.29424",
+    "url": "https://arxiv.org/abs/2612.29424",
+    "id": "paper-frontiercutbench-2612-29424",
+    "title": "FrontierCutBench：按交付约束分层评估视频创作Agent",
+    "summary": "FrontierCutBench包含225个任务，覆盖真实素材后期和程序化创作。作者按答案确定性划分精确、参考引导和开放任务，先检查媒体与任务完整性，再按层评分。",
+    "insight": "将可解码、可编辑工程和音轨要求作为交付门槛，再按时间戳记录独立缺陷。程序生成成功与长素材叙事质量可分开报告，避免综合分掩盖能力差异。",
+    "limits": "开放任务评分含视听判断，评分器和人评一致性有范围限制；不同系统的预算与工具配置影响排名。本站未运行评测。",
+    "dateLabel": "2026-12-17 · arXiv首发",
+    "evidence": "已核验arXiv元数据及HTML方法和实验协议；来源核验不代表独立复现。",
+    "originalTitle": "FrontierCutBench: Benchmarking AI Agents for Professional Video Editing and Creation",
+    "date": "2026-12-17",
+    "checkedAt": "2026-12-24T12:27:58Z",
+    "originalDate": "2026-12-17",
+    "updatedAt": "2026-12-24T12:27:58Z",
+    "firstSeenAt": "2026-12-24T12:27:58Z",
+    "tags": [
+      "视频剪辑",
+      "Code2Video",
+      "可编辑性",
+      "Agent评测"
+    ],
+    "topics": [
+      "video-editing",
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本",
+        "url": "https://arxiv.org/abs/2612.29424"
+      },
+      {
+        "label": "arXiv HTML全文",
+        "url": "https://arxiv.org/html/2612.29424"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "用三层确定性和交付检查衡量视频Agent的完整工作流。",
+      "motivation": "短片生成或单项视觉指标不足以衡量素材理解、剪辑与工程交付。",
+      "novelty": "作者主张：按真值确定性分层可覆盖精确恢复和开放创作。本站判断：交付门槛与缺陷扣分分离便于定位失败。",
+      "evidenceScope": "阅读arXiv HTML §2–3及附录A、C的任务构建、评分与实验协议。论文评估13个Agent；未独立验证结果。",
+      "limits": "开放式评分依赖评审规则，跨系统预算与工具差异会影响排名。",
+      "method": [
+        "构建含原始音视频、需求与交付约束的隔离任务包，按来源分组防止泄漏。",
+        "检查解码、工程和音轨等任务完整性，失败按规则计分。",
+        "按确定性选择程序核验或参考与开放式视听评分，记录带时间戳缺陷。",
+        "比较不同Agent的任务分层、缺陷类型、成本和人评一致性。"
+      ],
+      "inspirations": [
+        "将可编辑工程重开、音画同步和渲染完成设为硬门槛。",
+        "对长视频报告定位误差和叙事缺陷，并按任务层级同时报告成本。"
+      ],
+      "reviewedAt": "2026-12-24T12:27:58Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.29424",
+        "https://arxiv.org/html/2612.29424"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.29424",
+      "status": "pending",
+      "checkedAt": "2026-12-24T12:27:58Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
     "category": "training",
     "verified": true,
     "originUrl": "https://arxiv.org/abs/2612.21469v1",
