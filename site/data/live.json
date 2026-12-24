@@ -1,41 +1,1454 @@
 [
   {
     "sourceType": "arxiv",
-    "category": "training",
+    "category": "models",
     "verified": false,
-    "originUrl": "https://arxiv.org/abs/2612.38306v1",
-    "url": "https://arxiv.org/abs/2612.38306v1",
-    "id": "live-176c8114055f03b5",
-    "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
-    "summary": "Robot-use agents let an off-the-shelf language-model agent operate a robot through software, with no robot data and no training. A coding agent, however, owes much of its competence to its environment: a repository keeps what it has learned, and tests check a change before it ships. A robot's world offers neither and has no undo, so robot-use agents learn by trial and error on the robot and largely relearn in every task. We argue that the agent should grow its own world model while it acts, and present WorldRUA, which rehearses every program in this model and runs on the robot only the steps that the rehearsal certifies as safe. Growing the…",
+    "originUrl": "https://arxiv.org/abs/2612.39567v1",
+    "url": "https://arxiv.org/abs/2612.39567v1",
+    "id": "live-69f0e5d9b127717a",
+    "title": "Vibe-It: Tracking AI Code Contributions and Developer Decisions across Revisions",
+    "summary": "Developers and artificial intelligence (AI) coding agents can edit the same code several times before a commit. Edits made between commits may never enter Git's history, and the prompts and decisions behind them can be lost. We present Vibe-It, a Visual Studio Code extension that keeps this history. Vibe-It automatically attributes an edit to an AI agent only when replaying a recorded agent operation reproduces the edit exactly. It then tracks the attributed text through later edits. A partly attributed line is labeled a possible human--AI mix, and its unattributed text is not credited to anyone. When later edits replace attributed text, a…",
     "insight": "自动收录，待人工解读。",
     "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
-    "updatedAt": "2026-12-23T04:36:09Z",
-    "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T17:28:47Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
-      "Training / RL"
+      "Agent systems"
     ],
     "authors": [
-      "Guangyang Wu",
-      "Zhibin Qin",
-      "Wenting Luan",
-      "Xiufeng Song",
-      "Wenzhen Li",
-      "Xinchao Wang",
-      "Yongbin Zheng",
-      "Xiaohong Liu"
+      "Nam Huynh",
+      "Samiul Mushfik",
+      "Egawati Panjei",
+      "Sanjana Mudduluru",
+      "Jie Cao",
+      "Sean Mackay",
+      "Sridhar Radhakrishnan",
+      "Ze Shi Li"
     ],
     "topics": [],
     "sourceId": "arxiv",
     "sources": [
       {
         "label": "arXiv · Agentic 论文",
-        "url": "https://arxiv.org/abs/2612.38306v1"
+        "url": "https://arxiv.org/abs/2612.39567v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.38927v1",
+    "url": "https://arxiv.org/abs/2612.38927v1",
+    "id": "live-8ad50bda023ff575",
+    "title": "Understanding and Preventing KV Capacity Driven Metastability in Agentic LLM Serving",
+    "summary": "Efficiently provisioning GPUs for LLM serving requires understanding how much additional load a server can sustain while meeting service-level objectives (SLOs). However, serving performance is highly sensitive to even small fluctuations in request load near the capacity limit. In this paper, we investigate this sensitivity. For non-agentic serving, we develop an analytical model of decoding performance and show that active key-value (KV) cache demand grows superlinearly with request load. Consequently, a server can approach its capacity limit even when its GPU memory utilization is low. For agentic serving, we identify a more severe failure…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T11:53:49Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Euijun Chung",
+      "Jae Hyung Ju",
+      "Junhyeok Park",
+      "Moinuddin Qureshi",
+      "Hyesoon Kim"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.38927v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39387v1",
+    "url": "https://arxiv.org/abs/2612.39387v1",
+    "id": "live-a000c05fee8e828a",
+    "title": "Toward autonomous curation of large-scale thermoelectric plot data",
+    "summary": "Reliable machine learning and data-driven discovery of thermoelectric materials need large amounts of experimental data. In thermoelectrics, much of this data is locked in plots in papers, and digitizing them by hand is prone to error and cannot keep pace with the growing literature. Here we show for the first time, using 50 literature-style figures redrawn from real experimental data, that language models can extract thermoelectric plot data with high accuracy. Closed models are more accurate than open models when queried directly, but the gap largely disappears when the models are equipped with basic coding capabilities to read and measure…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T15:50:14Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Yifan Sun",
+      "Zhi Li",
+      "Heyang Chen",
+      "Yang Liu",
+      "Sunisth Kumar",
+      "Ken Kurosaki",
+      "Chris Wolverton"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39387v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39165v1",
+    "url": "https://arxiv.org/abs/2612.39165v1",
+    "id": "live-783313309b4fa1df",
+    "title": "The wearable as part of the N-of-1 trial: measurement error, feedback and the role of agentic artificial intelligence",
+    "summary": "N-of-1 trials compare an intervention with a control in the same person, and wearable devices can support them by recording digital biomarkers, such as pulse rate variability, over long periods and outside the clinic. The wearable can easily be treated as a fixed ruler, whose measurement error is the same in every period and cancels out when the periods are compared. We argue that, in an N-of-1 trial, the wearable is part of what is being tested: its error can differ between people and change with the intervention and the measurement conditions, and the readings it shows can change the behavior of the person who sees them. Following the…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T14:10:01Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Miguel Baidal",
+      "Erik Derner",
+      "Petr Kadera"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39165v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39739v1",
+    "url": "https://arxiv.org/abs/2612.39739v1",
+    "id": "live-2edbb18f6bb14f34",
+    "title": "The Harness: One Agent Harness for Anything that Acts",
+    "summary": "Agents that act from pixels, whether they move a robot arm or operate desktop applications, are usually built around one model in one role: a trained action model maps observations to actions, or a foundation model is asked for every action. Trained models are skilled and fast but narrow; foundation models are general but slow, costly, and unsafe when every action waits on them. We present The Harness, an open platform in which one harness turns a foundation model into a policy for any embodiment. Every decision is ordered code, then learned policy, then language model: the model writes programs that perceive, act, and check their own…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T18:52:51Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Training / RL"
+    ],
+    "authors": [
+      "Sihan Xu",
+      "Zilin Wang",
+      "Hui Shen",
+      "Zhengjie Xu",
+      "Weiyang Jin",
+      "Yuwei Niu",
+      "Ye Li",
+      "Jiechen Zhang",
+      "Yinpei Dai",
+      "Yunhao Luo",
+      "Wenhao Chai",
+      "Xuweiyi Chen",
+      "Ziwei Liu",
+      "Stella X. Yu"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39739v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39507v1",
+    "url": "https://arxiv.org/abs/2612.39507v1",
+    "id": "live-59c23a8e28d95cf2",
+    "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+    "summary": "Frontier agent leaderboards and optimization pipelines assume that official benchmark verifiers accurately measure task success. We test this assumption across 20 frontier agent benchmarks and 17 frontier models over ~50,000 rollouts, introducing a reference Oracle (agentic verification with human-in-the-loop expert review, ~94% accuracy) to audit official grades. Official grading rejects 31% of valid solutions (69% Recall) while 20% of accepted solutions are invalid (80% Precision), and only 5 of 20 benchmarks meet our thresholds for Precision (80%), Recall (80%), and pairwise rank fidelity (0.50). Our central finding is that ranking and…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T17:00:09Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Evaluation"
+    ],
+    "authors": [
+      "Fidian Team",
+      "Ahmad Beirami",
+      "Mert Cemri",
+      "Hubert Chen",
+      "I-Ju Lin",
+      "Ali Parandeh",
+      "Reza Pourabolghasem",
+      "Mike Watts"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39507v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "huggingface",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://huggingface.co/papers/2612.39690",
+    "url": "https://huggingface.co/papers/2612.39690",
+    "id": "live-92951f1d540b5353",
+    "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+    "summary": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from several providers implement the changes, and one human decides. First, decisions persist: tasks, questions, and answers live in an append-only ledger, and a hook can hold compaction back while the master's handover note is out of…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T18:30:34Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "dailySubmittedAt": "2026-12-24T00:00:00.000Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Leszek Sliwko"
+    ],
+    "topics": [],
+    "sourceId": "hf_papers",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39690v1"
+      },
+      {
+        "label": "Hugging Face · Daily Papers",
+        "url": "https://huggingface.co/papers/2612.39690"
+      },
+      {
+        "label": "arXiv 论文",
+        "url": "https://arxiv.org/abs/2612.39690"
+      },
+      {
+        "label": "Project",
+        "url": "https://github.com/lsliwko/session-master-kit"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.38895v1",
+    "url": "https://arxiv.org/abs/2612.38895v1",
+    "id": "live-ee1ad1bd2d597790",
+    "title": "Securing Agentic AI with OS-Level Intent-Driven Capabilities",
+    "summary": "AI agents are increasingly deployed to perform complex real-world tasks, enabling unprecedented levels of automation and flexibility. However, this emerging paradigm challenges existing system-level security models, which were designed around static and identity-based authorization. Such authorization mechanisms are poorly suited to AI agents, whose resource needs can vary substantially depending on the agent's task and external environment. This mismatch has introduced a new class of security vulnerabilities, including indirect prompt injection and poisoned agent skills, which can lead to unauthorized actions such as data exfiltration and…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T11:40:25Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Miguel Lourenço",
+      "Matthias Neugschwandtner",
+      "Nuno Santos",
+      "Rodrigo Bruno"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.38895v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39062v1",
+    "url": "https://arxiv.org/abs/2612.39062v1",
+    "id": "live-fef1638a97123fbf",
+    "title": "Resource Cloaking: Injecting Content to Trigger Safeguards and Deny Agentic Auditing",
+    "summary": "Recently, inference-time safeguards for frontier large language models have become more limiting, with providers noting that they can sometimes even interrupt otherwise benign work. This comes at the same time as agents are being given more autonomy and responsibility in their actions. In this work, we introduce a threat model, resource cloaking, in which an adversarial publisher in control of a resource intentionally injects content into it that triggers safeguards for an agentic system relying on a publicly available endpoint. We demonstrate the threat on ten Python-based cybersecurity repair tasks pulled from CVE-Bench, comparing task…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T13:13:09Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Abhishek Mishra"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39062v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39166v1",
+    "url": "https://arxiv.org/abs/2612.39166v1",
+    "id": "live-05c321a6f5e91b02",
+    "title": "Re3D: Towards Agentic Spatial Reasoning via Recursive 3D-Guided Evolution from Videos",
+    "summary": "Spatial reasoning is an important problem for world modeling and embodied AI. Despite recent progress, most existing approaches operate on a fixed set of sampled frames, lacking in-depth exploration of the relevant 3D space in videos for reliable reasoning. To alleviate this problem, we introduce Re3D, a training-free agent system for spatial reasoning via Recursive 3D-guided evolution, which alternates between measuring on a 3D map and updating this map with newly selected frames. Specifically, Re3D comprises three core agents. First, a Perceiver agent leverages tools to parse clues from the current frames and measures the current 3D map to…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T14:10:15Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Training / RL"
+    ],
+    "authors": [
+      "Junlin He",
+      "Zikang Wang",
+      "Delin Zhao",
+      "Zhengrong Yue",
+      "Shaobin Zhuang",
+      "Xiaoyu Chen",
+      "Yali Wang"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39166v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39070v1",
+    "url": "https://arxiv.org/abs/2612.39070v1",
+    "id": "live-e0b9a6bd121844bf",
+    "title": "Phantom Abliteration Transfer: Harmless Text from Uncensored Models Removes Refusal in Other Models",
+    "summary": "Distillation from model-generated data is an increasingly common way to improve a student language model. Subliminal learning and phantom transfer show, however, that distillation can also transfer traits of the teacher that are unrelated to the training data, or at least not overtly expressed in it. Meanwhile, uncensored copies of open-weight models, produced by a weight edit known as abliteration, have proliferated. We ask whether abliteration, treated as a trait of the teacher, transfers to a student through the teacher's answers to harmless questions. It does. A student trained on 5,000 such answers refuses harmful requests less often…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T13:17:08Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Distillation"
+    ],
+    "authors": [
+      "Abhishek Mishra"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39070v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39541v1",
+    "url": "https://arxiv.org/abs/2612.39541v1",
+    "id": "live-13fdbe8beab6fbc0",
+    "title": "NextDuplex: A Three-Tier Benchmark for Real-World Chinese Contact-Center Voice Agents",
+    "summary": "Telephone customer-service agents operate over narrowband channels with background bystander speech, mid-utterance pauses, overlapping turns, and strict real-time latency budgets. Isolated module tests miss real-time cross-module interactions, while adaptive multi-turn simulations diverge once two agents respond differently, preventing matched turn-level comparisons. We present NextDuplex, a three-tier benchmark for Chinese contact-center voice agents. Tier P1 benchmarks nine standalone tasks spanning target-speaker voice activity detection (VAD), automatic speech recognition (ASR), causal stereo turn control, audio and reference-text…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T17:16:22Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Evaluation"
+    ],
+    "authors": [
+      "NextDuplex Team",
+      "Zheqian Chen",
+      "Jiaqiang Hong",
+      "Zhicheng Huang",
+      "Xinghua Jiang",
+      "Yuanyang Jin",
+      "Dongsen Liu",
+      "Qing Sun",
+      "Sitao Tan",
+      "Chenye Wang",
+      "Zetian Wang",
+      "Xi Wu",
+      "Luyao Yin",
+      "Yue Yuan",
+      "Zheyu Zhang",
+      "Wangda Zhu"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39541v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39353v1",
+    "url": "https://arxiv.org/abs/2612.39353v1",
+    "id": "live-30387e102e19922c",
+    "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+    "summary": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms. Its self-similar recursive nesting further enables agents to iterate on their own improvement methods. The Unified Gate provides controlled access to heterogeneous devices and operating environments. This standardized boundary guarantees safe execution and reliable…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T15:31:58Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Guanxu Chen",
+      "Qihao Lin",
+      "Jingyi Yang",
+      "Xiaoya Lu",
+      "Xuhao Hu",
+      "Bo Zhang",
+      "Xia Hu",
+      "Zhuan Shi",
+      "Jing Shao"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39353v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39189v1",
+    "url": "https://arxiv.org/abs/2612.39189v1",
+    "id": "live-290320425e7ded10",
+    "title": "MetaEnv: Learning to Build an Agent-Native World",
+    "summary": "While much of AI agent research asks how agents can adapt to the real world, the world is not necessarily well-suited to AI agents. We advance an alternative perspective that the world itself can be adapted to better support AI agents. We introduce Agentic World Optimization, a new optimization paradigm that adapts the interconnected ecosystem of human-oriented environments to the distinct capabilities and constraints of AI agents. As an initial step toward realizing this paradigm in existing human-oriented environments, we introduce MetaEnv, an experience-guided framework that uses shared human-centered conventions to motivate experience…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T14:23:25Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Distillation"
+    ],
+    "authors": [
+      "Zihao Li",
+      "Sirui Chen",
+      "Xuying Ning",
+      "Tianxin Wei",
+      "Xiyuan Yang",
+      "Jingrui He"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39189v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39160v1",
+    "url": "https://arxiv.org/abs/2612.39160v1",
+    "id": "live-b9fe6d8f6766776a",
+    "title": "Mathformer: Controlled Agentic Reasoning for Real-world Autoformalization",
+    "summary": "Mathematical proofs are mostly communicated in textbooks and papers, where a single argument can depend on definitions introduced several sections earlier, results cited from other work, and intermediate steps left to the reader. Autoformalizing such a proof requires reconstructing those dependencies, deciding which formal objects capture the author's meaning, and establishing the claim under the intended assumptions. To address the problem of real-world autoformalization, we present Mathformer, a framework for controlled agentic reasoning targeting complex autoformalizations. Its 16 workflows specify 302 reasoning and control steps…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T14:07:29Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Danilo Gusicuma",
+      "Lan Zhang",
+      "Xin Quan",
+      "André Freitas"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39160v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39325v1",
+    "url": "https://arxiv.org/abs/2612.39325v1",
+    "id": "live-d13725a40235d535",
+    "title": "Making Heterogeneity Count: Agentic Design-Space Exploration for AI and HPC Systems",
+    "summary": "AI-HPC systems increasingly integrate diverse accelerators, including GPUs, SRAM-based dataflow processors, wafer-scale engines, and RISC-V accelerators, connected through vendor-specific scale-up links and competing scale-out networks. However, when does such heterogeneity improve performance under an equal-power budget, and how sensitive are conclusions to modeling fidelity? We develop a constraint-aware analytical evaluator that captures vendor-specific connectivity restrictions, inter-partition transfer costs, resource sharing across serving phases, latency targets, and wafer-scale decoding performance calibrated against published…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T15:17:34Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Training / RL"
+    ],
+    "authors": [
+      "Kashyap Manjusha",
+      "Murali Emani"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39325v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39676v1",
+    "url": "https://arxiv.org/abs/2612.39676v1",
+    "id": "live-117b18786b366ea6",
+    "title": "Learning Efficient Linguistic Protocols for Agent Communication",
+    "summary": "Large language model (LLM) agents often exchange verbose and redundant messages, incurring substantial computational overhead. Yet shorter messages can impose greater reasoning demands on their recipients, and messages of equal length can incur different decoding costs. We propose Efficient Linguistic Protocols for Agent Communication (ELPAC), a lightweight framework that accounts for three dimensions of communication efficiency: sender output length, receiver processing effort, and architecture-specific decoding efficiency. Through curriculum-based reflective optimization, ELPAC learns human-readable communication protocols across multiple…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T18:26:43Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Zheng Wei Lim",
+      "Ivan Titov"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39676v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.38897v1",
+    "url": "https://arxiv.org/abs/2612.38897v1",
+    "id": "live-809dff8b5e2ddd78",
+    "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+    "summary": "High-frame-rate visual perception is important for computer-use agents and embodied AI. For example, GPT-6.3 Astra can perceive motion directly from video and revisit key moments at a higher frame rate. This requires efficient encoding of dense visual inputs and continuous perception during response generation. To this end, we present LLaVA-OneVision-2.5 (OV2.5), a family of 4B and 9B multimodal models that unify offline and streaming video understanding with shared weights and support full-frame-rate streaming at up to 30 fps through codec-based tokenization. Specifically, Adaptive Peak-Canvas (APC) uses coding costs from the video…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T11:42:28Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Evaluation"
+    ],
+    "authors": [
+      "Yin Xie",
+      "Yunyao Yan",
+      "Weisong Liu",
+      "Feilong Tang",
+      "Zijun Li",
+      "Kaicheng Yang",
+      "Yize Liu",
+      "Weiyang Jin",
+      "Xinjie Zhang",
+      "Xiaoyi Zhang",
+      "Xiangru Chen",
+      "Yifei Shen",
+      "Han Wang",
+      "Senqiao Yang",
+      "Ming Hu",
+      "Xiang An",
+      "Manyuan Zhang",
+      "Liangchen Liu",
+      "Ruqi Huang",
+      "Zheyu Yang",
+      "Zhangquan Chen",
+      "Yuwei Niu",
+      "Bin Qin",
+      "Zimin Ran",
+      "Sihan Xu",
+      "Zerui Chen",
+      "Xiuwei Zhao",
+      "Changrui Chen",
+      "Dehua Song",
+      "Keming Wu",
+      "De Song",
+      "Mengdi Xu",
+      "Zongyuan Ge",
+      "Ziwei Liu",
+      "Ziyong Feng",
+      "Jiankang Deng"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.38897v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "huggingface",
+    "category": "training",
+    "verified": false,
+    "originUrl": "https://huggingface.co/papers/2612.38446",
+    "url": "https://huggingface.co/papers/2612.38446",
+    "id": "live-89a43fdf974f4e7d",
+    "title": "JevBot: Embodied Decision Models as Efficient Robot-Use Agents",
+    "summary": "Robot-use agents (RUAs) operate a robot in the way that computer-use agents operate a computer: a vision-language model observes the camera images and decides the next move. However, recent RUAs reason for thousands of tokens before every move, so a single round takes seconds even on a datacenter GPU. We present JevBot, an RUA built on a decision model that generates no text: in each round, it answers eight choice questions about the next keyframe of the arm in one forward pass, and a motion planner moves the arm there. To train a model that does not reason, we introduce robot-use reinforcement learning (RURL): after supervised training on…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "dailySubmittedAt": "2026-12-24T00:00:00.000Z",
+    "tags": [
+      "Training / RL"
+    ],
+    "authors": [
+      "Tianshan Zhang",
+      "Arsh Chawla",
+      "Akira Zhao",
+      "Yue Yang",
+      "Hao Tang",
+      "Zeyu Zhang"
+    ],
+    "topics": [],
+    "sourceId": "hf_papers",
+    "sources": [
+      {
+        "label": "Hugging Face · Daily Papers",
+        "url": "https://huggingface.co/papers/2612.38446"
+      },
+      {
+        "label": "arXiv 论文",
+        "url": "https://arxiv.org/abs/2612.38446"
+      },
+      {
+        "label": "Project",
+        "url": "https://aigeeksgroup.github.io/JevBot/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/AIGeeksGroup/JevBot"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.38990v1",
+    "url": "https://arxiv.org/abs/2612.38990v1",
+    "id": "live-5fe855cc7c168359",
+    "title": "HawthorneBench: A Multi-Agent Adversarial Benchmark for Measuring the Hawthorne Effect in LLMs",
+    "summary": "Does evaluation awareness cause language models to underperform? Strategic behaviour is an increasing concern in autonomous AI agents. We introduce HawthorneBench, a multi-agent adversarial harness set in a simulated survival island environment, where a target agent must survive by gathering resources, crafting weapons, building shelter, and hunting animals. We immerse the target agent in a swarm of red- and blue-team agents. Red-team agents introduce evaluation pressure by suggesting that the target is being evaluated and should therefore avoid carrying out unethical actions, while blue-team agents encourage it to pursue its survival…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T12:29:43Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Evaluation"
+    ],
+    "authors": [
+      "Snehasis Mukhopadhyay",
+      "Basil Labib",
+      "Sai Sasank Y",
+      "Jayat Joshi",
+      "Varun Agrawal"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.38990v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "data",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39476v1",
+    "url": "https://arxiv.org/abs/2612.39476v1",
+    "id": "live-a2b7a8539c6507c5",
+    "title": "Glassmaker: Reconstructing Complex Transparent Objects From Images",
+    "summary": "Reconstructing transparent objects from posed images is challenging because refraction violates straight-line multi-view consistency. Even everyday objects, like a glass of white wine, can be complex, due to strong refraction, multiple transparent materials, and tinting. Here, internal interfaces are difficult to infer from appearance alone, and refracted rays are highly sensitive to small changes in geometry, making local optimization highly dependent on initialization and prone to converge to poor local minima. To address these challenges, we introduce Glassmaker, an agentic reconstruction method that fits transparent objects using a…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T16:37:58Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Data"
+    ],
+    "authors": [
+      "Yue Yin",
+      "Dylan Campbell"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39476v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39703v1",
+    "url": "https://arxiv.org/abs/2612.39703v1",
+    "id": "live-a9d94aca910c090a",
+    "title": "EditRL: Adapting Coding Agents to Proprietary Code with Static Analysis and Execution Feedback",
+    "summary": "Reinforcement learning (RL) with execution feedback has improved coding agents on public benchmarks, where each task comes with a test. Such feedback could help agents adapt to languages and frameworks underrepresented in their training data. In proprietary codebases, however, most real-world editing tasks come without tests. Even when available, tests can miss a common consequence of unfamiliarity with the codebase: invalid API calls on unexecuted paths. We present EditRL, which adapts coding agents to proprietary code through agentic RL on tasks mined from real developer-agent sessions. For each task, we synthesize a test and verify…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T18:36:21Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Training / RL"
+    ],
+    "authors": [
+      "Vijayaraghavan Murali",
+      "Shubham Ugare",
+      "Pengcheng Yin",
+      "Satish Chandra"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39703v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39241v1",
+    "url": "https://arxiv.org/abs/2612.39241v1",
+    "id": "live-a1b86d59efc641fd",
+    "title": "Don't Just Flag Errors, Show Models a Way Forward - SteerGen: Steering LLM agents with data-temporal policies",
+    "summary": "Large language model (LLM) agents increasingly perform tasks such as resolving customer support requests and making bookings. These tasks require agents to follow domain-specific policies across multiple tool calls. Existing guardrails can miss the future consequences of proposed actions, and many offer little guidance after a rejection. This leaves the model with little context for correcting its mistake, often leading to task abandonment or repeated errors. We aim to steer the model away from these failures through corrective feedback. To this end, we design a declarative policy language, write-once temporal data logic (WO-TDL), for…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T14:50:35Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Debangshu Banerjee",
+      "Hrishi Sunder",
+      "Changming Xu",
+      "Gagandeep Singh"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39241v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39379v1",
+    "url": "https://arxiv.org/abs/2612.39379v1",
+    "id": "live-48e65a0d88c709a1",
+    "title": "Coordinating Domain-Specialized LLM Agents for Multi-City Travel Planning",
+    "summary": "Multi-city travel planning is a tightly coupled, multi-scale decision problem requiring mobility, accommodation, and activity choices to remain jointly feasible under temporal, spatial, budget, and user-specific constraints. We propose a structured agentic framework that explicitly coordinates these interdependent decisions while separating semantic reasoning from deterministic execution. Domain-specialized LLM agents select from grounded candidates and encode their choices, alternatives, evidence, and unresolved dependencies as decision contracts. A Cross-Domain Coordinator first provides global planning guidance and then reconciles these…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T15:46:50Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Yaoxin Wu",
+      "Yue Yu",
+      "Hexiang Li",
+      "Jie Gao",
+      "Yingqian Zhang",
+      "Zhiyuan Liu"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39379v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39207v1",
+    "url": "https://arxiv.org/abs/2612.39207v1",
+    "id": "live-af3ff6845b9b1dfe",
+    "title": "Coding Agents Can Write Code. Can They Delete It?",
+    "summary": "Coding agents are increasingly capable of writing code. But do they know what code to delete? As software evolves, some code outlives its original purpose, while other seemingly obsolete code continues to serve users in ways that are difficult to observe within the repository. Deciding what to remove requires a form of engineering judgment that we refer to as code taste. We introduce RepoDiet, a benchmark built from historical cleanups in Python repositories. Given only a general cleanup request, agents must independently identify what to remove. RepoDiet checks for regressions and allows deletions beyond the maintainer's patch when…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T14:33:02Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Evaluation"
+    ],
+    "authors": [
+      "Bowen Qin",
+      "Yi Xie"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39207v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39734v1",
+    "url": "https://arxiv.org/abs/2612.39734v1",
+    "id": "live-7e5739f6c6e02ad5",
+    "title": "Code2Object : Benchmarking and Harnessing Agentic 3D Code Generation",
+    "summary": "Frontier MLLMs excel at structured mechanical CAD modeling, yet how well they transcribe arbitrary, in-the-wild 3D objects into artist-grade procedural code remains unclear. To bridge this gap, we introduce Code2Object across three core contributions. First, we construct Code2Object-Bench for wild-to-procedural 3D coding over 368 artist-authored assets across 11 categories, 40 subcategories, and diverse modeling styles, totaling 1,104 tasks with paired 3D ground truth under Multi-view-to-3D (MV-to-3D), Single-view-to-3D (SV-to-3D), and Clay-to-3D. Second, whereas existing metrics offer limited signals restricted to VLM judges or surface…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T18:50:51Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Evaluation"
+    ],
+    "authors": [
+      "Qinfeng Xiao",
+      "Chenhan Jiang",
+      "Wenyi Li",
+      "Xinyuan Zhang",
+      "Bo Yang",
+      "Kit-lun Yick",
+      "Yirui Guan",
+      "Lifu Wang",
+      "Xiaoxue Chen",
+      "Song Tang",
+      "Jiaxin Lin",
+      "Rui Chen"
+    ],
+    "topics": [
+      "code2-3d"
+    ],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39734v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39079v1",
+    "url": "https://arxiv.org/abs/2612.39079v1",
+    "id": "live-b7de71d3cb6aa3d9",
+    "title": "Causal Hypergraph Memory for Self-Evolving Multimodal Multilingual Agentic RAG",
+    "summary": "Multimodal multilingual Retrieval-Augmented Generation (MMRAG) seeks to retrieve relevant information across diverse modalities and languages. Most existing approaches rely on pairwise similarity and static memories, limiting their ability to capture higher-order relationships and adapt to evolving knowledge, especially for low-resource languages. To address these issues, we propose RMMMCHM, a causal hypergraph memory framework for self-evolving multimodal MMRAG. RM$^3$CHM captures higher-order relationships across entities, modalities, and languages. Experimental evaluation shows that RMMMCHM improves retrieval and generation performance…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T13:21:44Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Tendai Mukande",
+      "Blessed Ziyambe",
+      "Ruvimbo Maud Munetsi",
+      "Noel O'Connor"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39079v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39236v1",
+    "url": "https://arxiv.org/abs/2612.39236v1",
+    "id": "live-5ed4c139c6953685",
+    "title": "CAMSPER: a governed agentic AI platform for data-intensive science",
+    "summary": "We present CAMSPER, the Cambridge Scientific Platform for Exploration and Research, a governed agentic AI platform for data-intensive scientific research. It serves both data-oriented scientists and the engineers who build and run the infrastructure of large projects and surveys, with tools for each. CAMSPER agents plan multi-step work, reason over a project's documents, code and data, run scientific tools and computing jobs, and support software development, using models on our own processors, in the Zenith LLM library provided by the Research Computing Services of the University of Cambridge and from commercial providers. Project knowledge…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T14:49:20Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "A. Molaeinezhad",
+      "M. Riello",
+      "N. A. Walton",
+      "R. Daniels",
+      "F. De Angeli",
+      "E. A. González-Solares",
+      "D. Bressan",
+      "G. D'Ago",
+      "L. Smith",
+      "T. Whitmarsh",
+      "P. Burgess"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39236v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39025v1",
+    "url": "https://arxiv.org/abs/2612.39025v1",
+    "id": "live-e3319ba7b92973f7",
+    "title": "Big Agent is Watching You: An Empirical Study of Things That Should Probably Not Work",
+    "summary": "Your electricity meter may know when you leave home. Your snack bag may remember the music playing nearby. Even the rhythm of an AI's reply may reveal which deployment it came from. Extracting information from such side channels has traditionally required specialized expertise, and someone who knows how to read a meter may not know how to listen to a snack bag. Can one general-purpose coding agent do it all? We introduce BenchImpossible, a benchmark of 60 inference tasks across five real-world settings. Given recorded observations and a single user prompt, agents must independently devise and implement a method to recover hidden information…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T12:48:38Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Evaluation"
+    ],
+    "authors": [
+      "Xilin Xia",
+      "Qianzhen Chen",
+      "Tianfu Wang",
+      "Zhezheng Hao",
+      "Ziyan Liu",
+      "Lixin Liu",
+      "Heying Chen",
+      "Yiyang Lu",
+      "Haochen Luo",
+      "Zishen Meng",
+      "Hongyuan Zhu",
+      "Liyi Chen"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39025v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39352v1",
+    "url": "https://arxiv.org/abs/2612.39352v1",
+    "id": "live-8ff6882dbd84a574",
+    "title": "BabelTox: A Multilingual Benchmark of Tool-Poisoning Defenses and Where They Fail",
+    "summary": "Large language model agents choose tools by reading publisher-written descriptions in any language; tool poisoning hides an instruction in one so that the agent harms its user. Because checks are normally built in English, a defense can first normalize the description: a language model, the normalizer, translates it, a checker reads the translation, and the agent receives the original. The checker and the agent, therefore, read different texts. A note appended to the description for the normalizer removes the instruction from the checker's text, not the agent's. On realistic payloads from two seeds, the instruction's key tokens are absent…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T15:31:48Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Evaluation"
+    ],
+    "authors": [
+      "Aravind S",
+      "Harsh Kasyap"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39352v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39594v1",
+    "url": "https://arxiv.org/abs/2612.39594v1",
+    "id": "live-4d27d42a3bf64e02",
+    "title": "Asynchronous RL Done Right: Balance the Nodes Before Bounding Staleness",
+    "summary": "Disaggregated asynchronous RL (Async RL) assigns training and rollout to dedicated GPU nodes to reduce GPU idle time in LLM post-training. How stale data affects stability remains unclear. Prior work focuses on upper bounds such as maximum weight staleness ($W_{\\max}$), but staleness depends on how the train:rollout node ratio balances trainer consumption and rollout generation. We formalize how the node ratio shifts execution between train-bound and rollout-bound regimes and determines step time and staleness via a steady-state queueing relation, validating this analysis across 59 reasoning RL runs (Qwen3-4B, Qwen3-30B-A3B) and multi-turn…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T17:41:03Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Training / RL"
+    ],
+    "authors": [
+      "Kazuki Fujii",
+      "Hayate Iso",
+      "Yueying Li",
+      "Pavani Majety",
+      "Pantea Zardoshti",
+      "Zichao Yue",
+      "Shreya Gupta",
+      "Rahul Raman",
+      "Akash Mehra",
+      "Parth Mannan",
+      "Terry Kong",
+      "Jon Barker",
+      "Vitaly Kurin",
+      "Jorge Albericio Latorre",
+      "Preyesh Dalmia",
+      "Jonathan Raiman",
+      "Saurabh Mishra",
+      "Ashwath Aithal",
+      "Mohammad Shoeybi",
+      "Bita Darvish Rouhani"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39594v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39477v1",
+    "url": "https://arxiv.org/abs/2612.39477v1",
+    "id": "live-7943c300d3d2ae28",
+    "title": "Arguing with a Peer or an AI? Designing an LLM-driven Argumentation Agent to Foster Critical Thinking",
+    "summary": "Enabling students to argue a position can foster higher-order thinking skills such as critical thinking. However, educators often struggle to scale argumentation exercises, especially in large classes, due to limited class time, difficulties in matching suitable peers, and students' reluctance to genuinely disagree. We present ArgueSpark, an LLM-powered agent designed to support peer-argumentation exercises. ArgueSpark engages students in structured argumentative dialogue by presenting opposing viewpoints, prompting counterarguments, and promoting reflection. Following a three-stage iterative user-centred design process, we conducted a…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T16:38:29Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Agent systems"
+    ],
+    "authors": [
+      "Chenyang Wang",
+      "Filippo Forte",
+      "Léane Wettstein",
+      "Steven P. Dow",
+      "Pierre Dillenbourg",
+      "Thiemo Wambsganss"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39477v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "training",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39205v1",
+    "url": "https://arxiv.org/abs/2612.39205v1",
+    "id": "live-b56f46b1f6f5e4cc",
+    "title": "Approval Is Not Discovery: When Can a Model of the Scientist Steer a Discovery Agent?",
+    "summary": "AI agents increasingly propose scientific experiments, and scientists often decide which ones to pursue before outcomes are available. One criterion for delegating this review to a model is whether it agrees with a scientist as often as two independent reviews by that scientist agree with each other. We show that this criterion can certify a worse decision rule while rejecting a perfectly accurate one. We study a reviewer who sometimes correctly identifies whether an experiment would produce a hit in the assay and otherwise judges by plausibility. When careful review occurs less than half the time and plausibility sometimes disagrees with…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T14:31:18Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Training / RL"
+    ],
+    "authors": [
+      "Nicholas Chen"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39205v1"
+      }
+    ]
+  },
+  {
+    "sourceType": "huggingface",
+    "category": "training",
+    "verified": false,
+    "originUrl": "https://huggingface.co/papers/2612.39625",
+    "url": "https://huggingface.co/papers/2612.39625",
+    "id": "live-d6e758b6c541272e",
+    "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+    "summary": "As LLM-based agents take on long-horizon tasks in real-world environments, advancing the capability-safety frontier at compact model scales remains challenging. Stronger competence does not ensure safe execution, while safety alignment often incurs a safety tax of over-refusal and capability regressions. We introduce Agent-Venus, a family of intrinsically safe Mixture-of-Experts agents (Agent-Venus-125BA6B and Agent-Venus-35BA3B) spanning diverse agentic domains alongside corresponding execution and content safety. For capability construction, a tri-engine recursive self-improvement loop uses recurring failures and costly successes to…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T17:59:36Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "dailySubmittedAt": "2026-12-24T00:00:00.000Z",
+    "tags": [
+      "Training / RL"
+    ],
+    "authors": [
+      "Venus Team",
+      "Weizhi Chen",
+      "Sunhao Dai",
+      "Yong Deng",
+      "Jigang Ding",
+      "Changlong Gao",
+      "Xuanang Gao",
+      "Zhangxuan Gu",
+      "Yuan Guo",
+      "Weitong Huang",
+      "Jianrong Jiang",
+      "Runze Li",
+      "Changle Qu",
+      "Shuheng Shen",
+      "Xinyan Shi",
+      "Minghao Tang",
+      "Qiao Tong",
+      "Guoqing Wang",
+      "Wei Wang",
+      "Xiaofeng Wu",
+      "Hexiong Yang",
+      "Changshuo Zhang",
+      "Yunzhu Zhang",
+      "Beitong Zhou",
+      "Jing Zhou",
+      "Shiwen Cui",
+      "Xinhao Deng",
+      "Xiaohu Du",
+      "Yanrui Du",
+      "Yue Fang",
+      "Zichun Guo",
+      "Chunya Liu",
+      "Yuxuan Liu",
+      "Jianan Ma",
+      "Hongliang Mao",
+      "Yuqi Qing",
+      "Shuo Shao",
+      "Wujun Shi",
+      "Yuhao Sun",
+      "Qiwen Wang",
+      "Ming Wen",
+      "Jialin Wu",
+      "Zhuoer Xu",
+      "Zihan Yan",
+      "Kun Yang",
+      "Sibo Yi",
+      "Shenglin Yin",
+      "Yitong Zhang",
+      "Zhe Zhao",
+      "Jinzhen Lin",
+      "Nanjun Yu",
+      "Wenliang Zeng",
+      "Lianrun Zhang",
+      "Changhua Meng",
+      "Weiqiang Wang"
+    ],
+    "topics": [],
+    "sourceId": "hf_papers",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39625v1"
+      },
+      {
+        "label": "Hugging Face · Daily Papers",
+        "url": "https://huggingface.co/papers/2612.39625"
+      },
+      {
+        "label": "arXiv 论文",
+        "url": "https://arxiv.org/abs/2612.39625"
+      },
+      {
+        "label": "Project",
+        "url": "https://www.inclusion-ai.org/Agent-Venus/"
+      },
+      {
+        "label": "Code",
+        "url": "https://github.com/inclusionAI/Agent-Venus"
+      }
+    ]
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": false,
+    "originUrl": "https://arxiv.org/abs/2612.39727v1",
+    "url": "https://arxiv.org/abs/2612.39727v1",
+    "id": "live-4bbbbba302d5af44",
+    "title": "A harness for evaluating coding agents that build surrogate models",
+    "summary": "Common engineering tasks, such as optimization and uncertainty quantification, require a large number of forward model solves and are often infeasible for expensive simulators. Approximating these simulators with machine learning surrogates pays the cost of training upfront to create an approximate model that computes a forward solve in milliseconds. Powerful reasoning large language models with coding agent software, such as Codex and Claude Code, provide the foundation to automate time-intensive scientific machine learning tasks. Evaluation of these agents needs careful consideration and formalism since an agent may choose to read its…",
+    "insight": "自动收录，待人工解读。",
+    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
+    "dateLabel": "2026-12-23",
+    "evidence": "自动收录·待解读",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-24T10:00:01Z",
+    "updatedAt": "2026-12-23T18:47:43Z",
+    "firstSeenAt": "2026-12-24T10:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
+    "tags": [
+      "Evaluation"
+    ],
+    "authors": [
+      "Maxwell Bolt",
+      "Maurice Reimer",
+      "Ilias Bilionis"
+    ],
+    "topics": [],
+    "sourceId": "arxiv",
+    "sources": [
+      {
+        "label": "arXiv · Agentic 论文",
+        "url": "https://arxiv.org/abs/2612.39727v1"
       }
     ]
   },
@@ -53,10 +1466,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T06:13:19Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -124,10 +1537,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T05:34:27Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -161,10 +1574,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T11:18:34Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -195,10 +1608,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T01:47:21Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -268,10 +1681,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T07:09:23Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -308,10 +1721,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T04:57:47Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Data"
     ],
@@ -364,10 +1777,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T02:51:14Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -410,10 +1823,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T10:27:09Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Distillation"
     ],
@@ -449,10 +1862,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T09:11:06Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -491,10 +1904,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T07:22:09Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -526,10 +1939,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T04:45:54Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -593,42 +2006,6 @@
     "sourceType": "arxiv",
     "category": "models",
     "verified": false,
-    "originUrl": "https://arxiv.org/abs/2612.38570v1",
-    "url": "https://arxiv.org/abs/2612.38570v1",
-    "id": "live-2fd5206e43cadd55",
-    "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
-    "summary": "Memory allows LLM agents to carry experience from past interactions into new situations, where earlier successes and failures can inform their decisions. Yet many systems supply retrieved memories as context, leaving their influence on action selection to the model's interpretation. Memory used this way remains advisory, suggesting what to do without explicitly determining action admissibility or candidate values. We introduce Memory as Program (MemAP), a framework that expresses an agent's control policy through executable programs configured by accumulated experience. MemAP exposes memory traces through a programmable symbolic interface…",
-    "insight": "自动收录，待人工解读。",
-    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
-    "dateLabel": "2026-12-23",
-    "evidence": "自动收录·待解读",
-    "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
-    "updatedAt": "2026-12-23T08:30:55Z",
-    "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
-    "tags": [
-      "Agent systems"
-    ],
-    "authors": [
-      "Tianyi Tang",
-      "Yuyang Li",
-      "Jie-Jing Shao",
-      "Haiyan Yin"
-    ],
-    "topics": [],
-    "sourceId": "arxiv",
-    "sources": [
-      {
-        "label": "arXiv · Agentic 论文",
-        "url": "https://arxiv.org/abs/2612.38570v1"
-      }
-    ]
-  },
-  {
-    "sourceType": "arxiv",
-    "category": "models",
-    "verified": false,
     "originUrl": "https://arxiv.org/abs/2612.38307v1",
     "url": "https://arxiv.org/abs/2612.38307v1",
     "id": "live-41ab315806f727af",
@@ -639,10 +2016,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T04:39:37Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -674,10 +2051,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T01:55:43Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -717,10 +2094,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T05:03:04Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -772,10 +2149,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T08:40:44Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -810,10 +2187,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T10:37:26Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -845,10 +2222,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T06:19:00Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -882,10 +2259,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T04:45:13Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -919,10 +2296,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T06:15:13Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -952,10 +2329,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T09:34:30Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -987,10 +2364,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T08:20:48Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -1025,10 +2402,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T05:06:10Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -1068,10 +2445,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T10:12:43Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -1103,10 +2480,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T08:39:46Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Distillation"
     ],
@@ -1140,10 +2517,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T08:01:32Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -1183,10 +2560,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T08:02:18Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -1217,10 +2594,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T10:42:58Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -1253,10 +2630,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T06:48:41Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -1286,10 +2663,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T08:42:42Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -1322,10 +2699,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T05:12:06Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -1356,10 +2733,10 @@
     "dateLabel": "2026-12-23",
     "evidence": "自动收录·待解读",
     "date": "2026-12-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-23T10:07:53Z",
     "firstSeenAt": "2026-12-24T04:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -2414,10 +3791,10 @@
     "dateLabel": "2026-12-22",
     "evidence": "自动收录·待解读",
     "date": "2026-12-22",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-22T14:09:55Z",
     "firstSeenAt": "2026-12-23T10:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-23T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -3637,10 +5014,10 @@
     "dateLabel": "2026-12-22",
     "evidence": "自动收录·待解读",
     "date": "2026-12-22",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-22T02:03:07Z",
     "firstSeenAt": "2026-12-23T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -5046,9 +6423,9 @@
     "dateLabel": "2026-12-22",
     "evidence": "自动收录·待解读",
     "date": "2026-12-22",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-22T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -5771,9 +7148,9 @@
     "dateLabel": "2026-12-21",
     "evidence": "自动收录·待解读",
     "date": "2026-12-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-22T16:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-22T00:00:00.000Z",
     "tags": [
       "Agent systems"
@@ -6141,10 +7518,10 @@
     "dateLabel": "2026-12-21",
     "evidence": "自动收录·待解读",
     "date": "2026-12-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-21T08:11:29Z",
     "firstSeenAt": "2026-12-22T10:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-23T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -6455,10 +7832,10 @@
     "dateLabel": "2026-12-21",
     "evidence": "自动收录·待解读",
     "date": "2026-12-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-21T12:11:29Z",
     "firstSeenAt": "2026-12-22T10:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-22T00:00:00.000Z",
     "tags": [
       "Agent systems"
@@ -6682,10 +8059,10 @@
     "dateLabel": "2026-12-21",
     "evidence": "自动收录·待解读",
     "date": "2026-12-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-21T08:10:05Z",
     "firstSeenAt": "2026-12-22T10:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-23T00:00:00.000Z",
     "tags": [
       "Agent systems"
@@ -6913,9 +8290,9 @@
     "dateLabel": "2026-12-21",
     "evidence": "自动收录·待解读",
     "date": "2026-12-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-22T10:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-22T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -7345,10 +8722,10 @@
     "dateLabel": "2026-12-21",
     "evidence": "自动收录·待解读",
     "date": "2026-12-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-21T15:20:07Z",
     "firstSeenAt": "2026-12-22T10:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-23T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -7412,59 +8789,6 @@
       {
         "label": "arXiv · Agentic 论文",
         "url": "https://arxiv.org/abs/2612.34811v1"
-      }
-    ]
-  },
-  {
-    "sourceType": "huggingface",
-    "category": "benchmark",
-    "verified": false,
-    "originUrl": "https://huggingface.co/papers/2612.34691",
-    "url": "https://huggingface.co/papers/2612.34691",
-    "id": "live-62bd37aac3d5d353",
-    "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
-    "summary": "Translating human genetic associations into causal disease genes, functional variants, and mechanistic explanations lies at the heart of genomic medicine and drug target discovery. While LLM-powered autonomous AI agents are rapidly transforming coding and research workflows, we still lack a rigorous test of whether they can conduct end-to-end scientific discovery in human genetics. We introduce LiveGeneBench, a continuously extensible benchmark and standardized research environment that converts newly published wet-lab and clinical discoveries (2022-2026) into prospective agent tasks solved inside a time-locked pre-2022 multi-omics sandbox…",
-    "insight": "自动收录，待人工解读。",
-    "limits": "依据公开元数据自动筛选，尚未阅读全文或复现实验；分类可能需要调整。",
-    "dateLabel": "2026-12-21",
-    "evidence": "自动收录·待解读",
-    "date": "2026-12-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
-    "updatedAt": "2026-12-21T12:47:46Z",
-    "firstSeenAt": "2026-12-22T10:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
-    "dailySubmittedAt": "2026-12-24T00:00:00.000Z",
-    "tags": [
-      "Evaluation"
-    ],
-    "authors": [
-      "Shuqi Lu",
-      "Hongwang Xiao",
-      "Hui Wang",
-      "Haotian Liu",
-      "Angxiao Yue",
-      "Chaofan Li",
-      "Si Cheng",
-      "Rong Liu",
-      "Minghui Jiang",
-      "Hongteng Xu",
-      "Qiwei Ye",
-      "Zheng Liu"
-    ],
-    "topics": [],
-    "sourceId": "hf_papers",
-    "sources": [
-      {
-        "label": "arXiv · Agentic 论文",
-        "url": "https://arxiv.org/abs/2612.34691v1"
-      },
-      {
-        "label": "Hugging Face · Daily Papers",
-        "url": "https://huggingface.co/papers/2612.34691"
-      },
-      {
-        "label": "arXiv 论文",
-        "url": "https://arxiv.org/abs/2612.34691"
       }
     ]
   },
@@ -7884,9 +9208,9 @@
     "dateLabel": "2026-12-21",
     "evidence": "自动收录·待解读",
     "date": "2026-12-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-22T10:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-22T00:00:00.000Z",
     "tags": [
       "Agent systems"
@@ -8356,9 +9680,9 @@
     "dateLabel": "2026-12-21",
     "evidence": "自动收录·待解读",
     "date": "2026-12-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-22T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -8385,9 +9709,9 @@
     "dateLabel": "2026-12-21",
     "evidence": "自动收录·待解读",
     "date": "2026-12-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-21T22:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -8414,10 +9738,10 @@
     "dateLabel": "2026-12-21",
     "evidence": "自动收录·待解读",
     "date": "2026-12-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-07T11:47:50Z",
     "firstSeenAt": "2026-12-08T16:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-23T00:00:00.000Z",
     "tags": [
       "Data"
@@ -8473,9 +9797,9 @@
     "dateLabel": "2026-12-20",
     "evidence": "自动收录·待解读",
     "date": "2026-12-20",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-23T10:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-23T00:00:00.000Z",
     "tags": [
       "Agent systems"
@@ -8513,9 +9837,9 @@
     "dateLabel": "2026-12-20",
     "evidence": "自动收录·待解读",
     "date": "2026-12-20",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-23T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-23T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -8553,10 +9877,10 @@
     "dateLabel": "2026-12-20",
     "evidence": "自动收录·待解读",
     "date": "2026-12-20",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-20T15:13:28Z",
     "firstSeenAt": "2026-12-22T10:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -8599,9 +9923,9 @@
     "dateLabel": "2026-12-20",
     "evidence": "自动收录·待解读",
     "date": "2026-12-20",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-22T10:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-22T00:00:00.000Z",
     "tags": [
       "Agent systems"
@@ -9158,10 +10482,10 @@
     "dateLabel": "2026-12-19",
     "evidence": "自动收录·待解读",
     "date": "2026-12-19",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-19T15:49:24Z",
     "firstSeenAt": "2026-12-22T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-22T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -9292,10 +10616,10 @@
     "dateLabel": "2026-12-19",
     "evidence": "自动收录·待解读",
     "date": "2026-12-19",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-19T16:34:40Z",
     "firstSeenAt": "2026-12-22T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-22T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -9449,10 +10773,10 @@
     "dateLabel": "2026-12-19",
     "evidence": "自动收录·待解读",
     "date": "2026-12-19",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-19T01:12:38Z",
     "firstSeenAt": "2026-12-22T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-22T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -9686,9 +11010,9 @@
     "dateLabel": "2026-12-18",
     "evidence": "自动收录·待解读",
     "date": "2026-12-18",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-23T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-23T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -9948,10 +11272,10 @@
     "dateLabel": "2026-12-18",
     "evidence": "自动收录·待解读",
     "date": "2026-12-18",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-18T23:03:23Z",
     "firstSeenAt": "2026-12-22T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-22T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -10094,9 +11418,9 @@
     "dateLabel": "2026-12-18",
     "evidence": "自动收录·待解读",
     "date": "2026-12-18",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-22T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-21T00:00:00.000Z",
     "tags": [
       "Data"
@@ -10772,10 +12096,10 @@
     "dateLabel": "2026-12-18",
     "evidence": "自动收录·待解读",
     "date": "2026-12-18",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-18T12:22:25Z",
     "firstSeenAt": "2026-12-21T10:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-23T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -13073,9 +14397,9 @@
     "dateLabel": "2026-12-18",
     "evidence": "自动收录·待解读",
     "date": "2026-12-18",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-21T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-21T00:00:00.000Z",
     "tags": [
       "Distillation"
@@ -13126,9 +14450,9 @@
     "dateLabel": "2026-12-18",
     "evidence": "自动收录·待解读",
     "date": "2026-12-18",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-19T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -13155,9 +14479,9 @@
     "dateLabel": "2026-12-18",
     "evidence": "自动收录·待解读",
     "date": "2026-12-18",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-18T16:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -14557,10 +15881,10 @@
     "dateLabel": "2026-12-17",
     "evidence": "自动收录·待解读",
     "date": "2026-12-17",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-17T18:58:00Z",
     "firstSeenAt": "2026-12-18T10:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -15418,9 +16742,9 @@
     "dateLabel": "2026-12-17",
     "evidence": "自动收录·待解读",
     "date": "2026-12-17",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-18T04:00:27Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-18T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -15497,9 +16821,9 @@
     "dateLabel": "2026-12-17",
     "evidence": "自动收录·待解读",
     "date": "2026-12-17",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-17T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -15526,10 +16850,10 @@
     "dateLabel": "2026-12-17",
     "evidence": "自动收录·待解读",
     "date": "2026-12-17",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-14T15:26:21Z",
     "firstSeenAt": "2026-12-15T10:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-21T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -17013,10 +18337,10 @@
     "dateLabel": "2026-12-16",
     "evidence": "自动收录·待解读",
     "date": "2026-12-16",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-16T18:55:19Z",
     "firstSeenAt": "2026-12-17T10:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Data"
     ],
@@ -18306,9 +19630,9 @@
     "dateLabel": "2026-12-16",
     "evidence": "自动收录·待解读",
     "date": "2026-12-16",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-16T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -18336,9 +19660,9 @@
     "dateLabel": "2026-12-16",
     "evidence": "自动收录·待解读",
     "date": "2026-12-16",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-16T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -20581,9 +21905,9 @@
     "dateLabel": "2026-12-15",
     "evidence": "自动收录·待解读",
     "date": "2026-12-15",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-16T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -20771,9 +22095,9 @@
     "dateLabel": "2026-12-15",
     "evidence": "自动收录·待解读",
     "date": "2026-12-15",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-16T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -21463,9 +22787,9 @@
     "dateLabel": "2026-12-15",
     "evidence": "自动收录·待解读",
     "date": "2026-12-15",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-15T16:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -24011,10 +25335,10 @@
     "dateLabel": "2026-12-14",
     "evidence": "自动收录·待解读",
     "date": "2026-12-14",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-14T14:30:49Z",
     "firstSeenAt": "2026-12-15T10:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -24671,10 +25995,10 @@
     "dateLabel": "2026-12-14",
     "evidence": "自动收录·待解读",
     "date": "2026-12-14",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-14T15:55:56Z",
     "firstSeenAt": "2026-12-15T10:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -24718,9 +26042,9 @@
     "dateLabel": "2026-12-14",
     "evidence": "自动收录·待解读",
     "date": "2026-12-14",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-15T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -24748,9 +26072,9 @@
     "dateLabel": "2026-12-14",
     "evidence": "自动收录·待解读",
     "date": "2026-12-14",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-15T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -24778,9 +26102,9 @@
     "dateLabel": "2026-12-14",
     "evidence": "自动收录·待解读",
     "date": "2026-12-14",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-14T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -24807,9 +26131,9 @@
     "dateLabel": "2026-12-13",
     "evidence": "自动收录·待解读",
     "date": "2026-12-13",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-22T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-22T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -24858,9 +26182,9 @@
     "dateLabel": "2026-12-13",
     "evidence": "自动收录·待解读",
     "date": "2026-12-13",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-21T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-21T00:00:00.000Z",
     "tags": [
       "Agent systems"
@@ -27366,10 +28690,10 @@
     "dateLabel": "2026-12-11",
     "evidence": "自动收录·待解读",
     "date": "2026-12-11",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-11T07:07:53Z",
     "firstSeenAt": "2026-12-14T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -28539,9 +29863,9 @@
     "dateLabel": "2026-12-11",
     "evidence": "自动收录·待解读",
     "date": "2026-12-11",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-11T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -28621,9 +29945,9 @@
     "dateLabel": "2026-12-10",
     "evidence": "自动收录·待解读",
     "date": "2026-12-10",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-21T22:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -34113,9 +35437,9 @@
     "dateLabel": "2026-12-08",
     "evidence": "自动收录·待解读",
     "date": "2026-12-08",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-18T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -35033,10 +36357,10 @@
     "dateLabel": "2026-12-08",
     "evidence": "自动收录·待解读",
     "date": "2026-12-08",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-08T18:55:21Z",
     "firstSeenAt": "2026-12-09T16:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-10T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -37115,9 +38439,9 @@
     "dateLabel": "2026-12-08",
     "evidence": "自动收录·待解读",
     "date": "2026-12-08",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-08T22:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -38249,10 +39573,10 @@
     "dateLabel": "2026-12-07",
     "evidence": "自动收录·待解读",
     "date": "2026-12-07",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-07T13:16:19Z",
     "firstSeenAt": "2026-12-08T16:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-18T00:00:00.000Z",
     "tags": [
       "Agent systems"
@@ -38784,10 +40108,10 @@
     "dateLabel": "2026-12-07",
     "evidence": "自动收录·待解读",
     "date": "2026-12-07",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-07T17:05:07Z",
     "firstSeenAt": "2026-12-08T16:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Data"
     ],
@@ -39157,10 +40481,10 @@
     "dateLabel": "2026-12-07",
     "evidence": "自动收录·待解读",
     "date": "2026-12-07",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-07T07:52:36Z",
     "firstSeenAt": "2026-12-08T16:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -39391,10 +40715,10 @@
     "dateLabel": "2026-12-07",
     "evidence": "自动收录·待解读",
     "date": "2026-12-07",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-10T08:52:31Z",
     "firstSeenAt": "2026-12-08T16:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-10T00:00:00.000Z",
     "tags": [
       "Distillation"
@@ -44555,9 +45879,9 @@
     "dateLabel": "2026-12-04",
     "evidence": "自动收录·待解读",
     "date": "2026-12-04",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-05T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -44584,9 +45908,9 @@
     "dateLabel": "2026-12-04",
     "evidence": "自动收录·待解读",
     "date": "2026-12-04",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-04T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -44657,10 +45981,10 @@
     "dateLabel": "2026-12-03",
     "evidence": "自动收录·待解读",
     "date": "2026-12-03",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-03T18:59:34Z",
     "firstSeenAt": "2026-12-07T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-07T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -51028,10 +52352,10 @@
     "dateLabel": "2026-12-01",
     "evidence": "自动收录·待解读",
     "date": "2026-12-01",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-01T19:11:58Z",
     "firstSeenAt": "2026-12-03T04:00:00Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -54361,10 +55685,10 @@
     "dateLabel": "2026-11-30",
     "evidence": "自动收录·待解读",
     "date": "2026-11-30",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-30T08:39:45Z",
     "firstSeenAt": "2026-12-01T10:00:00Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -56237,10 +57561,10 @@
     "dateLabel": "2026-11-30",
     "evidence": "自动收录·待解读",
     "date": "2026-11-30",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-30T14:38:36Z",
     "firstSeenAt": "2026-12-01T10:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -56352,9 +57676,9 @@
     "dateLabel": "2026-11-30",
     "evidence": "自动收录·待解读",
     "date": "2026-11-30",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-30T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -56381,9 +57705,9 @@
     "dateLabel": "2026-11-30",
     "evidence": "自动收录·待解读",
     "date": "2026-11-30",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-30T16:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -56494,10 +57818,10 @@
     "dateLabel": "2026-11-29",
     "evidence": "自动收录·待解读",
     "date": "2026-11-29",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-05T14:32:27Z",
     "firstSeenAt": "2026-12-01T10:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -56622,10 +57946,10 @@
     "dateLabel": "2026-11-29",
     "evidence": "自动收录·待解读",
     "date": "2026-11-29",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-29T14:23:23Z",
     "firstSeenAt": "2026-12-01T10:00:00Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -58144,10 +59468,10 @@
     "dateLabel": "2026-11-28",
     "evidence": "自动收录·待解读",
     "date": "2026-11-28",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-01T12:37:40Z",
     "firstSeenAt": "2026-12-01T04:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -60668,10 +61992,10 @@
     "dateLabel": "2026-11-27",
     "evidence": "自动收录·待解读",
     "date": "2026-11-27",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-27T07:01:53Z",
     "firstSeenAt": "2026-11-30T10:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Distillation"
     ],
@@ -60712,10 +62036,10 @@
     "dateLabel": "2026-11-27",
     "evidence": "自动收录·待解读",
     "date": "2026-11-27",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-27T10:55:53Z",
     "firstSeenAt": "2026-11-30T10:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-12-02T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -61890,10 +63214,10 @@
     "dateLabel": "2026-11-26",
     "evidence": "自动收录·待解读",
     "date": "2026-11-26",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-26T18:59:13Z",
     "firstSeenAt": "2026-11-30T10:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-11-30T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -62060,10 +63384,10 @@
     "dateLabel": "2026-11-26",
     "evidence": "自动收录·待解读",
     "date": "2026-11-26",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-26T16:32:08Z",
     "firstSeenAt": "2026-11-30T10:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -63696,9 +65020,9 @@
     "dateLabel": "2026-11-26",
     "evidence": "自动收录·待解读",
     "date": "2026-11-26",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-26T16:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -68971,10 +70295,10 @@
     "dateLabel": "2026-11-24",
     "evidence": "自动收录·待解读",
     "date": "2026-11-24",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-26T08:50:14Z",
     "firstSeenAt": "2026-11-25T04:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -70138,9 +71462,9 @@
     "dateLabel": "2026-11-24",
     "evidence": "自动收录·待解读",
     "date": "2026-11-24",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-25T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -70390,9 +71714,9 @@
     "dateLabel": "2026-11-24",
     "evidence": "自动收录·待解读",
     "date": "2026-11-24",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-24T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -70420,9 +71744,9 @@
     "dateLabel": "2026-11-24",
     "evidence": "自动收录·待解读",
     "date": "2026-11-24",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-24T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -73642,9 +74966,9 @@
     "dateLabel": "2026-11-23",
     "evidence": "自动收录·待解读",
     "date": "2026-11-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-23T16:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -77812,9 +79136,9 @@
     "dateLabel": "2026-11-20",
     "evidence": "自动收录·待解读",
     "date": "2026-11-20",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-20T22:00:02Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -80257,9 +81581,9 @@
     "dateLabel": "2026-11-19",
     "evidence": "自动收录·待解读",
     "date": "2026-11-19",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-20T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -80366,10 +81690,10 @@
     "dateLabel": "2026-11-19",
     "evidence": "自动收录·待解读",
     "date": "2026-11-19",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-19T05:46:09Z",
     "firstSeenAt": "2026-11-20T04:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -80888,9 +82212,9 @@
     "dateLabel": "2026-11-18",
     "evidence": "自动收录·待解读",
     "date": "2026-11-18",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-12-02T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -82422,9 +83746,9 @@
     "dateLabel": "2026-11-18",
     "evidence": "自动收录·待解读",
     "date": "2026-11-18",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-19T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -83025,9 +84349,9 @@
     "dateLabel": "2026-11-18",
     "evidence": "自动收录·待解读",
     "date": "2026-11-18",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-19T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -83542,9 +84866,9 @@
     "dateLabel": "2026-11-18",
     "evidence": "自动收录·待解读",
     "date": "2026-11-18",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-18T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -86563,9 +87887,9 @@
     "dateLabel": "2026-11-17",
     "evidence": "自动收录·待解读",
     "date": "2026-11-17",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-17T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -87250,10 +88574,10 @@
     "dateLabel": "2026-11-16",
     "evidence": "自动收录·待解读",
     "date": "2026-11-16",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-16T07:52:01Z",
     "firstSeenAt": "2026-11-17T10:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -89220,9 +90544,9 @@
     "dateLabel": "2026-11-16",
     "evidence": "自动收录·待解读",
     "date": "2026-11-16",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-16T16:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -89250,9 +90574,9 @@
     "dateLabel": "2026-11-16",
     "evidence": "自动收录·待解读",
     "date": "2026-11-16",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-16T16:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -95070,9 +96394,9 @@
     "dateLabel": "2026-11-12",
     "evidence": "自动收录·待解读",
     "date": "2026-11-12",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-13T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -95100,9 +96424,9 @@
     "dateLabel": "2026-11-12",
     "evidence": "自动收录·待解读",
     "date": "2026-11-12",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-13T04:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -95129,9 +96453,9 @@
     "dateLabel": "2026-11-12",
     "evidence": "自动收录·待解读",
     "date": "2026-11-12",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-12T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -95159,9 +96483,9 @@
     "dateLabel": "2026-11-12",
     "evidence": "自动收录·待解读",
     "date": "2026-11-12",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-12T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -95219,9 +96543,9 @@
     "dateLabel": "2026-11-12",
     "evidence": "自动收录·待解读",
     "date": "2026-11-12",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-12T16:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -95248,10 +96572,10 @@
     "dateLabel": "2026-11-11",
     "evidence": "自动收录·待解读",
     "date": "2026-11-11",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-18T18:56:21Z",
     "firstSeenAt": "2026-11-13T10:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-11-16T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -97008,9 +98332,9 @@
     "dateLabel": "2026-11-11",
     "evidence": "自动收录·待解读",
     "date": "2026-11-11",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-11T10:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -98669,9 +99993,9 @@
     "dateLabel": "2026-11-10",
     "evidence": "自动收录·待解读",
     "date": "2026-11-10",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-11T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -100070,9 +101394,9 @@
     "dateLabel": "2026-11-09",
     "evidence": "自动收录·待解读",
     "date": "2026-11-09",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-10T16:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -101912,9 +103236,9 @@
     "dateLabel": "2026-11-09",
     "evidence": "自动收录·待解读",
     "date": "2026-11-09",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-09T22:00:00Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -103513,10 +104837,10 @@
     "dateLabel": "2026-11-07",
     "evidence": "自动收录·待解读",
     "date": "2026-11-07",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-30T21:32:06Z",
     "firstSeenAt": "2026-11-10T04:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-11-10T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -104116,10 +105440,10 @@
     "dateLabel": "2026-11-07",
     "evidence": "自动收录·待解读",
     "date": "2026-11-07",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-07T14:56:41Z",
     "firstSeenAt": "2026-11-10T04:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -104814,10 +106138,10 @@
     "dateLabel": "2026-11-06",
     "evidence": "自动收录·待解读",
     "date": "2026-11-06",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-12-07T18:38:16Z",
     "firstSeenAt": "2026-11-09T10:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-11-09T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -105151,10 +106475,10 @@
     "dateLabel": "2026-11-06",
     "evidence": "自动收录·待解读",
     "date": "2026-11-06",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-06T12:35:41Z",
     "firstSeenAt": "2026-11-09T10:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -106250,10 +107574,10 @@
     "dateLabel": "2026-11-06",
     "evidence": "自动收录·待解读",
     "date": "2026-11-06",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-06T17:31:09Z",
     "firstSeenAt": "2026-11-09T10:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -108759,9 +110083,9 @@
     "dateLabel": "2026-11-05",
     "evidence": "自动收录·待解读",
     "date": "2026-11-05",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-06T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -109045,9 +110369,9 @@
     "dateLabel": "2026-11-05",
     "evidence": "自动收录·待解读",
     "date": "2026-11-05",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-05T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -111336,9 +112660,9 @@
     "dateLabel": "2026-11-04",
     "evidence": "自动收录·待解读",
     "date": "2026-11-04",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-05T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -111400,10 +112724,10 @@
     "dateLabel": "2026-11-04",
     "evidence": "自动收录·待解读",
     "date": "2026-11-04",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-04T05:37:16Z",
     "firstSeenAt": "2026-11-05T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -114746,9 +116070,9 @@
     "dateLabel": "2026-11-03",
     "evidence": "自动收录·待解读",
     "date": "2026-11-03",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-04T04:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -116782,10 +118106,10 @@
     "dateLabel": "2026-11-02",
     "evidence": "自动收录·待解读",
     "date": "2026-11-02",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-02T08:26:08Z",
     "firstSeenAt": "2026-11-03T10:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-11-04T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -117022,10 +118346,10 @@
     "dateLabel": "2026-11-02",
     "evidence": "自动收录·待解读",
     "date": "2026-11-02",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-11-02T16:58:42Z",
     "firstSeenAt": "2026-11-03T10:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Data"
     ],
@@ -118563,9 +119887,9 @@
     "dateLabel": "2026-11-02",
     "evidence": "自动收录·待解读",
     "date": "2026-11-02",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T22:00:01Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -120081,10 +121405,10 @@
     "dateLabel": "2026-10-31",
     "evidence": "自动收录·待解读",
     "date": "2026-10-31",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-10-31T18:04:23Z",
     "firstSeenAt": "2026-11-03T04:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -123888,9 +125212,9 @@
     "dateLabel": "2026-10-29",
     "evidence": "自动收录·待解读",
     "date": "2026-10-29",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:23:45Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -124204,9 +125528,9 @@
     "dateLabel": "2026-10-29",
     "evidence": "自动收录·待解读",
     "date": "2026-10-29",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:23:45Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -124693,9 +126017,9 @@
     "dateLabel": "2026-10-28",
     "evidence": "自动收录·待解读",
     "date": "2026-10-28",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -124722,10 +126046,10 @@
     "dateLabel": "2026-10-28",
     "evidence": "自动收录·待解读",
     "date": "2026-10-28",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-10-28T06:51:40Z",
     "firstSeenAt": "2026-11-02T08:23:45Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-10-30T00:00:00.000Z",
     "tags": [
       "Evaluation"
@@ -125404,10 +126728,10 @@
     "dateLabel": "2026-10-26",
     "evidence": "自动收录·待解读",
     "date": "2026-10-26",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-10-26T14:25:40Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "dailySubmittedAt": "2026-11-04T00:00:00.000Z",
     "tags": [
       "Training / RL"
@@ -127566,10 +128890,10 @@
     "dateLabel": "2026-10-20",
     "evidence": "自动收录·待解读",
     "date": "2026-10-20",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-10-22T03:08:50Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -128126,9 +129450,9 @@
     "dateLabel": "2026-10-13",
     "evidence": "自动收录·待解读",
     "date": "2026-10-13",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -128156,9 +129480,9 @@
     "dateLabel": "2026-10-13",
     "evidence": "自动收录·待解读",
     "date": "2026-10-13",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -128186,9 +129510,9 @@
     "dateLabel": "2026-10-13",
     "evidence": "自动收录·待解读",
     "date": "2026-10-13",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -128261,10 +129585,10 @@
     "dateLabel": "2026-10-11",
     "evidence": "自动收录·待解读",
     "date": "2026-10-11",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-10-11T19:08:35Z",
     "firstSeenAt": "2026-12-16T04:00:01Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -128299,10 +129623,10 @@
     "dateLabel": "2026-10-10",
     "evidence": "自动收录·待解读",
     "date": "2026-10-10",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-10-31T15:24:20Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -128491,10 +129815,10 @@
     "dateLabel": "2026-10-07",
     "evidence": "自动收录·待解读",
     "date": "2026-10-07",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-10-07T08:52:08Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -128584,10 +129908,10 @@
     "dateLabel": "2026-10-04",
     "evidence": "自动收录·待解读",
     "date": "2026-10-04",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-10-04T07:54:45Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -128621,10 +129945,10 @@
     "dateLabel": "2026-10-03",
     "evidence": "自动收录·待解读",
     "date": "2026-10-03",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-10-03T03:39:54Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Distillation"
     ],
@@ -128734,10 +130058,10 @@
     "dateLabel": "2026-09-30",
     "evidence": "自动收录·待解读",
     "date": "2026-09-30",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-09-30T17:55:29Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -128775,9 +130099,9 @@
     "dateLabel": "2026-09-30",
     "evidence": "自动收录·待解读",
     "date": "2026-09-30",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -128921,10 +130245,10 @@
     "dateLabel": "2026-09-28",
     "evidence": "自动收录·待解读",
     "date": "2026-09-28",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-09-28T13:28:17Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -128958,9 +130282,9 @@
     "dateLabel": "2026-09-28",
     "evidence": "自动收录·待解读",
     "date": "2026-09-28",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:23:45Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -129078,9 +130402,9 @@
     "dateLabel": "2026-09-24",
     "evidence": "自动收录·待解读",
     "date": "2026-09-24",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -129108,9 +130432,9 @@
     "dateLabel": "2026-09-23",
     "evidence": "自动收录·待解读",
     "date": "2026-09-23",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -129347,9 +130671,9 @@
     "dateLabel": "2026-09-15",
     "evidence": "自动收录·待解读",
     "date": "2026-09-15",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -129496,10 +130820,10 @@
     "dateLabel": "2026-09-08",
     "evidence": "自动收录·待解读",
     "date": "2026-09-08",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-09-14T10:16:55Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -129630,10 +130954,10 @@
     "dateLabel": "2026-09-03",
     "evidence": "自动收录·待解读",
     "date": "2026-09-03",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-09-03T18:19:27Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -129819,9 +131143,9 @@
     "dateLabel": "2026-09-02",
     "evidence": "自动收录·待解读",
     "date": "2026-09-02",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -129849,9 +131173,9 @@
     "dateLabel": "2026-09-01",
     "evidence": "自动收录·待解读",
     "date": "2026-09-01",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -129879,9 +131203,9 @@
     "dateLabel": "2026-08-27",
     "evidence": "自动收录·待解读",
     "date": "2026-08-27",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -129908,10 +131232,10 @@
     "dateLabel": "2026-08-26",
     "evidence": "自动收录·待解读",
     "date": "2026-08-26",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-08-26T10:43:26Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -129951,9 +131275,9 @@
     "dateLabel": "2026-08-26",
     "evidence": "自动收录·待解读",
     "date": "2026-08-26",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -129980,10 +131304,10 @@
     "dateLabel": "2026-08-25",
     "evidence": "自动收录·待解读",
     "date": "2026-08-25",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-08-25T07:37:34Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Training / RL"
     ],
@@ -130050,9 +131374,9 @@
     "dateLabel": "2026-08-13",
     "evidence": "自动收录·待解读",
     "date": "2026-08-13",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -130108,10 +131432,10 @@
     "dateLabel": "2026-08-06",
     "evidence": "自动收录·待解读",
     "date": "2026-08-06",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-08-06T02:36:22Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -130164,9 +131488,9 @@
     "dateLabel": "2026-07-30",
     "evidence": "自动收录·待解读",
     "date": "2026-07-30",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -130193,10 +131517,10 @@
     "dateLabel": "2026-07-28",
     "evidence": "自动收录·待解读",
     "date": "2026-07-28",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-07-28T05:24:10Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Evaluation"
     ],
@@ -130232,9 +131556,9 @@
     "dateLabel": "2026-07-28",
     "evidence": "自动收录·待解读",
     "date": "2026-07-28",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -130262,9 +131586,9 @@
     "dateLabel": "2026-07-21",
     "evidence": "自动收录·待解读",
     "date": "2026-07-21",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -130291,10 +131615,10 @@
     "dateLabel": "2026-07-20",
     "evidence": "自动收录·待解读",
     "date": "2026-07-20",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-09-10T02:58:54Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
@@ -130330,9 +131654,9 @@
     "dateLabel": "2026-07-17",
     "evidence": "自动收录·待解读",
     "date": "2026-07-17",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -130359,10 +131683,10 @@
     "dateLabel": "2026-07-16",
     "evidence": "自动收录·待解读",
     "date": "2026-07-16",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-07-20T15:29:48Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Data"
     ],
@@ -130400,10 +131724,10 @@
     "dateLabel": "2026-07-09",
     "evidence": "自动收录·待解读",
     "date": "2026-07-09",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-08-11T22:11:38Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Data"
     ],
@@ -130439,9 +131763,9 @@
     "dateLabel": "2026-06-30",
     "evidence": "自动收录·待解读",
     "date": "2026-06-30",
-    "checkedAt": "2026-12-24T04:00:02Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "firstSeenAt": "2026-11-02T08:25:32Z",
-    "lastSeenAt": "2026-12-24T04:00:02Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Model update"
     ],
@@ -130468,10 +131792,10 @@
     "dateLabel": "2026-06-29",
     "evidence": "自动收录·待解读",
     "date": "2026-06-29",
-    "checkedAt": "2026-12-23T22:00:01Z",
+    "checkedAt": "2026-12-24T10:00:01Z",
     "updatedAt": "2026-10-22T04:27:09Z",
     "firstSeenAt": "2026-11-02T09:16:49Z",
-    "lastSeenAt": "2026-12-23T22:00:01Z",
+    "lastSeenAt": "2026-12-24T10:00:01Z",
     "tags": [
       "Agent systems"
     ],
