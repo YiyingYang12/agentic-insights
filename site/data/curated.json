@@ -3,6 +3,143 @@
     "sourceType": "arxiv",
     "category": "distillation",
     "verified": true,
+    "originUrl": "https://arxiv.org/abs/2608.05219",
+    "url": "https://arxiv.org/abs/2608.05219",
+    "id": "paper-2608-05219",
+    "title": "SMRC-SD：只在状态匹配时使用特权轨迹指导",
+    "summary": "这篇2026年8月代表作针对学生执行路径偏离成功参考的问题，在状态与可执行动作匹配的轮次才使用特权指导，并补充当前状态摘要与兼容动作。",
+    "insight": "同一任务不意味着同一执行状态。可配对比较完整参考、状态匹配指导和无指导，并记录匹配覆盖率、误匹配及无提示工具任务成功率。",
+    "limits": "论文依赖可重建状态与参考轨迹；匹配器可能漏掉有效分支。未直接验证指定外部教师或通用开放环境，本站未复现。",
+    "dateLabel": "2026-08-05 · arXiv首发",
+    "evidence": "核验arXiv元数据及HTML方法与实验，未独立复现。",
+    "originalTitle": "When Privileged Guidance Misaligns: State-Matched Routing and Contextualized Self-Distillation for Multi-Turn Agents",
+    "date": "2026-08-05",
+    "checkedAt": "2026-12-25T18:25:20Z",
+    "originalDate": "2026-08-05",
+    "updatedAt": "2026-12-25T18:25:20Z",
+    "firstSeenAt": "2026-12-25T18:25:20Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "多轮Agent",
+      "状态匹配",
+      "自蒸馏"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本",
+        "url": "https://arxiv.org/abs/2608.05219"
+      },
+      {
+        "label": "arXiv HTML全文",
+        "url": "https://arxiv.org/html/2608.05219"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "在学生到达的状态与参考兼容时才蒸馏，并把状态与可行动作写入教师上下文。",
+      "motivation": "多轮交互中学生可能以不同顺序完成子目标，完整成功轨迹不一定适合当前状态。",
+      "novelty": "作者主张：状态匹配和上下文化可减轻参考轨迹与学生状态不一致。本站判断：路由覆盖率和误分率应与成功率一起报告。",
+      "evidenceScope": "阅读arXiv HTML §3–8与附录B–E的匹配、训练、工具迁移及成本分析。作者在ALFWorld、WebShop和工具任务报告结果；2026年8月首发，作为代表作补读。",
+      "limits": "依赖结构化状态与参考构建。论文中的学生与教师设置不等于任意外部教师，跨域与成本结论限于所测环境。",
+      "method": [
+        "从学生策略采样多轮轨迹，整理每轮状态与参考所需条件。",
+        "匹配当前状态和参考动作的可执行性，路由兼容轮次。",
+        "为匹配轮次构建包含当前状态摘要和兼容动作的教师上下文。",
+        "结合任务奖励与自蒸馏训练，在无教师条件下评估任务和工具使用。"
+      ],
+      "inspirations": [
+        "固定同一失败状态，比较无提示、完整参考和状态匹配提示的续跑。",
+        "按匹配覆盖率、原始可解性和工具预算分层，评估无提示留出成功率。"
+      ],
+      "reviewedAt": "2026-12-25T18:25:20Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2608.05219",
+        "https://arxiv.org/html/2608.05219"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2608.05219",
+      "status": "pending",
+      "checkedAt": "2026-12-25T18:25:20Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.33372",
+    "url": "https://arxiv.org/abs/2612.33372",
+    "id": "paper-2612-33372",
+    "title": "FrontierAnimation：用多模态证据评估代码动画",
+    "summary": "FrontierAnimation构建115项二维与三维动画任务，结合可核验条目、视觉音频和工程状态评估代码Agent。作者报告物理动态和时序关系仍是明显难点。",
+    "insight": "在动画评估中将结构、因果和呈现要求拆成有依赖关系的条目，分别核验代码执行、画面与音频证据；同时记录渲染耗时和未交付比例。",
+    "limits": "评分依赖作者设计的任务、视觉评审与工具链。系统排名的人评一致性不能保证每个视频的判断准确；本站未复现。",
+    "dateLabel": "2026-12-20 · arXiv首发",
+    "evidence": "核验arXiv元数据及HTML方法与实验，未独立复现。",
+    "originalTitle": "FrontierAnimation: Benchmarking the Limits of Coding Agents on Complex 2D and 3D Animation Tasks",
+    "date": "2026-12-20",
+    "checkedAt": "2026-12-25T18:25:20Z",
+    "originalDate": "2026-12-20",
+    "updatedAt": "2026-12-25T18:25:20Z",
+    "firstSeenAt": "2026-12-25T18:25:20Z",
+    "tags": [
+      "动画",
+      "代码Agent",
+      "Code2Motion",
+      "Code2Video"
+    ],
+    "topics": [
+      "code2motion",
+      "code2video",
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本",
+        "url": "https://arxiv.org/abs/2612.33372"
+      },
+      {
+        "label": "arXiv HTML全文",
+        "url": "https://arxiv.org/html/2612.33372"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "以分层可验证条目衡量代码Agent交付复杂二维和三维动画的能力。",
+      "motivation": "单帧美观可能掩盖运动、因果和跨模态关系错误。",
+      "novelty": "作者主张：以可追溯条目和多模态证据定位动画能力缺口。本站判断：工程证据与成片证据分开有助于定位失败。",
+      "evidenceScope": "阅读arXiv HTML §3–5及附录A–F的任务、评分、实验与资源协议。论文评估115项任务、11种Agent。",
+      "limits": "评分受评审模型、任务覆盖和各Agent工具环境影响。论文报告的结果未独立复现。",
+      "method": [
+        "从事件与事实构造任务，设置不同规格粒度和多模态输入。",
+        "将要求拆成带依赖关系的可验证条目，收集画面、音频与工程证据。",
+        "按先决条件进行条目评分并汇总一般质量分。",
+        "比较十一种Agent的诊断结果、资源消耗与人类偏好。"
+      ],
+      "inspirations": [
+        "对动作先后、对象绑定和物理变化建立逐项检查，保留对应时间戳。",
+        "固定渲染预算并分别统计执行成功、交付率和视觉质量。"
+      ],
+      "reviewedAt": "2026-12-25T18:25:20Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.33372",
+        "https://arxiv.org/html/2612.33372"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.33372",
+      "status": "pending",
+      "checkedAt": "2026-12-25T18:25:20Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
     "originUrl": "https://arxiv.org/abs/2612.35151",
     "url": "https://arxiv.org/abs/2612.35151",
     "id": "paper-contrastive-self-distillation-2612-35151",
