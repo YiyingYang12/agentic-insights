@@ -3,6 +3,141 @@
     "sourceType": "arxiv",
     "category": "distillation",
     "verified": true,
+    "originUrl": "https://arxiv.org/abs/2505.18759",
+    "url": "https://arxiv.org/abs/2505.18759",
+    "id": "paper-2505-18759",
+    "title": "CoT蒸馏的数据设计：DC-CoT比较改写与反向推理",
+    "summary": "这篇2025年代表作比较教师推理样本的四种数据变换，并考察教师、学生和数据选择对同分布及跨域表现的影响。",
+    "insight": "把提示改写看成数据干预，分别控制训练样本数和Token，再用未改写的留出题检验迁移。",
+    "limits": "论文研究静态推理数据变换，不能直接证明行动Hint或多轮工具指导有效。原文发表于2025年，本站未复现。",
+    "dateLabel": "2025-05-24 · arXiv首发",
+    "evidence": "已核验arXiv元数据与HTML方法和实验，未独立复现。",
+    "originalTitle": "The Quest for Efficient Reasoning: A Data-Centric Benchmark to CoT Distillation",
+    "date": "2025-05-24",
+    "checkedAt": "2026-12-25T06:24:35Z",
+    "originalDate": "2025-05-24",
+    "updatedAt": "2026-12-25T06:24:35Z",
+    "firstSeenAt": "2026-12-25T06:24:35Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "数据增强",
+      "蒸馏"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要",
+        "url": "https://arxiv.org/abs/2505.18759"
+      },
+      {
+        "label": "arXiv HTML全文",
+        "url": "https://arxiv.org/html/2505.18759"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "DC-CoT从数据角度研究推理蒸馏中的改写与增强。",
+      "motivation": "教师推理数据的构造方式可能影响学生的分布外泛化。",
+      "novelty": "作者主张：系统比较数据变换可以揭示蒸馏效率与泛化差异。本站判断：适合用作提示删除改写的对照设计参考。",
+      "evidenceScope": "阅读arXiv HTML §3–4与附录实验设置。论文使用多个公开教师与学生；2025年首发，作为代表作补读。",
+      "limits": "静态CoT数据不等同于在线学生轨迹；未直接验证指定教师或多轮行动提示。",
+      "method": [
+        "从多个教师生成推理样本并按任务过滤。",
+        "分别改写问题、增强问题或答案，以及构造反向思考样本。",
+        "训练不同学生并比较同分布、分布外及跨域表现。",
+        "分析方法、教师与数据选择的差异。"
+      ],
+      "inspirations": [
+        "对同一原始题配对比较保留、删除和改写提示，并匹配Token预算。",
+        "留出题族检验改写泛化，同时报告原本可解题的退化。"
+      ],
+      "reviewedAt": "2026-12-25T06:24:35Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2505.18759",
+        "https://arxiv.org/html/2505.18759"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2505.18759",
+      "status": "pending",
+      "checkedAt": "2026-12-25T06:24:35Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "models",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.39604",
+    "url": "https://arxiv.org/abs/2612.39604",
+    "id": "paper-2612-39604",
+    "title": "用可执行3D场景程序进行视频编辑",
+    "summary": "方法将视频场景转为可执行3D程序，先快速编辑代码与首帧，再渲染视频并用视觉反馈修订。",
+    "insight": "将快速场景验证与昂贵视频渲染分层，记录程序、首帧和最终视频之间的偏差。",
+    "limits": "依赖场景重建与外部生成渲染器；程序可执行不保证几何或视频质量。论文结果未独立复现。",
+    "dateLabel": "2026-12-23 · arXiv首发",
+    "evidence": "已核验arXiv元数据与HTML方法和实验，未独立复现。",
+    "originalTitle": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-25T06:24:35Z",
+    "originalDate": "2026-12-23",
+    "updatedAt": "2026-12-25T06:24:35Z",
+    "firstSeenAt": "2026-12-25T06:24:35Z",
+    "tags": [
+      "视频编辑",
+      "Code2Video",
+      "Blender"
+    ],
+    "topics": [
+      "video-editing",
+      "code2video",
+      "code2-3d"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要",
+        "url": "https://arxiv.org/abs/2612.39604"
+      },
+      {
+        "label": "arXiv HTML全文",
+        "url": "https://arxiv.org/html/2612.39604"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "将视频编辑转成3D场景程序编辑，并用双层反馈检查结果。",
+      "motivation": "像素编辑难显式控制几何关系与长时一致性。",
+      "novelty": "作者主张：可执行场景让通用代码Agent处理几何与动态编辑。本站判断：双层验证有助于分离程序错误和渲染误差。",
+      "evidenceScope": "阅读arXiv HTML §3–4的方法、实现及实验设置；论文使用MAVE重建与Blender 4.5场景。",
+      "limits": "依赖重建质量和外部渲染器，公开基准结果由作者报告；未独立复现。",
+      "method": [
+        "将源视频重建为可执行的Blender场景并提取观察。",
+        "代码Agent拆解指令，在内循环编辑程序并快速检查首帧与场景。",
+        "调用外部渲染器生成视频，在外循环检查视觉效果。",
+        "依据反馈修订场景并在公开视频编辑基准上评估。"
+      ],
+      "inspirations": [
+        "对几何、相机和物体关系添加程序断言，并保存可编辑工程。",
+        "分别记录内外循环次数、渲染成本与时序一致性。"
+      ],
+      "reviewedAt": "2026-12-25T06:24:35Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.39604",
+        "https://arxiv.org/html/2612.39604"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.39604",
+      "status": "pending",
+      "checkedAt": "2026-12-25T06:24:35Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
     "originUrl": "https://arxiv.org/abs/2612.36522",
     "url": "https://arxiv.org/abs/2612.36522",
     "id": "paper-mopd-benchmark-2612-36522",
