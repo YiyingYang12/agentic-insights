@@ -3,6 +3,73 @@
     "sourceType": "arxiv",
     "category": "distillation",
     "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.35151",
+    "url": "https://arxiv.org/abs/2612.35151",
+    "id": "paper-contrastive-self-distillation-2612-35151",
+    "title": "CoSD：用对照反馈分离自蒸馏中的上下文偏移",
+    "summary": "CoSD将真实用户后续反馈带来的评分变化与其他交互中的长度匹配消息对照，再蒸馏差值。作者在两套对话数据和多个模型上报告优于SDPO的结果。",
+    "insight": "行动反馈可能与消息模板本身的评分变化混杂。可在同一响应上比较真实反馈、无反馈及无关反馈，固定上下文与长度，检验收益是否来自任务相关信号。",
+    "limits": "论文主要评价对话偏好和受控反馈场景，不能证明多轮工具任务或外部教师提示迁移。评分器偏好不等于任务成功；本站未复现。",
+    "dateLabel": "2026-12-21 · arXiv首发",
+    "evidence": "核验arXiv元数据、HTML方法与实验设置；未独立复现。",
+    "originalTitle": "Contrastive Self-Distillation from User Feedback",
+    "date": "2026-12-21",
+    "checkedAt": "2026-12-25T12:44:27Z",
+    "originalDate": "2026-12-21",
+    "updatedAt": "2026-12-25T12:44:27Z",
+    "firstSeenAt": "2026-12-25T12:44:27Z",
+    "tags": [
+      "CoT",
+      "Hint",
+      "用户反馈",
+      "自蒸馏",
+      "对照"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本",
+        "url": "https://arxiv.org/abs/2612.35151"
+      },
+      {
+        "label": "arXiv HTML全文",
+        "url": "https://arxiv.org/html/2612.35151"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "CoSD通过真实反馈与无关反馈的评分差来减少自蒸馏中的上下文混杂。",
+      "motivation": "直接蒸馏反馈前后分数差可能同时学习与反馈无关的模板和上下文效应。",
+      "novelty": "作者主张：对照可抵消与消息无关的评分偏移。本站判断：这种配对设计适合检验反馈内容是否提供额外信号，前提是参考消息的分布选择合理。",
+      "evidenceScope": "阅读arXiv HTML §3–6及附录的目标、设置和消融。真实日志实验使用Qwen3-4B、Qwen3-8B、Olmo-3-7B-Instruct，WildChat与WildFeedback各约5万条三元组；另有在线和离线实验。",
+      "limits": "没有针对指定外部教师的直接验证。用户反馈与任务成功存在差异，论文未证明跨领域行动Hint有效；参考消息和评分器选择影响结论。",
+      "method": [
+        "从对话记录取响应及用户后续反馈，保留共同的对话上下文。",
+        "从其他交互采样长度匹配的参考消息，对同一响应分别评分。",
+        "用真实消息的分数变化减去参考消息的平均变化，构造蒸馏信号。",
+        "比较SDPO、SFT等基线，并在在线与离线设置及消融中评估。"
+      ],
+      "inspirations": [
+        "对同一可见行动轨迹配对真实反馈与无关反馈，固定长度、模板和上下文。",
+        "按原始成功率分层报告无提示留出表现，并记录教师评分与额外计算开销。"
+      ],
+      "reviewedAt": "2026-12-25T12:44:27Z",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.35151",
+        "https://arxiv.org/html/2612.35151"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.35151",
+      "status": "pending",
+      "checkedAt": "2026-12-25T12:44:27Z"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
     "originUrl": "https://arxiv.org/abs/2505.18759",
     "url": "https://arxiv.org/abs/2505.18759",
     "id": "paper-2505-18759",
