@@ -3,6 +3,70 @@
     "sourceType": "arxiv",
     "category": "distillation",
     "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.38783",
+    "url": "https://arxiv.org/abs/2612.38783",
+    "id": "arxiv-2612.38783",
+    "title": "PREACT：执行前筛选学生动作以指导多轮蒸馏",
+    "summary": "PREACT 在动作执行前让学生采样多个候选，由固定教师按平均对数似然选择一个执行，仅保留被选轨迹做蒸馏。作者在 ALFWorld、ScienceWorld 和 WebShop 上评估。",
+    "insight": "教师介入改变了后续环境状态。可对照随机选择与教师选择，分别统计无教师推理的成功率、工具调用和采样成本。",
+    "limits": "方法在所列 Qwen 教师与学生配置上验证，未验证其他教师。候选由学生生成，但教师筛选改变了实际行为分布，不能直接等同于未筛选的学生采样。",
+    "dateLabel": "2026-12-23 · arXiv",
+    "evidence": "原论文方法及实验章节已核验，未复现。",
+    "originalTitle": "Select Before You Act: Pre-Commitment Guidance for Agentic On-Policy Distillation",
+    "date": "2026-12-23",
+    "checkedAt": "2026-12-29T06:18:49.313991+00:00",
+    "originalDate": "2026-12-23",
+    "updatedAt": "2026-12-29T06:18:49.313991+00:00",
+    "firstSeenAt": "2026-12-29T06:18:49.313991+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "蒸馏",
+      "轨迹选择"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv 原论文",
+        "url": "https://arxiv.org/abs/2612.38783"
+      },
+      {
+        "label": "作者代码",
+        "url": "https://github.com/Winnie-Lian/PREACT"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "PREACT 在动作执行前让学生采样多个候选，由固定教师按平均对数似然选择一个执行，仅保留被选轨迹做蒸馏。作者在 ALFWorld、ScienceWorld 和 WebShop 上评估。",
+      "motivation": "多轮任务中错误动作改变环境，使后续教师监督难以纠正。",
+      "novelty": "作者提出执行前选择并仅蒸馏胜出候选。本站判断：关键在于选择改变了后续状态分布。",
+      "evidenceScope": "阅读原论文方法与实验部分，未复现实验。主配置为 Qwen3-32B 教师与 Qwen3-4B、1.7B 学生。",
+      "limits": "方法在所列 Qwen 教师与学生配置上验证，未验证其他教师。候选由学生生成，但教师筛选改变了实际行为分布，不能直接等同于未筛选的学生采样。",
+      "method": [
+        "在同一历史下从学生独立采样多个完整候选轮次。",
+        "教师以候选词元的平均对数似然评分，选择候选。",
+        "执行选中动作，将环境观察加入历史，保留选中候选用于蒸馏。",
+        "在多轮环境中训练并比较选择与监督方案。"
+      ],
+      "inspirations": [
+        "增加随机选择和无教师选择对照，分离筛选与监督的作用。",
+        "按任务难度记录候选预算与成功率，检查额外采样成本。"
+      ],
+      "reviewedAt": "2026-12-29T06:18:49.313991+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.38783"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.38783",
+      "status": "pending"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
     "originUrl": "https://arxiv.org/abs/2608.05219",
     "url": "https://arxiv.org/abs/2608.05219",
     "id": "paper-2608-05219",
