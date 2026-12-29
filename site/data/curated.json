@@ -3,6 +3,66 @@
     "sourceType": "arxiv",
     "category": "distillation",
     "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.44208",
+    "url": "https://arxiv.org/abs/2612.44208",
+    "id": "arxiv-2612.44208",
+    "title": "MemDist：筛选记忆辅助轨迹并移除记忆进行蒸馏",
+    "summary": "MemDist 用冻结父模型积累记忆并辅助生成轨迹，只保留教师胜过父模型的任务轨迹，移除检索记忆后离线微调学生。作者报告在四个代理基准上提升测试成功率。",
+    "insight": "与删 Hint 的问题相近，关键是按同题增益筛选，并用无记忆验证决定是否替换父模型。可增加等预算随机筛选和保留记忆对照，检查原本可解任务是否退化。",
+    "limits": "仅核验公开摘要，尚未读到方法全文。教师获得检索记忆，学生训练时去除记忆，行为分布会变化。摘要未给出跨领域分层与完整预算细节。",
+    "dateLabel": "2026-12-28 · arXiv",
+    "evidence": "核验公开摘要，未复现实验。",
+    "originalTitle": "MemDist: Memory-Guided Self-Distillation for Recursive Agentic Post-Training",
+    "date": "2026-12-28",
+    "checkedAt": "2026-12-29T12:19:57.831686+00:00",
+    "originalDate": "2026-12-28",
+    "updatedAt": "2026-12-29T12:19:57.831686+00:00",
+    "firstSeenAt": "2026-12-29T12:19:57.831686+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "记忆",
+      "蒸馏"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv 原论文摘要",
+        "url": "https://arxiv.org/abs/2612.44208"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "MemDist 用冻结父模型积累记忆并辅助生成轨迹，只保留教师胜过父模型的任务轨迹，移除检索记忆后离线微调学生。作者报告在四个代理基准上提升测试成功率。",
+      "motivation": "外部记忆能指导探索，但冻结模型难以把经验写入权重。",
+      "novelty": "作者提出记忆辅助探索与选择性蒸馏的循环。本站判断：同题优势筛选值得单独做消融。",
+      "evidenceScope": "仅阅读 arXiv 公开摘要。摘要列出 Qwen3.5 9B、27B、35B-A3B 和四个基准，精确版本及预算待全文核验。",
+      "limits": "仅核验公开摘要，尚未读到方法全文。教师获得检索记忆，学生训练时去除记忆，行为分布会变化。摘要未给出跨领域分层与完整预算细节。",
+      "method": [
+        "冻结父模型积累经验并建立记忆库。",
+        "检索记忆辅助教师生成轨迹，保留优于父模型的任务轨迹。",
+        "移除检索记忆，离线监督微调学生。",
+        "通过验证后才用学生替换父模型。"
+      ],
+      "inspirations": [
+        "比较有记忆与无记忆的同题成功率，记录被救活与退化样本。",
+        "固定训练 Token 预算比较优势筛选和随机筛选。"
+      ],
+      "reviewedAt": "2026-12-29T12:19:57.831686+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.44208"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.44208",
+      "status": "pending"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
     "originUrl": "https://arxiv.org/abs/2612.38783",
     "url": "https://arxiv.org/abs/2612.38783",
     "id": "arxiv-2612.38783",
