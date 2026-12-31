@@ -3,6 +3,66 @@
     "sourceType": "arxiv",
     "category": "distillation",
     "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.46308",
+    "url": "https://arxiv.org/abs/2612.46308",
+    "id": "arxiv-2612.46308",
+    "title": "Robota-PD：用特权教师奖励缩短机器人推理",
+    "summary": "Robota-PD 让学生与拥有更高推理预算或模拟器真值的冻结教师从同一状态出发，教师通过奖励和优势影响学生训练。作者报告推理开销下降并提升机器人任务成功率。",
+    "insight": "可以把教师特权分为推理预算与环境真值两组，在相同状态比较行动收益。建议同时记录无特权成功率、每步 Token 与总任务耗时。",
+    "limits": "仅核验公开摘要。尚未核对完整奖励定义、模型版本和预算。结果来自机器人任务，不能直接外推到其他教师或代码任务。",
+    "dateLabel": "2026-12-30 · arXiv",
+    "evidence": "核验公开摘要，未复现实验。",
+    "originalTitle": "Robota-PD: Compressing Reasoning and Accelerating Training in Robot-Use Agents via Privileged Distillation",
+    "date": "2026-12-30",
+    "checkedAt": "2026-12-31T06:19:34.361663+00:00",
+    "originalDate": "2026-12-30",
+    "updatedAt": "2026-12-31T06:19:34.361663+00:00",
+    "firstSeenAt": "2026-12-31T06:19:34.361663+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "蒸馏",
+      "机器人"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv 原论文摘要",
+        "url": "https://arxiv.org/abs/2612.46308"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "Robota-PD 让学生与拥有更高推理预算或模拟器真值的冻结教师从同一状态出发，教师通过奖励和优势影响学生训练。作者报告推理开销下降并提升机器人任务成功率。",
+      "motivation": "机器人控制中的长推理增加每步延迟，强化学习训练也有成本。",
+      "novelty": "作者提出通过奖励与优势传递特权的训练方法。本站判断：同状态对照有助于分离教师信息的作用。",
+      "evidenceScope": "仅阅读 arXiv 摘要，完整方法与具体版本待核验。",
+      "limits": "仅核验公开摘要。尚未核对完整奖励定义、模型版本和预算。结果来自机器人任务，不能直接外推到其他教师或代码任务。",
+      "method": [
+        "从同一状态启动学生与冻结教师。",
+        "给予教师更高推理预算或模拟器真值。",
+        "通过奖励和优势传递教师信号，训练学生。",
+        "在 LIBERO 与 RoboDojo 等环境评估成功率和推理开销。"
+      ],
+      "inspirations": [
+        "固定状态比较高预算教师与真值教师。",
+        "分别统计成功率与每步 Token，评估端到端成本。"
+      ],
+      "reviewedAt": "2026-12-31T06:19:34.361663+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.46308"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.46308",
+      "status": "pending"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
     "originUrl": "https://arxiv.org/abs/2612.44208",
     "url": "https://arxiv.org/abs/2612.44208",
     "id": "arxiv-2612.44208",
