@@ -3,6 +3,73 @@
     "sourceType": "arxiv",
     "category": "distillation",
     "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.30374",
+    "url": "https://arxiv.org/abs/2612.30374",
+    "id": "paper-cogent-2612-30374",
+    "title": "COGENT：用学生反馈训练可自适应的Hint生成器",
+    "summary": "COGENT用学生的可验证结果训练提示生成器，再在学生自行生成的无提示轨迹上蒸馏。作者报告九个推理榜单等权成功率从56.37%升至63.82%。",
+    "insight": "作者主张让特权信息生成器与学生共同进化，并用校准和防泄漏机制稳定反馈。本站判断：值得检验的是提示选择是否随能力变化，收益不能全部归因于提示文本。",
+    "limits": "九榜结果由作者报告，未独立复现；主实验三训练种子不足以支持种子层显著性检验。提示生成和校准额外消耗需计入总成本。未见目标闭源教师型号的直接验证，跨模型迁移需单测。",
+    "dateLabel": "12月18日 arXiv首发",
+    "evidence": "已阅读arXiv HTML方法、实验及附录；主比较使用Qwen3-4B-Instruct，另报告跨底座分析。未运行实验。训练更新和学生蒸馏采样预算匹配，生成器训练有额外开销。",
+    "originalTitle": "COGENT: Co-Evolving a Privileged Information Generator with Student Feedback for On-Policy Self-Distillation",
+    "date": "2026-12-18",
+    "checkedAt": "2027-01-01T12:25:07.887839+00:00",
+    "originalDate": "2026-12-18",
+    "paperOriginalDate": "2026-12-18",
+    "firstSeenAt": "2027-01-01T12:25:07.887839+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "特权信息",
+      "蒸馏"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要与版本史",
+        "url": "https://arxiv.org/abs/2612.30374"
+      },
+      {
+        "label": "arXiv方法与实验",
+        "url": "https://arxiv.org/html/2612.30374v1"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "COGENT用学生的可验证结果训练提示生成器，再在学生自行生成的无提示轨迹上蒸馏。作者报告九个推理榜单等权成功率从56.37%升至63.82%。",
+      "motivation": "固定提示的形式和有效性随领域与学生能力变化；直接模仿含答案的参考解可能造成信息泄漏。",
+      "novelty": "作者主张让特权信息生成器与学生共同进化，并用校准和防泄漏机制稳定反馈。本站判断：值得检验的是提示选择是否随能力变化，收益不能全部归因于提示文本。",
+      "evidenceScope": "已阅读arXiv HTML方法、实验及附录；主比较使用Qwen3-4B-Instruct，另报告跨底座分析。未运行实验。训练更新和学生蒸馏采样预算匹配，生成器训练有额外开销。",
+      "limits": "九榜结果由作者报告，未独立复现；主实验三训练种子不足以支持种子层显著性检验。提示生成和校准额外消耗需计入总成本。未见目标闭源教师型号的直接验证，跨模型迁移需单测。",
+      "method": [
+        "用六类不含金答案的特权信息样本冷启动生成器。",
+        "对候选提示做独立校准、收缩估计和逐轮淘汰，并用扰动及泄漏检查约束奖励。",
+        "依据学生可验证结果强化训练生成器，对信用分配粒度做可靠性选择。",
+        "教师在有提示条件下给出分布，学生在无提示条件下采样并蒸馏；推理只部署学生。"
+      ],
+      "inspirations": [
+        "对同题固定提示与自适应提示做配对比较，并用独立采样估计提示收益。",
+        "按原可解与原不可解分层测无提示成功率，同时记录生成提示和学生训练的额外预算。",
+        "通过答案扰动和跨领域留出检查提示是否泄漏答案或只适用于题族。"
+      ],
+      "reviewedAt": "2027-01-01T12:25:07.887839+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.30374",
+        "https://arxiv.org/html/2612.30374v1"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.30374",
+      "status": "pending",
+      "checkedAt": "2027-01-01T12:25:07.887839+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "distillation",
+    "verified": true,
     "originUrl": "https://arxiv.org/abs/2612.46308",
     "url": "https://arxiv.org/abs/2612.46308",
     "id": "arxiv-2612.46308",
