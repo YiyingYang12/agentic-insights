@@ -1,6 +1,75 @@
 [
   {
     "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2611.38660",
+    "url": "https://arxiv.org/abs/2611.38660",
+    "id": "paper-vedit-bench-2611-38660",
+    "title": "VEDIT-Bench：评估代码视频编辑中的关联更新",
+    "summary": "VEDIT-Bench评估编码Agent从视频和含糊指令重建程序并修改隐含关联。作者报告局部修改较容易，结构规则变化时依赖更新明显变差。",
+    "insight": "作者提出按直接要求、派生变化和不变量拆分评价。本站判断：这种拆分有助定位编辑传播失败，跨工具链泛化仍需验证。",
+    "limits": "基准由程序场景构建，不能直接代表真人素材剪辑；模型排名与评分依赖评测配置。未验证真实生产环境。",
+    "dateLabel": "11月28日 arXiv首发",
+    "evidence": "阅读arXiv HTML的任务构造与指标章节及摘要；作者评估八个编码Agent，未独立运行。",
+    "originalTitle": "VEDIT-Bench: A Unified Benchmark for Evaluating Coding Agents on Programmatic Video Editing from Undescribed Instructions",
+    "date": "2026-11-28",
+    "checkedAt": "2027-01-01T18:24:36.380719+00:00",
+    "originalDate": "2026-11-28",
+    "paperOriginalDate": "2026-11-28",
+    "firstSeenAt": "2027-01-01T18:24:36.380719+00:00",
+    "tags": [
+      "代码编辑",
+      "视频",
+      "Agent"
+    ],
+    "topics": [
+      "video-editing",
+      "code2video",
+      "code2motion"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要",
+        "url": "https://arxiv.org/abs/2611.38660"
+      },
+      {
+        "label": "方法与评测",
+        "url": "https://arxiv.org/html/2611.38660"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "VEDIT-Bench评估编码Agent从视频和含糊指令重建程序并修改隐含关联。作者报告局部修改较容易，结构规则变化时依赖更新明显变差。",
+      "motivation": "视频编辑常需理解显式修改对时间和结构的后续影响，同时保留未修改内容。",
+      "novelty": "作者提出按直接要求、派生变化和不变量拆分评价。本站判断：这种拆分有助定位编辑传播失败，跨工具链泛化仍需验证。",
+      "evidenceScope": "阅读arXiv HTML的任务构造与指标章节及摘要；作者评估八个编码Agent，未独立运行。",
+      "limits": "基准由程序场景构建，不能直接代表真人素材剪辑；模型排名与评分依赖评测配置。未验证真实生产环境。",
+      "method": [
+        "从226个可执行场景构建678个编辑任务，涵盖七领域及SVG、HTML/JS、Python。",
+        "按局部修改、关联更新、规则或结构变化划分三级指令。",
+        "让Agent依据原视频与指令生成可执行程序并渲染。",
+        "按时间锚点评估Direct、Derived、Invariant，并结合像素保真与平滑性指标。"
+      ],
+      "inspirations": [
+        "在动画任务中分别断言显式变化、关联时间段和应保持不变的内容。",
+        "同一场景配对测三级修改，同时检查代码执行、渲染与视觉表现。"
+      ],
+      "reviewedAt": "2027-01-01T18:24:36.380719+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2611.38660",
+        "https://arxiv.org/html/2611.38660"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2611.38660",
+      "status": "pending",
+      "checkedAt": "2027-01-01T18:24:36.380719+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
     "category": "distillation",
     "verified": true,
     "originUrl": "https://arxiv.org/abs/2612.30374",
