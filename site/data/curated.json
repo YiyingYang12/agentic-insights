@@ -1,6 +1,72 @@
 [
   {
     "sourceType": "arxiv",
+    "category": "training",
+    "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.10690",
+    "url": "https://arxiv.org/abs/2612.10690",
+    "id": "paper-splice-2612-10690",
+    "title": "Splice：按依赖关系修复推理轨迹",
+    "summary": "Splice通过依赖关系修复推理轨迹，保留与错误无关的已验证步骤。作者报告四项可认证任务上相对冲突回跳准确率提高5.9点。",
+    "insight": "作者主张按依赖锥局部修复可减少无效重算。本站判断：关键前提是读取关系完整，适合具备结构化验证的工具轨迹。",
+    "limits": "保证依赖正确声明与局部性契约；无法认证的任务依赖评论器，可能误判。此为推理时修复实验，不证明无Hint训练迁移，未独立复现。",
+    "dateLabel": "12月7日首发",
+    "evidence": "已读原文实验与限制；Qwen2.5-7B-Instruct提出决策，14B版本作无证书修复评论器。每题32K生成Token及128次验证预算，三种采样种子。",
+    "originalTitle": "Errors Have Dependents, Not Successors: Dependency-Preserving Repair for Verifier-Guided LLM Reasoning",
+    "date": "2026-12-07",
+    "checkedAt": "2027-01-02T12:25:09.630122+00:00",
+    "originalDate": "2026-12-07",
+    "paperOriginalDate": "2026-12-07",
+    "firstSeenAt": "2027-01-02T12:25:09.630122+00:00",
+    "tags": [
+      "CoT",
+      "Hint",
+      "轨迹修复",
+      "验证"
+    ],
+    "topics": [],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要",
+        "url": "https://arxiv.org/abs/2612.10690"
+      },
+      {
+        "label": "方法实验与限制",
+        "url": "https://arxiv.org/html/2612.10690"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "Splice通过依赖关系修复推理轨迹，保留与错误无关的已验证步骤。作者报告四项可认证任务上相对冲突回跳准确率提高5.9点。",
+      "motivation": "按时间顺序回退会丢弃与失败决策无关的有效工作。",
+      "novelty": "作者主张按依赖锥局部修复可减少无效重算。本站判断：关键前提是读取关系完整，适合具备结构化验证的工具轨迹。",
+      "evidenceScope": "已读原文实验与限制；Qwen2.5-7B-Instruct提出决策，14B版本作无证书修复评论器。每题32K生成Token及128次验证预算，三种采样种子。",
+      "limits": "保证依赖正确声明与局部性契约；无法认证的任务依赖评论器，可能误判。此为推理时修复实验，不证明无Hint训练迁移，未独立复现。",
+      "method": [
+        "记录各决策读取的前置事实并调用验证器。",
+        "从失败检查构建冲突解释，估计候选错误来源。",
+        "按丢弃工作量与错误概率选择修复点，撤销其依赖子图。",
+        "保留独立步骤及验证结果，重新生成受影响决策并检查。"
+      ],
+      "inspirations": [
+        "给工具调用记录输入依赖和验证结果，比较整段回滚与依赖回滚。",
+        "配对记录修复成功率、生成Token与验证调用，单独检查依赖漏标。"
+      ],
+      "reviewedAt": "2027-01-02T12:25:09.630122+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.10690",
+        "https://arxiv.org/html/2612.10690"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.10690",
+      "status": "pending",
+      "checkedAt": "2027-01-02T12:25:09.630122+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
     "category": "benchmark",
     "verified": true,
     "originUrl": "https://arxiv.org/abs/2612.45348",
