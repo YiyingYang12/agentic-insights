@@ -3,6 +3,72 @@
     "sourceType": "arxiv",
     "category": "benchmark",
     "verified": true,
+    "originUrl": "https://arxiv.org/abs/2612.45348",
+    "url": "https://arxiv.org/abs/2612.45348",
+    "id": "paper-codeworld-2612-45348",
+    "title": "CodeWorld-Bench：分解代码到视频的误差",
+    "summary": "CodeWorld-Bench同时检查代码场景执行和视频合成，区分规划错误与生成器未遵循计划。",
+    "insight": "作者提出分阶段测量代码到视频链路。本站判断：固定生成器替换引导可帮助定位瓶颈。",
+    "limits": "短连续镜头限制了跨镜头状态评估；作者报告的增益依赖具体生成器和引导设置。",
+    "dateLabel": "12月28日首发",
+    "evidence": "已阅读HTML评测协议与限制章节及摘要；作者评估12种编码Agent配置和10个视频生成器，未复现。",
+    "originalTitle": "CodeWorld-Bench: Evaluating Code-to-Video Pipelines from Scene Construction to Video Synthesis",
+    "date": "2026-12-28",
+    "checkedAt": "2027-01-02T06:20:50.001651+00:00",
+    "originalDate": "2026-12-28",
+    "paperOriginalDate": "2026-12-28",
+    "firstSeenAt": "2027-01-02T06:20:50.001651+00:00",
+    "tags": [
+      "代码视频",
+      "评测"
+    ],
+    "topics": [
+      "code2video"
+    ],
+    "featured": true,
+    "sources": [
+      {
+        "label": "arXiv摘要",
+        "url": "https://arxiv.org/abs/2612.45348"
+      },
+      {
+        "label": "方法与评测",
+        "url": "https://arxiv.org/html/2612.45348"
+      }
+    ],
+    "paperBrief": {
+      "tldr": "CodeWorld-Bench同时检查代码场景执行和视频合成，区分规划错误与生成器未遵循计划。",
+      "motivation": "只给参考动画会跳过编程规划环节，难以定位端到端失败。",
+      "novelty": "作者提出分阶段测量代码到视频链路。本站判断：固定生成器替换引导可帮助定位瓶颈。",
+      "evidenceScope": "已阅读HTML评测协议与限制章节及摘要；作者评估12种编码Agent配置和10个视频生成器，未复现。",
+      "limits": "短连续镜头限制了跨镜头状态评估；作者报告的增益依赖具体生成器和引导设置。",
+      "method": [
+        "为六类任务配对目标记录和可编辑参考程序。",
+        "编码Agent根据任务构建场景程序并渲染引导视频。",
+        "视频生成器依据引导合成成片。",
+        "分别检查程序执行、相机投影和成片任务满足度及引导保真。"
+      ],
+      "inspirations": [
+        "对同一任务配对使用参考引导和Agent引导。",
+        "分别记录程序执行、事件状态与最终视频一致性。"
+      ],
+      "reviewedAt": "2027-01-02T06:20:50.001651+00:00",
+      "sourceUrls": [
+        "https://arxiv.org/abs/2612.45348",
+        "https://arxiv.org/html/2612.45348"
+      ]
+    },
+    "translation": {
+      "provider": "幻觉翻译",
+      "url": "https://hjfy.top/arxiv/2612.45348",
+      "status": "pending",
+      "checkedAt": "2027-01-02T06:20:50.001651+00:00"
+    }
+  },
+  {
+    "sourceType": "arxiv",
+    "category": "benchmark",
+    "verified": true,
     "originUrl": "https://arxiv.org/abs/2611.38660",
     "url": "https://arxiv.org/abs/2611.38660",
     "id": "paper-vedit-bench-2611-38660",
